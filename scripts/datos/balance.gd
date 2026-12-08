@@ -44,6 +44,15 @@ const ETAPA_TOPE_IA: int = 2
 # --- Estados (GDD 10.5) ---
 const QUEMADURA_TURNOS: int = 3
 const QUEMADURA_DANO: int = 3
+# Estados de Dino-dots 2 (Diseñoataques.md). Un dino solo tiene uno a la vez.
+## Parálisis: pierde estos puntos de Velocidad (nunca baja de 1) y esta probabilidad (%) de no moverse.
+const PARALISIS_VELOCIDAD: int = 10
+const PARALISIS_PROB: int = 45
+## Congelado: acciones que pierde antes de descongelarse.
+const CONGELADO_TURNOS: int = 3
+## Envenenado: 2 PS los turnos 1–2, 4 los 3–4… hasta 12 (crece cada dos turnos).
+const VENENO_DANO_MIN: int = 2
+const VENENO_DANO_MAX: int = 12
 const FORCEJEO_FRACCION: float = 0.25
 
 # --- IA (GDD 10.7) ---
@@ -83,4 +92,4 @@ const MULTIPLICADOR_EXP_REDUCIDA: float = 0.5
 const PARTE_EXP_EQUIPO: float = 0.5
 
 # --- Equipo (GDD 8.5) ---
-const MAX_EQUIPO: int = 5
+const MAX_EQUIPO: int = 6

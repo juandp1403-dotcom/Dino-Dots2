@@ -4,6 +4,13 @@ extends RefCounted
 ## temporal del combate (etapas, quemadura, recarga, retroceso, bloqueo no consecutivo).
 ## Al terminar el combate este objeto se descarta, así que las etapas se reinician y la
 ## quemadura se cura (GDD 10.4 y 10.8).
+## Estados (Diseñoataques.md), uno a la vez: quemado y congelado viven aquí (se curan al terminar el
+## combate); paralizado y envenenado viven en el DinoInstancia (duran hasta curar al dino).
+
+const ESTADO_QUEMADO: String = "quemado"
+const ESTADO_CONGELADO: String = "congelado"
+const ESTADO_PARALIZADO: String = DinoInstancia.ESTADO_PARALIZADO
+const ESTADO_ENVENENADO: String = DinoInstancia.ESTADO_ENVENENADO
 
 const STATS_CON_ETAPA: Array[String] = ["atq", "def", "atqe", "defe", "vel", "prec"]
 
@@ -24,6 +31,24 @@ var bloqueado: StringName = &""
 ## Movimiento no consecutivo usado en el turno en curso (pasa a `bloqueado` al final del turno).
 var no_consecutivo_este_turno: StringName = &""
 var debilitado_anunciado: bool = false
+## Acciones que aún pierde congelado.
+var congelado_turnos: int = 0
+## Turnos que lleva envenenado en este combate (el daño crece cada dos).
+var veneno_turnos: int = 0
+## Aturdido: pierde su siguiente ataque (no se borra al final del turno; sí al cambiar de dino).
+var aturdido: bool = false
+## Atrapado: pierde `atrapado_ps` al final de cada turno y no puede cambiar de dino.
+var atrapado_turnos: int = 0
+var atrapado_ps: int = 0
+## Quien lo atrapó: si sale del combate o se debilita, lo suelta.
+var atrapado_por: Luchador = null
+## Ataque de carga preparado: se suelta en su siguiente acción. Sumergido = no se le puede golpear.
+var cargando: Movimiento = null
+var sumergido: bool = false
+## Lo ocurrido en el turno en curso (para las potencias condicionales y Contraplaca).
+var actuo_este_turno: bool = false
+var golpeado_este_turno: bool = false
+var dano_recibido_este_turno: int = 0
 
 
 func _init(p_dino: DinoInstancia, p_lado: int, p_etiqueta: String) -> void:
@@ -43,10 +68,12 @@ static func multiplicador_etapa(etapa: float) -> float:
 
 ## Estadística con su etapa aplicada. "ps" no tiene etapas.
 func stat_efectiva(stat: String) -> float:
-	var base: float = dino.stat_actual(stat)
+	var valor: float = dino.stat_actual(stat)
 	if etapas.has(stat):
-		return base * multiplicador_etapa(etapas[stat])
-	return base
+		valor *= multiplicador_etapa(etapas[stat])
+	if stat == "vel" and esta_paralizado():
+		valor = maxf(1.0, valor - Balance.PARALISIS_VELOCIDAD)
+	return valor
 
 
 func tipo() -> String:
@@ -63,6 +90,36 @@ func esta_debilitado() -> bool:
 
 func esta_quemado() -> bool:
 	return quemadura_turnos > 0
+
+
+func esta_congelado() -> bool:
+	return congelado_turnos > 0
+
+
+func esta_paralizado() -> bool:
+	return dino.estado == ESTADO_PARALIZADO
+
+
+func esta_envenenado() -> bool:
+	return dino.estado == ESTADO_ENVENENADO
+
+
+func esta_atrapado() -> bool:
+	return atrapado_turnos > 0
+
+
+## El estado que tiene ("" = ninguno).
+func estado() -> String:
+	if esta_quemado():
+		return ESTADO_QUEMADO
+	if esta_congelado():
+		return ESTADO_CONGELADO
+	return dino.estado
+
+
+func soltar_carga() -> void:
+	cargando = null
+	sumergido = false
 
 
 func ps_completos() -> bool:

@@ -33,7 +33,7 @@ void fragment() {
 }
 """
 
-## Para las pruebas: "inicio", "cambio" (se puede cancelar), "final" o "terminada".
+## Para las pruebas: "inicio", "cambio" (se puede cancelar), "final", "aprender" o "terminada".
 var fase: String = ""
 
 var _fondo: Control
@@ -110,6 +110,11 @@ func evolucionar(dino: DinoInstancia, permite_cancelar: bool = true) -> bool:
 		await _tween(_destello, "color:a", 0.0, 0.6)
 		_gritar(despues)
 		await Dialogo.decir("¡Enhorabuena! ¡%s evolucionó en %s!" % [nombre, despues.nombre.to_upper()])
+		# aprendizaje.md: aprende al momento el primer ataque de su forma nueva.
+		fase = "aprender"
+		var nuevo: Movimiento = dino.primer_ataque_de_la_forma()
+		if nuevo != null:
+			await AprenderAtaque.ofrecer(dino, nuevo)
 
 	await _tween(_negro, "color:a", 1.0, SEGUNDOS_FUNDIDO)
 	Sonido.musica(musica_anterior)

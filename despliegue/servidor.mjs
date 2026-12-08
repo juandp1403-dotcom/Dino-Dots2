@@ -22,20 +22,20 @@ else base.query('SELECT count(*) FROM jugador').then(
 	e => console.error(e.code === '42P01' ? 'Faltan las tablas: ejecuta base_de_datos.sql.' : `No se pudo conectar a la base de datos: ${e.message}`));
 
 async function guardar(p) {
-	const dinos = Array.from({ length: 5 }, (_, i) => p.dinos[i] ?? null);
+	const dinos = Array.from({ length: 6 }, (_, i) => p.dinos[i] ?? null);
 	const mochila = [p.pocion, p.hierba_med, p.superpocion, p.dinero];
 	const c = await base.connect();
 	try {
 		await c.query('BEGIN');
 		const { rows: [j] } = await c.query('SELECT id_dinos, id_mochila FROM jugador WHERE codigo = $1 FOR UPDATE', [p.id]);
 		if (j) {
-			await c.query('UPDATE equipo SET dino_1 = $1, dino_2 = $2, dino_3 = $3, dino_4 = $4, dino_5 = $5 WHERE id_dinos = $6', [...dinos, j.id_dinos]);
+			await c.query('UPDATE equipo SET dino_1 = $1, dino_2 = $2, dino_3 = $3, dino_4 = $4, dino_5 = $5, dino_6 = $6 WHERE id_dinos = $7', [...dinos, j.id_dinos]);
 			await c.query('UPDATE mochila SET pocion = $1, hierba_med = $2, superpocion = $3, dinero = $4 WHERE id_mochila = $5', [...mochila, j.id_mochila]);
 			await c.query('UPDATE jugador SET nombre = $1, escenario = $2, avance = $3, guardado = now() WHERE codigo = $4', [p.nombre, p.escenario, p.avance, p.id]);
 		} else {
-			await c.query(`WITH e AS (INSERT INTO equipo (dino_1, dino_2, dino_3, dino_4, dino_5) VALUES ($1, $2, $3, $4, $5) RETURNING id_dinos),
-				m AS (INSERT INTO mochila (pocion, hierba_med, superpocion, dinero) VALUES ($6, $7, $8, $9) RETURNING id_mochila)
-				INSERT INTO jugador (nombre, escenario, avance, codigo, id_dinos, id_mochila) SELECT $10, $11, $12, $13, id_dinos, id_mochila FROM e, m`,
+			await c.query(`WITH e AS (INSERT INTO equipo (dino_1, dino_2, dino_3, dino_4, dino_5, dino_6) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id_dinos),
+				m AS (INSERT INTO mochila (pocion, hierba_med, superpocion, dinero) VALUES ($7, $8, $9, $10) RETURNING id_mochila)
+				INSERT INTO jugador (nombre, escenario, avance, codigo, id_dinos, id_mochila) SELECT $11, $12, $13, $14, id_dinos, id_mochila FROM e, m`,
 				[...dinos, ...mochila, p.nombre, p.escenario, p.avance, p.id]);
 		}
 		await c.query('COMMIT');

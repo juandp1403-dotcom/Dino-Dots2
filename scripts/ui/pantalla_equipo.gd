@@ -1,6 +1,6 @@
 class_name PantallaEquipo
 extends Panel
-## Pantalla del equipo (GDD 6.2), como la de los RPG de GBA: una fila por dino (hasta 5) con
+## Pantalla del equipo (GDD 6.2), como la de los RPG de GBA: una fila por dino (hasta 6) con
 ## dibujo, nombre, tipo, barra y PS. El que lucha va marcado y los debilitados, en gris.
 ## Se usa en combate (CAMBIAR / DATOS), al usar un objeto y en el menú de pausa (DATOS / MOVER).
 ## Uso:  var pantalla: PantallaEquipo = PantallaEquipo.new(); padre.add_child(pantalla)
@@ -12,8 +12,11 @@ extends Panel
 signal aviso_cerrado
 
 const ANCHO_DINO: float = 36.0
-const ALTO_FILA: float = 24.0
-const CAJA_DINO: Vector2 = Vector2(36, 21)
+## Seis filas caben encima de la ayuda (Dino-dots 2: equipo de 6).
+const ALTO_FILA: float = 20.0
+const CAJA_DINO: Vector2 = Vector2(36, 18)
+## Altura de la segunda línea de cada fila (PS, barra y nivel).
+const Y_LINEA_2: float = 8.0
 const MARGEN_SUPERIOR: float = 4.0
 const RECT_AYUDA: Rect2 = Rect2(0, 128, 240, 32)
 const COLOR_ACTIVO: Color = Color(1.0, 0.86, 0.62)
@@ -48,7 +51,7 @@ func _ready() -> void:
 	_ayuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel_ayuda.add_child(_ayuda)
 	lista = MenuOpciones.new()
-	lista.position = Vector2(4.0 + ANCHO_DINO, MARGEN_SUPERIOR + 2.0)
+	lista.position = Vector2(4.0 + ANCHO_DINO, MARGEN_SUPERIOR)
 	lista.alto_fila = ALTO_FILA
 	lista.ancho_columna = 80.0
 	add_child(lista)
@@ -154,19 +157,19 @@ func _crear_fila(dino: DinoInstancia, i: int) -> Panel:
 	var dibujo: DinoFino = DinoFino.new()
 	fila.add_child(dibujo)
 	dibujo.mostrar(dino.especie, Vector2(20, ALTO_FILA - 2.0), CAJA_DINO)
-	_etiqueta(fila, dino.tipo(), Vector2(122, 2)).add_theme_color_override(&"font_color", CartaDino.color_de_tipo(dino.tipo()).darkened(0.2))
+	_etiqueta(fila, dino.tipo(), Vector2(122, 0)).add_theme_color_override(&"font_color", CartaDino.color_de_tipo(dino.tipo()).darkened(0.2))
 	var estado: String = TEXTO_DEBILITADO if dino.esta_debilitado() else (TEXTO_LUCHANDO if i == indice_activo else "")
-	var etiqueta_estado: Label = _etiqueta(fila, estado, Vector2(160, 2))
+	var etiqueta_estado: Label = _etiqueta(fila, estado, Vector2(160, 0))
 	etiqueta_estado.size = Vector2(66, 13)
 	etiqueta_estado.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_etiqueta(fila, "PS", Vector2(ANCHO_DINO + 7.0, 11))
+	_etiqueta(fila, "PS", Vector2(ANCHO_DINO + 7.0, Y_LINEA_2))
 	var barra: BarraPS = BarraPS.new()
-	barra.position = Vector2(ANCHO_DINO + 22.0, 15)
+	barra.position = Vector2(ANCHO_DINO + 22.0, Y_LINEA_2 + 4.0)
 	barra.size = Vector2(78, 5)
 	fila.add_child(barra)
 	barra.fijar(dino.ps_actual, dino.ps_max())
-	_etiqueta(fila, "%d/%d" % [dino.ps_actual, dino.ps_max()], Vector2(ANCHO_DINO + 106.0, 11))
-	var nivel: Label = _etiqueta(fila, "Nv%d" % dino.nivel, Vector2(196, 11))
+	_etiqueta(fila, "%d/%d" % [dino.ps_actual, dino.ps_max()], Vector2(ANCHO_DINO + 106.0, Y_LINEA_2))
+	var nivel: Label = _etiqueta(fila, "Nv%d" % dino.nivel, Vector2(196, Y_LINEA_2))
 	nivel.size = Vector2(30, 13)
 	nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if dino.esta_debilitado():

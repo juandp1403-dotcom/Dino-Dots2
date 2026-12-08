@@ -45,6 +45,15 @@ func _jugar_combate(lista: StringName, parar_al_terminar: bool = false) -> Array
 	var cuadros: int = 0
 	while cuadros < MAX_CUADROS_COMBATE:
 		cuadros += 1
+		if OS.get_environment("DEPURAR_PRUEBA") != "" and cuadros % 300 == 0:
+			var p: Node = nivel.get_node_or_null("PantallaCombate")
+			print("    [%d] dialogo=%s menu=%s texto=%s" % [cuadros, dialogo.activo, dialogo._menu.activo,
+				p.caja_texto._etiqueta.text.replace("
+", " / ") if p else dialogo._caja._etiqueta.text.replace("
+", " / ")])
+			print("      escena=%s hijos=%s raiz=%s pc=%s" % [current_scene.name if current_scene else "-", nivel.get_children().map(func(n: Node) -> String: return n.name),
+				root.get_children().map(func(n: Node) -> String: return n.name),
+				[p.menu_acciones.activo, p.menu_movimientos.activo, p.caja_texto.esperando, p.motor.estado if p.motor else -1] if p else "-"])
 		if parar_al_terminar and resultados.size() > antes:
 			break
 		if resultados.size() > antes and not dialogo.activo and not jugador.bloqueado and not transicion.ocupada \
@@ -52,7 +61,7 @@ func _jugar_combate(lista: StringName, parar_al_terminar: bool = false) -> Array
 			break
 		var pc: Node = nivel.get_node_or_null("PantallaCombate")
 		if pc != null and pc.menu_movimientos.activo:
-			var objetivo: int = _mejor_movimiento(pc.motor.jugador.dino)
+			var objetivo: int = _mejor_movimiento(pc.motor)
 			while pc.menu_movimientos.activo and pc.menu_movimientos.indice != objetivo:
 				await _tocar(&"mover_abajo" if pc.menu_movimientos.indice < objetivo else &"mover_arriba")
 			await _tocar(&"aceptar")
@@ -77,13 +86,14 @@ func _jugar_combate(lista: StringName, parar_al_terminar: bool = false) -> Array
 	return nuevos
 
 
-func _mejor_movimiento(dino: RefCounted) -> int:
-	var mejor: int = 0
-	var movs: Array = dino.movimientos()
+## El de más potencia entre los que el menú deja elegir (con PA y sin bloqueo).
+func _mejor_movimiento(motor: RefCounted) -> int:
+	var movs: Array = motor.jugador.dino.movimientos()
+	var mejor: int = -1
 	for i: int in movs.size():
-		if dino.pa_actuales[i] > 0 and movs[i].potencia > movs[mejor].potencia:
+		if motor.movimiento_seleccionable(motor.jugador, i) and (mejor < 0 or movs[i].potencia > movs[mejor].potencia):
 			mejor = i
-	return mejor
+	return maxi(mejor, 0)
 
 
 # ------------------------------------------------------------------ utilidades

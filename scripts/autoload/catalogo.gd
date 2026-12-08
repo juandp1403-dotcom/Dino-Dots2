@@ -84,6 +84,39 @@ func movimiento_forcejeo() -> Movimiento:
 	return obtener_movimiento(ID_FORCEJEO)
 
 
+## La especie que evoluciona en `especie` (null si es la primera forma).
+func preevolucion(especie: DinoEspecie) -> DinoEspecie:
+	for otra: DinoEspecie in _especies.values():
+		if otra.evoluciona_a == especie.id:
+			return otra
+	return null
+
+
+## Los ataques que sabe un dino de `especie` creado a `nivel` (aprendizaje.md): los 4 últimos que
+## le tocan, contando los de su forma anterior. Al nivel 5 son los dos primeros. Los legendarios
+## (y una especie sin aprendizaje) traen sus 4 ataques.
+func ataques_por_nivel(especie: DinoEspecie, nivel: int) -> Array[Movimiento]:
+	var lista: Array[Movimiento] = []
+	if especie.es_legendario or especie.aprendizaje.is_empty():
+		lista.assign(especie.movimientos)
+		return lista
+	var formas: Array[DinoEspecie] = [especie]
+	var anterior: DinoEspecie = preevolucion(especie)
+	while anterior != null and not formas.has(anterior):
+		formas.push_front(anterior)
+		anterior = preevolucion(anterior)
+	for forma: DinoEspecie in formas:
+		for entrada: Dictionary in forma.aprendizaje:
+			var mov: Movimiento = obtener_movimiento(StringName(entrada["movimiento"])) if existe_movimiento(StringName(entrada["movimiento"])) else null
+			if mov == null or int(entrada["nivel"]) > nivel:
+				continue
+			lista.erase(mov)
+			lista.append(mov)
+	if lista.is_empty():
+		lista.assign(especie.movimientos)
+	return lista.slice(maxi(0, lista.size() - DinoInstancia.MAX_ATAQUES))
+
+
 ## Carga los .tres de una carpeta. ResourceLoader.list_directory también
 ## funciona en el juego exportado (donde los .tres se reasignan a binario).
 func _cargar_carpeta(ruta: String) -> Array[Resource]:

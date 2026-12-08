@@ -92,7 +92,7 @@ func _partida_completa(indice: int, decir_no_primero: bool) -> void:
 		var pc: Node = nivel.get_node_or_null("PantallaCombate")
 		if pc != null and pc.menu_movimientos.activo:
 			# Elige un ataque al azar (no siempre el primero).
-			var objetivo: int = rng.randi_range(0, 3)
+			var objetivo: int = rng.randi_range(0, pc.motor.jugador.dino.movimientos().size() - 1)
 			while pc.menu_movimientos.activo and pc.menu_movimientos.indice != objetivo:
 				await _tocar(&"mover_abajo" if pc.menu_movimientos.indice < objetivo else &"mover_arriba")
 			await _tocar(&"aceptar")

@@ -40,7 +40,7 @@ func ejecutar() -> void:
 	comprobar(dino != null and dino.especie.id == &"mozza", "El dino inicial es Mozza")
 	comprobar(dino.ps_actual == dino.ps_max() and dino.ps_max() == Niveles.stat_en_nivel(dino.stats["ps"] + 30, dino.nivel), "PS máx = (PS + 30) × factor del nivel")
 	dino.ps_actual -= 17
-	dino.pa_actuales[2] -= 3
+	dino.pa_actuales[1] -= 3   # un dino nuevo sabe 2 ataques (aprendizaje.md)
 	comprobar(estado.comprar(Objetos.POCION, Balance.PRECIO_POCION), "Se puede comprar una poción")
 	comprobar(estado.monedas == 100 and estado.cantidad_objeto(Objetos.POCION) == 6, "Compra: 100 monedas y 6 pociones")
 	estado.agregar_objeto(Objetos.SUPERPOCION)
@@ -88,12 +88,13 @@ func ejecutar() -> void:
 	for escena: String in DirAccess.get_files_at("res://scenes/niveles"):
 		comprobar(escena.get_extension() != "tscn" or estado.ESCENARIOS.has(escena.get_basename()), "%s tiene nombre en la base de datos" % escena)
 
-	# --- Equipo de hasta 5 dinos (GDD 8.5) ---
+	# --- Equipo de hasta 6 dinos (GDD 8.5; Dino-dots 2) ---
 	for id: StringName in [&"trice", &"t_rey", &"veloraz"]:
 		comprobar(estado.agregar_dino(id), "Se agrega %s al equipo" % id)
 	comprobar(estado.agregar_dino(&"ictiorey"), "Se agrega el quinto dino")
-	comprobar(estado.equipo.size() == Balance.MAX_EQUIPO and estado.equipo_lleno(), "El equipo tiene 5 dinos y está lleno")
-	comprobar(not estado.agregar_dino(&"carnivex") and estado.equipo.size() == 5, "No se puede pasar de 5 dinos")
+	comprobar(estado.agregar_dino(&"voltardilla"), "Se agrega el sexto dino")
+	comprobar(Balance.MAX_EQUIPO == 6 and estado.equipo.size() == 6 and estado.equipo_lleno(), "El equipo tiene 6 dinos y está lleno")
+	comprobar(not estado.agregar_dino(&"carnivex") and estado.equipo.size() == 6, "No se puede pasar de 6 dinos")
 	estado.intercambiar_dinos(0, 3)
 	comprobar(estado.equipo[0].especie.id == &"veloraz" and estado.equipo[3].especie.id == &"mozza", "MOVER intercambia dos dinos")
 	estado.equipo[1].ps_actual = 0
@@ -101,9 +102,9 @@ func ejecutar() -> void:
 	estado.guardar()
 	var otro: Node = (load(SCRIPT_ESTADO) as GDScript).new()
 	otro.ruta_guardado = RUTA_PRUEBA
-	comprobar(otro.cargar(), "Se carga la partida con 5 dinos")
+	comprobar(otro.cargar(), "Se carga la partida con 6 dinos")
 	var orden: Array = otro.equipo.map(func(d: DinoInstancia) -> StringName: return d.especie.id)
-	comprobar(orden == [&"veloraz", &"trice", &"t_rey", &"mozza", &"ictiorey"], "El orden del equipo se guarda (%s)" % [orden])
+	comprobar(orden == [&"veloraz", &"trice", &"t_rey", &"mozza", &"ictiorey", &"voltardilla"], "El orden del equipo se guarda (%s)" % [orden])
 	comprobar(otro.equipo[1].ps_actual == 0, "El dino debilitado sigue debilitado tras cargar")
 	otro.free()
 	estado.equipo = [dino] as Array[DinoInstancia]
@@ -131,7 +132,7 @@ func ejecutar() -> void:
 
 	# --- Curación del equipo ---
 	estado.curar_equipo()
-	comprobar(dino.ps_actual == dino.ps_max() and dino.pa_actuales[2] == dino.movimientos()[2].pa_max, "curar_equipo restaura PS y PA")
+	comprobar(dino.ps_actual == dino.ps_max() and dino.pa_actuales[1] == dino.movimientos()[1].pa_max, "curar_equipo restaura PS y PA")
 
 	# --- Guardado dañado: no cambia el estado ---
 	var archivo: FileAccess = FileAccess.open(RUTA_PRUEBA, FileAccess.WRITE)

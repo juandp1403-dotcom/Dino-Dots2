@@ -144,7 +144,7 @@ func _prueba_golpe_unico() -> void:
 	var motor: MotorCombate = _motor(fuerte, [fragil] as Array[DinoInstancia])
 	motor.rng = _rng_fijo(5)
 	var carga: Movimiento = _mov(&"carga_pesada", {"precision": 100})
-	fuerte.especie.movimientos = [carga] as Array[Movimiento]
+	fuerte.ataques = [carga] as Array[Movimiento]
 	motor.elegir_accion({"tipo": "movimiento", "indice": 0})
 	comprobar(fragil.ps_actual == 1, "Con PS completos, un golpe letal deja 1 PS (quedan %d)" % fragil.ps_actual)
 	comprobar(_hay_mensaje("aguantó el golpe"), "Mensaje de 'aguantó el golpe'")
@@ -159,7 +159,7 @@ func _prueba_quemadura() -> void:
 	var j: DinoInstancia = _dino(_especie(&"t_rey", ["meneo"]), _stats(60, 50, 50, 50, 50, 50))
 	var r: DinoInstancia = _dino(_especie(&"trice", ["meneo"]), _stats(60, 50, 50, 50, 50, 50))
 	var motor: MotorCombate = _motor(j, [r] as Array[DinoInstancia])
-	motor._intentar_quemar(motor.rival)
+	motor._intentar_estado(motor.rival, Movimiento.EFECTO_QUEMAR)
 	comprobar(motor.rival.quemadura_turnos == Balance.QUEMADURA_TURNOS, "La quemadura dura 3 turnos")
 	var ps_inicial: int = r.ps_actual
 	for t: int in 3:
@@ -169,11 +169,11 @@ func _prueba_quemadura() -> void:
 	comprobar(_hay_mensaje("ya no está quemado"), "Mensaje de fin de quemadura")
 	motor.elegir_accion({"tipo": "movimiento", "indice": 0})
 	comprobar(r.ps_actual == ps_inicial - 9, "El cuarto turno no quema")
-	motor._intentar_quemar(motor.jugador)
+	motor._intentar_estado(motor.jugador, Movimiento.EFECTO_QUEMAR)
 	comprobar(not motor.jugador.esta_quemado(), "Los de tipo Fuego son inmunes a la quemadura")
-	motor._intentar_quemar(motor.rival)
+	motor._intentar_estado(motor.rival, Movimiento.EFECTO_QUEMAR)
 	motor.rival.quemadura_turnos = 1
-	motor._intentar_quemar(motor.rival)
+	motor._intentar_estado(motor.rival, Movimiento.EFECTO_QUEMAR)
 	comprobar(motor.rival.quemadura_turnos == 1, "No hay dos quemaduras a la vez (no se reinicia)")
 
 

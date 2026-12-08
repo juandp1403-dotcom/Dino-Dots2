@@ -1,15 +1,27 @@
 class_name DinoInstancia
 extends RefCounted
 ## Un dino concreto (el del jugador o uno de un rival): especie, stats generadas,
-## nivel, experiencia, PS y PA actuales.
+## nivel, experiencia, sus ataques (hasta 4, con sus PA), PS y estado.
 ## `stats` es el reparto de la especie a nivel 30 (su máximo, GDD 6.1). Lo que se usa en el
 ## combate es `stat_actual()` y `ps_max()`, que lo escalan según el nivel.
 ## Los datos temporales del combate (etapas, quemadura…) NO van aquí, sino en el Luchador.
 
+## Estados que duran hasta curar al dino (Diseñoataques.md). Quemado y congelado son del combate.
+const ESTADO_PARALIZADO: String = "paralizado"
+const ESTADO_ENVENENADO: String = "envenenado"
+## Cuántos ataques sabe a la vez (aprendizaje.md).
+const MAX_ATAQUES: int = 4
+const RUTA_MOVIMIENTO: String = "res://data/movimientos/%s.tres"
+
 var especie: DinoEspecie
 var stats: Dictionary[String, int] = {}
 var ps_actual: int = 0
+## Los ataques que sabe este dino (Dino-dots 2): aprende y olvida al subir de nivel.
+var ataques: Array[Movimiento] = []
+## PA de cada ataque, en el orden de `ataques`.
 var pa_actuales: Array[int] = []
+## "" o ESTADO_PARALIZADO / ESTADO_ENVENENADO.
+var estado: String = ""
 var nivel: int = Balance.NIVEL_MAXIMO
 ## Puntos acumulados para pasar al siguiente nivel (de 0 a `exp_para_subir()` − 1).
 var experiencia: int = 0
@@ -20,14 +32,23 @@ var evolucion_pendiente: bool = false
 
 
 ## Sin `p_nivel`, el dino queda a nivel 30: sus stats son exactamente `p_stats`.
-## Los dinos del juego se crean con `EstadoJuego.crear_dino()`, que los deja a nivel 5.
-static func crear(p_especie: DinoEspecie, p_stats: Dictionary[String, int], p_nivel: int = Balance.NIVEL_MAXIMO) -> DinoInstancia:
+## Sin `p_ataques`, sabe los 4 ataques de su especie (`especie.movimientos`).
+## Los dinos del juego se crean con `EstadoJuego.crear_dino()`, que los deja a nivel 5 con los
+## ataques que les tocan por su nivel (aprendizaje.md).
+static func crear(p_especie: DinoEspecie, p_stats: Dictionary[String, int], p_nivel: int = Balance.NIVEL_MAXIMO, p_ataques: Array[Movimiento] = []) -> DinoInstancia:
 	var dino: DinoInstancia = DinoInstancia.new()
 	dino.especie = p_especie
 	dino.stats = p_stats.duplicate()
 	dino.nivel = clampi(p_nivel, Balance.NIVEL_MINIMO, Balance.NIVEL_MAXIMO)
+	dino.ataques = p_ataques.duplicate() if not p_ataques.is_empty() else p_especie.movimientos.duplicate()
 	dino.curar_todo()
 	return dino
+
+
+## Carga un ataque por su id (sin pasar por el Catalogo, que es un autoload).
+static func cargar_movimiento(id: StringName) -> Movimiento:
+	var ruta: String = RUTA_MOVIMIENTO % id
+	return load(ruta) as Movimiento if ResourceLoader.exists(ruta) else null
 
 
 func nombre() -> String:
@@ -103,36 +124,70 @@ func puede_evolucionar() -> bool:
 	return especie.evoluciona() and nivel >= especie.nivel_evolucion
 
 
-## Pasa a la especie siguiente con sus stats de esta partida. Conserva el nivel, la experiencia y,
-## en proporción, los PS y los PA de cada hueco de ataque (GDD 6.2).
+## Pasa a la especie siguiente con sus stats de esta partida. Conserva el nivel, la experiencia,
+## sus ataques con sus PA y, en proporción, los PS (GDD 6.2). El primer ataque de la forma nueva
+## se aprende aparte (`primer_ataque_de_la_forma()`, aprendizaje.md).
 func evolucionar(especie_nueva: DinoEspecie, stats_nuevas: Dictionary[String, int]) -> void:
 	var parte_ps: float = float(ps_actual) / ps_max()
-	var partes_pa: Array[float] = []
-	for i: int in pa_actuales.size():
-		partes_pa.append(float(pa_actuales[i]) / maxi(1, especie.movimientos[i].pa_max))
 	especie = especie_nueva
 	stats = stats_nuevas.duplicate()
 	ps_actual = clampi(roundi(parte_ps * ps_max()), 1 if parte_ps > 0.0 else 0, ps_max())
-	pa_actuales.clear()
-	for i: int in especie.movimientos.size():
-		var parte: float = partes_pa[i] if i < partes_pa.size() else 1.0
-		pa_actuales.append(roundi(parte * especie.movimientos[i].pa_max))
 	evolucion_pendiente = false
 
 
 func movimientos() -> Array[Movimiento]:
-	return especie.movimientos
+	return ataques
+
+
+func sabe(mov: Movimiento) -> bool:
+	return mov != null and ataques.any(func(m: Movimiento) -> bool: return m.id == mov.id)
+
+
+## Los ataques que su forma actual aprende justo en `p_nivel` y que aún no sabe (aprendizaje.md).
+func ataques_del_nivel(p_nivel: int) -> Array[Movimiento]:
+	var lista: Array[Movimiento] = []
+	for entrada: Dictionary in especie.aprendizaje:
+		if int(entrada["nivel"]) != p_nivel:
+			continue
+		var mov: Movimiento = cargar_movimiento(StringName(entrada["movimiento"]))
+		if mov != null and not sabe(mov) and not lista.has(mov):
+			lista.append(mov)
+	return lista
+
+
+## Al evolucionar aprende al momento el primero de su forma nueva (null si ya lo sabe o no hay).
+func primer_ataque_de_la_forma() -> Movimiento:
+	if especie.aprendizaje.is_empty():
+		return null
+	var mov: Movimiento = cargar_movimiento(StringName(especie.aprendizaje[0]["movimiento"]))
+	return null if sabe(mov) else mov
+
+
+## Lo aprende si tiene un hueco libre (con todos sus PA). Devuelve false si ya sabe 4 o ya lo sabe.
+func aprender(mov: Movimiento) -> bool:
+	if mov == null or sabe(mov) or ataques.size() >= MAX_ATAQUES:
+		return false
+	ataques.append(mov)
+	pa_actuales.append(mov.pa_max)
+	return true
+
+
+## Olvida el ataque `indice` y aprende `mov` en su lugar, con todos sus PA.
+func reemplazar_ataque(indice: int, mov: Movimiento) -> void:
+	ataques[indice] = mov
+	pa_actuales[indice] = mov.pa_max
 
 
 func esta_debilitado() -> bool:
 	return ps_actual <= 0
 
 
-## Restaura PS y PA al máximo.
+## Restaura PS y PA al máximo y quita el estado.
 func curar_todo() -> void:
 	ps_actual = ps_max()
+	estado = ""
 	pa_actuales.clear()
-	for mov: Movimiento in especie.movimientos:
+	for mov: Movimiento in ataques:
 		pa_actuales.append(mov.pa_max)
 
 
@@ -145,7 +200,7 @@ func curar_ps(cantidad: int) -> int:
 
 func faltan_pa(indice: int = -1) -> bool:
 	if indice >= 0:
-		return pa_actuales[indice] < especie.movimientos[indice].pa_max
+		return pa_actuales[indice] < ataques[indice].pa_max
 	for i: int in pa_actuales.size():
 		if faltan_pa(i):
 			return true
@@ -153,7 +208,7 @@ func faltan_pa(indice: int = -1) -> bool:
 
 
 func restaurar_pa(indice: int) -> void:
-	pa_actuales[indice] = especie.movimientos[indice].pa_max
+	pa_actuales[indice] = ataques[indice].pa_max
 
 
 func a_diccionario() -> Dictionary:
@@ -161,7 +216,9 @@ func a_diccionario() -> Dictionary:
 		"especie": String(especie.id),
 		"stats": stats.duplicate(),
 		"ps_actual": ps_actual,
+		"ataques": ataques.map(func(m: Movimiento) -> String: return String(m.id)),
 		"pa_actuales": pa_actuales.duplicate(),
+		"estado": estado,
 		"nivel": nivel,
 		"experiencia": experiencia,
 		"evolucion_pendiente": evolucion_pendiente,
@@ -184,8 +241,18 @@ static func desde_diccionario(datos: Dictionary, p_especie: DinoEspecie) -> Dino
 	dino.experiencia = clampi(int(datos.get("experiencia", 0)), 0, maxi(0, dino.exp_para_subir() - 1))
 	dino.evolucion_pendiente = bool(datos.get("evolucion_pendiente", false)) and dino.puede_evolucionar()
 	dino.ps_actual = clampi(int(datos.get("ps_actual", dino.ps_max())), 0, dino.ps_max())
+	var leido: String = String(datos.get("estado", ""))
+	dino.estado = leido if leido in [ESTADO_PARALIZADO, ESTADO_ENVENENADO] else ""
+	# Partidas anteriores al Hito 3b: sabe los 4 ataques de su especie.
+	if datos.has("ataques"):
+		for id: Variant in datos["ataques"]:
+			var mov: Movimiento = cargar_movimiento(StringName(String(id)))
+			if mov != null and dino.ataques.size() < MAX_ATAQUES:
+				dino.ataques.append(mov)
+	if dino.ataques.is_empty():
+		dino.ataques = p_especie.movimientos.duplicate()
 	var pa_leidos: Array = datos.get("pa_actuales", [])
-	for i: int in p_especie.movimientos.size():
-		var pa_max: int = p_especie.movimientos[i].pa_max
+	for i: int in dino.ataques.size():
+		var pa_max: int = dino.ataques[i].pa_max
 		dino.pa_actuales.append(clampi(int(pa_leidos[i]), 0, pa_max) if i < pa_leidos.size() else pa_max)
 	return dino

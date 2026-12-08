@@ -49,6 +49,14 @@ const TEXTO_ELEGIR_OBJETIVO: String = "¿En qué dino usarás %s?"
 const TEXTO_YA_LUCHA: String = "¡%s ya está luchando!"
 const TEXTO_SIN_FUERZAS: String = "¡%s no tiene fuerzas para luchar!"
 const TEXTO_SIN_EFECTO: String = "No tendrá ningún efecto."
+const TEXTO_ATRAPADO: String = "¡%s está atrapado y no puede volver!"
+## Lo que dice la etiqueta de estado de cada recuadro (y su color).
+const TEXTO_ESTADO: Dictionary[String, String] = {
+	"quemado": "QUE", "paralizado": "PAR", "congelado": "CON", "envenenado": "ENV",
+}
+const COLOR_ESTADO: Dictionary[String, Color] = {
+	"quemado": Color("#C83C28"), "paralizado": Color("#C89B10"), "congelado": Color("#3C8CB4"), "envenenado": Color("#8A3CA0"),
+}
 const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 41)
 const Y_RETRATO: float = 4.0
 const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(158, 98)
@@ -191,7 +199,8 @@ func _conectar_motor() -> void:
 	motor.ps_cambiado.connect(func(l: int, ps: int, maximo: int) -> void: _cola.append({"tipo": "ps", "lado": l, "ps": ps, "max": maximo}))
 	motor.golpe_recibido.connect(func(l: int, d: int, _a: int, _b: int, m: int) -> void: _cola.append({"tipo": "golpe", "lado": l, "fuerte": d >= m * PARTE_GOLPE_FUERTE}))
 	motor.movimiento_usado.connect(func(l: int, m: Movimiento) -> void: _cola.append({"tipo": "movimiento", "lado": l, "id": m.id, "ataque": m.tipo}))
-	motor.estado_cambiado.connect(func(l: int, q: bool) -> void: _cola.append({"tipo": "estado", "lado": l, "quemado": q}))
+	motor.estado_cambiado.connect(func(l: int, e: String) -> void: _cola.append({"tipo": "estado", "lado": l, "estado": e}))
+	motor.ataque_por_aprender.connect(func(i: int, m: Movimiento) -> void: _cola.append({"tipo": "aprender", "indice": i, "movimiento": m}))
 	motor.dino_debilitado.connect(func(l: int) -> void: _cola.append({"tipo": "debilitado", "lado": l}))
 	motor.rival_enviado.connect(func(l: Luchador) -> void: _cola.append({"tipo": "rival", "dino": l.dino}))
 	motor.jugador_retirado.connect(func(_l: Luchador) -> void: _cola.append({"tipo": "retirada"}))
@@ -240,7 +249,7 @@ func _mostrar_dino_jugador(luchador: Luchador, ps: int = -1) -> void:
 	_indice_mostrado = motor.equipo.find(luchador)
 	barra_jugador.fijar(dino.ps_actual if ps < 0 else ps, dino.ps_max())
 	barra_exp.fijar_dino(dino)
-	quemado_jugador.visible = luchador.esta_quemado()
+	_mostrar_estado(quemado_jugador, luchador.estado())
 
 
 func _actualizar_puntos() -> void:
@@ -255,14 +264,24 @@ func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	nombre_rival.text = dino.nombre_mayusculas()
 	nivel_rival.text = texto_nivel(dino.nivel)
 	barra_rival.fijar(dino.ps_actual, dino.ps_max())
-	quemado_rival.visible = false
+	_mostrar_estado(quemado_rival, dino.estado)
+
+
+## La etiqueta QUE / PAR / CON / ENV del recuadro, o nada si no tiene estado.
+func _mostrar_estado(etiqueta: Label, estado: String) -> void:
+	etiqueta.visible = TEXTO_ESTADO.has(estado)
+	if etiqueta.visible:
+		etiqueta.text = TEXTO_ESTADO[estado]
+		etiqueta.add_theme_color_override(&"font_color", COLOR_ESTADO[estado])
 
 
 # --- Elección del jugador ---
 
 func _elegir_accion_jugador() -> Dictionary:
-	if motor.jugador_debe_recargar():
-		return {"tipo": MotorCombate.ACCION_RECARGAR}
+	# Recargar o soltar un ataque de carga: no se elige nada.
+	var forzada: Dictionary = motor.accion_forzada(motor.jugador)
+	if not forzada.is_empty():
+		return forzada
 	while true:
 		caja_texto.fijar("¿Qué hará %s?" % motor.jugador.etiqueta, ANCHO_TEXTO_CON_MENU)
 		panel_acciones.visible = true
@@ -325,6 +344,8 @@ func _elegir_dino(obligado: bool) -> int:
 					await pantalla.avisar(TEXTO_YA_LUCHA % dino.nombre_mayusculas())
 				elif dino.esta_debilitado():
 					await pantalla.avisar(TEXTO_SIN_FUERZAS % dino.nombre_mayusculas())
+				elif not obligado and motor.jugador_atrapado():
+					await pantalla.avisar(TEXTO_ATRAPADO % motor.jugador.etiqueta)
 				else:
 					elegido = indice
 			1:
@@ -466,8 +487,8 @@ func _procesar_cola() -> void:
 				await barra.animar_a(evento["ps"], evento["max"])
 			"estado":
 				var etiqueta: Label = quemado_jugador if evento["lado"] == MotorCombate.JUGADOR else quemado_rival
-				etiqueta.visible = evento["quemado"]
-				if evento["quemado"]:
+				_mostrar_estado(etiqueta, evento["estado"])
+				if evento["estado"] == Luchador.ESTADO_QUEMADO:
 					Sonido.efecto(&"quemado")
 			"debilitado":
 				_gritar(_sprite(evento["lado"]), true)
@@ -490,6 +511,8 @@ func _procesar_cola() -> void:
 				if evento["indice"] == _indice_mostrado:
 					nivel_jugador.text = texto_nivel(evento["nivel"])
 					barra_exp.fijar_dino(motor.equipo[_indice_mostrado].dino)
+			"aprender":
+				await AprenderAtaque.ofrecer(motor.equipo[evento["indice"]].dino, evento["movimiento"])
 
 
 ## Al terminar el combate (GDD 6.2): evolucionan los dinos que subieron hasta su nivel de evolución
@@ -538,7 +561,9 @@ func _embestir(lado: int) -> void:
 ## Llamas, gotas, hojas, rocas o chispas que saltan del dino golpeado.
 func _salpicar(sprite: SpriteDino, cuantas: int) -> void:
 	var piezas: CPUParticles2D = CPUParticles2D.new()
-	piezas.texture = load(RUTA_GOLPE % _ataque)
+	# Los tipos nuevos aún no tienen sus piezas (Hito 4): usan las de Normal.
+	var clave: String = _ataque if PIEZAS_GOLPE.has(_ataque) and ResourceLoader.exists(RUTA_GOLPE % _ataque) else "normal"
+	piezas.texture = load(RUTA_GOLPE % clave)
 	piezas.one_shot = true
 	piezas.explosiveness = 0.85
 	piezas.amount = cuantas
@@ -547,10 +572,10 @@ func _salpicar(sprite: SpriteDino, cuantas: int) -> void:
 	piezas.emission_sphere_radius = 14.0
 	piezas.direction = Vector2.UP
 	piezas.spread = 180.0
-	piezas.initial_velocity_min = PIEZAS_GOLPE[_ataque][0] * 0.5
-	piezas.initial_velocity_max = PIEZAS_GOLPE[_ataque][0]
-	piezas.gravity = PIEZAS_GOLPE[_ataque][1]
-	piezas.angular_velocity_max = PIEZAS_GOLPE[_ataque][2]
+	piezas.initial_velocity_min = PIEZAS_GOLPE[clave][0] * 0.5
+	piezas.initial_velocity_max = PIEZAS_GOLPE[clave][0]
+	piezas.gravity = PIEZAS_GOLPE[clave][1]
+	piezas.angular_velocity_max = PIEZAS_GOLPE[clave][2]
 	piezas.position = sprite.position + Vector2(sprite.size.x / 2.0, sprite.size.y - 30.0)
 	add_child(piezas)
 	move_child(piezas, $CajaRival.get_index())   # delante de los dinos y detrás de los recuadros

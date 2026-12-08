@@ -9,18 +9,23 @@ extends RefCounted
 ##       → (ELEGIR_ACCION | CAMBIO_RIVAL | CAMBIO_OBLIGADO | VICTORIA | DERROTA)
 ## (ELEGIR_MOVIMIENTO, ELEGIR_DINO y MOCHILA son submenús de la interfaz dentro de ELEGIR_ACCION.)
 ##
-## Equipo (GDD 8.5 y 10.1.1): el jugador lleva hasta 5 dinos. Cambiar de dino gasta el turno;
+## Equipo (GDD 8.5 y 10.1.1): el jugador lleva hasta 6 dinos. Cambiar de dino gasta el turno;
 ## si su dino se debilita y le quedan otros, el motor pasa a CAMBIO_OBLIGADO y espera
 ## `elegir_cambio_obligado()`. El combate se pierde solo con todo el equipo debilitado.
 ## Cada dino del equipo tiene su propio Luchador: las etapas y la quemadura se quedan con él al
 ## salir (la quemadura solo avanza mientras lucha); la recarga y el bloqueo se pierden.
+##
+## Dino-dots 2 (Hito 3b, Diseñoataques.md): estados paralizado, congelado y envenenado (uno a la vez),
+## aturdir, atrapado, ataques de carga, prioridad / siempre último, potencias condicionales,
+## Contraplaca, Ataque en manada e Ira del Rey. Al subir de nivel el dino aprende sus ataques.
 
 signal mensaje(texto: String)
 signal ps_cambiado(lado: int, ps_actual: int, ps_max: int)
 ## Cada golpe de un movimiento (no la quemadura ni el retroceso de Forcejeo).
 signal golpe_recibido(lado: int, dano: int, ps_antes: int, ps_despues: int, ps_max: int)
 signal movimiento_usado(lado: int, movimiento: Movimiento)
-signal estado_cambiado(lado: int, quemado: bool)
+## `estado`: "" (se curó), "quemado", "paralizado", "congelado" o "envenenado" (Luchador.estado()).
+signal estado_cambiado(lado: int, estado: String)
 signal etapa_cambiada(lado: int, stat: String, etapa: float)
 signal dino_debilitado(lado: int)
 signal rival_enviado(luchador: Luchador)
@@ -37,6 +42,9 @@ signal combate_terminado(resultado: int)
 signal experiencia_cambiada(indice: int, desde: int, hasta: int, maximo: int)
 ## El dino `indice` del equipo subió a `nivel` (con sus PS nuevos).
 signal nivel_subido(indice: int, nivel: int, ps_actual: int, ps_max: int)
+## El dino `indice` del equipo quiere aprender `movimiento` pero ya sabe 4: la interfaz pregunta
+## cuál olvida (AprenderAtaque). Si tenía un hueco, lo aprende solo ("¡X aprendió Y!").
+signal ataque_por_aprender(indice: int, movimiento: Movimiento)
 
 enum Estado { INTRO, ELEGIR_ACCION, RESOLVER_TURNO, FIN_DE_TURNO, CAMBIO_RIVAL, CAMBIO_OBLIGADO, VICTORIA, DERROTA }
 enum Resultado { VICTORIA, DERROTA }
@@ -155,6 +163,21 @@ func jugador_debe_recargar() -> bool:
 	return jugador.debe_recargar
 
 
+## La acción que el luchador está obligado a hacer este turno (recargar o soltar su ataque de carga),
+## o {} si puede elegir.
+func accion_forzada(luchador: Luchador) -> Dictionary:
+	if luchador.debe_recargar:
+		return {"tipo": ACCION_RECARGAR}
+	if luchador.cargando != null:
+		return {"tipo": ACCION_MOVIMIENTO, "carga": true}
+	return {}
+
+
+## Atrapado (Enredo, Constrictor de acero): el jugador no puede cambiar de dino.
+func jugador_atrapado() -> bool:
+	return jugador.esta_atrapado()
+
+
 ## Un objeto se puede usar en un dino del equipo que no esté debilitado y que lo necesite.
 ## `indice` = posición en el equipo (-1 = el que está luchando).
 func puede_usar_objeto(id: StringName, indice: int = -1) -> bool:
@@ -209,7 +232,8 @@ func elegir_accion(accion: Dictionary) -> void:
 	if estado != Estado.ELEGIR_ACCION:
 		push_error("MotorCombate: elegir_accion() fuera de ELEGIR_ACCION")
 		return
-	if accion.get("tipo", "") == ACCION_CAMBIO and not jugador.debe_recargar and not puede_cambiar_a(int(accion.get("indice", -1))):
+	if accion.get("tipo", "") == ACCION_CAMBIO and accion_forzada(jugador).is_empty() \
+			and (not puede_cambiar_a(int(accion.get("indice", -1))) or jugador_atrapado()):
 		return
 
 	estado = Estado.RESOLVER_TURNO
@@ -247,8 +271,9 @@ func elegir_cambio_obligado(indice: int) -> bool:
 
 
 func _corregir_accion(luchador: Luchador, accion: Dictionary) -> Dictionary:
-	if luchador.debe_recargar:
-		return {"tipo": ACCION_RECARGAR}
+	var forzada: Dictionary = accion_forzada(luchador)
+	if not forzada.is_empty():
+		return forzada
 	var tipo_accion: String = accion.get("tipo", "")
 	if tipo_accion == ACCION_OBJETO or tipo_accion == ACCION_CAMBIO:
 		return accion
@@ -261,25 +286,37 @@ func _corregir_accion(luchador: Luchador, accion: Dictionary) -> Dictionary:
 
 
 func _accion_de_la_ia() -> Dictionary:
-	if rival.debe_recargar:
-		return {"tipo": ACCION_RECARGAR}
+	var forzada: Dictionary = accion_forzada(rival)
+	if not forzada.is_empty():
+		return forzada
 	var indice: int = IaRival.elegir(modo_ia, rival, jugador, movimientos_disponibles(rival), rng)
 	if indice < 0:
 		return {"tipo": ACCION_FORCEJEO}
 	return {"tipo": ACCION_MOVIMIENTO, "indice": indice}
 
 
-## El jugador actúa antes: por un ataque con prioridad o, si empatan, por la Velocidad.
+## El jugador actúa antes: por la prioridad del ataque (con prioridad > normal > siempre último)
+## o, si empatan, por la Velocidad.
 func _va_antes(accion_jugador: Dictionary, accion_rival: Dictionary) -> bool:
-	var prioridad_jugador: bool = _tiene_prioridad(jugador, accion_jugador)
-	if prioridad_jugador != _tiene_prioridad(rival, accion_rival):
-		return prioridad_jugador
+	var rango_jugador: int = _rango(jugador, accion_jugador)
+	var rango_rival: int = _rango(rival, accion_rival)
+	if rango_jugador != rango_rival:
+		return rango_jugador > rango_rival
 	return _actua_primero(jugador, rival)
 
 
-func _tiene_prioridad(luchador: Luchador, accion: Dictionary) -> bool:
-	return accion["tipo"] == ACCION_MOVIMIENTO \
-			and luchador.dino.movimientos()[int(accion["indice"])].tiene_efecto(Movimiento.EFECTO_PRIORIDAD)
+## 1 = tiene prioridad, -1 = siempre ataca al último (Avalancha, Contraplaca), 0 = normal.
+func _rango(luchador: Luchador, accion: Dictionary) -> int:
+	if accion["tipo"] != ACCION_MOVIMIENTO:
+		return 0
+	var mov: Movimiento = luchador.cargando if accion.get("carga", false) else luchador.dino.movimientos()[int(accion["indice"])]
+	if mov == null:
+		return 0
+	if mov.tiene_efecto(Movimiento.EFECTO_PRIORIDAD):
+		return 1
+	if mov.tiene_efecto(Movimiento.EFECTO_SIEMPRE_ULTIMO):
+		return -1
+	return 0
 
 
 func _actua_primero(a: Luchador, b: Luchador) -> bool:
@@ -292,6 +329,7 @@ func _actua_primero(a: Luchador, b: Luchador) -> bool:
 
 func _ejecutar(luchador: Luchador, accion: Dictionary) -> void:
 	var objetivo: Luchador = rival if luchador == jugador else jugador
+	luchador.actuo_este_turno = true
 	match accion["tipo"]:
 		ACCION_RECARGAR:
 			luchador.debe_recargar = false
@@ -308,18 +346,41 @@ func _ejecutar(luchador: Luchador, accion: Dictionary) -> void:
 		ACCION_MOVIMIENTO:
 			if _no_puede_moverse(luchador):
 				return
+			if accion.get("carga", false):
+				var cargado: Movimiento = luchador.cargando
+				luchador.soltar_carga()
+				_usar_movimiento(luchador, objetivo, cargado, -1, true)
+				return
 			var indice: int = int(accion["indice"])
 			_usar_movimiento(luchador, objetivo, luchador.dino.movimientos()[indice], indice)
 
 
+## Abrazo, retroceso, congelado, aturdido y parálisis le quitan el ataque. Si estaba cargando uno, lo pierde.
 func _no_puede_moverse(luchador: Luchador) -> bool:
 	if luchador.abrazado:
 		mensaje.emit("¡%s no puede soltarse del abrazo!" % luchador.etiqueta)
 	elif luchador.retrocedio:
 		mensaje.emit("¡%s retrocedió y perdió su turno!" % luchador.etiqueta)
+	elif luchador.esta_congelado():
+		luchador.congelado_turnos -= 1
+		mensaje.emit("¡%s está congelado y no puede moverse!" % luchador.etiqueta)
+		if not luchador.esta_congelado():
+			_descongelar(luchador)
+	elif luchador.aturdido:
+		luchador.aturdido = false
+		mensaje.emit("¡%s está aturdido y no puede moverse!" % luchador.etiqueta)
+	elif luchador.esta_paralizado() and _probabilidad(Balance.PARALISIS_PROB):
+		mensaje.emit("¡%s está paralizado y no puede moverse!" % luchador.etiqueta)
 	else:
 		return false
+	luchador.soltar_carga()
 	return true
+
+
+func _descongelar(luchador: Luchador) -> void:
+	luchador.congelado_turnos = 0
+	estado_cambiado.emit(luchador.lado, luchador.estado())
+	mensaje.emit("¡%s se descongeló!" % luchador.etiqueta)
 
 
 func _usar_objeto(id: StringName, indice: int, ataque: int) -> void:
@@ -353,20 +414,38 @@ func _enviar_jugador(indice: int) -> void:
 	jugador_enviado.emit(jugador)
 
 
-## Al cambiar de dino, el que sale pierde la recarga y el bloqueo. Las etapas duran todo el combate.
+## Al cambiar de dino, el que sale pierde la recarga, el bloqueo, el aturdimiento, la carga y lo
+## que lo atrapaba. Las etapas y los estados duran todo el combate.
 func _al_salir(luchador: Luchador) -> void:
 	luchador.debe_recargar = false
 	luchador.retrocedio = false
 	luchador.abrazado = false
 	luchador.bloqueado = &""
 	luchador.no_consecutivo_este_turno = &""
+	luchador.aturdido = false
+	luchador.soltar_carga()
+	_liberar(luchador)
 
 
-func _usar_movimiento(usuario: Luchador, objetivo: Luchador, mov: Movimiento, indice: int) -> void:
+## `soltando`: segundo turno de un ataque de carga (ya gastó sus PA al prepararlo).
+func _usar_movimiento(usuario: Luchador, objetivo: Luchador, mov: Movimiento, indice: int, soltando: bool = false) -> void:
 	if indice >= 0 and mov.pa_max > 0:
 		usuario.dino.pa_actuales[indice] = maxi(0, usuario.dino.pa_actuales[indice] - 1)
+	var carga: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_CARGA)
+	if not carga.is_empty() and not soltando:
+		# Primer turno: se prepara (Embite solar) o se sumerge (Emboscada de magma).
+		usuario.cargando = mov
+		usuario.sumergido = bool(carga.get("sumergido", false))
+		if usuario.sumergido:
+			mensaje.emit("¡%s se sumergió y no se le puede golpear!" % usuario.etiqueta)
+		else:
+			mensaje.emit("¡%s se prepara para usar %s!" % [usuario.etiqueta, mov.nombre.to_upper()])
+		return
 	mensaje.emit("¡%s usó %s!" % [usuario.etiqueta, mov.nombre.to_upper()])
 	movimiento_usado.emit(usuario.lado, mov)
+	if objetivo.sumergido and mov.apunta_al_rival():
+		mensaje.emit("¡El ataque de %s falló!" % usuario.etiqueta)
+		return
 	if not _acierta(usuario, mov):
 		mensaje.emit("¡El ataque de %s falló!" % usuario.etiqueta)
 		var al_fallar: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_RETROCESO_AL_FALLAR)
@@ -384,6 +463,9 @@ func _usar_movimiento(usuario: Luchador, objetivo: Luchador, mov: Movimiento, in
 	match mov.categoria:
 		Movimiento.CATEGORIA_ESTADO:
 			_aplicar_etapas(usuario, objetivo, mov)
+			# Serenata: además de subir la Velocidad, cura.
+			if mov.tiene_efecto(Movimiento.EFECTO_CURAR) and not usuario.ps_completos():
+				_curar_con_movimiento(usuario, mov)
 		Movimiento.CATEGORIA_CURACION:
 			_curar_con_movimiento(usuario, mov)
 		_:
@@ -399,7 +481,11 @@ func _acierta(usuario: Luchador, mov: Movimiento) -> bool:
 
 
 func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) -> void:
-	var efectividad: float = TablaTipos.efectividad_contra(mov.tipo, objetivo.tipos())
+	var devolver: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_DEVOLVER_DANO)
+	if not devolver.is_empty():
+		_devolver_dano(usuario, objetivo, float(devolver.get("multiplicador", 2.0)))
+		return
+	var efectividad: float = efectividad_de(mov, objetivo)
 	# ×0 (tipos.md): Eléctrico contra Tierra y Tierra contra Volador no hacen nada.
 	if TablaTipos.no_afecta(efectividad):
 		mensaje.emit("No afecta a %s…" % objetivo.etiqueta)
@@ -408,26 +494,35 @@ func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) ->
 	var multigolpe: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_MULTIGOLPE)
 	if not multigolpe.is_empty():
 		golpes = rng.randi_range(int(multigolpe["min"]), int(multigolpe["max"]))
+	var manada: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_MANADA)
+	if not manada.is_empty():
+		golpes = clampi(_en_pie(usuario.lado), 1, int(manada.get("max", Balance.MAX_EQUIPO)))
+	var varios_golpes: bool = not multigolpe.is_empty() or not manada.is_empty()
 	var dano_total: int = 0
 	var golpes_dados: int = 0
 	for i: int in golpes:
 		if objetivo.esta_debilitado():
 			break
 		var dano: int = calcular_dano(usuario, objetivo, mov)
-		var critico: bool = _es_critico()
+		# Azote osuno: contra un rival aturdido, todos sus golpes son críticos.
+		var critico: bool = _es_critico(mov) or (mov.tiene_efecto(Movimiento.EFECTO_CRITICOS_SI_ATURDIDO) and objetivo.aturdido)
 		if critico:
 			dano = maxi(Balance.DANO_MINIMO, roundi(dano * Balance.MULTIPLICADOR_CRITICO))
 		if mov.tipo == Movimiento.TIPO_NORMAL:
 			dano = mini(dano, floori(objetivo.dino.ps_max() * Balance.TOPE_NORMAL))
 		dano_total += _aplicar_golpe(objetivo, dano, critico)
 		golpes_dados += 1
+	_registrar_golpe(objetivo, dano_total)
 
 	if TablaTipos.es_muy_eficaz(efectividad):
 		mensaje.emit("¡Es muy eficaz!")
 	elif TablaTipos.es_poco_eficaz(efectividad):
 		mensaje.emit("No es muy eficaz…")
-	if not multigolpe.is_empty():
+	if varios_golpes:
 		mensaje.emit("¡Golpeó %d veces!" % golpes_dados)
+	# Un ataque de Fuego descongela al instante (Diseñoataques.md).
+	if mov.tipo == Movimiento.TIPO_FUEGO and objetivo.esta_congelado() and not objetivo.esta_debilitado():
+		_descongelar(objetivo)
 
 	var robo: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_ROBO_VIDA)
 	if not robo.is_empty() and dano_total > 0 and not usuario.esta_debilitado():
@@ -449,15 +544,57 @@ func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) ->
 			mensaje.emit("¡%s abrazó a %s con fuerza!" % [usuario.etiqueta, objetivo.etiqueta])
 		var quemar: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_QUEMAR)
 		if not quemar.is_empty() and _probabilidad(int(quemar["prob"])):
-			_intentar_quemar(objetivo)
+			_intentar_estado(objetivo, Movimiento.EFECTO_QUEMAR)
 		var retroceso_efecto: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_RETROCESO)
 		if not retroceso_efecto.is_empty() and _probabilidad(int(retroceso_efecto["prob"])):
 			objetivo.retrocedio = true
-		# 🟡 Hasta el Hito 3b, aturdir funciona como el retroceso de Dino-dots 1 (así se hizo RompeHuesos).
+		# Aturdir: pierde su siguiente ataque, en este turno o en el próximo.
 		var aturdir: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_ATURDIR)
-		if not aturdir.is_empty() and _probabilidad(int(aturdir["prob"])):
-			objetivo.retrocedio = true
+		if not aturdir.is_empty() and _probabilidad_en(int(aturdir["prob"]), golpes_dados) and not objetivo.aturdido:
+			objetivo.aturdido = true
+			mensaje.emit("¡%s quedó aturdido!" % objetivo.etiqueta)
+		# Paralizar, congelar y envenenar: con varios golpes, cada golpe tiene su probabilidad.
+		for efecto: String in [Movimiento.EFECTO_PARALIZAR, Movimiento.EFECTO_CONGELAR, Movimiento.EFECTO_ENVENENAR]:
+			var datos: Dictionary = mov.obtener_efecto(efecto)
+			if not datos.is_empty() and _probabilidad_en(int(datos.get("prob", 100)), golpes_dados):
+				_intentar_estado(objetivo, efecto)
+		var atrapar: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_ATRAPAR)
+		if not atrapar.is_empty() and not objetivo.esta_atrapado():
+			objetivo.atrapado_turnos = int(atrapar["turnos"])
+			objetivo.atrapado_ps = int(atrapar["ps"])
+			objetivo.atrapado_por = usuario
+			mensaje.emit("¡%s quedó atrapado!" % objetivo.etiqueta)
 	_aplicar_etapas(usuario, objetivo, mov)
+
+
+## Contraplaca: si el rival lo golpeó en este turno, le devuelve `multiplicador` veces ese daño; si no, falla.
+func _devolver_dano(usuario: Luchador, objetivo: Luchador, multiplicador: float) -> void:
+	if usuario.dano_recibido_este_turno <= 0:
+		mensaje.emit("¡El ataque de %s falló!" % usuario.etiqueta)
+		return
+	var dano: int = maxi(Balance.DANO_MINIMO, roundi(usuario.dano_recibido_este_turno * multiplicador))
+	_registrar_golpe(objetivo, _aplicar_golpe(objetivo, dano))
+
+
+func _registrar_golpe(objetivo: Luchador, dano: int) -> void:
+	if dano > 0:
+		objetivo.golpeado_este_turno = true
+		objetivo.dano_recibido_este_turno += dano
+
+
+## Dinos del lado que no están debilitados (Ataque en manada).
+func _en_pie(lado: int) -> int:
+	if lado == JUGADOR:
+		return equipo.filter(func(l: Luchador) -> bool: return not l.esta_debilitado()).size()
+	return dinos_rivales.filter(func(d: DinoInstancia) -> bool: return not d.esta_debilitado()).size()
+
+
+## Efectividad del ataque contra los tipos del objetivo. Ira del Rey nunca es poco eficaz (mínimo ×1).
+func efectividad_de(mov: Movimiento, objetivo: Luchador) -> float:
+	var efectividad: float = TablaTipos.efectividad_contra(mov.tipo, objetivo.tipos())
+	if mov.tiene_efecto(Movimiento.EFECTO_NUNCA_POCO_EFICAZ) and efectividad > 0.0:
+		efectividad = maxf(1.0, efectividad)
+	return efectividad
 
 
 func _curar_con_movimiento(usuario: Luchador, mov: Movimiento) -> void:
@@ -496,19 +633,42 @@ func cambiar_etapa(destino: Luchador, stat: String, cambio: float) -> void:
 	mensaje.emit("¡%s de %s %s!" % [_primera_mayuscula(nombre_stat), destino.etiqueta, verbo])
 
 
-func _intentar_quemar(objetivo: Luchador) -> void:
-	# Los de tipo Fuego son inmunes y no hay dos quemaduras a la vez (GDD 10.5).
-	if TablaTipos.es_inmune(objetivo.tipos(), Movimiento.EFECTO_QUEMAR) or objetivo.esta_quemado():
+## `efecto`: "quemar", "paralizar", "congelar" o "envenenar". Un dino tiene un solo estado: si ya
+## tiene uno, el nuevo no lo reemplaza. Fuego no se quema, Hielo no se congela y Hierro no se
+## envenena (tipos.md).
+func _intentar_estado(objetivo: Luchador, efecto: String) -> void:
+	if objetivo.esta_debilitado() or not objetivo.estado().is_empty() or TablaTipos.es_inmune(objetivo.tipos(), efecto):
 		return
-	objetivo.quemadura_turnos = Balance.QUEMADURA_TURNOS
-	estado_cambiado.emit(objetivo.lado, true)
-	mensaje.emit("¡%s se quemó!" % objetivo.etiqueta)
+	var texto: String = ""
+	match efecto:
+		Movimiento.EFECTO_QUEMAR:
+			objetivo.quemadura_turnos = Balance.QUEMADURA_TURNOS
+			texto = "¡%s se quemó!"
+		Movimiento.EFECTO_CONGELAR:
+			objetivo.congelado_turnos = Balance.CONGELADO_TURNOS
+			objetivo.soltar_carga()
+			texto = "¡%s se congeló!"
+		Movimiento.EFECTO_PARALIZAR:
+			objetivo.dino.estado = Luchador.ESTADO_PARALIZADO
+			texto = "¡%s quedó paralizado! Puede que no se mueva."
+		Movimiento.EFECTO_ENVENENAR:
+			objetivo.dino.estado = Luchador.ESTADO_ENVENENADO
+			objetivo.veneno_turnos = 0
+			texto = "¡%s fue envenenado!"
+		_:
+			return
+	estado_cambiado.emit(objetivo.lado, objetivo.estado())
+	mensaje.emit(texto % objetivo.etiqueta)
 
 
-## Golpe crítico (diseño, "Ataque crítico"): cada golpe que hace daño tiene un 7.8 %.
-## No aplica a curas, quemadura, retroceso ni al golpe contra sí mismo al fallar.
-func _es_critico() -> bool:
-	return criticos and rng.randf() < Balance.PROB_CRITICO
+## Golpe crítico (diseño, "Ataque crítico"): cada golpe que hace daño tiene un 7.8 % (Hacha pico y
+## Hachazo, el de su efecto "critico_alto"). No aplica a curas, quemadura, retroceso ni al golpe
+## contra sí mismo al fallar.
+func _es_critico(mov: Movimiento = null) -> bool:
+	var prob: float = Balance.PROB_CRITICO
+	if mov != null and mov.tiene_efecto(Movimiento.EFECTO_CRITICO_ALTO):
+		prob = float(mov.obtener_efecto(Movimiento.EFECTO_CRITICO_ALTO)["prob"]) / 100.0
+	return criticos and rng.randf() < prob
 
 
 func _probabilidad(porcentaje: int) -> bool:
@@ -517,17 +677,63 @@ func _probabilidad(porcentaje: int) -> bool:
 	return rng.randf() * 100.0 < porcentaje
 
 
+## Al menos una vez en `intentos` tiradas (un efecto por golpe en los ataques de varios golpes).
+func _probabilidad_en(porcentaje: int, intentos: int) -> bool:
+	for i: int in maxi(1, intentos):
+		if _probabilidad(porcentaje):
+			return true
+	return false
+
+
 # --- Daño ---
 
 ## Daño de un movimiento (GDD 10.3). `factor_azar` < 0 sortea el azar 0.85–1.00.
 func calcular_dano(atacante: Luchador, defensor: Luchador, mov: Movimiento, factor_azar: float = -1.0) -> int:
 	var por_vida: float = mov.obtener_efecto(Movimiento.EFECTO_POTENCIA_POR_VIDA).get("porcentaje", 0.0)
 	# Los PS que se suman a la potencia son los de nivel 30: el nivel ya cuenta en el factor del daño.
-	var potencia: float = mov.potencia + atacante.dino.ps_max_total() * por_vida / 100.0
-	return calcular_dano_bruto(potencia, mov.tipo, atacante, defensor, factor_azar)
+	var potencia: float = potencia_de(atacante, defensor, mov) + atacante.dino.ps_max_total() * por_vida / 100.0
+	# Ignora la Defensa (Cornada subterránea, Perforadora, Prensa marina): no cuentan sus subidas.
+	var guardadas: Dictionary[String, float] = {}
+	if mov.tiene_efecto(Movimiento.EFECTO_IGNORA_DEFENSA):
+		for stat: String in ["def", "defe"]:
+			guardadas[stat] = defensor.etapas[stat]
+			defensor.etapas[stat] = minf(0.0, defensor.etapas[stat])
+	var dano: int = calcular_dano_bruto(potencia, mov.tipo, atacante, defensor, factor_azar,
+			mov.tiene_efecto(Movimiento.EFECTO_NUNCA_POCO_EFICAZ))
+	for stat: String in guardadas:
+		defensor.etapas[stat] = guardadas[stat]
+	return dano
 
 
-func calcular_dano_bruto(potencia: float, tipo_mov: String, atacante: Luchador, defensor: Luchador, factor_azar: float) -> int:
+## Potencia del ataque, con la de su condición si se cumple (Quemador de almas, Avalancha…).
+func potencia_de(atacante: Luchador, defensor: Luchador, mov: Movimiento) -> int:
+	var si: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_POTENCIA_SI)
+	if si.is_empty() or not _cumple(si, atacante, defensor):
+		return mov.potencia
+	return int(si["potencia"])
+
+
+func _cumple(si: Dictionary, atacante: Luchador, defensor: Luchador) -> bool:
+	match si["condicion"]:
+		Movimiento.CONDICION_RIVAL_QUEMADO:
+			return defensor.esta_quemado()
+		Movimiento.CONDICION_RIVAL_PARALIZADO:
+			return defensor.esta_paralizado()
+		Movimiento.CONDICION_RIVAL_DE_TIPO:
+			return defensor.tipos().has(String(si["tipo"]))
+		Movimiento.CONDICION_GOLPEADO:
+			return atacante.golpeado_este_turno
+		Movimiento.CONDICION_ATACA_PRIMERO:
+			return not defensor.actuo_este_turno
+		Movimiento.CONDICION_MAS_PS:
+			return atacante.dino.ps_actual > defensor.dino.ps_actual
+		Movimiento.CONDICION_MENOS_MITAD:
+			return atacante.dino.ps_actual * 2 < atacante.dino.ps_max()
+	return false
+
+
+## `nunca_poco_eficaz` (Ira del Rey): si el tipo del rival lo resiste, hace ×1.
+func calcular_dano_bruto(potencia: float, tipo_mov: String, atacante: Luchador, defensor: Luchador, factor_azar: float, nunca_poco_eficaz: bool = false) -> int:
 	if factor_azar < 0.0:
 		factor_azar = rng.randf_range(Balance.AZAR_DANO_MIN, Balance.AZAR_DANO_MAX)
 	var a: float = TablaTipos.ataque_efectivo(tipo_mov, atacante)
@@ -535,7 +741,10 @@ func calcular_dano_bruto(potencia: float, tipo_mov: String, atacante: Luchador, 
 	# Dino-dots 2 (GDD 6.1): × factor del nivel del atacante. Entre dos dinos del mismo nivel, el
 	# combate dura lo mismo a nivel 5 que a nivel 30.
 	var base: float = potencia * (a / d) * Balance.FACTOR_DANO * Niveles.factor(atacante.dino.nivel)
-	var dano: float = base * TablaTipos.efectividad_contra(tipo_mov, defensor.tipos()) * factor_azar
+	var efectividad: float = TablaTipos.efectividad_contra(tipo_mov, defensor.tipos())
+	if nunca_poco_eficaz and efectividad > 0.0:
+		efectividad = maxf(1.0, efectividad)
+	var dano: float = base * efectividad * factor_azar
 	return maxi(Balance.DANO_MINIMO, roundi(dano))
 
 
@@ -568,16 +777,7 @@ func _aplicar_dano_directo(objetivo: Luchador, dano: int) -> void:
 func _fin_de_turno() -> void:
 	estado = Estado.FIN_DE_TURNO
 	for luchador: Luchador in [jugador, rival]:
-		if luchador.esta_debilitado() or not luchador.esta_quemado():
-			continue
-		mensaje.emit("¡%s sufre por la quemadura!" % luchador.etiqueta)
-		_aplicar_dano_directo(luchador, Balance.QUEMADURA_DANO)
-		luchador.quemadura_turnos -= 1
-		if luchador.esta_debilitado():
-			continue
-		if not luchador.esta_quemado():
-			estado_cambiado.emit(luchador.lado, false)
-			mensaje.emit("¡%s ya no está quemado!" % luchador.etiqueta)
+		_danos_de_fin_de_turno(luchador)
 	_anunciar_debilitados()
 
 	for luchador: Luchador in [jugador, rival]:
@@ -585,6 +785,9 @@ func _fin_de_turno() -> void:
 		luchador.retrocedio = false
 		luchador.bloqueado = luchador.no_consecutivo_este_turno
 		luchador.no_consecutivo_este_turno = &""
+		luchador.actuo_este_turno = false
+		luchador.golpeado_este_turno = false
+		luchador.dano_recibido_este_turno = 0
 
 	if _primer_disponible() < 0:
 		if equipo.size() > 1:
@@ -608,6 +811,48 @@ func _fin_de_turno() -> void:
 		estado = Estado.CAMBIO_OBLIGADO
 	else:
 		estado = Estado.ELEGIR_ACCION
+
+
+## Quemadura, veneno y atrapado.
+func _danos_de_fin_de_turno(luchador: Luchador) -> void:
+	if luchador.esta_debilitado():
+		return
+	if luchador.esta_quemado():
+		mensaje.emit("¡%s sufre por la quemadura!" % luchador.etiqueta)
+		_aplicar_dano_directo(luchador, Balance.QUEMADURA_DANO)
+		luchador.quemadura_turnos -= 1
+		if luchador.esta_debilitado():
+			return
+		if not luchador.esta_quemado():
+			estado_cambiado.emit(luchador.lado, luchador.estado())
+			mensaje.emit("¡%s ya no está quemado!" % luchador.etiqueta)
+	elif luchador.esta_envenenado():
+		# 2 PS los turnos 1–2, 4 los 3–4… hasta 12 (Diseñoataques.md).
+		luchador.veneno_turnos += 1
+		var dano: int = mini(Balance.VENENO_DANO_MAX, Balance.VENENO_DANO_MIN * ceili(luchador.veneno_turnos / 2.0))
+		mensaje.emit("¡%s sufre por el veneno!" % luchador.etiqueta)
+		_aplicar_dano_directo(luchador, dano)
+		if luchador.esta_debilitado():
+			return
+	if luchador.esta_atrapado():
+		var captor: Luchador = rival if luchador == jugador else jugador
+		if luchador.atrapado_por != captor or captor.esta_debilitado():
+			_liberar(luchador)
+			mensaje.emit("¡%s se soltó!" % luchador.etiqueta)
+			return
+		mensaje.emit("¡%s sufre por estar atrapado!" % luchador.etiqueta)
+		_aplicar_dano_directo(luchador, luchador.atrapado_ps)
+		luchador.atrapado_turnos -= 1
+		if not luchador.esta_atrapado():
+			_liberar(luchador)
+			if not luchador.esta_debilitado():
+				mensaje.emit("¡%s se liberó!" % luchador.etiqueta)
+
+
+func _liberar(luchador: Luchador) -> void:
+	luchador.atrapado_turnos = 0
+	luchador.atrapado_ps = 0
+	luchador.atrapado_por = null
 
 
 func _anunciar_debilitados() -> void:
@@ -658,6 +903,18 @@ func _dar_experiencia(indice: int, puntos: int) -> void:
 			if indice == indice_activo:
 				ps_cambiado.emit(JUGADOR, dino.ps_actual, dino.ps_max())
 			mensaje.emit("¡%s subió al nivel %d!" % [luchador.etiqueta, dino.nivel])
+			_aprender_del_nivel(indice)
+
+
+## Los ataques que su forma aprende en el nivel nuevo (aprendizaje.md). Con un hueco libre los aprende
+## solo; con 4 ataques, la interfaz pregunta cuál olvida (`ataque_por_aprender`).
+func _aprender_del_nivel(indice: int) -> void:
+	var luchador: Luchador = equipo[indice]
+	for mov: Movimiento in luchador.dino.ataques_del_nivel(luchador.dino.nivel):
+		if luchador.dino.aprender(mov):
+			mensaje.emit("¡%s aprendió %s!" % [luchador.etiqueta, mov.nombre.to_upper()])
+		else:
+			ataque_por_aprender.emit(indice, mov)
 
 
 ## Primer dino del equipo que puede luchar (-1 si ninguno).

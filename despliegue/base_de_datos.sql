@@ -67,15 +67,18 @@ INSERT INTO dinos (id_dino, dino, tipo, tipo_secundario) VALUES
 	(54, 'Silvatherium', 'Planta', NULL),
 	(55, 'Gigantopitlán', 'Lucha', NULL);
 
--- Los dinos que lleva cada jugador, en orden (hasta 5).
+-- Los dinos que lleva cada jugador, en orden (hasta 6 en Dino-dots 2).
 CREATE TABLE equipo (
 	id_dinos  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	dino_1    SMALLINT REFERENCES dinos,
 	dino_2    SMALLINT REFERENCES dinos,
 	dino_3    SMALLINT REFERENCES dinos,
 	dino_4    SMALLINT REFERENCES dinos,
-	dino_5    SMALLINT REFERENCES dinos
+	dino_5    SMALLINT REFERENCES dinos,
+	dino_6    SMALLINT REFERENCES dinos
 );
+-- Una base creada antes de Dino-dots 2 se pone al día con:
+--   ALTER TABLE equipo ADD COLUMN IF NOT EXISTS dino_6 SMALLINT REFERENCES dinos;
 
 CREATE TABLE mochila (
 	id_mochila   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

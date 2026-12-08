@@ -199,7 +199,7 @@ func crear_dino(id_especie: StringName, nivel: int = Balance.NIVEL_MINIMO) -> Di
 	var stats: Dictionary[String, int] = {}
 	for stat: String in DinoEspecie.STATS:
 		stats[stat] = int(stats_especies[String(id_especie)][stat])
-	return DinoInstancia.crear(especie, stats, nivel)
+	return DinoInstancia.crear(especie, stats, nivel, Catalogo.ataques_por_nivel(especie, nivel))
 
 
 ## Hace evolucionar al dino a su especie siguiente, con las stats de esa especie en esta partida
