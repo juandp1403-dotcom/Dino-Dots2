@@ -7,6 +7,7 @@
 - `ui.jpg`         → `ui/marco_barra`, `ui/marco_panel`, `ui/marco_chico`, `ui/cursor_hueso`, y con la barra,
                      `ui/barra_cinematica` (236×38, la franja de los subtítulos de la cinemática), y con el panel
                      chico, `ui/panel.png` (24×24, el panel de nueve partes de todo el juego en `tema_dino.tres`)
+                     y `ui/tabla.png` (la tabla de madera de las cajas de estado del combate)
 
 Cada pieza se separa por manchas (lo que no es magenta), se reduce promediando solo sus píxeles (el magenta no
 se mezcla en los bordes) y se ajusta a una paleta corta sin trama.
@@ -101,6 +102,36 @@ def panel_nueve_partes() -> None:
     Image.fromarray(np.concatenate([arriba, medio, abajo])).save(UI / "panel.png")
 
 
+def tabla_combate() -> None:
+    """La tabla de madera de las cajas de estado del combate (interfaz.md 3): tablones con veta, borde oscuro, luz
+    arriba y, en las esquinas, los nudos del panel. 24×24, nueve partes con 9 px de margen."""
+    lado = 24
+    madera = np.zeros((lado, lado, 4), np.uint8)
+    tonos = [(0x8e, 0x5b, 0x34), (0x84, 0x53, 0x2f), (0x8e, 0x5b, 0x34), (0x96, 0x62, 0x39)]
+    for y in range(lado):
+        tono = tonos[(y // 3) % len(tonos)]
+        madera[y, :, :3] = tono
+        madera[y, :, 3] = 255
+        if y % 6 == 5:   # junta entre tablones
+            madera[y, :, :3] = (0x5e, 0x3a, 0x1f)
+    madera[2:-2, 2:-2][1::6, 3::7, :3] = (0x6e, 0x44, 0x25)   # vetas
+    madera[1, 1:-1, :3] = (0xb8, 0x84, 0x52)                    # luz de arriba
+    madera[1:-1, 1, :3] = (0xa8, 0x76, 0x46)
+    madera[-2, 1:-1, :3] = (0x5e, 0x3a, 0x1f)                    # sombra de abajo
+    madera[1:-1, -2, :3] = (0x5e, 0x3a, 0x1f)
+    madera[0, :, :3] = madera[-1, :, :3] = (0x2b, 0x1a, 0x0e)   # contorno
+    madera[:, 0, :3] = madera[:, -1, :3] = (0x2b, 0x1a, 0x0e)
+    panel = np.asarray(Image.open(UI / "panel.png").convert("RGBA"))
+    imagen = Image.fromarray(madera)
+    nudo = Image.fromarray(panel[:7, :7])
+    for x, y, espejo in ((0, 0, False), (lado - 7, 0, True), (0, lado - 7, False), (lado - 7, lado - 7, True)):
+        pieza = nudo.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if espejo else nudo
+        if y:
+            pieza = pieza.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        imagen.alpha_composite(pieza, (x, y))
+    imagen.save(UI / "tabla.png")
+
+
 def main() -> None:
     vista = None
     if "--vista" in sys.argv:
@@ -121,6 +152,7 @@ def main() -> None:
             print(f"{nombre}: {imagen.width}×{imagen.height}")
     barra_cinematica()
     panel_nueve_partes()
+    tabla_combate()
 
 
 if __name__ == "__main__":

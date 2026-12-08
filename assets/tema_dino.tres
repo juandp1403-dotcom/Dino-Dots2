@@ -1,9 +1,10 @@
-[gd_resource type="Theme" load_steps=9 format=3]
+[gd_resource type="Theme" load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fuentes/dino_pixel.fnt" id="1_fuente"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/panel.png" id="2_panel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/marco.png" id="3_marco"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/tecla.png" id="4_tecla"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/tabla.png" id="5_tabla"]
 
 [sub_resource type="StyleBoxTexture" id="Style_panel"]
 content_margin_left = 5.0
@@ -51,6 +52,15 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 anti_aliasing = false
 
+[sub_resource type="StyleBoxTexture" id="Style_tabla"]
+texture = ExtResource("5_tabla")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
 [resource]
 default_font = ExtResource("1_fuente")
 default_font_size = 11
@@ -62,5 +72,17 @@ Marco/base_type = &"Panel"
 Marco/styles/panel = SubResource("Style_marco")
 Panel/styles/panel = SubResource("Style_panel")
 PanelContainer/styles/panel = SubResource("Style_panel")
+Tabla/base_type = &"Panel"
+Tabla/styles/panel = SubResource("Style_tabla")
+TextoTabla/base_type = &"Label"
+TextoTabla/colors/font_color = Color(0.956863, 0.901961, 0.768627, 1)
+TextoTabla/colors/font_shadow_color = Color(0.168627, 0.101961, 0.054902, 1)
+TextoTabla/constants/shadow_offset_x = 1
+TextoTabla/constants/shadow_offset_y = 1
+NivelTabla/base_type = &"Label"
+NivelTabla/colors/font_color = Color(0.941176, 0.784314, 0.376471, 1)
+NivelTabla/colors/font_shadow_color = Color(0.168627, 0.101961, 0.054902, 1)
+NivelTabla/constants/shadow_offset_x = 1
+NivelTabla/constants/shadow_offset_y = 1
 Tecla/base_type = &"Panel"
 Tecla/styles/panel = SubResource("Style_tecla")

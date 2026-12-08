@@ -57,9 +57,9 @@ const TEXTO_ESTADO: Dictionary[String, String] = {
 const COLOR_ESTADO: Dictionary[String, Color] = {
 	"quemado": Color("#C83C28"), "paralizado": Color("#C89B10"), "congelado": Color("#3C8CB4"), "envenenado": Color("#8A3CA0"),
 }
-const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 41)
+const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(9, 37)
 const Y_RETRATO: float = 4.0
-const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(158, 98)
+const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(129, 94)
 const FIN_TEXTO_FALLO: String = "falló!"
 const RUTA_GOLPE: String = "res://assets/sprites/ui/golpe_%s.png"
 ## Cómo saltan las piezas de cada tipo de ataque: [velocidad, gravedad, giro por segundo].
@@ -279,7 +279,18 @@ func _mostrar_estado(etiqueta: Label, estado: String) -> void:
 	etiqueta.visible = TEXTO_ESTADO.has(estado)
 	if etiqueta.visible:
 		etiqueta.text = TEXTO_ESTADO[estado]
-		etiqueta.add_theme_color_override(&"font_color", COLOR_ESTADO[estado])
+		etiqueta.add_theme_stylebox_override(&"normal", _placa_estado(COLOR_ESTADO[estado]))
+
+
+## La placa de color del estado (interfaz.md 3): fondo del color del estado, borde oscuro, letra clara.
+static func _placa_estado(color: Color) -> StyleBoxFlat:
+	var placa: StyleBoxFlat = StyleBoxFlat.new()
+	placa.bg_color = color
+	placa.border_color = Color("#2B1D12")
+	placa.set_border_width_all(1)
+	placa.set_content_margin_all(0)
+	placa.anti_aliasing = false
+	return placa
 
 
 # --- Elección del jugador ---

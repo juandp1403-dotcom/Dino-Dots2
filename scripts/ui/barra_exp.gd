@@ -48,8 +48,10 @@ func _al_animar(valor: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), COLOR_BORDE)
-	var interior: Rect2 = Rect2(Vector2.ONE, size - Vector2(2, 2))
+	var izquierda: float = BarraPS.dibujar_placa(self, "EXP", size.y) if size.y >= 7.0 else 0.0
+	var caja: Rect2 = Rect2(izquierda, 0, size.x - izquierda, size.y)
+	draw_rect(caja, COLOR_BORDE)
+	var interior: Rect2 = caja.grow(-1)
 	draw_rect(interior, COLOR_VACIO)
 	var ancho: float = roundf(interior.size.x * clampf(_valor / maximo, 0.0, 1.0))
 	if ancho <= 0.0:
