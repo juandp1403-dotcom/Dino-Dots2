@@ -169,6 +169,17 @@ func _usar_objeto(id: StringName) -> void:
 			await pantalla_equipo.avisar("%s está debilitado. Llévalo con una curandera." % dino.nombre_mayusculas())
 		elif not Objetos.sirve(id, dino):
 			await pantalla_equipo.avisar("No tendría ningún efecto.")
+		elif Objetos.hace_evolucionar(id):
+			# Ámbar (GDD 6.2): la evolución se ve entera y no se puede cancelar; se gasta al terminar.
+			pantalla_equipo.visible = false
+			var evolucion: PantallaEvolucion = PantallaEvolucion.new()
+			evolucion.layer = layer + 1   # por encima del menú
+			add_child(evolucion)
+			if await evolucion.evolucionar(dino, false):
+				EstadoJuego.quitar_objeto(id)
+			evolucion.queue_free()
+			pantalla_equipo.visible = true
+			break
 		elif Objetos.restaura_pa(id):
 			var ataque: int = await pantalla_equipo.elegir_ataque(indice)
 			if ataque >= 0 and EstadoJuego.quitar_objeto(id):

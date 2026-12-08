@@ -179,6 +179,7 @@ func combatir(equipo: Array[DinoInstancia], rivales: Array[DinoInstancia], opcio
 	await _mostrar_final()
 	await _fundir(1.0)
 	Sonido.callar_gritos()
+	await evolucionar_pendientes(equipo, self)
 	Sonido.musica(musica_anterior)
 	Sonido.ambiente(ambiente_anterior)
 	combate_finalizado.emit(resultado)
@@ -387,7 +388,7 @@ func _actualizar_info_movimiento(indice: int) -> void:
 func _elegir_objeto() -> StringName:
 	_ids_mochila.clear()
 	var nombres: PackedStringArray = []
-	for id: StringName in Objetos.ORDEN:
+	for id: StringName in Objetos.EN_COMBATE:
 		_ids_mochila.append(id)
 		nombres.append("%s ×%d" % [Objetos.nombre(id), EstadoJuego.cantidad_objeto(id)])
 	nombres.append("Volver")
@@ -489,6 +490,18 @@ func _procesar_cola() -> void:
 				if evento["indice"] == _indice_mostrado:
 					nivel_jugador.text = texto_nivel(evento["nivel"])
 					barra_exp.fijar_dino(motor.equipo[_indice_mostrado].dino)
+
+
+## Al terminar el combate (GDD 6.2): evolucionan los dinos que subieron hasta su nivel de evolución
+## y siguen en pie. Uno tras otro, en el orden del equipo.
+static func evolucionar_pendientes(equipo: Array[DinoInstancia], padre: Node) -> void:
+	for dino: DinoInstancia in equipo:
+		if not dino.evolucion_pendiente or dino.esta_debilitado() or not Catalogo.existe_especie(dino.especie.evoluciona_a):
+			continue
+		var pantalla: PantallaEvolucion = PantallaEvolucion.new()
+		padre.add_child(pantalla)
+		await pantalla.evolucionar(dino)
+		pantalla.queue_free()
 
 
 ## "Nv5": el nivel en los recuadros del combate.

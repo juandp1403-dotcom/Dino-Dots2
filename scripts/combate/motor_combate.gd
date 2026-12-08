@@ -162,7 +162,7 @@ func puede_usar_objeto(id: StringName, indice: int = -1) -> bool:
 		indice = indice_activo
 	if indice >= equipo.size():
 		return false
-	return Objetos.sirve(id, equipo[indice].dino)
+	return id in Objetos.EN_COMBATE and Objetos.sirve(id, equipo[indice].dino)
 
 
 ## True si el dino `indice` del equipo puede entrar a luchar (no debilitado ni ya luchando).

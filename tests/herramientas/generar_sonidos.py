@@ -203,6 +203,13 @@ EFECTOS = {
 	"quemado": lambda: soplo(0.55, 900, 5000, [(0, 0), (0.1, 1), (0.4, 0.5), (0.6, 0.8), (1, 0)], 8000),
 	# Dino-dots 2: la barra de experiencia se llena y el dino sube de nivel (GDD 6.1)
 	"experiencia": lambda: barrido(0.45, [500, 1400], [0.2, 0.6, 0.4, 0], triangulo),
+	# Evolución (GDD 6.2): un brillo que sube mientras el dino cambia, y la fanfarria al terminar
+	"evolucion": lambda: juntar(
+		(0, notas(chip.flauta, "C5:1 E5:1 G5:1 C6:1 " * 4 + "D5:1 F#5:1 A5:1 D6:1 " * 4 + "E5:1 G#5:1 B5:1 E6:1 " * 4, 0.08), 0.8),
+		(0, barrido(3.9, [200, 900], [0, 0.4, 0.6, 0.8, 0], triangulo), 0.5)),
+	"evolucion_fin": lambda: juntar(
+		(0, notas(chip.cuerno, "C5:2 E5:2 G5:2 C6:2 B5:1 C6:1 E6:6", 0.09), 1),
+		(0, tambor(190, 82, 0.3), 0.8), (0.36, tambor(190, 82, 0.3), 0.8), (0.72, tambor(150, 52, 0.5), 1.0)),
 	"subir_nivel": lambda: juntar((0, notas(chip.flauta, "G4:1 C5:1 E5:1 G5:1 E5:1 G5:1 C6:5", 0.075), 1), (0, tambor(190, 82, 0.3), 0.7), (0.45, tambor(190, 82, 0.3), 0.7)),
 }
 

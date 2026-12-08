@@ -16,7 +16,7 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Git: solo commits locales, sin push. Un commit por hito: "Hito N: ...".
 
 ## Estado actual
-- Último hito completado: **1 · Experiencia y niveles** ✅ (GDD 14). Antes, **0 · Proyecto** ✅.
+- Último hito completado: **2 · Evolución** ✅ (GDD 14). Antes, **0 · Proyecto** y **1 · Experiencia y niveles** ✅.
 - El proyecto es una **copia de Dino-dots 1** (`C:\Users\ASUS\Documents\Juego Dino-dots`, commit `9b9654d`) con la versión Android integrada. Todo lo que se describe abajo viene de allí y funciona igual.
 - **Todavía es contenido de Dino-dots 1** y se irá reemplazando en los hitos siguientes: los Niveles 0 a 5, la cinemática inicial, los finales, el postgame, los textos de la historia, las 15 especies y los 40 movimientos. Sus pruebas (`prueba_nivel_*`, `prueba_postgame`, `prueba_inicio`) se mantienen mientras ese contenido exista.
 - Lo nuevo de Dino-dots 2 está en los documentos del autor (raíz del repositorio) y en `docs/GDD.md`.
@@ -25,7 +25,8 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 |---|---|
 | 0 · Proyecto | ✅ (todas las pruebas heredadas; manual: F5 → título "DINO-DOTS 2") |
 | 1 · Experiencia y niveles | ✅ (`tests/prueba_experiencia.gd`; capturas: `captura_experiencia.gd -- <carpeta>`) |
-| 2 · Evolución | 🔴 siguiente |
+| 2 · Evolución | ✅ (`tests/prueba_evolucion.gd`; capturas: `captura_evolucion.gd -- <carpeta> [cancelar]`) |
+| 3 · Dinos nuevos (datos) | 🔴 siguiente |
 
 ## Niveles y experiencia (GDD 6.1)
 - `Niveles` (`scripts/datos/niveles.gd`): `factor(nivel)` = (nivel + 20) / 50, `stat_en_nivel(maxima, nivel)`, `exp_para_subir(nivel)` = 3 × n² (0 en el 30), `exp_por_vencer(vencido, nivel_ganador, de_entrenador)` y `parte_equipo(puntos)`. Las constantes están en `Balance` (`NIVEL_MINIMO` 5, `NIVEL_MAXIMO` 30, `EXP_POR_NIVEL`…).
@@ -33,7 +34,17 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Daño: la fórmula de Dino-dots 1 × `Niveles.factor(nivel del atacante)` (`MotorCombate.calcular_dano_bruto`).
 - `MotorCombate`: opción `salvaje` (sin el ×1.5). Al debilitar a cada rival reparte la experiencia (`_repartir_experiencia`): señales `experiencia_cambiada(indice, desde, hasta, maximo)` (un tramo de barra por nivel) y `nivel_subido(indice, nivel, ps, ps_max)`, y los mensajes "¡X ganó N puntos de experiencia!", "El resto del equipo también ganó experiencia." y "¡X subió al nivel N!". `experiencia_repartida[i]` es para las pruebas.
 - Interfaz: `BarraExp` (`scripts/ui/barra_exp.gd`) bajo los PS del jugador (`CajaJugador/Experiencia`) y en la hoja de datos; "Nv5" en `CajaRival/Nivel`, `CajaJugador/Nivel`, la pantalla del equipo y la hoja. Sonidos `efectos/experiencia.wav` y `subir_nivel.wav` (`generar_sonidos.py --efectos experiencia subir_nivel`).
-- Guardado: `VERSION_GUARDADO` = 3 (con `nivel` y `experiencia`); también lee la versión 1.
+- Guardado: `VERSION_GUARDADO` = 3 (con `nivel`, `experiencia` y `evolucion_pendiente`); también lee la versión 1.
+
+## Evolución (GDD 6.2)
+- `DinoEspecie`: `evoluciona_a` (id de la especie siguiente) y `nivel_evolucion`; `evoluciona()`. Ninguna especie de Dino-dots 1 los tiene todavía: llegan con los datos del hito 3.
+- `DinoInstancia`: `evolucion_pendiente` (se pone en `subir_nivel()` si `puede_evolucionar()`), `puede_evolucionar()` y `evolucionar(especie, stats)` (conserva nivel y experiencia; PS y PA de cada hueco en proporción; nunca deja debilitado a un dino con PS).
+- `EstadoJuego.evolucionar(dino) -> bool`: busca la especie en `Catalogo` y sus stats en `stats_especies` (si faltan, las sortea y las guarda).
+- `PantallaEvolucion` (`scripts/ui/pantalla_evolucion.gd`, CanvasLayer capa 13): `await evolucionar(dino, permite_cancelar = true) -> bool`. Textos por `Dialogo`. `cancelar` durante el cambio la detiene y borra la marca. `fase` ("inicio", "cambio", "final", "terminada") es para las pruebas.
+- `PantallaCombate.evolucionar_pendientes(equipo, padre)` (estática): la llama `combatir()` al final, tras el fundido; solo los dinos con la marca y en pie.
+- **Ámbar** (`Objetos.AMBAR`): solo fuera de combate (`Objetos.EN_COMBATE` es la lista de la mochila de combate; `MotorCombate.puede_usar_objeto()` rechaza los demás). En `MenuPausa`, la evolución se ve sin poder cancelarla y el Ámbar se gasta al terminar.
+- `Sonido.efecto()` devuelve su `AudioStreamPlayer` (para cortarlo). Sonidos `efectos/evolucion.wav` (3,9 s) y `evolucion_fin.wav`.
+- En los scripts `-s`, `PantallaEvolucion` y `PantallaCombate` se cargan con `load(...)`: usan autoloads.
 
 ## Dino-dots 2: archivos propios
 - **Documentos del autor** (fuente de verdad del contenido): `historia.md`, `personajes.md`, `DiseñoDinos.md`, `Diseñoataques.md`, `tipos.md`, `objetos.md`, `aprendizaje.md` y `mundo.md`.

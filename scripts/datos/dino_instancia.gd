@@ -13,6 +13,10 @@ var pa_actuales: Array[int] = []
 var nivel: int = Balance.NIVEL_MAXIMO
 ## Puntos acumulados para pasar al siguiente nivel (de 0 a `exp_para_subir()` − 1).
 var experiencia: int = 0
+## Evolucionará al terminar el combate (GDD 6.2). Se marca al subir de nivel si ya tiene el nivel
+## de su evolución; se borra al evolucionar o si el jugador la cancela (vuelve a marcarse en la
+## siguiente subida).
+var evolucion_pendiente: bool = false
 
 
 ## Sin `p_nivel`, el dino queda a nivel 30: sus stats son exactamente `p_stats`.
@@ -84,6 +88,30 @@ func subir_nivel() -> void:
 	nivel += 1
 	if ps_actual > 0:
 		ps_actual = mini(ps_max(), ps_actual + ps_max() - antes)
+	if puede_evolucionar():
+		evolucion_pendiente = true
+
+
+## Su especie evoluciona y ya tiene el nivel (lo que pide el Ámbar).
+func puede_evolucionar() -> bool:
+	return especie.evoluciona() and nivel >= especie.nivel_evolucion
+
+
+## Pasa a la especie siguiente con sus stats de esta partida. Conserva el nivel, la experiencia y,
+## en proporción, los PS y los PA de cada hueco de ataque (GDD 6.2).
+func evolucionar(especie_nueva: DinoEspecie, stats_nuevas: Dictionary[String, int]) -> void:
+	var parte_ps: float = float(ps_actual) / ps_max()
+	var partes_pa: Array[float] = []
+	for i: int in pa_actuales.size():
+		partes_pa.append(float(pa_actuales[i]) / maxi(1, especie.movimientos[i].pa_max))
+	especie = especie_nueva
+	stats = stats_nuevas.duplicate()
+	ps_actual = clampi(roundi(parte_ps * ps_max()), 1 if parte_ps > 0.0 else 0, ps_max())
+	pa_actuales.clear()
+	for i: int in especie.movimientos.size():
+		var parte: float = partes_pa[i] if i < partes_pa.size() else 1.0
+		pa_actuales.append(roundi(parte * especie.movimientos[i].pa_max))
+	evolucion_pendiente = false
 
 
 func movimientos() -> Array[Movimiento]:
@@ -130,6 +158,7 @@ func a_diccionario() -> Dictionary:
 		"pa_actuales": pa_actuales.duplicate(),
 		"nivel": nivel,
 		"experiencia": experiencia,
+		"evolucion_pendiente": evolucion_pendiente,
 	}
 
 
@@ -147,6 +176,7 @@ static func desde_diccionario(datos: Dictionary, p_especie: DinoEspecie) -> Dino
 		dino.stats[stat] = int(stats_leidas[stat])
 	dino.nivel = clampi(int(datos.get("nivel", Balance.NIVEL_MINIMO)), Balance.NIVEL_MINIMO, Balance.NIVEL_MAXIMO)
 	dino.experiencia = clampi(int(datos.get("experiencia", 0)), 0, maxi(0, dino.exp_para_subir() - 1))
+	dino.evolucion_pendiente = bool(datos.get("evolucion_pendiente", false)) and dino.puede_evolucionar()
 	dino.ps_actual = clampi(int(datos.get("ps_actual", dino.ps_max())), 0, dino.ps_max())
 	var pa_leidos: Array = datos.get("pa_actuales", [])
 	for i: int in p_especie.movimientos.size():

@@ -95,8 +95,9 @@ func ambiente(nombre: StringName) -> void:
 		_cambiar(_ambiente, "ambiente", nombre)
 
 
-func efecto(nombre: StringName) -> void:
-	_suelto(load(RUTA % ["efectos", nombre]), &"Efectos")
+## Devuelve el reproductor por si hay que cortarlo antes de tiempo (la evolución cancelada).
+func efecto(nombre: StringName) -> AudioStreamPlayer:
+	return _suelto(load(RUTA % ["efectos", nombre]), &"Efectos")
 
 
 func suceso(nombre: StringName, segundos: float = 0.0) -> void:

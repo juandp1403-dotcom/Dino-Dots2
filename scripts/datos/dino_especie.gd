@@ -26,6 +26,14 @@ const MOVIMIENTOS_POR_ESPECIE: int = 4
 @export var color_principal: Color = Color.GRAY
 @export var sprite_frente: Texture2D
 @export var sprite_espalda: Texture2D
+## Evolución (Dino-dots 2, GDD 6.2): la especie siguiente y el nivel al que evoluciona.
+## Vacío / 0 = no evoluciona.
+@export var evoluciona_a: StringName = &""
+@export var nivel_evolucion: int = 0
+
+
+func evoluciona() -> bool:
+	return evoluciona_a != &"" and nivel_evolucion > 0
 
 
 ## Estadísticas de una categoría ("alta", "normal" o "baja"), en el orden de STATS.

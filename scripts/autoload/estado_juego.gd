@@ -202,6 +202,26 @@ func crear_dino(id_especie: StringName, nivel: int = Balance.NIVEL_MINIMO) -> Di
 	return DinoInstancia.crear(especie, stats, nivel)
 
 
+## Hace evolucionar al dino a su especie siguiente, con las stats de esa especie en esta partida
+## (GDD 6.2). Devuelve false si no puede (sin evolución o la especie no está en el catálogo).
+func evolucionar(dino: DinoInstancia) -> bool:
+	if dino == null or not dino.especie.evoluciona():
+		return false
+	var nueva: DinoEspecie = Catalogo.obtener_especie(dino.especie.evoluciona_a) if Catalogo.existe_especie(dino.especie.evoluciona_a) else null
+	if nueva == null:
+		push_warning("EstadoJuego: %s evoluciona a '%s', que no está en el catálogo" % [dino.especie.id, dino.especie.evoluciona_a])
+		return false
+	var clave: String = String(nueva.id)
+	if not stats_especies.has(clave):
+		# Guardado anterior a la especie: se le sortean sus stats una vez y se guardan.
+		stats_especies[clave] = GeneradorStats.generar(nueva, _rng_nuevo())
+	var stats: Dictionary[String, int] = {}
+	for stat: String in DinoEspecie.STATS:
+		stats[stat] = int(stats_especies[clave][stat])
+	dino.evolucionar(nueva, stats)
+	return true
+
+
 func dar_dino_inicial(id_especie: StringName) -> void:
 	var dino: DinoInstancia = crear_dino(id_especie)
 	if dino != null:

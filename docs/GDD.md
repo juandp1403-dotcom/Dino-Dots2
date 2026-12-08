@@ -172,8 +172,9 @@ En Dino-dots 1 todos los dinos estaban a nivel 5 y la experiencia quedó fuera d
 ✅ En la historia, humanos y dinos **evolucionaron juntos**. 🟡 En el juego, eso se ve en que los dinos del jugador evolucionan:
 - Cada dino que evoluciona tiene una **especie siguiente** con su propio total, perfil y ataques (los diseña el autor en `DiseñoDinos.md`).
 - Al llegar a cierto nivel **al final de un combate**, el dino evoluciona con una animación (destello, silueta, nueva forma) y su grito nuevo.
-- 🔴 ¿El jugador puede cancelarla, como en Rojo Fuego?
+- ✅ **Se puede cancelar**, como en Rojo Fuego (el autor aprobó la recomendación, 2026-12-07): pulsando X / B mientras cambia de forma. El dino vuelve a intentarlo en su **siguiente subida de nivel**, o al instante con un **Ámbar** (`objetos.md`), que no se puede cancelar.
 - Al evolucionar, el dino **conserva** su nivel y sus PS y PA en proporción; cambia de sprite, de estadísticas y de ataques.
+- Solo evolucionan los dinos que **subieron de nivel** y ya tienen el de su evolución. Por eso un dino que llega pasado su nivel (Don Cambalache) evoluciona al subir el siguiente ✅ (`mundo.md`).
 
 ### 6.3 Objetos ✅
 Están en `objetos.md`, en cuatro secciones ✅: **Curas** (Poción, Superpoción), **Objetos** (Ámbar 🟡), **Movimientos** (Hierba Med.) y **Redes**.
@@ -205,6 +206,18 @@ Cada dino aprende sus ataques y 4 extra de otros dinos al subir de nivel (`apren
 ✅ Un NPC de los ríos cambia **uno de tus dinos** por otro del **mismo nivel** y de un **tipo fuerte** contra él. **Avisa qué dino es** antes de cambiar, y **no acepta dinos muy fuertes ni evoluciones** (el autor).
 - 🟡 Solo acepta formas base de total 330 o menos. Lo que da es fijo para cada dino: tabla en `mundo.md`, 10.1.
 - 🟡 El dino nuevo llega con la vida llena y los 4 últimos ataques de su nivel.
+
+### 6.3.6 El Mapa ✅/🟡
+✅ La madre se lo da al jugador la primera vez que vuelve a casa con su dino ("Con esto sabrás en qué parte del mundo estás. Cuídalo."). Se abre desde el menú de pausa.
+- ✅ **Aspecto:** un **mapa viejo, sin colores**, dibujado sobre un **pergamino desgastado**: bordes rotos, manchas y arrugas. Tiene toda la información.
+- 🟡 **Qué muestra:**
+  - Las 5 zonas, con sus nombres escritos a mano.
+  - Los pueblos y los mapas de paso, como dibujitos a tinta (tiendas, cuevas, árboles, olas, dunas, el volcán).
+  - Los caminos y ríos que los unen.
+  - Una marca (una cruz o una huella de dino) donde está el jugador.
+- 🟡 Al mover el cursor sobre un sitio sale su nombre. Lo que todavía no se ha visitado se ve, pero más borroso, como tinta gastada.
+- 🟡 Con el vuelo (se aprende en el mapa 3 de los volcanes), este mismo mapa sirve para elegir a qué pueblo volar.
+- 🟡 **Arte:** el mismo estilo de "dibujado a mano" que la Dinorecorder, en tonos sepia sobre papel viejo.
 
 ### 6.4 Lo que se hereda sin cambios ✅
 Tabla de tipos y estadísticas por tipo, fórmula de daño, golpe crítico (7.8 %, ×1.5), etapas, estados (quemadura, parálisis, retroceso, recarga, no consecutivo, aturdir; nuevos: congelado y envenenado, ver `Diseñoataques.md`), PA, IA del rival, ~~equipo de hasta 5 dinos~~ → ✅ **el equipo pasa a ser de 6 dinos** (el autor, 2026-12-07), acciones **LUCHAR / DINOS / MOCHILA** (HUIR solo con salvajes, 6.3.2), −15 monedas al perder, curación, guardado en `user://save.json`, pantalla de combate estilo GBA, animación y sonido propios de cada ataque.
@@ -367,7 +380,7 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 |---|---|---|
 | **0 · Proyecto** ✅ | Copia del proyecto de Dino-dots 1, renombrado; Android integrado; `PROJECT_CONTEXT.md` nuevo; todas las pruebas heredadas pasan | F5 abre el título de Dino-dots 2 y `bash tests/ejecutar_pruebas.sh` pasa |
 | **1 · Experiencia y niveles** ✅ | `experiencia`, `nivel`, fórmula de 6.1, barra de experiencia, mensajes | Prueba: un dino sube de nivel tras ganar y sus stats respetan el perfil |
-| **2 · Evolución** | `evoluciona_a`, animación de evolución, Ámbar | Prueba: un dino evoluciona al nivel indicado y conserva PS y PA en proporción |
+| **2 · Evolución** ✅ | `evoluciona_a`, animación de evolución, Ámbar | Prueba: un dino evoluciona al nivel indicado y conserva PS y PA en proporción |
 | **3 · Dinos nuevos (datos)** | Las especies y ataques del autor en `.tres` | `prueba_catalogo.gd` comprueba todos contra `DiseñoDinos.md` y `Diseñoataques.md` |
 | **4 · Arte y sonido de los dinos nuevos** | Sprites del autor, gritos, animación y sonido de cada ataque | `prueba_sonido.gd` pasa; tiras de captura de los ataques nuevos |
 | **5 · Cinemática inicial** | La premisa de `historia.md`: refugios, Arctodus contra Sekita, Tova, el invierno, el mundo nuevo | Se ve completa y se puede saltar |
@@ -398,7 +411,7 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 - [x] ~~¿Bonificación por mismo tipo?~~ **No** hay bonificación. Autor, 2026-12-07.
 - [x] ~~¿Hay dinos de tipo Normal?~~ **No**: Normal solo existe para los ataques. Autor, 2026-12-07.
 - [ ] Las demás pendientes de `tipos.md` (estadísticas de los tipos nuevos, segundo tipo de los de Tierra).
-- [ ] ¿Se puede cancelar una evolución? (6.2)
+- [x] ~~¿Se puede cancelar una evolución?~~ **Sí**, como en Rojo Fuego (6.2). Autor, 2026-12-07.
 - [x] ~~¿Hay combates salvajes?~~ **Sí** (6.3.2). Autor, 2026-12-07.
 - [x] ~~¿Vuelve HUIR?~~ **Sí, solo en los combates salvajes** (6.3.2). Autor, 2026-12-07.
 - [x] ~~¿Huir puede fallar?~~ **No, funciona siempre** (6.3.2). Autor, 2026-12-07.
@@ -409,21 +422,29 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 - [ ] Llave de firma de Android (12.3).
 
 ### 15.1 Decisiones tomadas durante la implementación
+El autor aprobó las decisiones de los hitos 0 y 1 ("me gustan tus recomendaciones, déjalas", 2026-12-07): pasan de 🟡 a ✅.
+
 | Hito | Decisión |
 |---|---|
-| 0 | Android va en el mismo proyecto: el autoload `Movil` solo se activa con la característica `mobile`, así que PC y web no cambian. La escena principal en móvil se elige con `run/main_scene.mobile`. 🟡 |
-| 0 | Paquete Android nuevo, `com.juanes.dinodots2`: Dino-dots 2 se instala aparte de Dino-dots 1. La llave de firma sigue pendiente (12.3). 🟡 |
-| 0 | El contenido de Dino-dots 1 (niveles, cinemáticas, finales, especies y movimientos) se queda con sus pruebas hasta que lo reemplace el hito que toque. 🟡 |
-| 0 | `arte/` y `herramientas/` llevan `.gdignore`: son material de trabajo y Godot no los importa. 🟡 |
-| 0 | Título: logo "DINO-DOTS 2" y subtítulo "La evolución inminente". 🟡 |
-| 1 | `DinoInstancia.stats` sigue guardando el reparto de **nivel 30** (el máximo); el combate usa `stat_actual()` y `ps_max()`, ya escaladas. Los dinos del juego nacen a nivel 5 (`EstadoJuego.crear_dino(id, nivel)`). 🟡 |
-| 1 | Los PS que se suman a la potencia (Embestida) y los de la fórmula de los ataques Normal son los de **nivel 30**: el nivel ya cuenta una vez en el factor del daño, y así no se aplica dos veces. 🟡 |
-| 1 | Al subir de nivel, los PS actuales suben lo mismo que los máximos (el daño recibido se conserva). Un dino debilitado sigue debilitado. 🟡 |
-| 1 | La experiencia se reparte **al debilitar a cada dino rival**, no al final del combate. El que luchaba la recibe solo si sigue en pie. Los del banco salen en un solo mensaje ("El resto del equipo también ganó experiencia.") y cada subida de nivel en el suyo. 🟡 |
-| 1 | Los dinos en el nivel 30 no ganan experiencia ni ven el mensaje. 🟡 |
-| 1 | Se ve el nivel ("Nv5") en los recuadros del combate, en la pantalla del equipo y en la hoja de datos, que también tiene una barra de EXP. Sonidos nuevos: `experiencia` y `subir_nivel`. 🟡 |
-| 1 | Guardado versión 3 con `nivel` y `experiencia` por dino; los guardados de la versión 1 se siguen leyendo (sus dinos quedan a nivel 5). 🟡 |
-| 1 | Aún no se aprenden ataques al subir de nivel (`aprendizaje.md`): llega con los datos de los dinos nuevos (hito 3). 🟡 |
+| 0 | Android va en el mismo proyecto: el autoload `Movil` solo se activa con la característica `mobile`, así que PC y web no cambian. La escena principal en móvil se elige con `run/main_scene.mobile`. ✅ |
+| 0 | Paquete Android nuevo, `com.juanes.dinodots2`: Dino-dots 2 se instala aparte de Dino-dots 1. La llave de firma sigue pendiente (12.3). ✅ |
+| 0 | El contenido de Dino-dots 1 (niveles, cinemáticas, finales, especies y movimientos) se queda con sus pruebas hasta que lo reemplace el hito que toque. ✅ |
+| 0 | `arte/` y `herramientas/` llevan `.gdignore`: son material de trabajo y Godot no los importa. ✅ |
+| 0 | Título: logo "DINO-DOTS 2" y subtítulo "La evolución inminente". ✅ |
+| 1 | `DinoInstancia.stats` sigue guardando el reparto de **nivel 30** (el máximo); el combate usa `stat_actual()` y `ps_max()`, ya escaladas. Los dinos del juego nacen a nivel 5 (`EstadoJuego.crear_dino(id, nivel)`). ✅ |
+| 1 | Los PS que se suman a la potencia (Embestida) y los de la fórmula de los ataques Normal son los de **nivel 30**: el nivel ya cuenta una vez en el factor del daño, y así no se aplica dos veces. ✅ |
+| 1 | Al subir de nivel, los PS actuales suben lo mismo que los máximos (el daño recibido se conserva). Un dino debilitado sigue debilitado. ✅ |
+| 1 | La experiencia se reparte **al debilitar a cada dino rival**, no al final del combate. El que luchaba la recibe solo si sigue en pie. Los del banco salen en un solo mensaje ("El resto del equipo también ganó experiencia.") y cada subida de nivel en el suyo. ✅ |
+| 1 | Los dinos en el nivel 30 no ganan experiencia ni ven el mensaje. ✅ |
+| 1 | Se ve el nivel ("Nv5") en los recuadros del combate, en la pantalla del equipo y en la hoja de datos, que también tiene una barra de EXP. Sonidos nuevos: `experiencia` y `subir_nivel`. ✅ |
+| 1 | Guardado versión 3 con `nivel` y `experiencia` por dino; los guardados de la versión 1 se siguen leyendo (sus dinos quedan a nivel 5). ✅ |
+| 1 | Aún no se aprenden ataques al subir de nivel (`aprendizaje.md`): llega con los datos de los dinos nuevos (hito 3). ✅ |
+| 2 | La evolución pendiente es una marca del dino (`evolucion_pendiente`) que se pone al subir de nivel si ya tiene el de su evolución. Se guarda en la partida. Un dino debilitado al acabar el combate la conserva para el siguiente. 🟡 |
+| 2 | Las evoluciones ocurren al cerrar la pantalla de combate, ganes o pierdas, una tras otra en el orden del equipo. 🟡 |
+| 2 | Hasta que lleguen los ataques por nivel (hito 3), la forma nueva usa los 4 ataques de su especie y cada hueco conserva la proporción de PA del anterior. 🟡 |
+| 2 | Al evolucionar se usan las stats de la especie nueva sorteadas al empezar la partida; si un guardado antiguo no las tiene, se sortean una vez y se guardan. Un dino con 1 PS no queda debilitado al evolucionar. 🟡 |
+| 2 | El Ámbar no está en la mochila de combate; desde el menú se elige el dino, la evolución se ve entera sin poder cancelarla y el Ámbar se gasta al terminar. 🟡 |
+| 2 | Animación: fondo oscuro con rayos de luz que giran, silueta blanca que alterna las dos formas cada vez más rápido (3,9 s), destello blanco, forma nueva con su grito. Sonidos nuevos `evolucion` y `evolucion_fin`; la música se calla durante la evolución. 🟡 |
 
 ---
 
@@ -452,3 +473,6 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 | 2026-12-07 | **Capítulo 2: el bosque**, a pedido del autor: 3 mapas (Aldea Raíz con el líder 2, Olmo; Refugio del Risco con la líder 3, Aira; y el Bosque Hondo hacia los ríos). Habitantes tranquilos. La banda de los Semilleros, no malvada, partida en Raíces y Terrazas que se pelean por la Semilla Madre y acaban plantándola juntas. Sustituye a los Pedernales. Historia en `historia.md`, personajes en `personajes.md` y mapas en `mundo.md` (sección 9). Se quita la Mina del Risco. |
 | 2026-12-07 | **Capítulo 3: los ríos**, a pedido del autor: 4 mapas (Puerto Junco, Aldea Tres Ríos con el líder 4 Caudal, el Río Grande en dino acuático y Pantano Relámpago con la líder 5 Centella). Gente normal con su saludo ("¡Agua clara!" / "¡Y corriente!"). La banda de los Estruendo, ruidosa y con ganas de destacar, se vence dos veces y sustituye a los Anzuelos y los Candiles. **Don Cambalache** cambia dinos por otros de tipo fuerte (6.3.5). Montar en dino acuático lo enseña Caudal. Historia, personajes y mapas en sus archivos. |
 | 2026-12-07 | **Hito 1 · Experiencia y niveles** ✅: niveles 5–30 con el factor `(nivel + 20) / 50`, curva `3 × n²`, experiencia por vencer (×1.5 entrenador, ×0.5 con 5 niveles de ventaja) y reparto 100 % / 50 %. Barra de experiencia, mensajes y sonido de subir de nivel. Guardado versión 3. Prueba nueva `prueba_experiencia.gd`. |
+| 2026-12-07 | **Capítulo 4: el desierto**, a pedido del autor: gente ruda y desconfiada; **los Buitres**, acostumbrados a lo peor, roban el agua y los dinos de la gente (sustituyen a los Cántaros y los Yunques). El líder son **dos mellizos**: Ocre (líder 6, Tierra) y Óxido (líder 7, Hierro), que se reconcilian. Regalos: Megapoción (Aguadora) y Red de hueso (Cazadora de huesos). La **Abuela Arena** cuenta cómo el protagonista de Dino-dots 1 cayó ante Sekita. 4 mapas: Dunas Blancas, Oasis Hueso, Cañón de los Huesos y Forja de Obsidiana. |
+| 2026-12-07 | **El Mapa**, a pedido del autor: la madre se lo da al jugador al volver a casa con su primer dino. Es un pergamino viejo y desgastado, sin colores, con toda la información (6.3.6, `historia.md` y `objetos.md`). |
+| 2026-12-07 | **Hito 2 · Evolución** ✅: `evoluciona_a` y `nivel_evolucion` en las especies, evolución pendiente al subir de nivel, pantalla de evolución que se puede cancelar, Ámbar, PS y PA en proporción. El autor aprueba las decisiones 🟡 de los hitos 0 y 1 y que la evolución se pueda cancelar. Prueba nueva `prueba_evolucion.gd`. |
