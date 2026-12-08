@@ -195,7 +195,7 @@ Dinos que usa: Mamuthus 7, Criolophus 9 (mundo.md, 4.1)
 ```
 
 ### Banda de la tundra: los Tizones 🟡
-Buscan **leña**, lo que más falta en la tundra (mundo.md, sección 9).
+Buscan **leña**, lo que más falta en la tundra (mundo.md, sección 12).
 ```
 Nombre: Brasa (jefe) 🟡
 Papel en la historia: jefe de la banda de la tundra
@@ -222,32 +222,101 @@ Dinos que usan: Chispa: Voltardilla 7. Hollín: Mamuthus 7
 
 # Bosque y ladera (Primer nudo)
 
-### Banda del bosque: los Semilleros 🟡
-Buscan **semillas** para volver a sembrar el bosque, pero lo hacen mal.
+✅ **Los habitantes del bosque son tranquilos y algo despreocupados.**
+- 🟡 Se mueven despacio, duermen en hamacas y dicen mucho "tranqui" y "ya se verá".
+- 🟡 Ropa del bosque: fibra tejida, hojas, corteza, sandalias y coronas de ramitas.
+- 🟡 En la ladera llevan ponchos de lana color rojo tierra, cuerdas cruzadas y plumas en el pelo (la tribu del Cielo).
+
+### NPC del bosque y la ladera 🟡
+| NPC | Dónde | Cómo se ve | Qué dice |
+|---|---|---|---|
+| **Vecino en la hamaca** | Aldea Raíz | Hombre barbudo y barrigón, en una hamaca de lianas, con una hoja enorme de sombrero | "Bienvenido, forastero… Tranqui, aquí nadie corre." |
+| **Niña con un Parasiphon** | Aldea Raíz | Niña con dos coletas atadas con flores y una túnica de hojas; un Parasiphon pequeño la sigue | "Pasó un chico gritando '¡Ey, ey, ey!'. Se comió tres tomates y se fue." |
+| **Abuelo que habla con las plantas** | Aldea Raíz, en un huerto | Anciano encorvado con barba verde de musgo y una regadera de calabaza | "Si les hablas, crecen. Si les gritas, también, pero tristes." |
+| **Músico del árbol** | Aldea Raíz | Joven tumbado en una rama, con una flauta de hueso | "♪… ¿Prisa? ¿Eso qué es?" |
+| **Vigía del risco** | Refugio del Risco | Mujer con poncho rojo, plumas en la trenza y un cuerno de hueso colgado | "Esa montaña… nadie ha subido a la cima. Bueno, nadie que haya bajado." |
+| **Niño con plumas** | Refugio del Risco | Niño con un tocado de plumas más grande que su cabeza | "Los Pterocatcher no pueden aterrizar. ¡Han plantado coles en su nido!" |
+| **Tejedora de cuerdas** | Refugio del Risco, en un puente | Mujer mayor sentada en un puente colgante, trenzando cuerda | "No mires abajo. Bueno, mira. Es bonito." |
+| **Recolectora** | Bosque Hondo, junto a la niebla | Mujer joven con cesta de corteza a la espalda y la cara pintada de verde | "Detrás de la niebla dicen que hay un bosque que camina. Nadie entra. Nadie sale." |
+
+### Líder 2: Olmo, jefe de la tribu del Bosque (Planta) 🟡
 ```
-Nombre: Bellota (jefa) 🟡
-Papel en la historia: jefa de la banda del bosque (antes del líder 2, Aldea Raíz)
-Edad aproximada: unos 25
-Aspecto: Delgada y nerviosa, pelo rizado lleno de hojas y semillas enredadas. Túnica de fibra con docenas
-         de bolsitas cosidas, todas llenas de semillas. Va descalza y con las rodillas siempre manchadas de tierra.
-Detalle clave: las bolsitas que suenan como sonajeros
-Personalidad / cómo habla: entusiasta y cabezota. "¡Si las plantamos todas juntas, saldrá el bosque más grande!"
-         (las amontonan en un claro y no crece nada). Al perder: "¿Separadas? ¿Cada una con su espacio?… Ah."
-Dinos que usa: Parasiphon 10, Brontopress 11. Miembros: Veloraz 9, Parasiphon 9
+Nombre: Olmo 🟡
+Papel en la historia: líder 2 (Planta)
+Dónde aparece: en lo alto del Gran Árbol de Aldea Raíz, en una hamaca (mapa 1)
+Edad aproximada: unos 50
+Aspecto: Hombre alto, delgado y de movimientos lentos. Barba larga y castaña con hojitas enredadas y una
+         corona de ramitas de olmo. Túnica larga de fibra verde con bordados de hojas y un chal de musgo.
+         Va descalzo, con los pies llenos de tierra. Siempre tiene un tallo de hierba en la boca.
+Detalle clave: la hamaca y el tallo en la boca
+Personalidad / cómo habla: el más tranquilo de todos; habla despacio y con calma. "Luego luchamos, tranqui."
+         Al perder: "Así se hace: sin prisa, pero sin parar."
+Dinos que usa: Parasiphon 10, Estegostrius 11, Brontopress 12 (mundo.md, 4.1)
 ```
 
-### Banda de la ladera: los Pedernales 🟡
-Buscan **pedernal**, la piedra para hacer herramientas y fuego.
+### Líder 3: Aira, jefa de la tribu del Cielo (Volador) 🟡
 ```
-Nombre: Esquirla (jefe) 🟡
-Papel en la historia: jefe de la banda de la ladera (antes del líder 3, Refugio del Risco)
-Edad aproximada: unos 35
-Aspecto: Bajo, calvo y con la cabeza llena de chichones. Poncho de lana rojo tierra cubierto de polvo de
-         piedra, cuerdas cruzadas al pecho y un pico de asta de ciervo al hombro.
-Detalle clave: siempre está picando algo, aunque esté hablando
-Personalidad / cómo habla: obsesivo. "¡Hay pedernal en todo el risco!" (pican tanto que casi se cae sobre
-         los nidos). Al perder: "Si se cae el risco… nos quedamos sin risco. Vale."
-Dinos que usa: Minmetal 13, SaberBeast 14. Miembros: Pterocatcher 13, Minmetal 13
+Nombre: Aira 🟡
+Papel en la historia: líder 3 (Volador)
+Dónde aparece: la repisa más alta de Refugio del Risco, abierta al vacío (mapa 2)
+Edad aproximada: unos 25
+Aspecto: Mujer menuda y fibrosa, con el pelo negro muy largo suelto al viento y lleno de plumas de colores.
+         Poncho corto rojo tierra con flecos, brazos desnudos con tatuajes de alas y muñequeras de cuero.
+         Lleva unas gafas de cristal de roca colgadas al cuello (para volar sin que le entre viento).
+Detalle clave: el pelo y las plumas siempre movidos por el viento, aunque no sople
+Personalidad / cómo habla: directa y con humor seco. "Demuéstrame que sabes caer."
+         Al perder: "Caes bien. Y te levantas mejor."
+Dinos que usa: Pterocatcher 13, Hieratorei 14, Quetzalodon 15 (mundo.md, 4.1)
+```
+
+### Banda del bosque: los Semilleros 🟡
+✅ **No es una banda malvada.**
+- Tiene mala fama por sus **peleas constantes entre ellos por cultivar**: aquí la comida es vital.
+- **Luchan contra cualquiera que amenace su tesoro.**
+
+🟡 **Su tesoro es la Semilla Madre:**
+- Es una semilla enorme y antigua.
+- Dicen que de ella volvió a nacer el bosque después de la ceniza.
+
+🟡 **La banda está partida en dos mitades** que no se hablan:
+- **Las Raíces**, abajo, en Aldea Raíz: quieren plantarla a la sombra, con agua.
+- **Las Terrazas**, arriba, en la ladera: quieren plantarla al sol.
+
+Como el jugador es forastero, **las dos mitades creen que viene a robarla**.
+
+```
+Nombre: Bellota (jefa de las Raíces) 🟡
+Papel en la historia: jefa de la mitad de abajo; hay que vencerla antes de Olmo
+Dónde aparece: el huerto de las Raíces, en Aldea Raíz (mapa 1); al final, plantando la Semilla en el Bosque Hondo
+Edad aproximada: unos 25
+Aspecto: Delgada y nerviosa, con el pelo rizado lleno de hojas y semillas enredadas. Túnica de fibra con
+         docenas de bolsitas cosidas, todas con semillas. Descalza y con las rodillas siempre manchadas de
+         tierra. Lleva una azada de hueso más grande que ella.
+Detalle clave: las bolsitas de semillas que suenan como sonajeros
+Personalidad / cómo habla: entusiasta y cabezota; se contradice cuando se pone nerviosa.
+         "¡Pues tendrás que pasar por encima de mí!" / "Es nuestra. Bueno, de todos. Bueno… ya me entiendes."
+Dinos que usa: Parasiphon 10, Brontopress 11
+```
+```
+Nombre: Terrón (jefe de las Terrazas) 🟡
+Papel en la historia: jefe de la mitad de arriba; hay que vencerlo antes de Aira
+Dónde aparece: la terraza más alta de Refugio del Risco, junto a la Semilla Madre (mapa 2); al final, en el Bosque Hondo
+Edad aproximada: unos 30
+Aspecto: Bajo, ancho y quemado por el sol, con la nariz pelada. Poncho de lana rojo tierra lleno de
+         remiendos, sombrero de paja trenzada de ala enorme y una pala de piedra al hombro. Uñas negras de
+         tierra y una sonrisa a la que le faltan dos dientes.
+Detalle clave: el sombrero de paja y la pala
+Personalidad / cómo habla: terco y orgulloso, pero honrado: reconoce rápido cuando se equivoca.
+         "Aquí arriba le da el sol." / "Juntos. Pero yo cavo."
+Dinos que usa: Minmetal 13, SaberBeast 14
+```
+```
+Nombre: Raíces y Terrazas (miembros) 🟡
+Papel en la historia: 2 de cada mitad; cortan el paso antes de su jefe
+Aspecto: Las Raíces llevan túnicas verdes, sandalias de corteza y azadas de hueso. Las Terrazas llevan
+         ponchos rojos, sombreros de paja y palas de piedra. Las dos mitades se distinguen de un vistazo.
+Personalidad / cómo habla: desconfiados con los forasteros. "¿Vienes de arriba? ¿Te mandan las Terrazas?"
+Dinos que usan: Raíces: Veloraz 9 y Parasiphon 9. Terrazas: Brontopress 12 y Minmetal 12
 ```
 
 ### Sabio de la Cumbre (legendario Dragón: Yutyrano) 🟡
@@ -282,66 +351,245 @@ Leyenda (historia.md): la bestia que hizo volver a crecer el bosque después de 
 
 # Ríos y pantano (Segundo nudo)
 
-### Banda de los ríos: los Anzuelos 🟡
-Buscan **peces**, la comida del río.
+✅ **La gente de los ríos es normal**, con un **saludo local** llamativo y amigable.
+- 🟡 **El saludo:** se dice **"¡Agua clara!"** y se responde **"¡Y corriente!"**. Al decirlo, mueven la mano de lado a lado delante del pecho, ondulando como la cola de un pez, y se dan dos palmadas en el hombro.
+  - En los sprites del mapa: una animación de 3 cuadros con la mano ondulando.
+  - Todos los NPC de los ríos empiezan sus frases así.
+- 🟡 **Ropa de los ríos:** chalecos y faldas de piel de pez o de juncos, collares de conchas y dientes de pez. Colores azul, verde agua y gris.
+- 🟡 **Ropa del pantano:** capas de hojas grandes enceradas contra la lluvia, en verde oscuro, y amuletos de ámbar con insectos dentro.
+
+### NPC de los ríos y el pantano 🟡
+| NPC | Dónde | Cómo se ve | Qué dice |
+|---|---|---|---|
+| **Pescador del muelle** | Puerto Junco | Hombre de mediana edad, chaleco de piel de pez y gorro de juncos; siempre con una caña al hombro | "¡Agua clara, forastero! …Ah, se responde '¡Y corriente!'. Ya aprenderás." |
+| **Vendedora de pescado** | Puerto Junco | Mujer robusta con delantal de juncos y una cesta vacía | "¡Agua clara! Hoy no hay pescado. Esos tambores llevan tres días sin parar." |
+| **Niña de las balsas** | Puerto Junco | Niña descalza que salta de balsa en balsa, con un collar de conchas que le llega a la cintura | "¡Agua clara! ¿Sabes nadar? ¡Yo sí, desde que nací!" |
+| **Niño de la aldea** | Aldea Tres Ríos | Niño con faldita de juncos, sentado en la pasarela con los pies en el agua | "¡Agua clara! …Bueno, no tan clara. No pasa ni un pez." |
+| **Tejedor de redes** | Aldea Tres Ríos | Anciano de barba gris con las manos llenas de cuerdas y redes a medio hacer | "¡Agua clara! Una red es para pescar, no para cerrar el río. Hay que explicarlo." |
+| **Remera de canoa** | Río Grande, en una isla | Joven musculosa con remo de hueso y pintura azul en los brazos | "¡Agua clara! ¿Ves la pirámide? Dicen que dentro duerme algo enorme." |
+| **Vecina perdida** | Pantano Relámpago | Mujer con capa de hojas y un farol apagado en la mano | "¡Agua clara! …¿Dónde estoy? Sin hongos no se ve ni el agua." |
+| **Cazador de luciérnagas** | Pantano Relámpago | Hombre flaco con un frasco de cerámica en cada mano y amuletos de ámbar | "¡Agua clara! Cuando hay tormenta, los Voltardilla se suben a los árboles. Listos." |
+
+### Abuelo Remo, el barquero 🟡
 ```
-Nombre: Marea (jefa) 🟡
-Papel en la historia: jefa de la banda de los ríos (antes del líder 4, Aldea Tres Ríos)
-Edad aproximada: unos 30
-Aspecto: Morena y fuerte, con el pelo largo y mojado siempre pegado a la cara. Chaleco de piel de pez
-         brillante, falda de juncos y una red enorme echada sobre los hombros como si fuera una capa.
-         Collar de anzuelos de hueso.
-Detalle clave: la red-capa que arrastra por el suelo
-Personalidad / cómo habla: impaciente. "¡Cerramos el río y todos los peces son nuestros!" (los peces ya no
-         llegan a la aldea… ni crían). Al perder: "Si no los dejamos pasar… no hay peces el año que viene."
-Dinos que usa: Manglespino 16, Ictiorey 17. Miembros: Dunkletipus 16, Manglespino 16
+Nombre: Abuelo Remo 🟡
+Papel en la historia: regala uno de los dos iniciales que el jugador no tiene (mundo.md, 3.6)
+Dónde aparece: el muelle de Puerto Junco (mapa 1)
+Edad aproximada: unos 80
+Aspecto: Anciano delgadísimo y moreno, con la espalda curvada como un remo. Barba blanca corta, ojos
+         entrecerrados por el sol y un gorro cónico de juncos. Chaleco de piel de pez desteñido y un remo de
+         hueso tallado que usa como bastón.
+Detalle clave: el remo-bastón, con marcas talladas de cada crecida que ha visto
+Personalidad / cómo habla: amable y de pocas palabras. "Un dino de tu pueblo me salvó en una crecida."
 ```
 
-### Banda del pantano: los Candiles 🟡
-Buscan **luz**: los hongos luminosos del manglar.
+### Don Cambalache, el que cambia dinos ✅/🟡
 ```
-Nombre: Mecha (jefe) 🟡
-Papel en la historia: jefe de la banda del pantano (antes del líder 5, Pantano Relámpago)
-Edad aproximada: unos 16 (el más joven de los jefes)
-Aspecto: Chico flacucho con los ojos muy abiertos. Capa de hojas enceradas verde oscuro cubierta de hongos
-         luminosos que lleva pegados (brilla en la oscuridad). Amuleto de ámbar con un insecto dentro.
-Detalle clave: brilla de verde azulado en las zonas oscuras
-Personalidad / cómo habla: miedoso; le da pánico la oscuridad de las tormentas. "¡Toda la luz para nosotros
-         y nunca más tendremos miedo!" (el pantano se queda a oscuras y la gente se pierde).
-         Al perder: "…En la oscuridad todos tienen miedo. No solo yo."
-Dinos que usa: Ferroboa 20, Spirokraken 20. Miembros: Voltardilla 19, Ferroboa 19
+Nombre: Don Cambalache 🟡
+Papel en la historia: cambia un dino del jugador por otro del mismo nivel y de un tipo fuerte contra él ✅
+         (reglas y tabla en mundo.md, sección 10.1)
+Dónde aparece: en su balsa, amarrada al muelle de Puerto Junco (mapa 1); 🟡 más adelante, también en otros puertos
+Edad aproximada: unos 45
+Aspecto: Hombre bajito y redondo, con un bigote enorme y retorcido hacia arriba. Chaleco de piel de pez
+         cubierto de conchas cosidas, de todos los colores, que tintinean cuando se ríe. Pañuelo azul en la
+         cabeza y un diente de oro… de concha amarilla. Su balsa está llena de jaulas de mimbre vacías.
+Detalle clave: el bigote retorcido y el chaleco de conchas
+Personalidad / cómo habla: comerciante simpático y honrado; siempre avisa antes de cambiar ✅.
+         "Yo no vendo: cambio." / "Por tu Voltardilla te doy un Mamuthus de nivel 9. Es de Tierra: le gana
+         al tuyo. ¿Trato?" / Si no se puede: "Ese es demasiado fuerte para mi balsa."
+Dinos que usa: no lucha
 ```
 
----
+### Líder 4: Caudal, jefe de la tribu del Río (Agua) 🟡
+```
+Nombre: Caudal 🟡
+Papel en la historia: líder 4 (Agua); enseña a montar un dino acuático
+Dónde aparece: la plataforma de balsas en el centro de la confluencia de Aldea Tres Ríos (mapa 2)
+Edad aproximada: unos 35
+Aspecto: Hombre alto y atlético, siempre mojado. Pelo largo y negro recogido en una coleta con una
+         espina de pez. Chaleco abierto de piel de pez azul plateado, faldellín de juncos y collar de dientes
+         de Dunkletipus. Rayas azules pintadas en los antebrazos, como corrientes.
+Detalle clave: siempre gotea, aunque no haya llovido
+Personalidad / cómo habla: alegre y deportista; todo lo convierte en un juego. "En la plataforma, el que se
+         cae al agua, pierde." Al perder: "¡Y corriente! Peleas como el río: no te para nada."
+Dinos que usa: Dunkletipus 16, Manglespino 17, Spirokraken 17, Shastatitan 18 (mundo.md, 4.1)
+```
+
+### Líder 5: Centella, jefa de la tribu de la Tormenta (Eléctrico) 🟡
+```
+Nombre: Centella 🟡
+Papel en la historia: líder 5 (Eléctrico)
+Dónde aparece: su cabaña en lo alto del manglar de Pantano Relámpago (mapa 4)
+Edad aproximada: unos 40
+Aspecto: Mujer alta y delgada, con el pelo gris plateado erizado hacia arriba (por la electricidad).
+         Capa de hojas enceradas verde oscuro con bordes amarillos, y docenas de amuletos de ámbar que
+         chocan entre sí. Un bastón de madera quemada por un rayo, con la punta todavía negra.
+Detalle clave: el pelo de punta y el bastón quemado por un rayo
+Personalidad / cómo habla: intensa y teatral; le encantan las tormentas. "Aquí, cuando hay tormenta… se lucha."
+         Al perder: "¡Y corriente! Has caído como un rayo."
+Dinos que usa: Fulgopetauro 19, Gigactopus 20, Uthabite 20, Tormentoboa 21 (mundo.md, 4.1)
+```
+
+### Banda de los ríos: los Estruendo ✅/🟡
+✅ **Ruidosos, escandalosos y les gusta destacar.**
+
+🟡 **Quiénes son:** una banda de tambores que quiere ser famosa a toda costa. Hablan GRITANDO, con letras grandes en los textos.
+
+🟡 **Qué hacen mal:**
+- **En Aldea Tres Ríos** (antes del líder 4) cierran el río con redes para su "Gran Fiesta del Estruendo". Quieren peces para un banquete, y el ruido espanta al resto.
+- **En Pantano Relámpago** (antes del líder 5) arrancan los hongos luminosos para iluminar su escenario.
+
+🟡 **Cómo acaba:** aprenden que para que los escuchen basta con invitar a la gente. Terminan tocando para todo el pantano.
+
+🟡 **Su aspecto como banda:**
+- Chalecos de piel de pez teñidos de colores chillones (naranja, rosa, amarillo), plumas en la cabeza y conchas cosidas por todas partes.
+- Cada uno lleva su instrumento.
+- En el pantano se pegan hongos luminosos en la ropa.
+
+```
+Nombre: Bombo (jefe) 🟡
+Papel en la historia: jefe de los Estruendo; se le vence dos veces (antes del líder 4 y antes del líder 5)
+Dónde aparece: el escenario de balsas de Aldea Tres Ríos (mapa 2) y el escenario iluminado de Pantano Relámpago (mapa 4)
+Edad aproximada: unos 25
+Aspecto: Enorme y barrigón, con un tambor gigante de piel de Mamuthus colgado a la barriga y dos huesos de
+         fémur como baquetas. Cresta de plumas naranjas, la cara pintada con rayas amarillas y rosas y un
+         chaleco de piel de pez naranja chillón, abierto. Brazaletes de conchas que suenan al tocar.
+Detalle clave: el tambor-barriga y la cresta de plumas
+Personalidad / cómo habla: GRITA siempre, con mucho entusiasmo. Le da miedo que nadie lo escuche.
+         "¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!!" / "Si no hacemos ruido, no existimos."
+Dinos que usa: en Tres Ríos, Manglespino 16 e Ictiorey 17; en el pantano, Ictiorey 19 y Ferroboa 20
+```
+```
+Nombre: Platillo y Cascabel (miembros, en Tres Ríos) 🟡
+Aspecto: Platillo: chico flaco con dos conchas enormes de almeja que choca como platillos y el pelo teñido
+         de rosa. Cascabel: chica bajita cubierta de cascabeles de semillas de los pies a la cabeza; suena
+         al andar.
+Personalidad / cómo habla: Platillo grita y se lía ("¡¡SILENCIO!! …No, espera. ¡¡RUIDO!!"). Cascabel se
+         cree la estrella ("¡Tú no sales en el cartel!").
+Dinos que usan: Platillo: Dunkletipus 15. Cascabel: Manglespino 15, Voltardilla 16
+```
+```
+Nombre: Matraca y Pandero (miembros nuevos, en el pantano) 🟡
+Aspecto: Matraca: chico con una matraca de madera que no para de girar y hongos luminosos pegados en el
+         pelo. Pandero: mujer alta con un pandero de piel de pez y la capa llena de hongos que brillan.
+Personalidad / cómo habla: Matraca: "¡¡Más luz, más fama!!". Pandero: "¡Este concierto lo verá todo el pantano!"
+Dinos que usan: Matraca: Voltardilla 19. Pandero: Ferroboa 19, Spirokraken 19
+```
 
 # Desierto (Tercer nudo)
 
-### Banda del oasis: los Cántaros 🟡
-Buscan **agua**.
+✅ **La gente del desierto es más ruda y desconfiada.**
+- 🟡 Hablan poco y seco, no saludan y miran a los forasteros de reojo. Nunca dicen "gracias" del todo ("Hm. Gracias. Supongo.").
+- 🟡 **Ropa de las dunas:** telas color arena, velos contra el polvo, turbantes de piel fina, sandalias de cuero duro, diademas y máscaras de hueso blanqueado.
+- 🟡 **Ropa de la Forja:** delantales de cuero chamuscado, guantes gruesos, la cara manchada de hollín y adornos de obsidiana.
+
+### NPC del desierto 🟡
+| NPC | Dónde | Cómo se ve | Qué dice |
+|---|---|---|---|
+| **Nómada** | Dunas Blancas | Hombre alto con velo color arena que solo deja ver los ojos y un cayado de hueso | "¿Qué miras? Aquí no regalamos nada." |
+| **Mujer sin dino** | Dunas Blancas | Mujer joven con turbante, sentada junto a una correa de cuero vacía | "Me quitaron a mi Phorusrhacos. Los Buitres. Y nadie hizo nada." (al volver: "…Ha vuelto. No sé qué decir.") |
+| **Aguadora** ✅ | Oasis Hueso | Mujer mayor, fibrosa, con dos cántaros colgados de un palo sobre los hombros | "El agua ya no llega. Y quien se queja, se queda sin dino." — Da la **Megapoción** ✅ |
+| **Niño del oasis** | Oasis Hueso | Niño con una diadema de hueso demasiado grande que se le cae a los ojos | "Mi padre dice que los forasteros traen problemas. ¿Traes problemas?" |
+| **Cazadora de huesos** ✅ | Cañón de los Huesos | Mujer musculosa, el pelo rapado, con collares de vértebras y una red de hueso al hombro | "Me quitaron a mi Hieratorei. Si me lo devuelves, te doy algo que sé hacer." — Da la **Red de hueso** ✅ |
+| **Herrero** | Forja de Obsidiana | Hombre calvo, sin cejas (quemadas) y con un delantal de cuero lleno de agujeros | "El fuego ha vuelto. ¿Fuiste tú? …Hm. Gracias. Supongo." |
+| **Aprendiz de la forja** | Forja de Obsidiana | Chico flaco tiznado de negro, con unas pinzas más grandes que él | "Aquí el metal vale más que tu vida. Bueno, casi." |
+
+### Abuela Arena, la que cuenta el juego anterior ✅/🟡
 ```
-Nombre: Seca (jefa) 🟡
-Papel en la historia: jefa de la banda del desierto (antes del líder 6, Oasis Hueso)
-Edad aproximada: unos 45
-Aspecto: Mujer flaca y curtida por el sol, con la piel muy morena y arrugada. Velo color arena y una
-         diadema de hueso blanqueado. Lleva siete cántaros de cerámica colgados del cuerpo con cuerdas.
-Detalle clave: los cántaros que chocan entre sí al andar
-Personalidad / cómo habla: desconfiada. "¡Guardamos el agua para cuando se acabe!" (cerraron el oasis con
-         rocas y se está secando). Al perder: "Si el agua no corre… se pudre en el cántaro."
-Dinos que usa: Carnivex 22, Phorusrhacos 23. Miembros: Minmetal 22, Phorusrhacos 22
+Nombre: Abuela Arena 🟡
+Papel en la historia: cuenta cómo el protagonista de Dino-dots 1 luchó y cayó ante Sekita ✅; después avisa
+         de que Tova despierta y de las cuatro bestias antiguas
+Dónde aparece: Oasis Hueso, sentada bajo las costillas del esqueleto gigante (mapa 2)
+Edad aproximada: muy anciana
+Aspecto: Mujer diminuta y arrugada como una pasa, envuelta en un manto color arena con flecos. Ojos
+         blancos (es ciega) y una sonrisa sin dientes. Dibuja en la arena con un hueso fino mientras habla,
+         y borra el dibujo con la mano al terminar.
+Detalle clave: los dibujos en la arena (en pantalla: el volcán, el muchacho con sus dinos, Sekita con las dos bestias)
+Personalidad / cómo habla: la única del desierto que habla despacio y con cariño. "Siéntate. Te cuento lo que
+         pasó antes de todo." Termina con: "El último que confió… perdió."
 ```
 
-### Banda de la forja: los Yunques 🟡
-Buscan **mineral** (hierro y obsidiana) para la forja.
+### Líderes 6 y 7: los mellizos Ocre y Óxido ✅/🟡
+✅ **En el desierto el líder no es uno: son dos, unos mellizos.**
+
+🟡 **Quiénes son:**
+- Son los **líderes 6 y 7**, uno en cada pueblo.
+- No se hablan desde hace años. Ella se quedó con el agua del oasis y él con el fuego de la forja.
+- Se parecen mucho: la misma cara cuadrada, los mismos ojos color miel y la misma cicatriz en la barbilla (se la hicieron juntos, de niños, peleando).
+
 ```
-Nombre: Martillo (jefe) 🟡
-Papel en la historia: jefe de la banda de la forja (antes del líder 7, Forja de Obsidiana)
-Edad aproximada: unos 40
-Aspecto: Enorme y peludo, con los brazos más gruesos que la cabeza. Delantal de cuero chamuscado, una sola
-         hombrera de hierro (su gran tesoro) y un martillo de piedra atado con cuero.
-Detalle clave: la hombrera de hierro, el único metal que se ve en un personaje antes de la Forja
-Personalidad / cómo habla: orgulloso y gritón. "¡Más hondo, más mineral!" (excavan bajo la forja y los túneles
-         se derrumban). Al perder: "Una forja sin suelo… no forja nada."
-Dinos que usa: Stygiferro 25, Ankylomaza 26. Miembros: Minmetal 25, Xiphaudax 25
+Nombre: Ocre 🟡
+Papel en la historia: líder 6 (Tierra); su tribu enseña a volar
+Dónde aparece: Oasis Hueso, junto al agua (mapa 2)
+Edad aproximada: unos 30 (melliza de Óxido)
+Aspecto: Mujer ancha y fuerte, de piel muy morena. Pelo corto, rizado y teñido de ocre rojizo con barro.
+         Túnica sin mangas color arena, cinturón de cuero ancho con una pala de hueso colgada y brazaletes
+         de cerámica. Va siempre descalza: "para sentir la tierra".
+Detalle clave: el pelo teñido de barro ocre y la cicatriz de la barbilla (la misma que su hermano)
+Personalidad / cómo habla: seca y orgullosa, pero justa. "No lucho con forasteros." Al perder: "Duro como la
+         piedra. Está bien."
+Dinos que usa: Tundruthus 22, Meganflow 22, Diploquake 23, Deltaspino 23, Titanis 24 (mundo.md, 4.1)
+```
+```
+Nombre: Óxido 🟡
+Papel en la historia: líder 7 (Hierro); da la Red metálica
+Dónde aparece: Forja de Obsidiana, junto al horno más grande (mapa 4)
+Edad aproximada: unos 30 (mellizo de Ocre)
+Aspecto: Hombre alto y macizo, con los brazos llenos de pequeñas quemaduras. Pelo largo y negro recogido
+         en un moño con un clavo de hierro. Delantal de cuero hasta los pies, guantes gruesos y una hombrera
+         de hierro con remaches. Los ojos siempre entrecerrados por el calor del horno.
+Detalle clave: el clavo de hierro en el moño y la cicatriz de la barbilla (la misma que su hermana)
+Personalidad / cómo habla: frío y orgulloso; no soporta deber nada. "No me gusta deber nada." Al perder: "Ni el
+         hierro se dobla así. Bien."
+Dinos que usa: Stygiferro 25, Xiphaudax 25, Tormentoboa 26, Ankylomaza 26, Argelenken 27 (mundo.md, 4.1)
+```
+
+### Banda del desierto: los Buitres ✅/🟡
+✅ **Están acostumbrados a lo peor.** No solo roban el recurso que buscan (el **agua**): también **roban los dinos de la gente**, para que nadie pueda defenderse de sus abusos.
+
+🟡 **Por qué lo hacen:**
+- De niños les quitaron el agua y los dinos, y nadie los ayudó.
+- Aprendieron que "o robas, o te roban".
+- No son malvados por gusto: es lo único que conocen. Al perder, devuelven los dinos.
+
+🟡 **Qué hacen:**
+- Cierran el oasis con una presa de rocas.
+- Se llevan los dinos de quien se queja.
+- Se llevan los dinos de Fuego que mantenían encendidos los hornos de la Forja.
+- Guardan todos los dinos robados en jaulas, en su guarida del Cañón de los Huesos.
+
+🟡 **Su aspecto como banda:**
+- Capas negras y raídas que, al moverse, parecen alas de buitre.
+- Collares de plumas negras.
+- Máscaras de hueso con pico de ave.
+- Siempre llevan una cuerda y una jaula pequeña de ramas colgadas a la espalda.
+
+```
+Nombre: Espina (jefa) 🟡
+Papel en la historia: jefa de los Buitres; se la vence en su guarida del Cañón de los Huesos
+Dónde aparece: el fondo del Cañón de los Huesos, entre las jaulas (mapa 3)
+Edad aproximada: unos 35
+Aspecto: Mujer alta, flaca y de movimientos rápidos. Pelo negro y muy corto, con una cicatriz que le cruza
+         la ceja. Capa negra hecha jirones con plumas de buitre cosidas en los hombros, y una máscara de hueso
+         con pico subida a la frente. Lleva colgadas al cinto las cuerdas con que ata las jaulas.
+Detalle clave: la capa de plumas negras que se abre como unas alas
+Personalidad / cómo habla: dura y cansada. "Así funciona el desierto: o robas, o te roban." Al perder:
+         "Aprendimos a no esperar nada de nadie. …Llévatelos."
+Dinos que usa: Carnivex 24, Titanis 25
+```
+```
+Nombre: Polvo y Grava (miembros, en la presa del oasis) 🟡
+Aspecto: Polvo: chico bajito con la máscara de pico demasiado grande y la capa arrastrando. Grava: hombre
+         enorme con una piedra atada a una cuerda, que hace girar todo el rato.
+Personalidad / cómo habla: Polvo: "Esto es nuestro. Lárgate." Grava: "Aquí manda el que tiene dinos."
+Dinos que usan: Polvo: Phorusrhacos 21. Grava: Minmetal 21, Carnivex 22
+```
+```
+Nombre: Salitre y Cardo (miembros, en el cañón) 🟡
+Aspecto: Salitre: mujer de piel blanquecina por la sal, con los labios agrietados y un cuchillo de obsidiana.
+         Cardo: chico con el pelo de pinchos tiesos (pegados con resina) y la capa llena de cardos secos.
+Personalidad / cómo habla: Salitre: "Aquí nada vuelve." Cardo: "A nosotros nos quitaron todo."
+Dinos que usan: Salitre: Hieratorei 23, Minmetal 23. Cardo: Phorusrhacos 23, Carnivex 24
 ```
 
 ### Sabio de la Pirámide (legendario Lucha: Gigantopitlán) 🟡

@@ -183,6 +183,408 @@ Fin del capítulo 1. Empieza el **primer nudo**: el bosque y la ladera.
 
 ---
 
+## Capítulo 2: El bosque ✅/🟡
+
+> ✅ Lo pidió el autor:
+> - **3 mapas:** 2 pueblos y un bosque para salir a la siguiente zona.
+> - **Los habitantes** son tranquilos y algo despreocupados.
+> - **La banda no es malvada.** Tiene mala fama por sus peleas constantes entre ellos por cultivar (aquí el cultivo de comida es vital), y lucha contra cualquiera que amenace su tesoro.
+>
+> 🟡 La historia es una propuesta. Los diálogos son cortos, de una a tres frases.
+
+**El hilo** 🟡:
+- **Los Semilleros**, la banda de agricultores, guardan la **Semilla Madre**. Es una semilla enorme y antigua: dicen que de ella volvió a nacer el bosque después de la ceniza.
+- La banda está **partida en dos**:
+  - **Las Raíces**, abajo en el bosque.
+  - **Las Terrazas**, arriba en la ladera.
+- Las dos mitades se pelean por dónde plantarla: unos quieren sombra y agua; los otros, sol.
+- Como el jugador es forastero, **las dos creen que viene a robarla**.
+- Al final, el jugador consigue que la planten **juntos**, a mitad de camino.
+
+### Escena 1 · Llegada al bosque (mapa 1: Aldea Raíz)
+El jugador sale del Paso del Glaciar. La nieve se acaba de golpe y empieza un bosque de árboles enormes. Entre las raíces está **Aldea Raíz**:
+- Casas en los huecos de los troncos.
+- Hamacas por todas partes.
+- Huertos en cada claro.
+
+> **Vecino en la hamaca:** Bienvenido, forastero… Tranqui, aquí nadie corre.
+> **Vecino en la hamaca:** Bueno, nadie menos los Semilleros.
+
+Un NPC comenta que el rival ya pasó por allí:
+
+> **Niña con un Parasiphon:** Pasó un chico gritando "¡Ey, ey, ey!". Se comió tres tomates y se fue.
+> *(Si el jugador es chico: "una chica gritando…".)*
+
+### Escena 2 · Las Raíces
+El camino al gran árbol del líder pasa por el **huerto de las Raíces**. Al acercarse, dos agricultores le cortan el paso:
+
+> **Raíz:** ¡Alto! ¿Vienes de arriba? ¿Te mandan las Terrazas?
+> **Raíz:** ¡No vas a tocar la Semilla!
+> *(Combate.)*
+
+Su jefa, **Bellota**, sale de entre las tomateras:
+
+> **Bellota:** ¿Otro que viene por la Semilla? ¡Pues tendrás que pasar por encima de mí!
+> *(Combate.)*
+> **Bellota:** …Vale, no eres de las Terrazas. Eres un forastero que pega fuerte.
+> **Bellota:** La Semilla ya no está. Se la llevaron arriba, "para que le dé el sol".
+> **Bellota:** Si la ves… no. Mejor no la toques. Es nuestra. Bueno, de todos. Bueno… ya me entiendes.
+
+### Escena 3 · Olmo, el líder 2 (Planta)
+En lo alto del **Gran Árbol**, en una hamaca, dormita **Olmo**, el jefe de la tribu del Bosque.
+
+**Si el jugador sube antes de vencer a las Raíces:**
+> **Olmo:** Mmm… hay pelea en los huertos. Luego luchamos, tranqui.
+
+**Después de las Raíces:**
+> **Olmo:** ¿Calmaste a Bellota? Eso no lo consigue nadie.
+> **Olmo:** Venga. Pero sin prisas, ¿eh?
+
+Antes de Olmo luchan **2 guerreros de la tribu**. Después, el combate.
+
+> **Olmo** *(al perder)*: Así se hace: sin prisa, pero sin parar.
+> **Olmo:** Los de arriba y los de abajo… siempre igual. La Semilla no es de nadie. Es del bosque.
+> *(Le da al jugador la **Hoja de roble**, el trofeo de la tribu 🟡.)*
+
+### Escena 4 · Subida a la ladera (mapa 2: Refugio del Risco)
+El sendero sube por la ladera entre helechos. Los árboles se abren y aparece **Refugio del Risco**:
+- Cuevas en la pared de la montaña.
+- Puentes de cuerda entre ellas.
+- Nidos de dinos voladores en las repisas.
+
+Desde allí se ve por primera vez **la montaña de la cima helada** (la del legendario Dragón).
+
+> **Vigía del risco:** Esa montaña… nadie ha subido a la cima. Bueno, nadie que haya bajado.
+
+Las **Terrazas** han llenado de huertos en escalera hasta las repisas de los nidos. Los voladores de la tribu ya no tienen dónde posarse y la líder no acepta combates.
+
+> **Niño con plumas:** Los Pterocatcher no pueden aterrizar. ¡Han plantado coles en su nido!
+
+### Escena 5 · Las Terrazas
+En la terraza más alta, rodeada de bancales, brilla la **Semilla Madre**: grande como una roca, verde y con vetas doradas. La guarda **Terrón**, el jefe de las Terrazas.
+
+> **Terrazas:** ¡Un forastero! ¡Seguro que te mandan las Raíces!
+> *(Combate.)*
+> **Terrón:** Aquí arriba le da el sol. Abajo se pudriría. ¡No te la llevas!
+> *(Combate.)*
+> **Terrón:** …Tampoco crece aquí. La tierra es piedra. Lleva tres lunas sin brotar.
+> **Terrón:** Ellos tienen agua. Nosotros, sol. Y nos pasamos el día peleando.
+
+En ese momento llega **Bellota**, que ha subido siguiendo al jugador:
+
+> **Bellota:** …Terrón.
+> **Terrón:** …Bellota.
+> **Bellota:** ¿Y si la plantamos en medio? Donde el bosque se junta con la ladera.
+> **Terrón:** Con agua de abajo… y sol de arriba.
+> **Bellota:** Juntos.
+> **Terrón:** Juntos. *(Pausa.)* Pero yo cavo.
+> **Bellota:** Ni hablar, cavo yo.
+
+Las Terrazas retiran los huertos de los nidos y los voladores vuelven a las repisas.
+
+### Escena 6 · Aira, la líder 3 (Volador)
+En la repisa más alta, abierta al vacío, espera **Aira**, la jefa de la tribu del Cielo.
+
+> **Aira:** Mis dinos vuelven a casa. Te lo debo.
+> **Aira:** Pero aquí arriba no se regala nada. Demuéstrame que sabes caer.
+
+Antes de Aira luchan **2 guerreros de la tribu**. Después, el combate.
+
+> **Aira** *(al perder)*: Caes bien. Y te levantas mejor.
+> **Aira:** Abajo, el bosque se vuelve hondo y oscuro. Detrás están los ríos.
+> *(Le da al jugador la **Pluma de viento**, el trofeo de la tribu 🟡.)*
+
+### Escena 7 · El Bosque Hondo (mapa 3)
+El camino baja hacia los ríos por el **Bosque Hondo**: árboles tan altos que apenas entra la luz y helechos hasta la cintura.
+
+Justo al entrar, donde el bosque se junta con la ladera, están **Bellota y Terrón**, plantando la Semilla Madre entre los dos y discutiendo cómo hacerlo:
+
+> **Bellota:** Más hondo.
+> **Terrón:** Más sol.
+> **Bellota y Terrón:** ¡Gracias, forastero!
+
+🟡 Si el jugador vuelve más tarde, de la Semilla ha salido un **árbol joven**. Bajo él, Raíces y Terrazas comen juntos.
+
+**Dentro del bosque:**
+- Hay 4 entrenadores y mucha hierba alta (helechos).
+- Junto a un río, la corriente entra en una **niebla blanca y espesa** que no deja pasar.
+
+> **Recolectora:** Detrás de la niebla dicen que hay un bosque que camina. Nadie entra. Nadie sale.
+
+*(Es la entrada al Bosque encantado. Se abrirá tras el 6.º líder.)*
+
+Al final del bosque, el ruido del agua: empiezan los **ríos**.
+
+Fin del capítulo 2. Sigue el **segundo nudo**: las tribus entre ríos.
+
+---
+
+## Capítulo 3: Los ríos ✅/🟡
+
+> ✅ Lo pidió el autor:
+> - **4 mapas**, como la tundra.
+> - **La gente es normal**, con un **saludo local** original, llamativo y amigable.
+> - **La banda** es ruidosa, escandalosa y le gusta destacar.
+> - Hay un **NPC que cambia** uno de tus dinos por otro del mismo nivel y de un tipo fuerte contra él. Antes de cambiar avisa qué dino es. No acepta dinos muy fuertes ni evoluciones.
+>
+> 🟡 La historia es una propuesta. Los diálogos son cortos.
+
+**El saludo del río** 🟡:
+- Se dice **"¡Agua clara!"** y se responde **"¡Y corriente!"**.
+- Al decirlo, mueven la mano de lado a lado delante del pecho, ondulando como la cola de un pez, y se dan dos palmadas en el hombro.
+- Todos los NPC de los ríos empiezan así. Al final del capítulo, Bombo se lo hace al jugador.
+
+**El hilo** 🟡: **los Estruendo** son una banda de tambores que quiere ser famosa a toda costa.
+1. Primero cierran los ríos con redes para montar en la confluencia la "Gran Fiesta del Estruendo". El ruido espanta a los peces y las redes se quedan con el resto: la aldea se queda sin comida.
+2. Después se llevan los hongos luminosos del pantano para iluminar su escenario, y el pantano se queda a oscuras.
+3. Al final descubren que para que alguien los escuche no hace falta quitarle nada a nadie: basta con invitarlos.
+
+### Escena 1 · Puerto Junco (mapa 1)
+El Bosque Hondo se abre a una orilla ancha. **Puerto Junco** es un pueblo de cabañas de juncos sobre pilotes, con balsas amarradas por todas partes.
+
+> **Pescador del muelle:** ¡Agua clara, forastero! …Ah, se responde "¡Y corriente!". Ya aprenderás.
+
+A lo lejos, río abajo, se oyen **tambores**.
+
+> **Vendedora de pescado:** ¡Agua clara! Hoy no hay pescado. Esos tambores llevan tres días sin parar.
+
+En el muelle espera el **rival** (3.ª batalla):
+
+> **Rival:** ¡Ey, ey, ey! ¿Has oído ese escándalo? ¡Seguro que es una fiesta!
+> *(Combate.)*
+> **Rival:** Bueeeeeno. Voy a ver qué es. ¡Adiós!
+
+El **Abuelo Remo**, el barquero más viejo del puerto, regala una cría de uno de los otros dos iniciales:
+
+> **Abuelo Remo:** ¡Agua clara, chaval! Un dino de tu pueblo me salvó en una crecida. Llévate uno de estos.
+> *(El jugador elige uno de los dos iniciales que no tiene, a nivel 10.)*
+
+En una balsa cubierta de conchas está **Don Cambalache**, el que cambia dinos:
+
+> **Don Cambalache:** ¡Agua clara! Yo no vendo: cambio. Tú me das un dino y yo te doy otro que le gana. Mismo nivel, palabra.
+
+### Escena 2 · Aldea Tres Ríos (mapa 2)
+Donde se juntan tres ríos hay una aldea de casas sobre pilotes unidas por pasarelas. En el centro de la confluencia, sobre un círculo de balsas, está la **plataforma de combate** de la tribu del Río.
+
+La plataforma está tomada: **los Estruendo** han montado encima un escenario con tambores enormes, conchas colgando y banderas de colores. De orilla a orilla han tendido redes.
+
+> **Niño de la aldea:** ¡Agua clara! …Bueno, no tan clara. No pasa ni un pez.
+> **Caudal** *(el líder, desde la pasarela)*: ¡Agua clara! Me han quitado hasta la plataforma. Así no se puede luchar.
+
+Para llegar al escenario hay que vencer a los miembros:
+
+> **Platillo:** ¡¡SILENCIO!! …No, espera, eso lo digo yo. ¡¡RUIDO!!
+> *(Combate.)*
+> **Cascabel:** ¡Tú no sales en el cartel!
+> *(Combate.)*
+> **Bombo:** ¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!! ¿Vienes a vernos? ¿No? ¡¡PUES A LUCHAR!!
+> *(Combate.)*
+> **Bombo:** …Nadie nos escuchaba. Si no hacemos ruido, no existimos.
+> **Bombo:** Las redes eran para el banquete. Para que viniera mucha gente.
+> **Bombo:** …Vale, las quitamos. ¡Pero la próxima fiesta será MÁS GRANDE! ¡Al pantano, Estruendo!
+
+Los Estruendo se van remando río abajo, tocando. Los peces vuelven y Caudal recupera la plataforma.
+
+### Escena 3 · Caudal, el líder 4 (Agua)
+> **Caudal:** ¡Agua clara! Ahora sí. En la plataforma, el que se cae al agua, pierde.
+
+Antes de Caudal luchan **2 guerreros de la tribu**. Después, el combate.
+
+> **Caudal** *(al perder)*: ¡Y corriente! Peleas como el río: no te para nada.
+> **Caudal:** El río sigue más allá. Monta a un dino de agua y llegarás al pantano.
+> *(Le da al jugador la **Escama de río**, el trofeo de la tribu 🟡, y le enseña a **montar un dino acuático**.)*
+
+### Escena 4 · El Río Grande (mapa 3)
+El primer viaje en dino acuático. El río se ensancha entre islas de juncos.
+- Hay entrenadores en balsas y en las islas.
+- Al fondo, en medio de un **gran lago**, se ve una isla con una **pirámide de piedra**. Unas canoas de guardianes no dejan acercarse:
+
+> **Guardián en canoa:** ¡Agua clara! A la pirámide no. Vuelve cuando seas fuerte de verdad.
+> *(Se abrirá tras el 6.º líder.)*
+
+Cuanto más se avanza, más se oyen los tambores: el Río Grande desemboca en el pantano.
+
+### Escena 5 · Pantano Relámpago (mapa 4)
+Un pueblo de cabañas sobre las raíces de un manglar, bajo un cielo de tormenta.
+- Normalmente, los **hongos luminosos** de las raíces marcan los caminos. Ahora no queda ninguno y todo está a oscuras.
+- Solo brilla, a lo lejos, un escenario lleno de luz: **los Estruendo** han vuelto.
+
+> **Vecina perdida:** ¡Agua clara! …¿Dónde estoy? Sin hongos no se ve ni el agua.
+> **Centella** *(la líder, en la puerta de su cabaña)*: ¡Agua clara! Con el pantano a oscuras nadie llega a mi cabaña. Ni tú.
+
+El jugador sigue la luz del escenario. Los Estruendo tienen **miembros nuevos**:
+
+> **Matraca:** ¡¡Más luz, más fama!!
+> *(Combate.)*
+> **Pandero:** ¡Este concierto lo verá todo el pantano!
+> *(Combate.)*
+> **Bombo:** ¡¡TÚ OTRA VEZ!! ¡Esta vez el escenario es más grande!
+> *(Combate.)*
+> **Bombo:** …El escenario brilla. Pero no ha venido nadie.
+> **Bombo:** Claro. Si nos llevamos la luz… nadie encuentra el camino hasta nosotros.
+> **Bombo:** ¡¡Estruendo!! ¡Los hongos, a los caminos! ¡Que venga TODO el pantano!
+
+Los Estruendo replantan los hongos por los caminos y el pantano se ilumina de verde y azul.
+
+### Escena 6 · Centella, la líder 5 (Eléctrico)
+> **Centella:** ¡Agua clara! Ya se ve. Y aquí, cuando hay tormenta… se lucha.
+
+Antes de Centella luchan **2 guerreros de la tribu**. Después, el combate, con relámpagos de fondo.
+
+> **Centella** *(al perder)*: ¡Y corriente! Has caído como un rayo.
+> **Centella:** Más allá del pantano, el agua se acaba. Empieza la arena.
+> *(Le da al jugador el **Rayo de ámbar**, el trofeo de la tribu 🟡.)*
+
+### Escena 7 · El concierto
+Al salir de la cabaña de Centella, el pantano entero está en el escenario de los Estruendo, iluminado por los hongos de los caminos. Tocan, y esta vez la gente baila.
+
+> **Bombo:** ¡¡FORASTERO!! ¡Esta canción va por ti!
+> *(Hace el saludo del río al jugador.)*
+> **Bombo:** ¡Agua clara!
+> *(El jugador le devuelve el saludo, con la mano como un pez.)*
+
+Fin del capítulo 3. Sigue el **tercer nudo**: los desiertos.
+
+---
+
+## Capítulo 4: El desierto ✅/🟡
+
+> ✅ Lo pidió el autor:
+> - **La gente es más ruda y desconfiada.**
+> - **La banda está acostumbrada a lo peor.** No solo roba el recurso que busca: también **roba los dinos de la gente**, para que nadie pueda defenderse de sus abusos.
+> - Hay **un NPC que regala una Red de hueso** y **otro que regala una Megapoción**.
+> - **Otro NPC habla del juego anterior:** cómo el protagonista de Dino-dots 1 luchó, pero cayó ante Sekita.
+> - **El líder no es uno: son dos, unos mellizos.**
+>
+> 🟡 La historia es una propuesta. Los mellizos son los líderes 6 y 7, uno en cada pueblo. Los diálogos son cortos; aquí, además, secos.
+
+**El hilo** 🟡: los mellizos **Ocre** (Tierra) y **Óxido** (Hierro) no se hablan desde hace años.
+- Ocre guarda el agua del oasis y Óxido el fuego de la forja.
+- **Los Buitres** se aprovechan de la pelea:
+  - Cierran el oasis para quedarse el agua.
+  - Roban los dinos de la gente para que nadie les plante cara, y también los que mantienen encendida la forja.
+- El jugador libera a los dinos y vence a los Buitres.
+- Al final, los mellizos vuelven a juntarse: **la forja necesita agua para templar el metal, y el oasis, el metal de la forja para sus herramientas**.
+
+### Escena 1 · Las Dunas Blancas (mapa 1)
+El pantano se seca de golpe y empieza la arena. Hace un viento que no deja de soplar. La gente lleva velos y no sonríe.
+
+> **Nómada:** ¿Qué miras? Aquí no regalamos nada.
+> **Mujer sin dino:** Me quitaron a mi Phorusrhacos. Los Buitres. Y nadie hizo nada.
+
+A mitad de las dunas, el **rival** (4.ª batalla):
+
+> **Rival:** ¡Ey, ey, ey! Aquí te roban hasta la sombra. ¡A mí casi me quitan un dino!
+> *(Combate.)*
+> **Rival:** Bueeeeeno. Ten cuidado con los Buitres. Van en serio.
+
+### Escena 2 · Oasis Hueso (mapa 2)
+Un pueblo de tiendas color arena alrededor de un oasis, bajo las costillas de un esqueleto gigantesco. **El oasis está casi seco**: río arriba, los Buitres lo han cerrado con rocas.
+
+> **Aguadora:** El agua ya no llega. Y quien se queja, se queda sin dino.
+> **Ocre** *(la líder, junto al agua que queda)*: No lucho con forasteros. Y menos ahora. Mi tribu no tiene ni agua ni dinos.
+
+Junto a las costillas del esqueleto está la **Abuela Arena**, que dibuja en el suelo mientras cuenta:
+
+> **Abuela Arena:** Siéntate. Te cuento lo que pasó antes de todo.
+> **Abuela Arena:** Hace miles de años, un muchacho de un prado lejano subió a la cima de un volcán con sus dinos.
+> **Abuela Arena:** Arriba lo esperaba Sekita, un sabio que quería ser dueño del mundo. Tenía dos bestias que no eran dinos.
+> **Abuela Arena:** El muchacho luchó con todo lo que tenía… y cayó.
+> **Abuela Arena:** Sekita le quitó su bestia. Y con ella, rompió el mundo.
+> **Abuela Arena:** *(Borra el dibujo con la mano.)* Por eso aquí no confiamos en nadie. El último que confió… perdió.
+
+*(Si el jugador es chica: "una muchacha".)*
+
+### Escena 3 · La presa de los Buitres
+Río arriba, en la presa de rocas, dos Buitres vigilan:
+
+> **Polvo:** Esto es nuestro. Lárgate.
+> *(Combate.)*
+> **Grava:** Aquí manda el que tiene dinos. Y tú vas a tener menos.
+> *(Combate.)*
+
+Al vencerlos, la presa se abre y el agua vuelve al oasis. Los dos huyen hacia el cañón.
+
+> **Grava:** La jefa tiene todos los dinos en el cañón. A ver si te atreves.
+
+### Escena 4 · Ocre, líder 6 (Tierra)
+Con el agua de vuelta, la **Aguadora** se acerca:
+
+> **Aguadora:** Tú nos devolviste el agua. Aquí el agua vale más que el oro.
+> *(Le da al jugador una **Megapoción** ✅.)*
+
+> **Ocre:** …Has hecho lo que no hizo nadie. Te debo un combate.
+
+Antes de Ocre luchan **2 guerreros de la tribu**. Después, el combate.
+
+> **Ocre** *(al perder)*: Duro como la piedra. Está bien.
+> **Ocre:** Mi hermano está en la Forja. No nos hablamos. Pero si los Buitres llegaron aquí… allí también.
+> *(Le da al jugador el **Sol de arena**, el trofeo de la tribu 🟡.)*
+
+En ese momento **el suelo tiembla**. A lo lejos, el volcán **Tova** echa humo.
+
+> **Abuela Arena:** Tova despierta… Las cuatro bestias antiguas también. Lo cuentan los sabios: búscalos.
+
+> **Ocre:** Para llegar a donde viven, tendrás que volar. Mi tribu cruza el desierto por el aire: te enseñamos.
+
+*(Se abren los santuarios de los legendarios. La tribu de la Arena enseña a **volar en un dino** 🟡.)*
+
+### Escena 5 · El Cañón de los Huesos (mapa 3)
+Un cañón estrecho de roca roja, lleno de huesos de dinos antiguos. Al fondo, la guarida de los Buitres: **jaulas de ramas llenas de dinos robados**.
+
+En la entrada, junto a una jaula rota, está la **Cazadora de huesos**:
+
+> **Cazadora de huesos:** Me quitaron a mi Hieratorei. Si me lo devuelves, te doy algo que sé hacer.
+
+Los Buitres defienden la guarida:
+
+> **Salitre:** ¿Vienes por los dinos? Aquí nada vuelve.
+> *(Combate.)*
+> **Cardo:** Al que le quitan, que se aguante. A nosotros nos quitaron todo.
+> *(Combate.)*
+> **Espina:** Así funciona el desierto: o robas, o te roban.
+> *(Combate.)*
+> **Espina:** …Nos quitaron el agua cuando éramos niños. Y los dinos. Nadie nos ayudó.
+> **Espina:** Aprendimos a no esperar nada de nadie.
+> **Espina:** …Llévatelos. Que vuelvan con los suyos.
+
+Las jaulas se abren y los dinos salen corriendo hacia sus dueños. La Cazadora de huesos recupera a su Hieratorei:
+
+> **Cazadora de huesos:** Mi Hieratorei… Toma. La hago yo, con hueso de las dunas.
+> *(Le da al jugador una **Red de hueso** ✅.)*
+
+### Escena 6 · La Forja de Obsidiana (mapa 4)
+A la salida del cañón empieza la roca negra. La **Forja** es un pueblo excavado en obsidiana, con hornos enormes. **Los hornos están fríos**: los Buitres se llevaron a los dinos de Fuego que los mantenían encendidos. Ahora, liberados, vuelven a sus sitios y los hornos se encienden uno a uno.
+
+> **Herrero:** El fuego ha vuelto. ¿Fuiste tú? …Hm. Gracias. Supongo.
+> **Óxido** *(el líder, junto al horno más grande)*: Mis hornos arden otra vez. No me gusta deber nada. Vamos a dejarlo en paz: lucha conmigo.
+
+Antes de Óxido luchan **2 guerreros de la tribu**. Después, el combate.
+
+> **Óxido** *(al perder)*: Ni el hierro se dobla así. Bien.
+
+### Escena 7 · Los mellizos
+Al terminar, llega **Ocre** con cántaros de agua del oasis.
+
+> **Ocre:** …Óxido.
+> **Óxido:** …Ocre.
+> **Ocre:** El forastero devolvió el agua. Y tus dinos.
+> **Óxido:** Mis hornos necesitan agua para templar el metal.
+> **Ocre:** Y mi tribu, tus herramientas.
+> **Óxido:** …Como cuando éramos niños.
+> **Ocre:** Como cuando éramos niños.
+
+> **Óxido:** Toma. Solo la forjamos aquí. No falla nunca.
+> *(Le da al jugador la **Red metálica** y el **Martillo de obsidiana**, el trofeo de la tribu 🟡.)*
+
+La tribu de la Forja también le entrega al jugador **el último de los iniciales** que no tiene.
+
+Más allá de la Forja, el cielo se vuelve gris de ceniza. Al fondo, **Tova**.
+
+Fin del capítulo 4. Sigue el **cuarto nudo**: los volcanes.
+
+---
+
 ## Leyendas de los sabios 🟡
 
 Cada sabio vive cerca de un legendario y cuenta su leyenda en pocas frases (diseños en `personajes.md`). Se pueden visitar después del 6.º líder.

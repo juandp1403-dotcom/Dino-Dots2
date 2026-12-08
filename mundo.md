@@ -74,7 +74,7 @@
   - Como mucho, **un parche obligatorio** que corta el camino (para el primer encuentro).
   - Los demás son opcionales, para quien quiera atrapar o entrenar.
   - Los parches raros (donde sale el dino raro de la zona) están algo escondidos: detrás de unas rocas, en una orilla o en un rincón.
-- Los pueblos no tienen hierba alta.
+- Las calles de los pueblos no tienen hierba alta. Si el mapa de un pueblo incluye sus afueras (como en el bosque), la hierba alta está ahí, fuera de las casas.
 - Las rutas van de un pueblo al siguiente. Cada una tiene su lista de dinos, su rango de niveles y su probabilidad: **común** (25–35 %), **poco común** (10–15 %) y **raro** (5 % o menos).
 - Las **formas base** salen donde encaja su paisaje.
 - Las **evoluciones** salen salvajes, raras, solo en rutas posteriores y **nunca por debajo de su nivel de evolución**.
@@ -91,20 +91,24 @@
 | **Mapa 4 · Campamento Colmillo Blanco** | — | Sin salvajes (es el pueblo del líder 1) |
 | **Paso del Glaciar** (3 mapas, tras el líder) | 8–10 | Criolophus, Mamuthus, Pachydomo; Minmetal (raro, en las paredes de roca) |
 
-### 3.2 Primer nudo: bosque y ladera
-| Zona | Conecta | Niveles | Dinos |
-|---|---|---|---|
-| **Ruta 2 · Linde del Bosque** | Salida del Paso del Glaciar → Aldea Raíz | 9–11 | Parasiphon (común), **Veloraz** (común, le gana al líder 2), SaberBeast (poco común), Voltardilla (poco común), Pachydomo (raro) |
-| **Ruta 3 · Ladera del Risco** | Aldea Raíz → Refugio del Risco | 11–14 | Brontopress (común), **Minmetal** (poco común, resiste al líder 3), SaberBeast (común), Pterocatcher (común), Parasiphon (poco común), Uthabite y Quetzalodon (raros, solo a nivel 14) |
-| **Mina del Risco** (opcional) | Junto a la Ruta 3 | 12–14 | Minmetal (común), Mamuthus (poco común) |
+### 3.2 Primer nudo: el bosque ✅/🟡
+✅ El bosque tiene **3 mapas**: 2 pueblos y un bosque para salir hacia los ríos. Los pueblos tienen las afueras con huertos y **helechos altos** (la hierba alta del bosque). El detalle está en la sección 9.
 
-### 3.3 Segundo nudo: tribus entre ríos
-| Zona | Conecta | Niveles | Dinos |
-|---|---|---|---|
-| **Ruta 4 · Bajada al Río** | Refugio del Risco → Puerto Junco | 14–16 | Dunkletipus (común), Manglespino (común), Ferroboa (poco común), Estegostrius (poco común) |
-| **Ruta 5 · Orillas** | Puerto Junco → Aldea Tres Ríos | 15–18 | Manglespino (común), Ferroboa (común), Estegostrius (poco común), Fulgopetauro (raro, 16+) |
-| **Río Grande** (en dino acuático) | Aldea Tres Ríos → Pantano Relámpago | 17–20 | Ictiorey (común), Dunkletipus (común), **Spirokraken** (raro), Shastatitan (raro, 18+) |
-| **Manglar** (en dino acuático) | Alrededor del Pantano | 18–21 | Manglespino, Ferroboa, Diploquake (raro, 17+), Stygiferro (raro, 17+), Lambeaurorus (raro, 18+), Glacitaurus (raro, 18+) |
+| Zona | Niveles | Dinos |
+|---|---|---|
+| **Mapa 1 · Aldea Raíz** (afueras) | 9–11 | Parasiphon (común), **Veloraz** (común, le gana al líder 2), SaberBeast (poco común), Voltardilla (poco común), Pachydomo (raro) |
+| **Mapa 2 · Refugio del Risco** (sendero de la ladera) | 11–13 | Brontopress (común), **Minmetal** (poco común, resiste al líder 3), Pterocatcher (común), SaberBeast (poco común), Mamuthus (raro, junto a las rocas) |
+| **Mapa 3 · Bosque Hondo** | 12–14 | Parasiphon, Brontopress y SaberBeast (comunes); Uthabite y Quetzalodon (raros, solo a nivel 14) |
+
+### 3.3 Segundo nudo: los ríos ✅/🟡
+✅ Los ríos tienen **4 mapas**, como la tundra. 3 son pueblos y uno es un río que se recorre en dino acuático. El detalle está en la sección 10. La hierba alta son **juncos**; en el agua, los salvajes salen en el **agua profunda**.
+
+| Zona | Niveles | Dinos |
+|---|---|---|
+| **Mapa 1 · Puerto Junco** (orillas) | 14–16 | Manglespino (común), Dunkletipus (común, en los juncos de la orilla), Ferroboa (poco común), Estegostrius (poco común) |
+| **Mapa 2 · Aldea Tres Ríos** (afueras) | 15–18 | Manglespino (común), Ferroboa (común), Estegostrius (poco común), Fulgopetauro (raro, 16+) |
+| **Mapa 3 · Río Grande** (en dino acuático) | 17–20 | Agua profunda: Ictiorey (común), Dunkletipus (común), **Spirokraken** (raro), Shastatitan (raro, 18+). Juncos de las islas: Manglespino, Diploquake (raro, 17+), Stygiferro (raro, 17+) |
+| **Mapa 4 · Pantano Relámpago** (manglar, en dino acuático) | 18–21 | Manglespino, Ferroboa, Voltardilla; Lambeaurorus (raro, 18+) y Glacitaurus (raro, 18+) |
 
 ### 3.4 Tercer nudo: desiertos
 | Zona | Conecta | Niveles | Dinos |
@@ -130,21 +134,21 @@
 | Dino | Cómo | Dónde y nivel |
 |---|---|---|
 | T-Rey / Mozza / Trice | Inicial o regalo | Pueblo Velecium (5), Puerto Junco y Forja |
-| Voltardilla | Salvaje | Mapas 2 y 3 de la tundra (5–8), Ruta 2 |
+| Voltardilla | Salvaje | Mapas 2 y 3 de la tundra (5–8), Aldea Raíz |
 | Criolophus | Salvaje | Mapas 2 y 3 de la tundra, Paso del Glaciar |
 | Pachydomo | Salvaje | Mapas 2 y 3 de la tundra, Paso del Glaciar |
-| Pterocatcher | Salvaje | Mapa 2 de la tundra, Ruta 3 |
-| Mamuthus | Salvaje | Mapa 3 de la tundra, Paso del Glaciar, Mina del Risco |
+| Pterocatcher | Salvaje | Mapa 2 de la tundra, Refugio del Risco |
+| Mamuthus | Salvaje | Mapa 3 de la tundra, Paso del Glaciar, Refugio del Risco (raro) |
 | Truenolobo | Salvaje (raro) | Mapa 2 de la tundra |
-| Parasiphon | Salvaje | Ruta 2, Ruta 3 |
-| Veloraz | Salvaje | Ruta 2 |
-| SaberBeast | Salvaje | Ruta 2, Ruta 3 |
-| Brontopress | Salvaje | Ruta 3 |
-| Minmetal | Salvaje | Paso del Glaciar (raro), Ruta 3, Mina del Risco, Ruta 6 |
-| Dunkletipus | Salvaje | Ruta 4, Río Grande |
-| Manglespino | Salvaje | Ruta 4, Ruta 5, Manglar |
-| Ferroboa | Salvaje | Ruta 4, Ruta 5, Manglar |
-| Estegostrius | Salvaje | Ruta 4, Ruta 5 |
+| Parasiphon | Salvaje | Aldea Raíz, Bosque Hondo |
+| Veloraz | Salvaje | Aldea Raíz |
+| SaberBeast | Salvaje | Aldea Raíz, Refugio del Risco, Bosque Hondo |
+| Brontopress | Salvaje | Refugio del Risco, Bosque Hondo |
+| Minmetal | Salvaje | Paso del Glaciar (raro), Refugio del Risco, Ruta 6 |
+| Dunkletipus | Salvaje | Puerto Junco, Río Grande |
+| Manglespino | Salvaje | Puerto Junco, Aldea Tres Ríos, Río Grande, Pantano Relámpago |
+| Ferroboa | Salvaje | Puerto Junco, Aldea Tres Ríos, Pantano Relámpago |
+| Estegostrius | Salvaje | Puerto Junco, Aldea Tres Ríos |
 | Ictiorey | Salvaje (en el agua) | Río Grande |
 | Spirokraken | Salvaje (raro, en el agua) | Río Grande |
 | Phorusrhacos | Salvaje | Ruta 6 |
@@ -168,7 +172,7 @@ Son **10 pueblos**: 8 con un líder de tribu y 2 sin líder (el pueblo inicial y
 | 2 | **Campamento Colmillo Blanco** | Tundra | Tierra | Tribu del Hielo (Hielo, Tierra) | **Líder 1: Hielo** |
 | 3 | **Aldea Raíz** | Borde del bosque | Tierra | Tribu del Bosque (Planta) | **Líder 2: Planta** |
 | 4 | **Refugio del Risco** | Ladera de la montaña | Tierra | Tribu del Cielo (Volador) | **Líder 3: Volador** |
-| 5 | **Puerto Junco** | Donde nacen los ríos | Tierra | Pescadores y barqueros | — (montar dino acuático y regalo de inicial) |
+| 5 | **Puerto Junco** | Donde nacen los ríos | Tierra | Pescadores y barqueros | — (regalo de inicial, Don Cambalache y el rival) |
 | 6 | **Aldea Tres Ríos** | Ríos | Tierra | Tribu del Río (Agua) | **Líder 4: Agua** |
 | 7 | **Pantano Relámpago** | Manglares | **Solo por agua** | Tribu de la Tormenta (Eléctrico) | **Líder 5: Eléctrico** |
 | 8 | **Oasis Hueso** | Desierto | Tierra | Tribu de la Arena (Tierra) | **Líder 6: Tierra** |
@@ -258,7 +262,7 @@ Con esta cantidad, la experiencia de entrenadores (×1.5) y el reparto al equipo
 | **Recolectora** | Bosque | Parasiphon, Brontopress, Estegostrius |
 | **Vigía del risco** | Ladera | Pterocatcher, Hieratorei, Minmetal |
 | **Pescador** | Ríos y lagos | Dunkletipus, Ictiorey, Spirokraken, Manglespino |
-| **Chamán de la tormenta** | Manglar | Voltardilla, Ferroboa, Gigactopus |
+| **Chamán de la tormenta** | Pantano Relámpago | Voltardilla, Ferroboa, Gigactopus |
 | **Nómada** | Desierto | Phorusrhacos, Carnivex, Titanis |
 | **Herrero** | Forja | Minmetal, Stygiferro, Xiphaudax |
 | **Guardián de la lava** | Volcanes | Dracobeast, Arctodus, Carnopress |
@@ -294,15 +298,19 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
                  [Lago de la Cumbre: Elasmodraco]
                         |
   TUNDRA                |               BOSQUE Y LADERA
-  1 Pueblo Velecium      |   3 Aldea Raíz ---- [Bosque encantado ★ Silvatherium]
-     | Deshielo, Barranco|        | Ruta 3     (por el río; niebla hasta el líder 6)
-  2 Colmillo Blanco --Paso del Glaciar--Ruta 2--+
+  1 Pueblo Velecium      |   3 Aldea Raíz
+     | Deshielo, Barranco|        |
+  2 Colmillo Blanco --Paso del Glaciar--+
                                  |
                            4 Refugio del Risco
-                                 | Ruta 4
-  RÍOS                     5 Puerto Junco  (montar dino acuático)
-                          /      |       \~~~ Río Grande
-            Ruta 5 → 6 Aldea Tres Ríos   ~~~ 7 Pantano Relámpago (solo por agua)
+                                 |
+                           Bosque Hondo ---- [niebla: Bosque encantado ★ Silvatherium]
+                                 |           (por el río; niebla hasta el líder 6)
+  RÍOS                     5 Puerto Junco  (Don Cambalache, rival)
+                                 |
+                           6 Aldea Tres Ríos  (montar dino acuático)
+                                 ~~~ Río Grande ~~~
+                           7 Pantano Relámpago (solo por agua)
                                  |
                 ~~~ [Gran Lago: Pirámide azteca ★ Gigantopitlán] ~~~
                                  | Ruta 6
@@ -318,7 +326,7 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
 ### 7.2 Habilidades de viaje (como llaves que abren el mapa)
 | Habilidad | Cuándo se consigue 🟡 | Qué abre |
 |---|---|---|
-| **Montar un dino acuático** | En **Puerto Junco**, al ganarle al líder 4. Pide un dino de Agua en el equipo | El Río Grande, el Manglar y el Pantano Relámpago (líder 5); el Gran Lago con la Pirámide; el río que lleva al Bosque encantado |
+| **Montar un dino acuático** | Lo enseña **Caudal** al vencerlo (líder 4, Aldea Tres Ríos). Pide un dino de Agua en el equipo | El Río Grande y el Pantano Relámpago (líder 5); el Gran Lago con la Pirámide; el río que lleva al Bosque encantado |
 | **Volar en un dino** | En **Oasis Hueso**, al ganarle al líder 6. Pide un dino Volador en el equipo | **Viajar a cualquier pueblo ya visitado**; la **cima helada** y el Lago de la Cumbre |
 
 🟡 Con una tercera habilidad opcional, **romper rocas** con un dino fuerte, se podrían cerrar cuevas y atajos hasta tarde. Solo si el autor la quiere.
@@ -400,11 +408,122 @@ Los diálogos son cortos, de una a tres frases por personaje.
   - **T-Rey:** le gana por tipo.
   - **Mozza:** resiste el Hielo.
   - **Trice:** sufre. Tiene a **Pachydomo** (Lucha) en los mapas 2 y 3.
-- Tras el líder, en la cueva y con el rival, sube 1 o 2 niveles más antes del bosque (Ruta 2, niveles 9–11).
+- Tras el líder, en la cueva y con el rival, sube 1 o 2 niveles más antes del bosque (Aldea Raíz, niveles 9–11).
 
 ---
 
-## 9. Rufina y Harry: los servicios de cada pueblo ✅/🟡
+## 9. Capítulo 2: El bosque ✅/🟡
+
+✅ La historia está en `historia.md` y los personajes en `personajes.md`. Aquí va cómo se juega cada mapa.
+
+✅ **3 mapas:** 2 pueblos y un bosque para salir hacia los ríos. Los habitantes son tranquilos y despreocupados ✅.
+
+**El hilo** 🟡: los Semilleros, partidos en Raíces (abajo) y Terrazas (arriba), se pelean por la **Semilla Madre**, y cada mitad cree que el jugador viene a robarla.
+- Vencer a las Raíces abre el combate con Olmo.
+- Vencer a las Terrazas libera los nidos de la tribu del Cielo y abre el combate con Aira.
+- Al final, las dos mitades plantan la Semilla juntas.
+
+| Mapa | Qué es | Qué pasa | Entrenadores | Salvajes (helechos) |
+|---|---|---|---|---|
+| **1 · Aldea Raíz** | Pueblo de la tribu del Bosque, entre árboles gigantes | Casas en los huecos de los troncos, hamacas, huertos. **Rufina** (tienda roja y blanca de fibra con hojas rojas) y **Harry** (verde y blanca de hojas). Huerto de las Raíces. El **Gran Árbol** con la hamaca de Olmo, arriba | 2 de paso en las afueras (Recolectora: Parasiphon 9; Cazador: Veloraz 9, SaberBeast 10). **Raíces** (2) y **Bellota**. 2 guerreros del Bosque y **Olmo** | 2 parches de helechos en las afueras, uno a cada lado del camino del Paso del Glaciar |
+| **2 · Refugio del Risco** | Pueblo de la tribu del Cielo, en la pared de la montaña | Sendero de subida con helechos. Cuevas en la roca, puentes de cuerda y nidos en las repisas, tapados por los huertos de las Terrazas. Rufina y Harry (versión ladera). Vista de la **montaña de la cima helada**. La repisa de Aira, arriba del todo | 2 de paso en el sendero (Vigía: Pterocatcher 12; Pastor de cabras: Minmetal 12, Brontopress 12). **Terrazas** (2) y **Terrón**. 2 guerreros del Cielo y **Aira** | 2 parches en el sendero; uno escondido junto a las rocas (Mamuthus) |
+| **3 · Bosque Hondo** | Bosque denso y oscuro que baja hacia los ríos | Bellota y Terrón plantan la Semilla a la entrada (🟡 al volver, un árbol joven). Un río que se pierde en la **niebla** del Bosque encantado (cerrada hasta el 6.º líder) | 4: Recolectora (Parasiphon 12, Parasiphon 12), Cazador (SaberBeast 13), Explorador (Brontopress 13, Voltardilla 12), Niña del bosque (Veloraz 14) | 3 parches grandes; Uthabite y Quetzalodon raros, a nivel 14 |
+
+### 9.1 Ritmo y balance del capítulo
+- **Llegada:** el jugador entra al nivel 9–10, tras la cueva y el rival.
+- **Hasta Olmo** (as 12): 2 de paso, las Raíces y 2 guerreros. Llega al **11–12**.
+- **Hasta Aira** (as 15): 2 de paso, las Terrazas y 2 guerreros. Llega al **14–15**.
+- **Bosque Hondo:** cierra el capítulo con el equipo al 15–16, listo para los ríos (14–16).
+- **Ayudas contra cada líder:**
+  - Contra Olmo (Planta), **Veloraz** (Fuego) está en las afueras de Aldea Raíz, para quien eligió a Mozza.
+  - Contra Aira (Volador), **Minmetal** (Hierro) está en el sendero del Risco, para quien eligió a Trice.
+- **Trofeos:** Hoja de roble (Olmo) y Pluma de viento (Aira) 🟡.
+
+---
+
+## 10. Capítulo 3: Los ríos ✅/🟡
+
+✅ La historia está en `historia.md` y los personajes en `personajes.md`. Aquí va cómo se juega cada mapa.
+
+✅ **4 mapas**, como la tundra. La gente es normal, con su **saludo**: "¡Agua clara!" / "¡Y corriente!" ✅/🟡.
+
+**El hilo** 🟡: **los Estruendo**, una banda de tambores que quiere ser famosa, primero cierran el río con redes para su fiesta (antes del líder 4) y después dejan el pantano a oscuras para iluminar su escenario (antes del líder 5). Al final tocan para todo el pantano.
+
+| Mapa | Qué es | Qué pasa | Entrenadores | Salvajes |
+|---|---|---|---|---|
+| **1 · Puerto Junco** | Pueblo de cabañas de juncos sobre pilotes, con balsas | **Rufina** (tienda de juncos blancos y telas rojas) y **Harry** (hojas enceradas verdes y conchas blancas). El **Abuelo Remo** regala un inicial. **Don Cambalache** cambia dinos (10.1). **Rival** (3.ª batalla) en el muelle | 2 en las orillas: Pescador (Dunkletipus 14, Dunkletipus 15) y Niña de las balsas (Manglespino 15). **Rival** (3 dinos, as 16) | 2 parches de juncos en la orilla, al llegar del Bosque Hondo |
+| **2 · Aldea Tres Ríos** | Aldea sobre pilotes donde se juntan tres ríos, unida por pasarelas | Rufina y Harry. La plataforma de combate de la tribu está tomada por el escenario de los Estruendo. Al vencerlos, combate con **Caudal**, que enseña a **montar un dino acuático** | 1 de paso (Tejedor de redes: Ferroboa 16). **Estruendo** (Platillo, Cascabel y **Bombo**). 2 guerreros del Río y **Caudal** | 2 parches de juncos en las afueras |
+| **3 · Río Grande** | Río ancho entre islas de juncos; **no es un pueblo** | El primer viaje en dino acuático. Al fondo, el **Gran Lago** con la **Pirámide**: las canoas de los guardianes no dejan pasar hasta el 6.º líder | 4 en balsas e islas: Remera (Ictiorey 17), Pescador (Dunkletipus 17, Manglespino 18), Chamán de la tormenta (Voltardilla 18, Ferroboa 18), Remera (Spirokraken 19) | Agua profunda (zonas oscuras) y juncos en las islas |
+| **4 · Pantano Relámpago** | Pueblo de cabañas sobre las raíces de un manglar, con tormenta; **solo por agua** | Rufina y Harry (versión pantano). Sin los hongos luminosos todo está a oscuras: solo brilla el escenario de los Estruendo. Al vencerlos, replantan los hongos. Combate con **Centella**. Al final, el **concierto** | 1 de paso (Cazador de luciérnagas: Voltardilla 19, Voltardilla 19). **Estruendo** (Matraca, Pandero y **Bombo**). 2 guerreros de la Tormenta y **Centella** | Agua profunda alrededor del pueblo y juncos entre las raíces |
+
+### 10.1 Don Cambalache: el intercambio de dinos ✅/🟡
+
+✅ **Lo que pidió el autor:**
+- Cambia **uno de tus dinos** por otro del **mismo nivel**.
+- El dino que da es de un **tipo fuerte** contra el que le ofreces.
+- **Avisa qué dino es** antes de cambiar.
+- **No acepta dinos muy fuertes ni evoluciones.**
+
+🟡 **Cómo funciona:**
+1. El jugador elige un dino del equipo.
+2. Don Cambalache dice qué le daría y pide confirmación: "Por tu Voltardilla te doy un Mamuthus de nivel 9. Es de Tierra: le gana al tuyo. ¿Trato?"
+3. **Sí:** se cambian. El dino nuevo llega con el nivel del entregado, sus 4 últimos ataques de ese nivel (`aprendizaje.md`) y la vida llena. Se anota completo en la Dinorecorder.
+4. **No:** no pasa nada.
+
+🟡 **Qué acepta:**
+- Solo **formas base** que no sean muy fuertes: las de total **330 o menos**, incluidos los iniciales.
+- **No acepta:**
+  - Las evoluciones.
+  - Las formas base de 360 (Spirokraken, Estegostrius, Hieratorei, Dracobeast, Arctodus).
+  - Elasmodraco y los legendarios.
+- Lo que da cumple las mismas reglas: siempre es una forma base de 330 o menos.
+- Si el dino nuevo ya pasó su nivel de evolución (por ejemplo, un Voltardilla de nivel 18), evoluciona al subir el siguiente nivel.
+- Puede cambiar **las veces que quiera**.
+
+🟡 **Qué da por cada dino:**
+- Siempre un dino cuyo tipo le hace **×2** al ofrecido.
+- Se eligió, entre los posibles, uno al que el ofrecido le pegue poco (casi todos solo le hacen ×½ o ×1).
+- A veces es un dino de una zona que todavía no se ha visitado (Carnivex, Phorusrhacos): es la gracia de cambiar.
+
+| Le das | Te da | Por qué |
+|---|---|---|
+| T-Rey (Fuego) | Ictiorey (Agua) | Agua ×2 a Fuego |
+| Veloraz (Fuego) | Dunkletipus (Agua) | Agua ×2 a Fuego |
+| Carnivex (Fuego) | Ictiorey (Agua) | Agua ×2 a Fuego |
+| Mozza (Agua) | Manglespino (Planta/Agua) | Planta ×2 a Agua; Mozza solo le hace ×¼ |
+| Dunkletipus (Agua) | Ferroboa (Planta/Hierro) | Planta ×2 a Agua |
+| Ictiorey (Agua) | Parasiphon (Planta) | Planta ×2 a Agua |
+| Trice (Planta) | Pterocatcher (Volador) | Volador ×2 a Planta |
+| Parasiphon (Planta) | Veloraz (Fuego) | Fuego ×2 a Planta |
+| Brontopress (Planta) | Carnivex (Fuego) | Fuego ×2 a Planta |
+| Manglespino (Planta/Agua) | Pterocatcher (Volador) | Volador ×2 a Planta |
+| Ferroboa (Planta/Hierro) | Carnivex (Fuego) | Fuego **×4** a Planta/Hierro |
+| Voltardilla (Eléctrico) | Mamuthus (Tierra) | Tierra ×2 a Eléctrico, e inmune a Eléctrico |
+| Truenolobo (Eléctrico/Lucha) | SaberBeast (Tierra) | Tierra ×2 a Eléctrico |
+| Criolophus (Hielo) | Minmetal (Hierro) | Hierro ×2 a Hielo y resiste el Hielo |
+| Pachydomo (Lucha) | Phorusrhacos (Volador/Lucha) | Volador ×2 a Lucha |
+| Pterocatcher (Volador) | Voltardilla (Eléctrico) | Eléctrico ×2 a Volador |
+| Phorusrhacos (Volador/Lucha) | Voltardilla (Eléctrico) | Eléctrico ×2 a Volador |
+| Mamuthus (Tierra) | Brontopress (Planta) | Planta ×2 a Tierra |
+| SaberBeast (Tierra) | Manglespino (Planta/Agua) | Planta y Agua ×2 a Tierra |
+| Minmetal (Hierro) | Veloraz (Fuego) | Fuego ×2 a Hierro |
+
+- Si se le ofrece algo que no acepta: "Ese es demasiado fuerte para mi balsa."
+- 🟡 Más adelante aparece también en el puerto de la Forja, para quien quiera seguir cambiando.
+
+### 10.2 Ritmo y balance del capítulo
+- **Llegada:** el jugador entra a Puerto Junco al nivel 15–16.
+- **Rival:** su as es de nivel 16.
+- **Hasta Caudal** (as 18): orillas, los Estruendo y 2 guerreros. Llega al **17–18**.
+- **Hasta Centella** (as 21): Río Grande (4 entrenadores), los Estruendo otra vez y 2 guerreros. Llega al **20–21**.
+- **Ayudas contra cada líder:**
+  - Contra Caudal (Agua), **Manglespino** y **Ferroboa** (Planta) salen desde Puerto Junco.
+  - Contra Centella (Eléctrico), en esta zona no sale ningún Tierra salvaje. Se puede conseguir **Mamuthus** cambiándole a Don Cambalache un Voltardilla.
+- **Trofeos:** Escama de río (Caudal) y Rayo de ámbar (Centella) 🟡.
+
+---
+
+## 11. Rufina y Harry: los servicios de cada pueblo ✅/🟡
 
 ✅ En **cada pueblo** hay dos tiendas de campaña. Su tienda y su ropa se adaptan al lugar ✅ (diseños por zona en `personajes.md`).
 
@@ -418,9 +537,9 @@ Los diálogos son cortos, de una a tres frases por personaje.
 
 ---
 
-## 10. Las bandas: una por pueblo, antes del líder ✅/🟡
+## 12. Las bandas: una por pueblo, antes del líder ✅/🟡
 
-✅ En cada pueblo con líder hay una **banda** que hay que vencer antes del líder. Cada una busca el **recurso que más falta en su zona**.
+✅ En cada pueblo con líder hay una **banda** que hay que vencer antes del líder. 🟡 En las zonas con dos líderes hay una sola banda que se enfrenta dos veces: en el bosque, partida en dos mitades; en los ríos, los Estruendo, una vez antes de cada líder. Cada una busca el **recurso que más falta en su zona**.
 
 ✅ **No son malos.** Son personas que no saben hacer las cosas bien: el mundo vivió en el caos y la gente no aprendió a convivir. Todas siguen el mismo esquema:
 1. Acaparan el recurso, y eso hace daño a todos (también a ellos).
@@ -430,10 +549,8 @@ Los diálogos son cortos, de una a tres frases por personaje.
 | Pueblo (líder) | Banda | Recurso | Qué hacen mal | Cómo se arregla |
 |---|---|---|---|---|
 | Colmillo Blanco (1, Hielo) | **Los Tizones** (jefe Brasa) | Leña | Acaparan la leña de toda la tundra en una hoguera que nadie usa | Devuelven la leña y la hoguera de la tribu vuelve a arder |
-| Aldea Raíz (2, Planta) | **Los Semilleros** (jefa Bellota) | Semillas | Plantan todas las semillas juntas en un claro y no crece nada | Las reparten por el bosque y aprenden a dejar espacio |
-| Refugio del Risco (3, Volador) | **Los Pedernales** (jefe Esquirla) | Pedernal | Pican tanto el risco que casi se derrumba sobre los nidos | Dejan de picar y se van a la cantera |
-| Aldea Tres Ríos (4, Agua) | **Los Anzuelos** (jefa Marea) | Peces | Cierran el río con redes: los peces no llegan ni crían | Abren las redes y pescan por turnos |
-| Pantano Relámpago (5, Eléctrico) | **Los Candiles** (jefe Mecha) | Luz (hongos luminosos) | Arrancan todos los hongos y el pantano queda a oscuras | Los replantan por los caminos |
+| Aldea Raíz (2, Planta) y Refugio del Risco (3, Volador) | **Los Semilleros** ✅/🟡, partidos en dos: **las Raíces** (jefa Bellota, abajo) y **las Terrazas** (jefe Terrón, arriba) | Cultivo: la **Semilla Madre** | ✅ Se pelean entre ellos por cultivar y luchan contra quien amenace su tesoro. Cada mitad quiere la Semilla en su sitio; las Terrazas llenan de huertos los nidos de la tribu del Cielo | Plantan la Semilla **juntos**, donde el bosque se junta con la ladera |
+| Aldea Tres Ríos (4, Agua) y Pantano Relámpago (5, Eléctrico) | **Los Estruendo** ✅/🟡 (jefe Bombo): banda de tambores ruidosa, escandalosa y con ganas de destacar ✅. Se les vence dos veces | Peces y luz (hongos luminosos) | Cierran el río con redes para su Gran Fiesta (el ruido espanta al resto de los peces). Después arrancan los hongos del pantano para iluminar su escenario y lo dejan a oscuras | Quitan las redes; replantan los hongos por los caminos y tocan para todo el pantano |
 | Oasis Hueso (6, Tierra) | **Los Cántaros** (jefa Seca) | Agua | Cierran el oasis con rocas para llenar sus cántaros y se está secando | Quitan las rocas y el agua vuelve a correr |
 | Forja de Obsidiana (7, Hierro) | **Los Yunques** (jefe Martillo) | Mineral | Excavan bajo la forja y los túneles se derrumban | Apuntalan los túneles y trabajan con la tribu |
 | Ciudad Ceniza (8, Fuego) | **Los Vapores** (jefa Bruma) | Aguas termales | Tapan las fuentes para bañarse solos y las de la ciudad se secan | Abren las fuentes para todos |
@@ -443,7 +560,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 
 ---
 
-## 11. Los sabios de los legendarios ✅/🟡
+## 13. Los sabios de los legendarios ✅/🟡
 
 ✅ Cerca de cada legendario hay un **sabio**, distinto en cada lugar, que cuenta su leyenda. Diseños en `personajes.md` y leyendas en `historia.md`.
 
@@ -456,13 +573,13 @@ Los diálogos son cortos, de una a tres frases por personaje.
 
 ---
 
-## 12. NPC por zona ✅/🟡
+## 14. NPC por zona ✅/🟡
 
 ✅ Cada zona tiene **varios NPC** con la **ropa del lugar**. La tabla de ropa por zona y los NPC de la tundra están en `personajes.md`.
 
 🟡 Mínimo **4 NPC por pueblo**, y **1 o 2 en cada mapa que no es pueblo**. Cada uno dice una o dos frases, y al menos uno da una pista útil (un tipo débil, dónde sale un dino, adónde fue la banda).
 
-## 13. Pendiente 🔴
+## 15. Pendiente 🔴
 - [ ] Confirmar las rutas y dónde sale cada dino (sección 3).
 - [ ] Nombres de los pueblos, las rutas y los líderes (personajes en `personajes.md`).
 - [ ] El rival: nombre y aspecto (su papel ya está en `historia.md`).
