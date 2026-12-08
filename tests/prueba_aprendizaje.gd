@@ -52,9 +52,9 @@ func _prueba_por_nivel() -> void:
 	var t_rey: DinoEspecie = catalogo.obtener_especie(&"t_rey")
 	var t_doom: DinoEspecie = catalogo.obtener_especie(&"t_doom")
 	var casos: Array = [
-		[t_rey, 5, [&"aranazo", &"meneo"], "Nivel 5: los dos primeros"],
-		[t_rey, 8, [&"aranazo", &"meneo", &"mordisco", &"mordisco_pirico"], "Nivel 8: los cuatro primeros"],
-		[t_rey, 12, [&"mordisco", &"mordisco_pirico", &"bola_de_fuego", &"salto_agil"], "Nivel 12: los 4 últimos"],
+		[t_rey, 5, [&"aranazo", &"bola_de_fuego"], "Nivel 5: los dos primeros"],
+		[t_rey, 8, [&"aranazo", &"bola_de_fuego", &"mordisco", &"mordisco_pirico"], "Nivel 8: los cuatro primeros"],
+		[t_rey, 12, [&"mordisco", &"mordisco_pirico", &"meneo", &"salto_agil"], "Nivel 12: los 4 últimos"],
 		[t_doom, 17, [&"explosion_de_almas", &"garrazo", &"lanzallamas", &"tornado_dragon"], "T-Doom nivel 17: cuenta los de T-Rey"],
 	]
 	for caso: Array in casos:
@@ -69,8 +69,8 @@ func _prueba_por_nivel() -> void:
 		comprobar(a_5 >= 1 and a_5 <= DinoInstancia.MAX_ATAQUES and a_30 == DinoInstancia.MAX_ATAQUES,
 				"%s sabe %d ataques a nivel 5 y %d a nivel 30" % [especie.nombre, a_5, a_30])
 	var nuevo: DinoInstancia = estado.crear_dino(&"t_rey")
-	comprobar(Array(_ids(nuevo.ataques)) == [&"aranazo", &"meneo"], "EstadoJuego.crear_dino: un T-Rey nuevo sabe Arañazo y Meneo")
-	comprobar(Array(nuevo.pa_actuales) == [_mov(&"aranazo").pa_max, _mov(&"meneo").pa_max], "…con todos sus PA")
+	comprobar(Array(_ids(nuevo.ataques)) == [&"aranazo", &"bola_de_fuego"], "EstadoJuego.crear_dino: un T-Rey nuevo sabe Arañazo y Bola de fuego")
+	comprobar(Array(nuevo.pa_actuales) == [_mov(&"aranazo").pa_max, _mov(&"bola_de_fuego").pa_max], "…con todos sus PA")
 
 
 # --- Aprender y olvidar ---
@@ -84,10 +84,10 @@ func _prueba_aprender() -> void:
 	comprobar(not dino.aprender(_mov(&"mordisco")) and dino.ataques.size() == 3, "No aprende dos veces el mismo ataque")
 	comprobar(dino.ataques_del_nivel(6).is_empty(), "Lo que ya sabe no se vuelve a ofrecer")
 	dino.aprender(_mov(&"mordisco_pirico"))
-	comprobar(not dino.aprender(_mov(&"bola_de_fuego")) and dino.ataques.size() == DinoInstancia.MAX_ATAQUES, "Con 4 ataques no aprende solo")
+	comprobar(not dino.aprender(_mov(&"meneo")) and dino.ataques.size() == DinoInstancia.MAX_ATAQUES, "Con 4 ataques no aprende solo")
 	dino.pa_actuales[0] = 0
-	dino.reemplazar_ataque(0, _mov(&"bola_de_fuego"))
-	comprobar(dino.ataques[0].id == &"bola_de_fuego" and dino.pa_actuales[0] == _mov(&"bola_de_fuego").pa_max, "Olvida uno y aprende el nuevo en su lugar, con todos sus PA")
+	dino.reemplazar_ataque(0, _mov(&"meneo"))
+	comprobar(dino.ataques[0].id == &"meneo" and dino.pa_actuales[0] == _mov(&"meneo").pa_max, "Olvida uno y aprende el nuevo en su lugar, con todos sus PA")
 	comprobar(not dino.sabe(_mov(&"aranazo")), "El olvidado ya no lo sabe")
 
 
@@ -124,7 +124,7 @@ func _prueba_subir_nivel() -> void:
 	var antes: Array[StringName] = _ids(dino.ataques)
 	r = _vencer(dino)
 	comprobar(r["victoria"] and dino.nivel == 10, "Sube al nivel 10")
-	comprobar(r["por_aprender"] == [[0, &"bola_de_fuego"]], "Con 4 ataques, avisa que quiere aprender Bola de fuego (%s)" % [r["por_aprender"]])
+	comprobar(r["por_aprender"] == [[0, &"meneo"]], "Con 4 ataques, avisa que quiere aprender Meneo (%s)" % [r["por_aprender"]])
 	comprobar(_ids(dino.ataques) == antes, "…sin cambiar sus ataques hasta que el jugador elija")
 
 
@@ -199,21 +199,21 @@ func _prueba_dialogo() -> void:
 	var dino: DinoInstancia = estado.crear_dino(&"t_rey", 5)
 	var r: Array = await _jugar(dino, _mov(&"mordisco"), [])
 	comprobar(r[0] == 2 and dino.sabe(_mov(&"mordisco")), "Con hueco, AprenderAtaque lo aprende (hueco %d)" % r[0])
-	# Con 4: SÍ → olvida el segundo (Meneo).
+	# Con 4: SÍ → olvida el segundo (Bola de fuego).
 	dino = estado.crear_dino(&"t_rey", 9)
-	r = await _jugar(dino, _mov(&"bola_de_fuego"), [0, 1])
-	comprobar(r[0] == 1 and dino.ataques[1].id == &"bola_de_fuego" and not dino.sabe(_mov(&"meneo")), "SÍ y elige Meneo: lo olvida y aprende Bola de fuego")
-	comprobar(Array(r[1]).any(func(t: String) -> bool: return "olvidó MENEO" in t), "Dice que olvidó Meneo")
+	r = await _jugar(dino, _mov(&"meneo"), [0, 1])
+	comprobar(r[0] == 1 and dino.ataques[1].id == &"meneo" and not dino.sabe(_mov(&"bola_de_fuego")), "SÍ y elige Bola de fuego: lo olvida y aprende Meneo")
+	comprobar(Array(r[1]).any(func(t: String) -> bool: return "olvidó BOLA DE FUEGO" in t), "Dice que olvidó Bola de fuego")
 	# Con 4: NO → ¿dejar de aprender? SÍ → no lo aprende.
 	dino = estado.crear_dino(&"t_rey", 9)
 	var antes: Array[StringName] = _ids(dino.ataques)
-	r = await _jugar(dino, _mov(&"bola_de_fuego"), [1, 0])
+	r = await _jugar(dino, _mov(&"meneo"), [1, 0])
 	comprobar(r[0] == -1 and _ids(dino.ataques) == antes, "NO y dejar de aprender: no cambia nada")
-	comprobar(Array(r[1]).any(func(t: String) -> bool: return "no aprendió BOLA DE FUEGO" in t), "Dice que no lo aprendió")
+	comprobar(Array(r[1]).any(func(t: String) -> bool: return "no aprendió MENEO" in t), "Dice que no lo aprendió")
 	# Con 4: NO, y a "¿Dejar de aprender?" también NO: vuelve a preguntar; luego SÍ y olvida el cuarto.
 	dino = estado.crear_dino(&"t_rey", 9)
-	r = await _jugar(dino, _mov(&"bola_de_fuego"), [1, 1, 0, 3])
-	comprobar(r[0] == 3 and dino.ataques[3].id == &"bola_de_fuego", "Si se arrepiente, vuelve a preguntar y al final aprende (hueco %d)" % r[0])
+	r = await _jugar(dino, _mov(&"meneo"), [1, 1, 0, 3])
+	comprobar(r[0] == 3 and dino.ataques[3].id == &"meneo", "Si se arrepiente, vuelve a preguntar y al final aprende (hueco %d)" % r[0])
 
 
 func _tocar(accion: StringName) -> void:

@@ -16,9 +16,6 @@ const RIVAL_TUTORIAL: Dictionary[StringName, StringName] = {
 	&"trice": &"mozza",
 }
 
-## 🟡 El rival del tutorial tiene la mitad de PS. Con los ataques de nivel 5 de `aprendizaje.md`, el
-## T-Rey solo sabe Arañazo y Meneo y casi nunca le ganaba a Trice (4 %); así gana 8 de cada 10 veces.
-const PARTE_PS_RIVAL_TUTORIAL: float = 0.5
 ## Textos de narración y del tutorial: la historia los describe pero no los escribe,
 ## así que se redactaron para el juego (GDD 15.1).
 const TEXTOS_BOLSA: Array[String] = [
@@ -116,10 +113,7 @@ func _combate_tutorial() -> void:
 			opciones["mensajes_primer_turno"] = TEXTOS_TUTORIAL
 		var pantalla: PantallaCombate = ESCENA_COMBATE.instantiate()
 		add_child(pantalla)
-		var rival: DinoInstancia = EstadoJuego.crear_dino(id_rival)
-		rival.stats["ps"] = maxi(1, roundi(rival.stats["ps"] * PARTE_PS_RIVAL_TUTORIAL))
-		rival.ps_actual = rival.ps_max()
-		var resultado: int = await pantalla.combatir(EstadoJuego.equipo, [rival] as Array[DinoInstancia], opciones)
+		var resultado: int = await pantalla.combatir(EstadoJuego.equipo, [EstadoJuego.crear_dino(id_rival)] as Array[DinoInstancia], opciones)
 		pantalla.queue_free()
 		resultados_tutorial.append(resultado)
 		if resultado == MotorCombate.Resultado.VICTORIA:

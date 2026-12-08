@@ -33,7 +33,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"mordisco",
 "nivel": 5
 }, {
-"movimiento": &"chapoteo",
+"movimiento": &"agua_control",
 "nivel": 5
 }, {
 "movimiento": &"coletazo",
@@ -42,7 +42,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"coletazo_marino",
 "nivel": 8
 }, {
-"movimiento": &"agua_control",
+"movimiento": &"chapoteo",
 "nivel": 10
 }, {
 "movimiento": &"salto_agil",
