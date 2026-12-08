@@ -5,7 +5,8 @@
 - `objetos.jpg`    → `cinematica/dd2_refugio_1..5`, `dd2_troncos`, `dd2_piedra`, `dd2_pez`, `dd2_hoguera_0..3`
 - `personajes.jpg` → `cinematica/dd2_fig_<nombre>` (personajes de Dino-dots 1 con detalle de cinemática)
 - `ui.jpg`         → `ui/marco_barra`, `ui/marco_panel`, `ui/marco_chico`, `ui/cursor_hueso`, y con la barra,
-                     `ui/barra_cinematica` (236×38, la franja de los subtítulos de la cinemática)
+                     `ui/barra_cinematica` (236×38, la franja de los subtítulos de la cinemática), y con el panel
+                     chico, `ui/panel.png` (24×24, el panel de nueve partes de todo el juego en `tema_dino.tres`)
 
 Cada pieza se separa por manchas (lo que no es magenta), se reduce promediando solo sus píxeles (el magenta no
 se mezcla en los bordes) y se ajusta a una paleta corta sin trama.
@@ -35,7 +36,7 @@ HOJAS = {
         "hombre_rodillas", "sekita_montado", "arthur_empuja", "rosendo_empuja", "josefina_recibe",
         "alfi_camina", "lucia_camina")],
     # (en la hoja de UI, el panel chico y el cursor quedan en una fila y el panel grande con las piezas sueltas en otra)
-    "ui.jpg": [(UI, "marco_barra", 11.0), (UI, "marco_chico", 9.5), (UI, "cursor_hueso", 14.0),
+    "ui.jpg": [(UI, "marco_barra", 11.0), (UI, "marco_chico", 14.0), (UI, "cursor_hueso", 14.0),
                (UI, "marco_panel", 9.5), (None, "", 1.0), (None, "", 1.0)],
 }
 
@@ -87,6 +88,19 @@ def barra_cinematica() -> None:
     Image.fromarray(np.concatenate([alto[:, :26], relleno, alto[:, -16:]], axis=1)).save(UI / "barra_cinematica.png")
 
 
+def panel_nueve_partes() -> None:
+    """El panel de todo el juego: las esquinas son los nudos del marco chico (la de arriba a la izquierda, la de la
+    derecha en espejo, sin el hueso), los bordes son tramos de madera y el centro, pergamino. 9 + 6 + 9 = 24 px."""
+    m = np.asarray(Image.open(UI / "marco_chico.png").convert("RGBA"))
+    ancho, alto = m.shape[1], m.shape[0]
+    der = np.concatenate([m[12:15, ancho - 9:]] * 2)   # tramo liso, sin amarres (se estira)
+    centro = np.tile(m[11:12, 18:19], (6, 6, 1))
+    arriba = np.concatenate([m[0:9, ancho - 9:][:, ::-1], m[0:9, 20:26], m[0:9, ancho - 9:]], axis=1)
+    medio = np.concatenate([der[:, ::-1], centro, der], axis=1)
+    abajo = np.concatenate([m[alto - 9:, 0:9], m[alto - 9:, 14:20], m[alto - 9:, ancho - 9:]], axis=1)
+    Image.fromarray(np.concatenate([arriba, medio, abajo])).save(UI / "panel.png")
+
+
 def main() -> None:
     vista = None
     if "--vista" in sys.argv:
@@ -106,6 +120,7 @@ def main() -> None:
                 imagen.resize((imagen.width * 4, imagen.height * 4), Image.Resampling.NEAREST).save(vista / f"{nombre}.png")
             print(f"{nombre}: {imagen.width}×{imagen.height}")
     barra_cinematica()
+    panel_nueve_partes()
 
 
 if __name__ == "__main__":
