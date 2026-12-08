@@ -51,7 +51,7 @@ const TEXTO_SIN_FUERZAS: String = "¡%s no tiene fuerzas para luchar!"
 const TEXTO_SIN_EFECTO: String = "No tendrá ningún efecto."
 const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 41)
 const Y_RETRATO: float = 4.0
-const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(158, 101)
+const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(158, 98)
 const FIN_TEXTO_FALLO: String = "falló!"
 const RUTA_GOLPE: String = "res://assets/sprites/ui/golpe_%s.png"
 ## Cómo saltan las piezas de cada tipo de ataque: [velocidad, gravedad, giro por segundo].
@@ -72,6 +72,9 @@ const PARTE_GOLPE_FUERTE: float = 0.35
 @onready var nombre_rival: Label = $CajaRival/Nombre
 @onready var barra_rival: BarraPS = $CajaRival/Barra
 @onready var quemado_rival: Label = $CajaRival/Quemado
+@onready var nivel_rival: Label = $CajaRival/Nivel
+@onready var nivel_jugador: Label = $CajaJugador/Nivel
+@onready var barra_exp: BarraExp = $CajaJugador/Experiencia
 @onready var nombre_jugador: Label = $CajaJugador/Nombre
 @onready var barra_jugador: BarraPS = $CajaJugador/Barra
 @onready var ps_jugador: Label = $CajaJugador/PS
@@ -103,6 +106,8 @@ var _movimiento: StringName = &""
 var _ataque: String = "normal"
 var _animacion: AnimacionAtaque
 var _ids_mochila: Array[StringName] = []
+## Índice en el equipo del dino que se ve en el recuadro del jugador.
+var _indice_mostrado: int = -1
 
 ## El dibujo no conserva la textura: se guarda aquí.
 var _textura_fondo: Texture2D
@@ -195,6 +200,9 @@ func _conectar_motor() -> void:
 		EstadoJuego.quitar_objeto(id)
 		_cola.append({"tipo": "objeto"}))
 	motor.combate_terminado.connect(func(r: int) -> void: resultado = r)
+	motor.experiencia_cambiada.connect(func(i: int, desde: int, hasta: int, maximo: int) -> void:
+		_cola.append({"tipo": "exp", "indice": i, "desde": desde, "hasta": hasta, "max": maximo}))
+	motor.nivel_subido.connect(func(i: int, nivel: int, _ps: int, _maximo: int) -> void: _cola.append({"tipo": "nivel", "indice": i, "nivel": nivel}))
 
 
 ## El campo empieza vacío: cada recuadro aparece con su dino.
@@ -227,7 +235,10 @@ func _mostrar_dino_jugador(luchador: Luchador, ps: int = -1) -> void:
 	$CajaJugador.visible = true
 	puntos_jugador.visible = true
 	nombre_jugador.text = dino.nombre_mayusculas()
+	nivel_jugador.text = texto_nivel(dino.nivel)
+	_indice_mostrado = motor.equipo.find(luchador)
 	barra_jugador.fijar(dino.ps_actual if ps < 0 else ps, dino.ps_max())
+	barra_exp.fijar_dino(dino)
 	quemado_jugador.visible = luchador.esta_quemado()
 
 
@@ -241,6 +252,7 @@ func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	$CajaRival.visible = true
 	puntos_rival.visible = true
 	nombre_rival.text = dino.nombre_mayusculas()
+	nivel_rival.text = texto_nivel(dino.nivel)
 	barra_rival.fijar(dino.ps_actual, dino.ps_max())
 	quemado_rival.visible = false
 
@@ -466,6 +478,22 @@ func _procesar_cola() -> void:
 				await _sacar_dino(evento).finished
 			"entrenador":
 				await _hablar_entrenador(evento["textos"])
+			"exp":
+				# Solo se ve la del dino que está en el recuadro; la de los demás se aplica sin más.
+				if evento["indice"] == _indice_mostrado:
+					barra_exp.fijar(evento["desde"], evento["max"])
+					Sonido.efecto(&"experiencia")
+					await barra_exp.animar_a(evento["hasta"], evento["max"])
+			"nivel":
+				Sonido.efecto(&"subir_nivel")
+				if evento["indice"] == _indice_mostrado:
+					nivel_jugador.text = texto_nivel(evento["nivel"])
+					barra_exp.fijar_dino(motor.equipo[_indice_mostrado].dino)
+
+
+## "Nv5": el nivel en los recuadros del combate.
+static func texto_nivel(nivel: int) -> String:
+	return "Nv%d" % nivel
 
 
 func _sprite(lado: int) -> SpriteDino:

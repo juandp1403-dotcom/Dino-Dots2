@@ -5,7 +5,10 @@ signal monedas_cambiadas(monedas: int)
 signal mochila_cambiada()
 
 const RUTA_GUARDADO_POR_DEFECTO: String = "user://save.json"
-const VERSION_GUARDADO: int = 1
+## Versión 3 (Dino-dots 2, GDD 12.2): cada dino guarda su nivel y su experiencia.
+const VERSION_GUARDADO: int = 3
+## Guardados anteriores que todavía se pueden leer (sus dinos quedan a nivel 5).
+const VERSIONES_COMPATIBLES: Array[int] = [1, 3]
 ## En el navegador, la partida también se guarda en la base de datos (despliegue/servidor.mjs).
 const RUTA_SERVIDOR: String = "/api/partida"
 const ESPERA_SERVIDOR: float = 10.0
@@ -186,8 +189,9 @@ func nombre_visible() -> String:
 
 # --- Dinos ---
 
-## Crea un dino de una especie con las stats generadas en esta partida (PS y PA al máximo).
-func crear_dino(id_especie: StringName) -> DinoInstancia:
+## Crea un dino de una especie con las stats generadas en esta partida (PS y PA al máximo),
+## a nivel 5 si no se dice otro (GDD 6.1).
+func crear_dino(id_especie: StringName, nivel: int = Balance.NIVEL_MINIMO) -> DinoInstancia:
 	var especie: DinoEspecie = Catalogo.obtener_especie(id_especie)
 	if especie == null or not stats_especies.has(String(id_especie)):
 		push_error("EstadoJuego: no se puede crear el dino '%s'" % id_especie)
@@ -195,7 +199,7 @@ func crear_dino(id_especie: StringName) -> DinoInstancia:
 	var stats: Dictionary[String, int] = {}
 	for stat: String in DinoEspecie.STATS:
 		stats[stat] = int(stats_especies[String(id_especie)][stat])
-	return DinoInstancia.crear(especie, stats)
+	return DinoInstancia.crear(especie, stats, nivel)
 
 
 func dar_dino_inicial(id_especie: StringName) -> void:
@@ -579,7 +583,7 @@ func _leer_guardado() -> Dictionary:
 
 
 func desde_diccionario(datos: Dictionary) -> bool:
-	if int(datos.get("version", 0)) != VERSION_GUARDADO:
+	if int(datos.get("version", 0)) not in VERSIONES_COMPATIBLES:
 		push_warning("EstadoJuego: versión de guardado no compatible")
 		return false
 	var stats_leidas: Dictionary = {}

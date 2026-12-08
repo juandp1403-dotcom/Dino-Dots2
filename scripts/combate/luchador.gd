@@ -43,7 +43,7 @@ static func multiplicador_etapa(etapa: float) -> float:
 
 ## Estadística con su etapa aplicada. "ps" no tiene etapas.
 func stat_efectiva(stat: String) -> float:
-	var base: float = dino.stats[stat]
+	var base: float = dino.stat_actual(stat)
 	if etapas.has(stat):
 		return base * multiplicador_etapa(etapas[stat])
 	return base

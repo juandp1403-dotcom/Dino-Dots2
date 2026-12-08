@@ -14,6 +14,8 @@ const Y_ATAQUES: float = 44.0
 const RECT_DETALLE: Rect2 = Rect2(5, 42, 152, 113)
 const FONDO_CARTA: Rect2 = Rect2(160, 6, 74, 148)
 const COLOR_CLARO: Color = Color("#FFF6E0")
+## Lo que ocupa "Nv30" a la derecha de la banda del nombre.
+const ANCHO_NIVEL: float = 28.0
 const TEXTO_AYUDA: String = "Z: ver ataque   X: volver"
 
 ## Para las pruebas: la lista de ataques y el detalle abierto (o null).
@@ -35,7 +37,11 @@ func mostrar(dino: DinoInstancia) -> void:
 	_banda(self, Rect2(6, 6, ANCHO, 22), color)
 	var nombre: Label = _etiqueta(self, dino.nombre_mayusculas(), Vector2(11, 10), COLOR_CLARO)
 	var ancho: float = nombre.get_theme_font(&"font").get_string_size(nombre.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nombre.get_theme_font_size(&"font_size")).x
-	if ancho * 2.0 <= ANCHO - 8.0:
+	# El nivel va a la derecha de la banda: el nombre grande no puede llegar hasta él.
+	var nivel: Label = _etiqueta(self, "Nv%d" % dino.nivel, Vector2(ANCHO - 30.0, 10), COLOR_CLARO)
+	nivel.size = Vector2(30, 13)
+	nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if ancho * 2.0 <= ANCHO - 8.0 - ANCHO_NIVEL:
 		nombre.scale = Vector2(2, 2)
 		nombre.position = Vector2(11, 4)
 	insignia(self, dino.tipo(), Vector2(6, 30))
@@ -68,7 +74,14 @@ func mostrar(dino: DinoInstancia) -> void:
 
 	for i: int in ESTADISTICAS.size():
 		var stat: String = ESTADISTICAS[i]
-		_etiqueta(self, "%s %d" % [DinoEspecie.NOMBRES_STATS[stat], dino.stats.get(stat, 0)], Vector2(8 + (i % 3) * 51, 110 + (i / 3) * 13))
+		_etiqueta(self, "%s %d" % [DinoEspecie.NOMBRES_STATS[stat], dino.stat_actual(stat)], Vector2(8 + (i % 3) * 51, 110 + (i / 3) * 13))
+	# En el hueco de la sexta estadística: la experiencia hacia el siguiente nivel.
+	_etiqueta(self, "EXP", Vector2(110, 123))
+	var barra_exp: BarraExp = BarraExp.new()
+	barra_exp.position = Vector2(130, 128)
+	barra_exp.size = Vector2(24, 4)
+	add_child(barra_exp)
+	barra_exp.fijar_dino(dino)
 	_etiqueta(self, Movil.ayuda(TEXTO_AYUDA), Vector2(8, 142)).modulate.a = 0.65
 
 	# Fuera del combate, los dinos se ven como cartas.

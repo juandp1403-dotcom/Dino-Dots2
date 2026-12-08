@@ -59,5 +59,24 @@ const POCIONES_INICIALES: int = 5
 const CURA_POCION: int = 20
 const CURA_SUPERPOCION: int = 40
 
+# --- Niveles y experiencia (Dino-dots 2, GDD 6.1) ---
+const NIVEL_MINIMO: int = 5
+const NIVEL_MAXIMO: int = 30
+## factor(nivel) = (nivel + SUMA_FACTOR_NIVEL) / DIVISOR_FACTOR_NIVEL: 50 % a nivel 5 y 100 % a nivel 30.
+const SUMA_FACTOR_NIVEL: float = 20.0
+const DIVISOR_FACTOR_NIVEL: float = 50.0
+## Para pasar del nivel n al siguiente hacen falta EXP_POR_NIVEL × n² puntos.
+const EXP_POR_NIVEL: int = 3
+## Al vencer a un dino: total de su especie / DIVISOR_EXP_TOTAL × su nivel / DIVISOR_EXP_NIVEL.
+const DIVISOR_EXP_TOTAL: float = 10.0
+const DIVISOR_EXP_NIVEL: float = 5.0
+## ×1.5 si es de un entrenador o de un líder (no de un salvaje).
+const MULTIPLICADOR_EXP_ENTRENADOR: float = 1.5
+## ×0.5 si el ganador le saca DIFERENCIA_EXP_REDUCIDA niveles o más.
+const DIFERENCIA_EXP_REDUCIDA: int = 5
+const MULTIPLICADOR_EXP_REDUCIDA: float = 0.5
+## Reparto: el dino que luchó se lleva el 100 % y los demás que no estén debilitados, el 50 %.
+const PARTE_EXP_EQUIPO: float = 0.5
+
 # --- Equipo (GDD 8.5) ---
 const MAX_EQUIPO: int = 5

@@ -32,6 +32,11 @@ signal entrenador_habla(textos: Array)
 ## El jugador usó un objeto: quien creó el motor debe descontarlo de la mochila.
 signal objeto_usado(id: StringName)
 signal combate_terminado(resultado: int)
+## La barra de experiencia del dino `indice` del equipo va de `desde` a `hasta` (de `maximo`).
+## Si sube de nivel, primero llega a `maximo` y después llega `nivel_subido`.
+signal experiencia_cambiada(indice: int, desde: int, hasta: int, maximo: int)
+## El dino `indice` del equipo subió a `nivel` (con sus PS nuevos).
+signal nivel_subido(indice: int, nivel: int, ps_actual: int, ps_max: int)
 
 enum Estado { INTRO, ELEGIR_ACCION, RESOLVER_TURNO, FIN_DE_TURNO, CAMBIO_RIVAL, CAMBIO_OBLIGADO, VICTORIA, DERROTA }
 enum Resultado { VICTORIA, DERROTA }
@@ -72,12 +77,16 @@ var movimiento_forcejeo: Movimiento
 var criticos: bool = true
 ## {índice del dino rival (0 = el primero): [textos]} que dice el entrenador antes de enviarlo.
 var textos_entre_dinos: Dictionary = {}
+## Combate contra un dino salvaje (GDD 6.3.2): da experiencia sin el ×1.5 de los entrenadores.
+var salvaje: bool = false
+## Para las pruebas: puntos que recibió cada dino del equipo en este combate.
+var experiencia_repartida: Array[int] = []
 
 var _rivales_enviados: int = 0
 
 
 ## opciones: {"modo_ia": String, "nombre_entrenador": String, "forcejeo": Movimiento,
-##            "criticos": bool, "textos_entre_dinos": {int: Array[String]}}
+##            "criticos": bool, "textos_entre_dinos": {int: Array[String]}, "salvaje": bool}
 func _init(dinos_jugador: Array[DinoInstancia], p_dinos_rivales: Array[DinoInstancia], opciones: Dictionary = {}, p_rng: RandomNumberGenerator = null) -> void:
 	rng = p_rng
 	if rng == null:
@@ -88,10 +97,12 @@ func _init(dinos_jugador: Array[DinoInstancia], p_dinos_rivales: Array[DinoInsta
 	movimiento_forcejeo = opciones.get("forcejeo", null)
 	criticos = opciones.get("criticos", true)
 	textos_entre_dinos = opciones.get("textos_entre_dinos", {})
+	salvaje = opciones.get("salvaje", false)
 	if movimiento_forcejeo == null:
 		movimiento_forcejeo = load(RUTA_FORCEJEO) as Movimiento
 	for dino: DinoInstancia in dinos_jugador:
 		equipo.append(Luchador.new(dino, JUGADOR, dino.nombre_mayusculas()))
+		experiencia_repartida.append(0)
 	indice_activo = maxi(0, _primer_disponible())
 	jugador = equipo[indice_activo]
 	dinos_rivales = p_dinos_rivales.duplicate()
@@ -503,7 +514,8 @@ func _probabilidad(porcentaje: int) -> bool:
 ## Daño de un movimiento (GDD 10.3). `factor_azar` < 0 sortea el azar 0.85–1.00.
 func calcular_dano(atacante: Luchador, defensor: Luchador, mov: Movimiento, factor_azar: float = -1.0) -> int:
 	var por_vida: float = mov.obtener_efecto(Movimiento.EFECTO_POTENCIA_POR_VIDA).get("porcentaje", 0.0)
-	var potencia: float = mov.potencia + atacante.dino.ps_max() * por_vida / 100.0
+	# Los PS que se suman a la potencia son los de nivel 30: el nivel ya cuenta en el factor del daño.
+	var potencia: float = mov.potencia + atacante.dino.ps_max_total() * por_vida / 100.0
 	return calcular_dano_bruto(potencia, mov.tipo, atacante, defensor, factor_azar)
 
 
@@ -512,7 +524,9 @@ func calcular_dano_bruto(potencia: float, tipo_mov: String, atacante: Luchador, 
 		factor_azar = rng.randf_range(Balance.AZAR_DANO_MIN, Balance.AZAR_DANO_MAX)
 	var a: float = TablaTipos.ataque_efectivo(tipo_mov, atacante)
 	var d: float = maxf(1.0, TablaTipos.defensa_efectiva(tipo_mov, defensor))
-	var base: float = potencia * (a / d) * Balance.FACTOR_DANO
+	# Dino-dots 2 (GDD 6.1): × factor del nivel del atacante. Entre dos dinos del mismo nivel, el
+	# combate dura lo mismo a nivel 5 que a nivel 30.
+	var base: float = potencia * (a / d) * Balance.FACTOR_DANO * Niveles.factor(atacante.dino.nivel)
 	var dano: float = base * TablaTipos.efectividad(tipo_mov, defensor.tipo()) * factor_azar
 	return maxi(Balance.DANO_MINIMO, roundi(dano))
 
@@ -594,6 +608,48 @@ func _anunciar_debilitados() -> void:
 			luchador.debilitado_anunciado = true
 			dino_debilitado.emit(luchador.lado)
 			mensaje.emit("¡%s se debilitó!" % luchador.etiqueta)
+			if luchador.lado == RIVAL:
+				_repartir_experiencia(luchador.dino)
+
+
+# --- Experiencia (GDD 6.1) ---
+
+## El dino que luchó se lleva el 100 % y los demás del equipo que no estén debilitados, el 50 %.
+func _repartir_experiencia(vencido: DinoInstancia) -> void:
+	if not jugador.esta_debilitado():
+		var puntos: int = Niveles.exp_por_vencer(vencido, jugador.dino.nivel, not salvaje)
+		if not jugador.dino.en_nivel_maximo():
+			mensaje.emit("¡%s ganó %d puntos de experiencia!" % [jugador.etiqueta, puntos])
+		_dar_experiencia(indice_activo, puntos)
+	var anunciado: bool = false
+	for i: int in equipo.size():
+		var dino: DinoInstancia = equipo[i].dino
+		if i == indice_activo or dino.esta_debilitado() or dino.en_nivel_maximo():
+			continue
+		if not anunciado:
+			anunciado = true
+			mensaje.emit("El resto del equipo también ganó experiencia.")
+		_dar_experiencia(i, Niveles.parte_equipo(Niveles.exp_por_vencer(vencido, dino.nivel, not salvaje)))
+
+
+## Suma la experiencia nivel a nivel, para que la barra se llene, suba y vuelva a empezar.
+func _dar_experiencia(indice: int, puntos: int) -> void:
+	var luchador: Luchador = equipo[indice]
+	var dino: DinoInstancia = luchador.dino
+	experiencia_repartida[indice] += puntos
+	var restantes: int = puntos
+	while restantes > 0 and not dino.en_nivel_maximo():
+		var desde: int = dino.experiencia
+		var maximo: int = dino.exp_para_subir()
+		var paso: int = mini(restantes, maximo - desde)
+		restantes -= paso
+		experiencia_cambiada.emit(indice, desde, desde + paso, maximo)
+		dino.ganar_experiencia(paso)
+		if dino.experiencia == 0 and paso == maximo - desde:
+			nivel_subido.emit(indice, dino.nivel, dino.ps_actual, dino.ps_max())
+			if indice == indice_activo:
+				ps_cambiado.emit(JUGADOR, dino.ps_actual, dino.ps_max())
+			mensaje.emit("¡%s subió al nivel %d!" % [luchador.etiqueta, dino.nivel])
 
 
 ## Primer dino del equipo que puede luchar (-1 si ninguno).

@@ -16,7 +16,7 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Git: solo commits locales, sin push. Un commit por hito: "Hito N: ...".
 
 ## Estado actual
-- Último hito completado: **0 · Proyecto** ✅ (GDD 14).
+- Último hito completado: **1 · Experiencia y niveles** ✅ (GDD 14). Antes, **0 · Proyecto** ✅.
 - El proyecto es una **copia de Dino-dots 1** (`C:\Users\ASUS\Documents\Juego Dino-dots`, commit `9b9654d`) con la versión Android integrada. Todo lo que se describe abajo viene de allí y funciona igual.
 - **Todavía es contenido de Dino-dots 1** y se irá reemplazando en los hitos siguientes: los Niveles 0 a 5, la cinemática inicial, los finales, el postgame, los textos de la historia, las 15 especies y los 40 movimientos. Sus pruebas (`prueba_nivel_*`, `prueba_postgame`, `prueba_inicio`) se mantienen mientras ese contenido exista.
 - Lo nuevo de Dino-dots 2 está en los documentos del autor (raíz del repositorio) y en `docs/GDD.md`.
@@ -24,7 +24,16 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 | Hito | Estado |
 |---|---|
 | 0 · Proyecto | ✅ (todas las pruebas heredadas; manual: F5 → título "DINO-DOTS 2") |
-| 1 · Experiencia y niveles | 🔴 siguiente |
+| 1 · Experiencia y niveles | ✅ (`tests/prueba_experiencia.gd`; capturas: `captura_experiencia.gd -- <carpeta>`) |
+| 2 · Evolución | 🔴 siguiente |
+
+## Niveles y experiencia (GDD 6.1)
+- `Niveles` (`scripts/datos/niveles.gd`): `factor(nivel)` = (nivel + 20) / 50, `stat_en_nivel(maxima, nivel)`, `exp_para_subir(nivel)` = 3 × n² (0 en el 30), `exp_por_vencer(vencido, nivel_ganador, de_entrenador)` y `parte_equipo(puntos)`. Las constantes están en `Balance` (`NIVEL_MINIMO` 5, `NIVEL_MAXIMO` 30, `EXP_POR_NIVEL`…).
+- `DinoInstancia`: `nivel` y `experiencia` (puntos hacia el siguiente nivel). **`stats` es el reparto de nivel 30**; en el combate y en la interfaz se usan `stat_actual(stat)` y `ps_max()`, ya escaladas. `ps_max_total()` son los PS de nivel 30 (Embestida y ataques Normal). `ganar_experiencia(puntos) -> niveles subidos`, `subir_nivel()`, `exp_para_subir()` y `en_nivel_maximo()`. `DinoInstancia.crear(especie, stats)` sin nivel deja el dino a **nivel 30** (las pruebas de fórmula lo usan así); `EstadoJuego.crear_dino(id, nivel = 5)`.
+- Daño: la fórmula de Dino-dots 1 × `Niveles.factor(nivel del atacante)` (`MotorCombate.calcular_dano_bruto`).
+- `MotorCombate`: opción `salvaje` (sin el ×1.5). Al debilitar a cada rival reparte la experiencia (`_repartir_experiencia`): señales `experiencia_cambiada(indice, desde, hasta, maximo)` (un tramo de barra por nivel) y `nivel_subido(indice, nivel, ps, ps_max)`, y los mensajes "¡X ganó N puntos de experiencia!", "El resto del equipo también ganó experiencia." y "¡X subió al nivel N!". `experiencia_repartida[i]` es para las pruebas.
+- Interfaz: `BarraExp` (`scripts/ui/barra_exp.gd`) bajo los PS del jugador (`CajaJugador/Experiencia`) y en la hoja de datos; "Nv5" en `CajaRival/Nivel`, `CajaJugador/Nivel`, la pantalla del equipo y la hoja. Sonidos `efectos/experiencia.wav` y `subir_nivel.wav` (`generar_sonidos.py --efectos experiencia subir_nivel`).
+- Guardado: `VERSION_GUARDADO` = 3 (con `nivel` y `experiencia`); también lee la versión 1.
 
 ## Dino-dots 2: archivos propios
 - **Documentos del autor** (fuente de verdad del contenido): `historia.md`, `personajes.md`, `DiseñoDinos.md`, `Diseñoataques.md`, `tipos.md`, `objetos.md`, `aprendizaje.md` y `mundo.md`.

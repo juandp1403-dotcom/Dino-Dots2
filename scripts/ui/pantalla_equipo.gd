@@ -166,6 +166,9 @@ func _crear_fila(dino: DinoInstancia, i: int) -> Panel:
 	fila.add_child(barra)
 	barra.fijar(dino.ps_actual, dino.ps_max())
 	_etiqueta(fila, "%d/%d" % [dino.ps_actual, dino.ps_max()], Vector2(ANCHO_DINO + 106.0, 11))
+	var nivel: Label = _etiqueta(fila, "Nv%d" % dino.nivel, Vector2(196, 11))
+	nivel.size = Vector2(30, 13)
+	nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if dino.esta_debilitado():
 		fila.modulate = COLOR_DEBILITADO
 	return fila

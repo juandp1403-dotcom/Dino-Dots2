@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/ui/barra_ps.gd" id="3_barra"]
 [ext_resource type="Script" path="res://scripts/ui/caja_texto.gd" id="4_caja"]
 [ext_resource type="Script" path="res://scripts/ui/menu_opciones.gd" id="5_menu"]
+[ext_resource type="Script" path="res://scripts/ui/barra_exp.gd" id="6_exp"]
 
 [node name="PantallaCombate" type="CanvasLayer"]
 layer = 10
@@ -52,6 +53,15 @@ offset_top = 2.0
 offset_right = 84.0
 offset_bottom = 15.0
 
+[node name="Nivel" type="Label" parent="CajaRival"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 2.0
+offset_right = 108.0
+offset_bottom = 15.0
+text = "Nv5"
+horizontal_alignment = 2
+
 [node name="EtiquetaPS" type="Label" parent="CajaRival"]
 layout_mode = 0
 offset_left = 6.0
@@ -81,7 +91,7 @@ text = "QUE"
 
 [node name="CajaJugador" type="Panel" parent="."]
 offset_left = 124.0
-offset_top = 75.0
+offset_top = 72.0
 offset_right = 236.0
 offset_bottom = 112.0
 mouse_filter = 2
@@ -92,6 +102,15 @@ offset_left = 6.0
 offset_top = 2.0
 offset_right = 84.0
 offset_bottom = 15.0
+
+[node name="Nivel" type="Label" parent="CajaJugador"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 2.0
+offset_right = 108.0
+offset_bottom = 15.0
+text = "Nv5"
+horizontal_alignment = 2
 
 [node name="EtiquetaPS" type="Label" parent="CajaJugador"]
 layout_mode = 0
@@ -113,19 +132,28 @@ script = ExtResource("3_barra")
 [node name="PS" type="Label" parent="CajaJugador"]
 layout_mode = 0
 offset_left = 46.0
-offset_top = 23.0
+offset_top = 22.0
 offset_right = 106.0
-offset_bottom = 36.0
+offset_bottom = 35.0
 text = "0/0"
 horizontal_alignment = 2
+
+[node name="Experiencia" type="Control" parent="CajaJugador"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 106.0
+offset_bottom = 35.0
+mouse_filter = 2
+script = ExtResource("6_exp")
 
 [node name="Quemado" type="Label" parent="CajaJugador"]
 visible = false
 layout_mode = 0
 offset_left = 6.0
-offset_top = 23.0
+offset_top = 21.0
 offset_right = 26.0
-offset_bottom = 36.0
+offset_bottom = 34.0
 theme_override_colors/font_color = Color(0.784314, 0.235294, 0.156863, 1)
 text = "QUE"
 

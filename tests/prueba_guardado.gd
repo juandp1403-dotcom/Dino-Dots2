@@ -38,7 +38,7 @@ func ejecutar() -> void:
 	estado.dar_dino_inicial(&"mozza")
 	var dino: DinoInstancia = estado.dino_principal()
 	comprobar(dino != null and dino.especie.id == &"mozza", "El dino inicial es Mozza")
-	comprobar(dino.ps_actual == dino.ps_max() and dino.ps_max() == dino.stats["ps"] + 30, "PS máx = PS + 30")
+	comprobar(dino.ps_actual == dino.ps_max() and dino.ps_max() == Niveles.stat_en_nivel(dino.stats["ps"] + 30, dino.nivel), "PS máx = (PS + 30) × factor del nivel")
 	dino.ps_actual -= 17
 	dino.pa_actuales[2] -= 3
 	comprobar(estado.comprar(Objetos.POCION, Balance.PRECIO_POCION), "Se puede comprar una poción")

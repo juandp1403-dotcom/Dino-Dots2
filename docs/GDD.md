@@ -201,6 +201,11 @@ La libreta que da el profesor Farmsworth: es la enciclopedia de dinos del juego.
 ### 6.3.4 Ataques por nivel ✅
 Cada dino aprende sus ataques y 4 extra de otros dinos al subir de nivel (`aprendizaje.md`). Los extra nunca son emblema ni de los más fuertes: son un plus.
 
+### 6.3.5 Intercambio de dinos (Don Cambalache) ✅/🟡
+✅ Un NPC de los ríos cambia **uno de tus dinos** por otro del **mismo nivel** y de un **tipo fuerte** contra él. **Avisa qué dino es** antes de cambiar, y **no acepta dinos muy fuertes ni evoluciones** (el autor).
+- 🟡 Solo acepta formas base de total 330 o menos. Lo que da es fijo para cada dino: tabla en `mundo.md`, 10.1.
+- 🟡 El dino nuevo llega con la vida llena y los 4 últimos ataques de su nivel.
+
 ### 6.4 Lo que se hereda sin cambios ✅
 Tabla de tipos y estadísticas por tipo, fórmula de daño, golpe crítico (7.8 %, ×1.5), etapas, estados (quemadura, parálisis, retroceso, recarga, no consecutivo, aturdir; nuevos: congelado y envenenado, ver `Diseñoataques.md`), PA, IA del rival, ~~equipo de hasta 5 dinos~~ → ✅ **el equipo pasa a ser de 6 dinos** (el autor, 2026-12-07), acciones **LUCHAR / DINOS / MOCHILA** (HUIR solo con salvajes, 6.3.2), −15 monedas al perder, curación, guardado en `user://save.json`, pantalla de combate estilo GBA, animación y sonido propios de cada ataque.
 
@@ -361,7 +366,7 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 | Hito | Qué se construye | Criterio de aceptación |
 |---|---|---|
 | **0 · Proyecto** ✅ | Copia del proyecto de Dino-dots 1, renombrado; Android integrado; `PROJECT_CONTEXT.md` nuevo; todas las pruebas heredadas pasan | F5 abre el título de Dino-dots 2 y `bash tests/ejecutar_pruebas.sh` pasa |
-| **1 · Experiencia y niveles** | `experiencia`, `nivel`, fórmula de 6.1, barra de experiencia, mensajes | Prueba: un dino sube de nivel tras ganar y sus stats respetan el perfil |
+| **1 · Experiencia y niveles** ✅ | `experiencia`, `nivel`, fórmula de 6.1, barra de experiencia, mensajes | Prueba: un dino sube de nivel tras ganar y sus stats respetan el perfil |
 | **2 · Evolución** | `evoluciona_a`, animación de evolución, Ámbar | Prueba: un dino evoluciona al nivel indicado y conserva PS y PA en proporción |
 | **3 · Dinos nuevos (datos)** | Las especies y ataques del autor en `.tres` | `prueba_catalogo.gd` comprueba todos contra `DiseñoDinos.md` y `Diseñoataques.md` |
 | **4 · Arte y sonido de los dinos nuevos** | Sprites del autor, gritos, animación y sonido de cada ataque | `prueba_sonido.gd` pasa; tiras de captura de los ataques nuevos |
@@ -411,6 +416,14 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 | 0 | El contenido de Dino-dots 1 (niveles, cinemáticas, finales, especies y movimientos) se queda con sus pruebas hasta que lo reemplace el hito que toque. 🟡 |
 | 0 | `arte/` y `herramientas/` llevan `.gdignore`: son material de trabajo y Godot no los importa. 🟡 |
 | 0 | Título: logo "DINO-DOTS 2" y subtítulo "La evolución inminente". 🟡 |
+| 1 | `DinoInstancia.stats` sigue guardando el reparto de **nivel 30** (el máximo); el combate usa `stat_actual()` y `ps_max()`, ya escaladas. Los dinos del juego nacen a nivel 5 (`EstadoJuego.crear_dino(id, nivel)`). 🟡 |
+| 1 | Los PS que se suman a la potencia (Embestida) y los de la fórmula de los ataques Normal son los de **nivel 30**: el nivel ya cuenta una vez en el factor del daño, y así no se aplica dos veces. 🟡 |
+| 1 | Al subir de nivel, los PS actuales suben lo mismo que los máximos (el daño recibido se conserva). Un dino debilitado sigue debilitado. 🟡 |
+| 1 | La experiencia se reparte **al debilitar a cada dino rival**, no al final del combate. El que luchaba la recibe solo si sigue en pie. Los del banco salen en un solo mensaje ("El resto del equipo también ganó experiencia.") y cada subida de nivel en el suyo. 🟡 |
+| 1 | Los dinos en el nivel 30 no ganan experiencia ni ven el mensaje. 🟡 |
+| 1 | Se ve el nivel ("Nv5") en los recuadros del combate, en la pantalla del equipo y en la hoja de datos, que también tiene una barra de EXP. Sonidos nuevos: `experiencia` y `subir_nivel`. 🟡 |
+| 1 | Guardado versión 3 con `nivel` y `experiencia` por dino; los guardados de la versión 1 se siguen leyendo (sus dinos quedan a nivel 5). 🟡 |
+| 1 | Aún no se aprenden ataques al subir de nivel (`aprendizaje.md`): llega con los datos de los dinos nuevos (hito 3). 🟡 |
 
 ---
 
@@ -436,3 +449,6 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 | 2026-12-07 | **Tundra completa**, a pedido del autor: 4 mapas (Velecium, Campamento del Deshielo, Barranco Humeante y Colmillo Blanco) y la cueva helada de 3 mapas tras el líder, con objetos en forma de cráneo. Rufina (curandera, tienda roja y blanca) y Harry (hechicero, tienda verde y blanca, vende según el nivel) en cada pueblo. Una banda por pueblo que no es mala sino torpe, cada una tras el recurso que falta en su zona. 4 sabios de los legendarios con sus leyendas. NPC con ropa por zona. Personajes por zona en `personajes.md`, historia en `historia.md`, mapas en `mundo.md` (secciones 8–12) y curas de estado y redes en `objetos.md`. |
 | 2026-12-07 | **Objetos con valor**, a pedido del autor: cuatro curas (Poción 20, Superpoción 40, Poción grande 80 y Megapoción a tope), curas de estado, Raíz vigorosa, cuatro redes cada vez mejores con la **Red metálica**, que asegura la captura, fórmula de captura, corral y monedas por combate (`objetos.md`, 6.3.1 y 11). **Los salvajes salen en la hierba alta**, en parches, con su versión en cada zona (`mundo.md`, sección 3, y la tundra mapa por mapa). |
 | 2026-12-07 | **Hito 0 · Proyecto** ✅: copia de Dino-dots 1 renombrada, Android integrado (autoload `Movil`, solo en móvil), presets de Windows, web y Android, `PROJECT_CONTEXT.md` nuevo y título "DINO-DOTS 2". Pasan las 17 pruebas heredadas. |
+| 2026-12-07 | **Capítulo 2: el bosque**, a pedido del autor: 3 mapas (Aldea Raíz con el líder 2, Olmo; Refugio del Risco con la líder 3, Aira; y el Bosque Hondo hacia los ríos). Habitantes tranquilos. La banda de los Semilleros, no malvada, partida en Raíces y Terrazas que se pelean por la Semilla Madre y acaban plantándola juntas. Sustituye a los Pedernales. Historia en `historia.md`, personajes en `personajes.md` y mapas en `mundo.md` (sección 9). Se quita la Mina del Risco. |
+| 2026-12-07 | **Capítulo 3: los ríos**, a pedido del autor: 4 mapas (Puerto Junco, Aldea Tres Ríos con el líder 4 Caudal, el Río Grande en dino acuático y Pantano Relámpago con la líder 5 Centella). Gente normal con su saludo ("¡Agua clara!" / "¡Y corriente!"). La banda de los Estruendo, ruidosa y con ganas de destacar, se vence dos veces y sustituye a los Anzuelos y los Candiles. **Don Cambalache** cambia dinos por otros de tipo fuerte (6.3.5). Montar en dino acuático lo enseña Caudal. Historia, personajes y mapas en sus archivos. |
+| 2026-12-07 | **Hito 1 · Experiencia y niveles** ✅: niveles 5–30 con el factor `(nivel + 20) / 50`, curva `3 × n²`, experiencia por vencer (×1.5 entrenador, ×0.5 con 5 niveles de ventaja) y reparto 100 % / 50 %. Barra de experiencia, mensajes y sonido de subir de nivel. Guardado versión 3. Prueba nueva `prueba_experiencia.gd`. |

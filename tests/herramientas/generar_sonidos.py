@@ -1,6 +1,6 @@
 """Crea los gritos de los dinos, los efectos y los ruidos de ambiente en 8 bits (GDD 15.1).
 
-Uso (desde la raíz del proyecto):  python tests/herramientas/generar_sonidos.py [ataque…]   (sin nada, todos)
+Uso (desde la raíz del proyecto):  python tests/herramientas/generar_sonidos.py [ataque…]   (sin nada, todos; --efectos nombre… solo esos efectos)
 Salida: assets/audio/gritos/<id de la especie>.wav, assets/audio/efectos/*.wav y
 assets/audio/ambiente/*.wav (en bucle).
 """
@@ -201,6 +201,9 @@ EFECTOS = {
 	"golpe_fuerte": lambda: juntar((0, tambor(380, 48, 0.42, 1.4), 1.2), (0, soplo(0.3, 300, 3500, [1, 0.6, 0.2, 0]), 1.2), (0.07, tambor(260, 60, 0.3, 1), 0.8)),
 	"entrar": lambda: juntar((0, barrido(0.18, [220, 640], [0.3, 1, 0], triangulo), 0.7), (0.12, soplo(0.2, 600, 4000, [1, 0.3, 0]), 0.6)),
 	"quemado": lambda: soplo(0.55, 900, 5000, [(0, 0), (0.1, 1), (0.4, 0.5), (0.6, 0.8), (1, 0)], 8000),
+	# Dino-dots 2: la barra de experiencia se llena y el dino sube de nivel (GDD 6.1)
+	"experiencia": lambda: barrido(0.45, [500, 1400], [0.2, 0.6, 0.4, 0], triangulo),
+	"subir_nivel": lambda: juntar((0, notas(chip.flauta, "G4:1 C5:1 E5:1 G5:1 E5:1 G5:1 C6:5", 0.075), 1), (0, tambor(190, 82, 0.3), 0.7), (0.45, tambor(190, 82, 0.3), 0.7)),
 }
 
 
@@ -431,6 +434,10 @@ ATAQUES = {
 
 
 if __name__ == "__main__":
+	if len(sys.argv) > 2 and sys.argv[1] == "--efectos":
+		for nombre in sys.argv[2:]:
+			guardar(comprimir(bajar(EFECTOS[nombre]()), SUAVES.get(nombre, 0.2)), "efectos/%s.wav" % nombre)
+		sys.exit()
 	if len(sys.argv) > 1:
 		for nombre in sys.argv[1:]:
 			guardar(comprimir(bajar(ATAQUES[nombre]()), 0.2), "efectos/ataque_%s.wav" % nombre)
