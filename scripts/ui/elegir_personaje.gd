@@ -4,19 +4,20 @@ extends Control
 
 const ESCENA_TITULO: String = "res://scenes/ui/titulo.tscn"
 const ESCENA_NIVEL_0: String = "res://scenes/niveles/nivel_0_prado.tscn"
-const FONDO: Texture2D = preload("res://assets/sprites/ui/personaje_fondo.png")
+const FONDO: Texture2D = preload("res://assets/sprites/ui/personaje_fondo_dd2.png")
 const RETRATOS: Array[Texture2D] = [
 	preload("res://assets/sprites/personajes/retratos/jugador.png"),
 	preload("res://assets/sprites/personajes/retratos/jugadora.png"),
 ]
-## Para el teclado del nombre (hoja de 3×4; la figura de frente, hasta que estén las hojas de caminar).
+## Hojas de caminar (3×4), para el teclado del nombre.
 const SPRITES: Array[Texture2D] = [
-	preload("res://assets/sprites/personajes/retratos/jugador_mini.png"),
-	preload("res://assets/sprites/personajes/retratos/jugadora_mini.png"),
+	preload("res://assets/sprites/personajes/jugador.png"),
+	preload("res://assets/sprites/personajes/jugadora.png"),
 ]
 const OPCIONES: PackedStringArray = ["CHICO", "CHICA"]
-const CENTROS: Array[float] = [72.0, 168.0]
-const Y_RETRATO: float = 33.0
+## Los dos círculos de piedra del fondo.
+const CENTROS: Array[float] = [60.0, 180.0]
+const Y_RETRATO: float = 26.0
 const COLOR_APAGADO: Color = Color(0.5, 0.5, 0.56)
 const TEXTO_ELEGIR: String = "¿Quién eres?"
 const TEXTO_NOMBRE: String = "Z: escribir la letra\nX: borrar"
@@ -91,4 +92,4 @@ func _al_cambiar_seleccion(indice: int) -> void:
 
 func _process(delta: float) -> void:
 	_tiempo += delta
-	_flecha.position = Vector2(CENTROS[menu.indice] - 3.0, Y_RETRATO - 15.0 + roundf(sin(_tiempo * 5.0) * 1.5))
+	_flecha.position = Vector2(CENTROS[menu.indice] - 3.0, Y_RETRATO - 23.0 + roundf(sin(_tiempo * 5.0) * 1.5))

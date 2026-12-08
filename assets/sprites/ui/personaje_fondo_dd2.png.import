@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdyxm8r38lb7a"
-path="res://.godot/imported/jugador_mini.png-85ebfc7dc7ea67ab7a7f18ff7540334c.ctex"
+uid="uid://x73b6hgu1d5e"
+path="res://.godot/imported/personaje_fondo_dd2.png-7e66822322986c469de87ac5198e1189.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/personajes/retratos/jugador_mini.png"
-dest_files=["res://.godot/imported/jugador_mini.png-85ebfc7dc7ea67ab7a7f18ff7540334c.ctex"]
+source_file="res://assets/sprites/ui/personaje_fondo_dd2.png"
+dest_files=["res://.godot/imported/personaje_fondo_dd2.png-7e66822322986c469de87ac5198e1189.ctex"]
 
 [params]
 

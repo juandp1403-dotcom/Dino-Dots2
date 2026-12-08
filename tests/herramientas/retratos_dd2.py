@@ -1,58 +1,91 @@
-"""Retratos del protagonista de Dino-dots 2 (chico y chica) para la pantalla de elegir personaje, reducidos de las
-referencias del autor (`arte/referencias/personajes/tundra/jugador.png` y `jugadora.png`).
+"""Retratos del protagonista de Dino-dots 2 (chico y chica) para la pantalla de elegir personaje.
 
     python tests/herramientas/retratos_dd2.py
 
-Salida en assets/sprites/personajes/retratos/:
-  jugador.png, jugadora.png            de cuerpo entero, 64 px de alto
-  jugador_mini.png, jugadora_mini.png  hoja de 3×4 cuadros de 24×32 con la figura de frente (para el teclado del
-                                       nombre, hasta que estén las hojas de caminar del mapa)
+Las referencias del autor (`arte/referencias/personajes/tundra/jugador.png` y `jugadora.png`) son pixel art ampliado
+(cada píxel mide unos 8 px). Primero se recuperan sus píxeles exactos (`referencias.nativa`, ~130 px de alto) y
+después se llevan al tamaño de la pantalla por mayoría de color (no promediando, que emborrona), con contorno oscuro
+de 1 px en todo el borde, como pide la guía de pixel art.
+
+Salida en assets/sprites/personajes/retratos/jugador.png y jugadora.png (88 px de alto).
 """
 
+import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "herramientas"))
+from referencias import _cuadricula  # noqa: E402
+
 FUENTE = RAIZ / "arte" / "referencias" / "personajes" / "tundra"
 SALIDA = RAIZ / "assets" / "sprites" / "personajes" / "retratos"
-CUADRO = (24, 32)
+ALTO = 88
+CELDA = 8.0
 
 
-def reducir(imagen: Image.Image, alto: int, colores: int = 32) -> Image.Image:
-    """Promedia solo los píxeles de la figura (el fondo no se mezcla en el borde) y ajusta a una paleta corta."""
-    pix = np.asarray(imagen.convert("RGBA")).astype(float)
-    caja = Image.fromarray(pix[..., 3].astype(np.uint8)).getbbox()
-    pix = pix[caja[1]:caja[3], caja[0]:caja[2]]
-    destino = (max(1, round(pix.shape[1] * alto / pix.shape[0])), alto)
-    cubre = np.asarray(Image.fromarray(pix[..., 3].astype(np.uint8)).resize(destino, Image.Resampling.BOX)) / 255.0
-    canales = [np.asarray(Image.fromarray((pix[..., c] * pix[..., 3] / 255.0).astype(np.float32), mode="F")
-                          .resize(destino, Image.Resampling.BOX)) for c in range(3)]
-    rgb = np.clip(np.stack(canales, -1) / np.maximum(cubre[..., None], 1e-6), 0, 255).astype(np.uint8)
-    salida = np.asarray(Image.fromarray(rgb).quantize(colores, dither=Image.Dither.NONE).convert("RGBA")).copy()
-    salida[..., 3] = np.where(cubre > 0.5, 255, 0)
-    return Image.fromarray(salida)
+def nativa_rgba(ruta: Path) -> np.ndarray:
+    """Un píxel por celda de la cuadrícula del autor, con su transparencia."""
+    a = np.asarray(Image.open(ruta).convert("RGBA")).astype(float)
+    centros = []
+    for eje, largo in ((0, a.shape[0]), (1, a.shape[1])):
+        periodo, inicio = _cuadricula(a[..., :3], eje, CELDA)
+        centros.append([c for c in (inicio + (k + 0.5) * periodo for k in range(-1, int(largo / periodo) + 1))
+                        if 1 < c < largo - 2])
+    r = 2
+    salida = np.zeros((len(centros[0]), len(centros[1]), 4), np.uint8)
+    for j, y in enumerate(centros[0]):
+        for i, x in enumerate(centros[1]):
+            celda = a[max(0, int(y) - r):int(y) + r + 1, max(0, int(x) - r):int(x) + r + 1].reshape(-1, 4)
+            salida[j, i] = np.median(celda, axis=0)
+    salida[..., 3] = np.where(salida[..., 3] > 127, 255, 0)
+    return salida
 
 
-def hoja_mini(figura: Image.Image) -> Image.Image:
-    """Los 12 cuadros con la figura de frente; en los de paso sube 1 px, para que se vea viva."""
-    hoja = Image.new("RGBA", (CUADRO[0] * 3, CUADRO[1] * 4))
-    for fila in range(4):
-        for columna in range(3):
-            x = columna * CUADRO[0] + (CUADRO[0] - figura.width) // 2
-            y = fila * CUADRO[1] + CUADRO[1] - figura.height - (1 if columna else 0)
-            hoja.alpha_composite(figura, (x, max(fila * CUADRO[1], y)))
-    return hoja
+def a_mayoria(pix: np.ndarray, alto: int) -> np.ndarray:
+    """Cada píxel nuevo toma el color que más cubre su zona (los colores se agrupan un poco para votar)."""
+    filas = np.nonzero(pix[..., 3].any(1))[0]
+    columnas = np.nonzero(pix[..., 3].any(0))[0]
+    pix = pix[filas[0]:filas[-1] + 1, columnas[0]:columnas[-1] + 1]
+    factor = pix.shape[0] / alto
+    ancho = max(1, round(pix.shape[1] / factor))
+    salida = np.zeros((alto, ancho, 4), np.uint8)
+    for j in range(alto):
+        for i in range(ancho):
+            y0, y1 = int(j * factor), max(int(j * factor) + 1, int((j + 1) * factor))
+            x0, x1 = int(i * factor), max(int(i * factor) + 1, int((i + 1) * factor))
+            zona = pix[y0:y1, x0:x1].reshape(-1, 4)
+            opacos = zona[zona[:, 3] > 0]
+            if len(opacos) * 2 < len(zona):
+                continue
+            votos = Counter(tuple(int(v) // 12 for v in p[:3]) for p in opacos)
+            ganador = votos.most_common(1)[0][0]
+            elegidos = [p for p in opacos if tuple(int(v) // 12 for v in p[:3]) == ganador]
+            salida[j, i, :3] = np.mean(elegidos, axis=0)[:3]
+            salida[j, i, 3] = 255
+    return salida
+
+
+def contorno(pix: np.ndarray) -> np.ndarray:
+    """El borde de la figura en un tono oscuro de su propio color (contorno de color, no negro puro)."""
+    opaco = pix[..., 3] > 0
+    borde = opaco & ~(np.roll(opaco, 1, 0) & np.roll(opaco, -1, 0) & np.roll(opaco, 1, 1) & np.roll(opaco, -1, 1))
+    salida = pix.copy()
+    for y, x in zip(*np.nonzero(borde)):
+        color = pix[y, x, :3].astype(float)
+        if color.sum() > 150:
+            salida[y, x, :3] = (color * 0.35 + np.array([20, 12, 18])).astype(np.uint8)
+    return salida
 
 
 def main() -> None:
     for nombre in ("jugador", "jugadora"):
-        imagen = Image.open(FUENTE / f"{nombre}.png")
-        retrato = reducir(imagen, 64)
-        retrato.save(SALIDA / f"{nombre}.png")
-        hoja_mini(reducir(imagen, 30)).save(SALIDA / f"{nombre}_mini.png")
-        print(nombre, retrato.size)
+        retrato = contorno(a_mayoria(nativa_rgba(FUENTE / f"{nombre}.png"), ALTO))
+        Image.fromarray(retrato).save(SALIDA / f"{nombre}.png")
+        print(nombre, retrato.shape[1], "×", retrato.shape[0])
 
 
 if __name__ == "__main__":

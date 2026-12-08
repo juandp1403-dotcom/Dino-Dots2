@@ -49,7 +49,7 @@ func _prueba_equipos() -> void:
 
 func _prueba_contraparte() -> void:
 	comprobar(nivel.en_escena and jugador.bloqueado, "la contraparte aparece al entrar")
-	comprobar(nivel.contraparte.sprite.texture.resource_path.ends_with("mujer.png"), "con el Hombre, la contraparte es Rasputia")
+	comprobar(nivel.contraparte.sprite.texture.resource_path.ends_with("/jugadora.png"), "con el Hombre, la contraparte es Rasputia")
 	for i: int in 60:
 		var cartas: Array = nivel.sortear_regalo(nivel.EXCLUIDAS_REGALO)
 		var tipos: Array = cartas.map(func(id: StringName) -> String: return autoload("Catalogo").obtener_especie(id).tipo)

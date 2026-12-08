@@ -25,8 +25,8 @@ const MASCARA_BLOQUEO: int = CAPA_MUROS | CAPA_NPC | CAPA_INTERACTUABLES
 const MASCARA_INTERACCION: int = CAPA_NPC | CAPA_INTERACTUABLES
 
 const TEXTURAS: Dictionary[String, Texture2D] = {
-	"hombre": preload("res://assets/sprites/personajes/hombre.png"),
-	"mujer": preload("res://assets/sprites/personajes/mujer.png"),
+	"hombre": preload("res://assets/sprites/personajes/jugador.png"),   # el chico de Dino-dots 2
+	"mujer": preload("res://assets/sprites/personajes/jugadora.png"),   # la chica de Dino-dots 2
 }
 ## Fila de la hoja de sprites para cada dirección (columnas: quieto, paso A, paso B).
 const FILA_DIRECCION: Dictionary[Vector2i, int] = {
