@@ -1,5 +1,6 @@
 extends SceneTree
 ## Herramienta: 8 capturas de la animación de cada ataque (uno por fila de mosaico).
+## Cada ataque lo usa el primer dino que lo sabe o lo aprende (aprendizaje.md).
 ## Uso: godot --path . -s res://tests/herramientas/captura_ataques.gd -- <carpeta_salida> [ataque…]
 
 const CAPTURAS: int = 8
@@ -17,7 +18,11 @@ func _initialize() -> void:
 	var turno: int = 0
 	for especie_id: StringName in catalogo.ids_especies():
 		var especie: DinoEspecie = catalogo.obtener_especie(especie_id)
-		for mov: Movimiento in especie.movimientos + ([catalogo.movimiento_forcejeo()] if turno == 0 else []):
+		var aprende: Array[Movimiento] = []
+		for entrada: Dictionary in especie.aprendizaje:
+			if catalogo.existe_movimiento(StringName(entrada["movimiento"])):
+				aprende.append(catalogo.obtener_movimiento(StringName(entrada["movimiento"])))
+		for mov: Movimiento in especie.movimientos + aprende + ([catalogo.movimiento_forcejeo()] if turno == 0 else []):
 			if (argumentos.size() > 1 and String(mov.id) not in argumentos.slice(1)) or root.has_meta(mov.id):
 				continue
 			root.set_meta(mov.id, true)

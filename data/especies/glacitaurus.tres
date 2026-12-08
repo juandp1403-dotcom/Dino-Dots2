@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_nha35"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_p0ee4"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/glacitaurus.png" id="sprite_glacitaurus"]
+
 [resource]
 script = ExtResource("6_p0ee4")
 id = &"glacitaurus"
 numero = 40
 nombre = "Glacitaurus"
+sprite_frente = ExtResource("sprite_glacitaurus")
 tipo = "Hielo"
 tipo_secundario = "Lucha"
 total_stats = 480

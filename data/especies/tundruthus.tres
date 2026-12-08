@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/serenata.tres" id="5_f16t6"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_pbise"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/tundruthus.png" id="sprite_tundruthus"]
+
 [resource]
 script = ExtResource("6_pbise")
 id = &"tundruthus"
 numero = 29
 nombre = "Tundruthus"
+sprite_frente = ExtResource("sprite_tundruthus")
 tipo = "Tierra"
 tipo_secundario = "Hielo"
 total_stats = 500

@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/embite_solar.tres" id="5_2ydao"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_googe"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/pyrobeast.png" id="sprite_pyrobeast"]
+
 [resource]
 script = ExtResource("6_googe")
 id = &"pyrobeast"
 numero = 19
 nombre = "Pyrobeast"
+sprite_frente = ExtResource("sprite_pyrobeast")
 tipo = "Fuego"
 tipo_secundario = "Dragón"
 total_stats = 540

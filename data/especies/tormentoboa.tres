@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/rayo_de_tormenta.tres" id="5_dsqyc"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_6etkk"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/tormentoboa.png" id="sprite_tormentoboa"]
+
 [resource]
 script = ExtResource("6_6etkk")
 id = &"tormentoboa"
 numero = 51
 nombre = "Tormentoboa"
+sprite_frente = ExtResource("sprite_tormentoboa")
 tipo = "Eléctrico"
 tipo_secundario = "Hierro"
 total_stats = 500

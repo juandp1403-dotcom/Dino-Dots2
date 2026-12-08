@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/emboscada_voladora.tres" id="5_al6p5"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ikp2y"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/argelenken.png" id="sprite_argelenken"]
+
 [resource]
 script = ExtResource("6_ikp2y")
 id = &"argelenken"
 numero = 36
 nombre = "Argelenken"
+sprite_frente = ExtResource("sprite_argelenken")
 tipo = "Volador"
 tipo_secundario = "Hierro"
 total_stats = 540

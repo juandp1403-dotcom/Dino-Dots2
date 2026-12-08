@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/coletazo.tres" id="5_movqp"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_e2n66"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/diploquake.png" id="sprite_diploquake"]
+
 [resource]
 script = ExtResource("6_e2n66")
 id = &"diploquake"
 numero = 26
 nombre = "Diploquake"
+sprite_frente = ExtResource("sprite_diploquake")
 tipo = "Planta"
 tipo_secundario = "Tierra"
 total_stats = 480

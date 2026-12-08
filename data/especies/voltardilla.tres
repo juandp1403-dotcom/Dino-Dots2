@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/chispazo.tres" id="5_0gnm3"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_xdm0u"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/voltardilla.png" id="sprite_voltardilla"]
+
 [resource]
 script = ExtResource("6_xdm0u")
 id = &"voltardilla"
 numero = 37
 nombre = "Voltardilla"
+sprite_frente = ExtResource("sprite_voltardilla")
 tipo = "Eléctrico"
 total_stats = 300
 perfil = Dictionary[String, String]({

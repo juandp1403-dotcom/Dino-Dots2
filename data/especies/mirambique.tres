@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_jr6gw"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_8yd1k"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/mirambique.png" id="sprite_mirambique"]
+
 [resource]
 script = ExtResource("6_8yd1k")
 id = &"mirambique"
 numero = 27
 nombre = "Mirambique"
+sprite_frente = ExtResource("sprite_mirambique")
 tipo = "Planta"
 tipo_secundario = "Eléctrico"
 total_stats = 540

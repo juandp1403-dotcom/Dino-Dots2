@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/gran_aplastamiento.tres" id="5_3vpl4"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_i46lm"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/gigantopitlan.png" id="sprite_gigantopitlan"]
+
 [resource]
 script = ExtResource("6_i46lm")
 id = &"gigantopitlan"
 numero = 55
 nombre = "Gigantopitlán"
+sprite_frente = ExtResource("sprite_gigantopitlan")
 tipo = "Lucha"
 total_stats = 600
 perfil = Dictionary[String, String]({

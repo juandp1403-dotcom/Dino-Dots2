@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_v18us"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1wwwt"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/phorusrhacos.png" id="sprite_phorusrhacos"]
+
 [resource]
 script = ExtResource("6_1wwwt")
 id = &"phorusrhacos"
 numero = 33
 nombre = "Phorusrhacos"
+sprite_frente = ExtResource("sprite_phorusrhacos")
 tipo = "Volador"
 tipo_secundario = "Lucha"
 total_stats = 320

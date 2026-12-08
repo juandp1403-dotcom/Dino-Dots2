@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/tsunami.tres" id="5_cn8j3"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_17mbg"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/xiphaudax.png" id="sprite_xiphaudax"]
+
 [resource]
 script = ExtResource("6_17mbg")
 id = &"xiphaudax"
 numero = 22
 nombre = "Xiphaudax"
+sprite_frente = ExtResource("sprite_xiphaudax")
 tipo = "Agua"
 tipo_secundario = "Hierro"
 total_stats = 460

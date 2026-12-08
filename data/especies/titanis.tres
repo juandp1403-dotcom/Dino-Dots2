@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/picotazo.tres" id="5_ghtby"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_u5gc5"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/titanis.png" id="sprite_titanis"]
+
 [resource]
 script = ExtResource("6_u5gc5")
 id = &"titanis"
 numero = 34
 nombre = "Titanis"
+sprite_frente = ExtResource("sprite_titanis")
 tipo = "Volador"
 tipo_secundario = "Tierra"
 total_stats = 500

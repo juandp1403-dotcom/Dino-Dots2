@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_kgikw"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_gdp80"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/pterocatcher.png" id="sprite_pterocatcher"]
+
 [resource]
 script = ExtResource("6_gdp80")
 id = &"pterocatcher"
 numero = 31
 nombre = "Pterocatcher"
+sprite_frente = ExtResource("sprite_pterocatcher")
 tipo = "Volador"
 total_stats = 280
 perfil = Dictionary[String, String]({

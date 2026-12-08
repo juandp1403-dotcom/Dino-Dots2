@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/garra_helada.tres" id="5_k8r10"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_0x1bp"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/yutyrano.png" id="sprite_yutyrano"]
+
 [resource]
 script = ExtResource("6_0x1bp")
 id = &"yutyrano"
 numero = 52
 nombre = "Yutyrano"
+sprite_frente = ExtResource("sprite_yutyrano")
 tipo = "Dragón"
 tipo_secundario = "Hielo"
 total_stats = 600

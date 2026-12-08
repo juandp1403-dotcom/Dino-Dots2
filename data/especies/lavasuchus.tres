@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/escamas_de_obsidiana.tres" id="5_k0iq1"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_fsya5"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/lavasuchus.png" id="sprite_lavasuchus"]
+
 [resource]
 script = ExtResource("6_fsya5")
 id = &"lavasuchus"
 numero = 53
 nombre = "Lavasuchus"
+sprite_frente = ExtResource("sprite_lavasuchus")
 tipo = "Fuego"
 tipo_secundario = "Tierra"
 total_stats = 600

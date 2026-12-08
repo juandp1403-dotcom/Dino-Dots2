@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/quemador_de_almas.tres" id="5_5ktkn"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1ro5k"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/t_doom.png" id="sprite_t_doom"]
+
 [resource]
 script = ExtResource("6_1ro5k")
 id = &"t_doom"
 numero = 16
 nombre = "T-Doom"
+sprite_frente = ExtResource("sprite_t_doom")
 tipo = "Fuego"
 tipo_secundario = "Hierro"
 total_stats = 460

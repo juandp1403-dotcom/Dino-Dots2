@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_d2ea5"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_sn8gr"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/quetzalodon.png" id="sprite_quetzalodon"]
+
 [resource]
 script = ExtResource("6_sn8gr")
 id = &"quetzalodon"
 numero = 32
 nombre = "Quetzalodon"
+sprite_frente = ExtResource("sprite_quetzalodon")
 tipo = "Volador"
 tipo_secundario = "Agua"
 total_stats = 400

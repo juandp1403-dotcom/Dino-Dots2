@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/cola_ferroza.tres" id="5_wpl8e"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_yuwva"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/minmetal.png" id="sprite_minmetal"]
+
 [resource]
 script = ExtResource("6_yuwva")
 id = &"minmetal"
 numero = 43
 nombre = "Minmetal"
+sprite_frente = ExtResource("sprite_minmetal")
 tipo = "Hierro"
 total_stats = 330
 perfil = Dictionary[String, String]({

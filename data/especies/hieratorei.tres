@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/emboscada_voladora.tres" id="5_xfxy1"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_gbumm"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/hieratorei.png" id="sprite_hieratorei"]
+
 [resource]
 script = ExtResource("6_gbumm")
 id = &"hieratorei"
 numero = 35
 nombre = "Hieratorei"
+sprite_frente = ExtResource("sprite_hieratorei")
 tipo = "Volador"
 total_stats = 360
 perfil = Dictionary[String, String]({

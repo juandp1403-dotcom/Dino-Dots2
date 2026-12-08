@@ -69,6 +69,13 @@ const PIEZAS_GOLPE: Dictionary[String, Array] = {
 	"agua": [70.0, Vector2(0, 190), 0.0],
 	"planta": [62.0, Vector2(0, 40), 400.0],
 	"tierra": [80.0, Vector2(0, 230), 250.0],
+	# Dino-dots 2
+	"hielo": [58.0, Vector2(0, 120), 200.0],
+	"electrico": [90.0, Vector2.ZERO, 0.0],
+	"volador": [50.0, Vector2(0, 30), 300.0],
+	"lucha": [70.0, Vector2.ZERO, 0.0],
+	"hierro": [75.0, Vector2(0, 220), 300.0],
+	"dragon": [45.0, Vector2(0, -80), 0.0],
 }
 const SEGUNDOS_RETRATO: float = 0.3
 ## Un golpe que quita esta parte de los PS suena más fuerte.
@@ -468,7 +475,8 @@ func _procesar_cola() -> void:
 			"objeto":
 				Sonido.efecto(&"curar")
 			"movimiento":
-				_ataque = String(evento["ataque"]).to_lower()
+				# El tipo sin tildes: "Eléctrico" → golpe_electrico.png.
+				_ataque = String(evento["ataque"]).to_lower().replace("é", "e").replace("ó", "o")
 				_movimiento = evento["id"]
 				if not _cola.is_empty() and String(_cola[0].get("texto", "")).ends_with(FIN_TEXTO_FALLO):
 					_movimiento = &""
@@ -561,7 +569,6 @@ func _embestir(lado: int) -> void:
 ## Llamas, gotas, hojas, rocas o chispas que saltan del dino golpeado.
 func _salpicar(sprite: SpriteDino, cuantas: int) -> void:
 	var piezas: CPUParticles2D = CPUParticles2D.new()
-	# Los tipos nuevos aún no tienen sus piezas (Hito 4): usan las de Normal.
 	var clave: String = _ataque if PIEZAS_GOLPE.has(_ataque) and ResourceLoader.exists(RUTA_GOLPE % _ataque) else "normal"
 	piezas.texture = load(RUTA_GOLPE % clave)
 	piezas.one_shot = true

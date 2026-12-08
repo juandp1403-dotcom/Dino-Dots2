@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/hojas_vibrantes.tres" id="5_um1fg"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_heys3"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/lambeaurorus.png" id="sprite_lambeaurorus"]
+
 [resource]
 script = ExtResource("6_heys3")
 id = &"lambeaurorus"
 numero = 25
 nombre = "Lambeaurorus"
+sprite_frente = ExtResource("sprite_lambeaurorus")
 tipo = "Planta"
 tipo_secundario = "Hielo"
 total_stats = 500

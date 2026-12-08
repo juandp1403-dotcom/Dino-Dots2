@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_y7ije"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_td680"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/deltaspino.png" id="sprite_deltaspino"]
+
 [resource]
 script = ExtResource("6_td680")
 id = &"deltaspino"
 numero = 49
 nombre = "Deltaspino"
+sprite_frente = ExtResource("sprite_deltaspino")
 tipo = "Agua"
 tipo_secundario = "Tierra"
 total_stats = 500

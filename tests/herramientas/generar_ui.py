@@ -301,6 +301,67 @@ xoooooxox
 .xoooooox
 .xxoooxx.
 ...xxx..."""),
+	# Dino-dots 2 (Hito 4): los tipos nuevos.
+	"hielo": ({"#": "#FFFFFF", "o": "#A8E8FF", "x": "#3A7AC8"}, """
+....x....
+.x..x..x.
+..xxoxx..
+..xo#ox..
+xxo###oxx
+..xo#ox..
+..xxoxx..
+.x..x..x.
+....x...."""),
+	"electrico": ({"#": "#FFFFFF", "o": "#FFE040", "x": "#A07010"}, """
+.....xxx.
+....xoox.
+...xoox..
+..xo#xxx.
+.xo##oox.
+.xxx#ox..
+..xoox...
+..xox....
+..xx....."""),
+	"volador": ({"#": "#FFFFFF", "o": "#C8D8E8", "x": "#5A6A88"}, """
+......xx.
+.....xox.
+....xo#x.
+...xo#ox.
+..xo#ox..
+.xo#ox...
+.x#ox....
+x#xx.....
+x........"""),
+	"lucha": ({"#": "#FFFFFF", "o": "#FF9040", "x": "#A83018"}, """
+....x....
+.x.xox.x.
+..xo#ox..
+.xo###ox.
+xo#####ox
+.xo###ox.
+..xo#ox..
+.x.xox.x.
+....x...."""),
+	"hierro": ({"#": "#FFFFFF", "o": "#B8C0D0", "x": "#4A5468"}, """
+...xx....
+..xo#x...
+..xo#ox..
+.xoo#ox..
+.xo##oox.
+xoo#ooox.
+xooooxx..
+.xxoox...
+...xx...."""),
+	"dragon": ({"#": "#F8D0FF", "o": "#A050E0", "x": "#4A1A88"}, """
+....x....
+...xx..x.
+..xox.xx.
+..xooxox.
+.xxooxox.
+.xoo#oox.
+.xo###ox.
+.xxo#oxx.
+...xxx..."""),
 }
 
 

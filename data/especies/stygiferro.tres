@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/hachazo.tres" id="5_r1diq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_a2iy7"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/stygiferro.png" id="sprite_stygiferro"]
+
 [resource]
 script = ExtResource("6_a2iy7")
 id = &"stygiferro"
 numero = 42
 nombre = "Stygiferro"
+sprite_frente = ExtResource("sprite_stygiferro")
 tipo = "Lucha"
 tipo_secundario = "Hierro"
 total_stats = 480

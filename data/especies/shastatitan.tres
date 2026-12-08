@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/tsunami.tres" id="5_iofox"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_r5lfp"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/shastatitan.png" id="sprite_shastatitan"]
+
 [resource]
 script = ExtResource("6_r5lfp")
 id = &"shastatitan"
 numero = 21
 nombre = "Shastatitan"
+sprite_frente = ExtResource("sprite_shastatitan")
 tipo = "Agua"
 tipo_secundario = "Hielo"
 total_stats = 480

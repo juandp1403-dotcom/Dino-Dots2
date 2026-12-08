@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/lanzallamas.tres" id="5_qhglv"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ljr3y"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/uthabite.png" id="sprite_uthabite"]
+
 [resource]
 script = ExtResource("6_ljr3y")
 id = &"uthabite"
 numero = 17
 nombre = "Uthabite"
+sprite_frente = ExtResource("sprite_uthabite")
 tipo = "Fuego"
 tipo_secundario = "Eléctrico"
 total_stats = 400

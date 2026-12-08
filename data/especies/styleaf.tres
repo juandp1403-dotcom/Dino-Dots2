@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/golpe_otonal.tres" id="5_vhqnq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_6teja"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/styleaf.png" id="sprite_styleaf"]
+
 [resource]
 script = ExtResource("6_6teja")
 id = &"styleaf"
 numero = 24
 nombre = "Styleaf"
+sprite_frente = ExtResource("sprite_styleaf")
 tipo = "Planta"
 tipo_secundario = "Lucha"
 total_stats = 460

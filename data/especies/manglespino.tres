@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/pesca_submarina.tres" id="5_gg5v5"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_0gl6e"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/manglespino.png" id="sprite_manglespino"]
+
 [resource]
 script = ExtResource("6_0gl6e")
 id = &"manglespino"
 numero = 48
 nombre = "Manglespino"
+sprite_frente = ExtResource("sprite_manglespino")
 tipo = "Planta"
 tipo_secundario = "Agua"
 total_stats = 330

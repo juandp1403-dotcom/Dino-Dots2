@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/aullido_boreal.tres" id="5_iss6p"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_qwkva"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/aenoborus.png" id="sprite_aenoborus"]
+
 [resource]
 script = ExtResource("6_qwkva")
 id = &"aenoborus"
 numero = 47
 nombre = "Aenoborus"
+sprite_frente = ExtResource("sprite_aenoborus")
 tipo = "Eléctrico"
 tipo_secundario = "Hielo"
 total_stats = 480

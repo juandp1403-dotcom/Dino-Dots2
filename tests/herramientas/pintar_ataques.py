@@ -1,6 +1,7 @@
 """Dibuja las piezas de las animaciones de ataque (scripts/combate/animacion_ataque.gd).
 
-Uso (desde la raíz del proyecto):  python tests/herramientas/pintar_ataques.py
+Uso (desde la raíz del proyecto):  python tests/herramientas/pintar_ataques.py [--dd2]
+(--dd2: solo las piezas nuevas de Dino-dots 2, sin volver a pintar las de la primera parte)
 Salida: assets/sprites/ui/ataques/<pieza>.png. Las que tienen varios cuadros van en fila:
 el número de cuadros está en AnimacionAtaque.CUADROS.
 """
@@ -26,6 +27,17 @@ OTONO = ("#6A2410", "#C85418", "#F09030", "#FFD878")
 HOJA = ("#163E22", "#2E8234", "#62B844", "#D0F484")
 TINTA = ("#08040E", "#1C1030", "#3A2260", "#6E4CA8")
 BLANCO = ("#6A6488", "#D8D4F0", "#FFFFFF", "#FFFFFF")
+# Dino-dots 2 (Hito 4): los tipos nuevos (colores de tipos.md).
+HIELO = ("#1E4A6E", "#5EA8D8", "#A8E0F4", "#F4FEFF")
+RAYO = ("#6A4A08", "#E8B818", "#FFE860", "#FFFFE0")
+VIENTO = ("#4A5680", "#A8B8E8", "#D8E4FF", "#FFFFFF")
+DRAGON = ("#1E0E48", "#5A3FA0", "#9070E0", "#E0D0FF")
+VENENO = ("#2A0E3A", "#7A2C9A", "#B85CD0", "#F0B8FF")
+ORO = ("#5A3A08", "#C08A18", "#F0C840", "#FFF4B0")
+LODO = ("#2E2010", "#6A5030", "#9A7848", "#C8A878")
+PIEDRA = ("#3A3428", "#7C7260", "#ABA08A", "#DCD4C0")
+OBSIDIANA = ("#0C0A12", "#2C2838", "#4E4860", "#8A82A8")
+PIEL = ("#4A2414", "#9A5A34", "#C8885A", "#ECC090")
 
 
 def rgb(c):
@@ -402,8 +414,223 @@ def mira():
 	return img
 
 
+# ------------------------------------------------------------------ Dino-dots 2 (Hito 4)
+
+def carambano():
+	"""Estaca de hielo que cae de punta."""
+	return sombreada(mascara(12, 28, lambda d: poli(d, [(1, 0.5), (11, 0.5), (8, 12), (6, 27.5), (4, 12)])), HIELO)
+
+
+def copo(k):
+	"""Copo de nieve de seis brazos (k gira un poco)."""
+	def d_(d):
+		for i in range(6):
+			a = i * math.pi / 3 + k * 0.5
+			x, y = 6.5 + math.cos(a) * 6, 6.5 + math.sin(a) * 6
+			poli(d, curva([(6.5, 6.5), (x, y)], lambda t: 0.75))
+	m = mascara(13, 13, d_)
+	img = np.zeros((13, 13, 4), np.uint8)
+	img[m] = rgb(HIELO[3]) + (255,)
+	img[movida(m, 1, 1) & ~m] = rgb(HIELO[1]) + (200,)
+	return img
+
+
+def cristal():
+	"""Bloque de hielo en el que queda atrapado el rival (Avalancha, Criocontrol)."""
+	def d_(d):
+		for x, y, w, h in ((4, 22, 11, 34), (14, 10, 13, 46), (26, 18, 11, 38), (34, 30, 9, 26)):
+			poli(d, [(x, y + h), (x, y + 5), (x + w / 2, y), (x + w, y + 5), (x + w, y + h)])
+	m = mascara(46, 58, d_)
+	img = sombreada(m, HIELO)
+	img[..., 3][m] = 200
+	return img
+
+
+def relampago(k):
+	"""Rayo en zigzag que cae del cielo."""
+	azar = np.random.default_rng(7 + k)
+	puntos = [(13 + azar.uniform(-9, 9), y) for y in range(0, 92, 10)]
+	puntos[0] = (13, 0)
+
+	def d_(d):
+		poli(d, curva(puntos, lambda t: 2.6 - 1.2 * t))
+		for i in (3, 6):   # ramas
+			x, y = puntos[i]
+			poli(d, curva([(x, y), (x + (8 if i == 3 else -8), y + 9), (x + (5 if i == 3 else -6), y + 17)], lambda t: 1.3 - t))
+	m = mascara(26, 92, d_)
+	img = sombreada(m, RAYO, 0)
+	nucleo = mascara(26, 92, lambda d: poli(d, curva(puntos, lambda t: 1.0)))
+	img[nucleo & m] = rgb(RAYO[3]) + (255,)
+	return img
+
+
+def chispa(k):
+	"""Chispa eléctrica pequeña."""
+	m = mascara(11, 11, lambda d: [poli(d, curva([(5.5, 5.5), (5.5 + math.cos(a) * 5, 5.5 + math.sin(a) * 5)], lambda t: 1.1 - t)) for a in ((0.3 + k + i * math.pi / 2) for i in range(4))])
+	img = np.zeros((11, 11, 4), np.uint8)
+	img[m] = rgb(RAYO[2]) + (255,)
+	img[4:7, 4:7] = rgb(RAYO[3]) + (255,)
+	return img
+
+
+def pluma():
+	pts = [(1 + 14 * t, 6 - 3 * math.sin(t * 2.6)) for t in (i / 12 for i in range(13))]
+	m = mascara(17, 10, lambda d: poli(d, curva(pts, lambda t: 3.6 * math.sin(math.pi * min(0.95, 0.12 + t)) + 0.3)))
+	img = sombreada(m, VIENTO)
+	for x, y in pts[1:-1]:   # el cañón
+		img[int(y), int(x)] = rgb(VIENTO[0]) + (255,)
+	return img
+
+
+def corriente(tonos, k):
+	"""Línea de viento curvada."""
+	pts = [(1 + 34 * t, 7 + 4 * math.sin(t * 5 + k)) for t in (i / 20 for i in range(21))]
+	m = mascara(36, 14, lambda d: poli(d, curva(pts, lambda t: 1.6 * math.sin(math.pi * t) + 0.3)))
+	img = np.zeros((14, 36, 4), np.uint8)
+	img[m] = rgb(tonos[2]) + (220,)
+	return img
+
+
+def remolino(tonos, k):
+	"""Torbellino que gira (Ciclón, Tornado dragón)."""
+	w, h = 52, 76
+	img = np.zeros((h, w, 4), np.uint8)
+	for y in range(h):
+		r = 5 + 20 * (y / h) ** 0.8
+		for j in range(3):
+			fase_ = (y * 0.32 + k * 2.1 + j * 2.1)
+			x = w / 2 + math.cos(fase_) * r
+			delante = math.sin(fase_) > 0
+			for dx in range(-2, 3):
+				xi = int(x + dx)
+				if 0 <= xi < w:
+					img[h - 1 - y, xi] = rgb(tonos[3 if delante else 1]) + (230 if delante else 150,)
+	return img
+
+
+def puno(tonos):
+	"""Puño cerrado visto de lado."""
+	def d_(d):
+		ovalo(d, 12, 12, 10, 9)
+		for i in range(4):
+			ovalo(d, 19, 5 + i * 4.6, 4, 2.6)
+		poli(d, [(0, 7), (6, 6), (6, 18), (0, 17)])
+	img = sombreada(mascara(24, 22, d_), tonos)
+	for i in range(1, 4):   # nudillos
+		img[4 + int(i * 4.6), 16:22][img[4 + int(i * 4.6), 16:22, 3] > 0] = rgb(tonos[0]) + (255,)
+	return img
+
+
+def escudo(tonos):
+	def d_(d):
+		poli(d, [(2, 3), (17, 0.5), (32, 3), (32, 20), (17, 39), (2, 20)])
+	m = mascara(34, 40, d_)
+	img = sombreada(m, tonos)
+	borde = m & ~movida(mascara(34, 40, lambda d: poli(d, [(6, 7), (17, 5), (28, 7), (28, 19), (17, 33), (6, 19)])), 0, 0)
+	img[borde & ~movida(~m, 0, 0)] = rgb(tonos[1]) + (255,)
+	img[m & ~(m & movida(m, 1, 0) & movida(m, -1, 0) & movida(m, 0, 1) & movida(m, 0, -1))] = rgb(tonos[0]) + (255,)
+	return img
+
+
+def gota(tonos):
+	m = mascara(9, 12, lambda d: (ovalo(d, 4.5, 7.6, 3.8, 3.8), poli(d, [(4.5, 0.3), (7.6, 6.5), (1.4, 6.5)])))
+	return sombreada(m, tonos)
+
+
+def roca(tonos, w=26, h=22):
+	m = mascara(w, h, lambda d: poli(d, [(2, h * 0.3), (w * 0.3, 1), (w * 0.8, 2), (w - 1, h * 0.45), (w * 0.85, h - 1), (w * 0.2, h - 1.5), (1, h * 0.7)]))
+	img = sombreada(m, tonos)
+	for x0, y0, x1, y1 in ((w * 0.3, h * 0.3, w * 0.55, h * 0.55), (w * 0.6, h * 0.2, w * 0.7, h * 0.6)):   # grietas
+		for t in np.linspace(0, 1, 12):
+			x, y = int(x0 + (x1 - x0) * t), int(y0 + (y1 - y0) * t)
+			if m[y, x]:
+				img[y, x] = rgb(tonos[0]) + (255,)
+	return img
+
+
+def maza():
+	"""La maza de hueso de la cola del anquilosaurio."""
+	def d_(d):
+		poli(d, [(0, 12), (12, 11), (12, 17), (0, 16)])
+		ovalo(d, 20, 14, 10, 8)
+		for x, y in ((12, 8), (20, 5), (28, 8), (12, 20), (20, 23), (28, 20)):
+			ovalo(d, x, y, 3, 3)
+	return sombreada(mascara(32, 28, d_), PIEDRA)
+
+
+def nota(k):
+	"""Nota musical (Serenata)."""
+	def d_(d):
+		ovalo(d, 4, 11, 3.4, 2.6)
+		poli(d, [(6.4, 11), (7.6, 11), (7.6, 1), (6.4, 1)])
+		poli(d, curva([(7, 1), (10, 3 + k), (11, 6 + k)], lambda t: 1.2 - t * 0.6))
+	m = mascara(13, 15, d_)
+	img = np.zeros((15, 13, 4), np.uint8)
+	img[m] = rgb(("#5A3FA0", "#2E7CC8", "#C84A80")[int(k) % 3]) + (255,)
+	return img
+
+
+def cuerno():
+	"""Cuerno que sale del suelo (Cornada subterránea)."""
+	pts = [(8 + 6 * math.sin(t * 1.4), 46 - 44 * t) for t in (i / 16 for i in range(17))]
+	return sombreada(mascara(22, 48, lambda d: poli(d, curva(pts, lambda t: 7 * (1 - t) ** 0.8 + 0.4))), MARFIL)
+
+
+def pintar_dd2():
+	for nombre, tonos in (("tajo_hielo", HIELO), ("tajo_rayo", RAYO), ("tajo_hierro", ACERO), ("tajo_oro", ORO), ("tajo_dragon", DRAGON)):
+		guardar(nombre, *[tajo(tonos, p) for p in (0.35, 0.7, 1)])
+	for nombre, tonos in (("barrido_hierro", ACERO), ("barrido_viento", VIENTO), ("barrido_hielo", HIELO), ("barrido_rayo", RAYO)):
+		guardar(nombre, *[barrido(tonos, p) for p in (0.4, 0.7, 1)])
+	for nombre, tonos in (("mandibula_hielo", HIELO), ("mandibula_lava", LAVA), ("mandibula_hierro", ACERO)):
+		guardar(nombre, mandibula(tonos))
+	for nombre, tonos in (("explosion_hielo", HIELO), ("explosion_rayo", RAYO), ("explosion_dragon", DRAGON), ("explosion_veneno", VENENO), ("explosion_lodo", LODO), ("explosion_hierro", ACERO)):
+		guardar(nombre, *[explosion(tonos, t) for t in (0, 0.25, 0.5, 0.75, 1)])
+	for nombre, tonos in (("aro_hielo", HIELO), ("aro_dragon", DRAGON), ("aro_rayo", RAYO), ("aro_viento", VIENTO)):
+		guardar(nombre, *[aro(tonos, r) for r in (9, 15, 22, 30)])
+	for nombre, tonos in (("columna_hielo", HIELO), ("columna_lodo", LODO)):
+		guardar(nombre, *[columna(tonos, a, k) for a, k in ((28, 0), (56, 1.3), (80, 2.6), (80, 4.1))])
+	guardar("fuego_dragon", *[llama(DRAGON, 15, k) for k in (-1, 1)])
+	guardar("bola_dragon", *[llama(DRAGON, 26, k) for k in (-1, 1)])
+	guardar("carambano", carambano())
+	guardar("copo", *[copo(k) for k in (0, 1)])
+	guardar("cristal", cristal())
+	guardar("relampago", *[relampago(k) for k in (0, 1)])
+	guardar("chispa", *[chispa(k) for k in (0, 0.8)])
+	guardar("pluma", pluma())
+	guardar("corriente", *[corriente(VIENTO, k) for k in (0, 2)])
+	guardar("remolino", *[remolino(VIENTO, k) for k in (0, 1, 2)])
+	guardar("remolino_dragon", *[remolino(DRAGON, k) for k in (0, 1, 2)])
+	guardar("puno", puno(PIEL))
+	guardar("puno_pelo", puno(PELO))
+	for nombre, tonos in (("escudo", ACERO), ("escudo_hoja", HOJA), ("escudo_obsidiana", OBSIDIANA)):
+		guardar(nombre, escudo(tonos))
+	guardar("gota_veneno", gota(VENENO))
+	guardar("gota_lodo", gota(LODO))
+	guardar("roca", roca(PIEDRA))
+	guardar("bloque", roca(PIEDRA, 40, 34))
+	guardar("maza", maza())
+	guardar("nota", *[nota(k) for k in (0, 1, 2)])
+	guardar("cuerno", cuerno())
+	guardar("lodo", sombreada(mascara(15, 15, lambda d: ovalo(d, 7.5, 7.5, 6.8, 6.2)), LODO))
+	guardar("ola_lodo", *[recolor(ola(k), AGUA, LODO) for k in (0, 2, 4)])
+	guardar("ola_hielo", *[recolor(ola(k), AGUA, HIELO) for k in (0, 2, 4)])
+
+
+def recolor(img, de, a):
+	"""Cambia una paleta por otra en una pieza ya pintada."""
+	salida = img.copy()
+	for c_de, c_a in zip(de, a):
+		igual = np.all(img[..., :3] == rgb(c_de), axis=-1) & (img[..., 3] > 0)
+		salida[igual, :3] = rgb(c_a)
+	return salida
+
+
 if __name__ == "__main__":
 	SALIDA.mkdir(parents=True, exist_ok=True)
+	import sys
+	if "--dd2" in sys.argv:
+		pintar_dd2()
+		sys.exit()
 	for nombre, tonos in (("tajo", BLANCO), ("tajo_lava", LAVA), ("tajo_tierra", MARFIL)):
 		guardar(nombre, *[tajo(tonos, p) for p in (0.35, 0.7, 1)])
 	for nombre, tonos in (("barrido", BLANCO), ("barrido_agua", AGUA), ("barrido_hoja", HOJA)):
@@ -446,3 +673,4 @@ if __name__ == "__main__":
 	guardar("lava", llama(LAVA, 13))
 	for nombre, tonos in (("hoja", HOJA), ("hoja_otono", OTONO)):
 		guardar(nombre, sombreada(mascara(14, 10, lambda d: poli(d, curva([(0.6 + 12.8 * t, 8 - 5 * math.sin(t * 1.9)) for t in (i / 12 for i in range(13))], lambda t: 3.4 * math.sin(math.pi * t) + 0.3))), tonos))
+	pintar_dd2()

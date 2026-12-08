@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/bramido_ancestral.tres" id="5_qjnqb"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_n35df"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/silvatherium.png" id="sprite_silvatherium"]
+
 [resource]
 script = ExtResource("6_n35df")
 id = &"silvatherium"
 numero = 54
 nombre = "Silvatherium"
+sprite_frente = ExtResource("sprite_silvatherium")
 tipo = "Planta"
 total_stats = 600
 perfil = Dictionary[String, String]({

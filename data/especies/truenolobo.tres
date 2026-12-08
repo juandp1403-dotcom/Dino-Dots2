@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_h53og"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ph0ig"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/truenolobo.png" id="sprite_truenolobo"]
+
 [resource]
 script = ExtResource("6_ph0ig")
 id = &"truenolobo"
 numero = 46
 nombre = "Truenolobo"
+sprite_frente = ExtResource("sprite_truenolobo")
 tipo = "Eléctrico"
 tipo_secundario = "Lucha"
 total_stats = 320

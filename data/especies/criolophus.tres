@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/aliento_gelido.tres" id="5_5okar"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_mww6f"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/criolophus.png" id="sprite_criolophus"]
+
 [resource]
 script = ExtResource("6_mww6f")
 id = &"criolophus"
 numero = 39
 nombre = "Criolophus"
+sprite_frente = ExtResource("sprite_criolophus")
 tipo = "Hielo"
 total_stats = 320
 perfil = Dictionary[String, String]({

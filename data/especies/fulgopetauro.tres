@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/rayo_de_tormenta.tres" id="5_3l3ry"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_uhs66"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/fulgopetauro.png" id="sprite_fulgopetauro"]
+
 [resource]
 script = ExtResource("6_uhs66")
 id = &"fulgopetauro"
 numero = 38
 nombre = "Fulgopetauro"
+sprite_frente = ExtResource("sprite_fulgopetauro")
 tipo = "Eléctrico"
 tipo_secundario = "Volador"
 total_stats = 470

@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/grito_de_la_montana.tres" id="5_slwmg"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_s2a3y"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/angusurus.png" id="sprite_angusurus"]
+
 [resource]
 script = ExtResource("6_s2a3y")
 id = &"angusurus"
 numero = 30
 nombre = "Angusurus"
+sprite_frente = ExtResource("sprite_angusurus")
 tipo = "Tierra"
 tipo_secundario = "Lucha"
 total_stats = 540

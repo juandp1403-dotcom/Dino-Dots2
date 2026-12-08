@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/latigo_de_lianas.tres" id="5_swyya"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1xl2c"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/ferroboa.png" id="sprite_ferroboa"]
+
 [resource]
 script = ExtResource("6_1xl2c")
 id = &"ferroboa"
 numero = 50
 nombre = "Ferroboa"
+sprite_frente = ExtResource("sprite_ferroboa")
 tipo = "Planta"
 tipo_secundario = "Hierro"
 total_stats = 330

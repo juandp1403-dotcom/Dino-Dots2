@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_3t6fk"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ip3fq"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/meganflow.png" id="sprite_meganflow"]
+
 [resource]
 script = ExtResource("6_ip3fq")
 id = &"meganflow"
 numero = 28
 nombre = "Meganflow"
+sprite_frente = ExtResource("sprite_meganflow")
 tipo = "Tierra"
 tipo_secundario = "Fuego"
 total_stats = 480

@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/furia_abisal.tres" id="5_oqukq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_8l5hh"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/elasmodraco.png" id="sprite_elasmodraco"]
+
 [resource]
 script = ExtResource("6_8l5hh")
 id = &"elasmodraco"
 numero = 45
 nombre = "Elasmodraco"
+sprite_frente = ExtResource("sprite_elasmodraco")
 tipo = "Dragón"
 tipo_secundario = "Agua"
 total_stats = 500

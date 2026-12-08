@@ -11,13 +11,27 @@ const CUADROS: Dictionary[String, int] = {
 	"fuego": 2, "bola": 2, "alma": 2, "explosion": 5, "explosion_alma": 5, "explosion_agua": 5,
 	"explosion_polvo": 5, "explosion_tinta": 5, "mancha": 3, "aro": 4, "aro_tierra": 4, "aro_blanco": 4, "columna": 4, "columna_lava": 4,
 	"ola": 3, "tentaculo": 3, "polvo": 3, "brillo": 2, "aurora": 3,
+	# Dino-dots 2
+	"tajo_hielo": 3, "tajo_rayo": 3, "tajo_hierro": 3, "tajo_oro": 3, "tajo_dragon": 3,
+	"barrido_hierro": 3, "barrido_viento": 3, "barrido_hielo": 3, "barrido_rayo": 3,
+	"explosion_hielo": 5, "explosion_rayo": 5, "explosion_dragon": 5, "explosion_veneno": 5, "explosion_lodo": 5, "explosion_hierro": 5,
+	"aro_hielo": 4, "aro_dragon": 4, "aro_rayo": 4, "aro_viento": 4, "columna_hielo": 4, "columna_lodo": 4,
+	"fuego_dragon": 2, "bola_dragon": 2, "copo": 2, "relampago": 2, "chispa": 2, "corriente": 2,
+	"remolino": 3, "remolino_dragon": 3, "nota": 3, "ola_lodo": 3, "ola_hielo": 3,
 }
 ## Se animan en cada golpe, no una sola vez.
-const POR_GOLPE: Array[StringName] = [&"corte_volcanico"]
+const POR_GOLPE: Array[StringName] = [&"corte_volcanico", &"cola_latigo", &"desgarro_electrico", &"azote_osuno", &"ataque_en_manada"]
 const ESCENARIO: Vector2 = Vector2(240, 160)
 const Y_SUELO: float = 4.0
 const FUEGO: Color = Color(1.6, 0.8, 0.45)
-## 🟡 Hasta el Hito 4, los ataques sin animación propia usan una de Dino-dots 1 según su categoría.
+const HIELO: Color = Color(0.75, 1.15, 1.6)
+const AMARILLO: Color = Color(1.6, 1.5, 0.6)
+const VERDE: Color = Color(0.9, 1.5, 0.8)
+const VENENO: Color = Color(1.25, 0.7, 1.45)
+const HIERRO: Color = Color(1.2, 1.25, 1.45)
+const DRAGON: Color = Color(1.15, 0.7, 1.6)
+const ROJO: Color = Color(1.6, 0.9, 0.8)
+## Si un ataque no tuviera animación propia (uno que se añada más adelante), usa una según su categoría.
 const PROVISIONAL: Dictionary[String, StringName] = {
 	Movimiento.CATEGORIA_DANO: &"embestida", Movimiento.CATEGORIA_ESTADO: &"salto_agil",
 	Movimiento.CATEGORIA_CURACION: &"fotosintesis",
@@ -607,6 +621,1055 @@ func _placas_vitales() -> void:
 	await _rafaga("placa", 7, 0.26, 0.07, 14.0, 22.0, 9.0)
 	_sacudir(_objetivo, 0.25)
 	await _absorber()
+
+
+# ================================================================== Dino-dots 2 (Hito 4)
+# Los tiempos de cada animación van con su sonido (generar_sonidos.py, ATAQUES de Dino-dots 2).
+
+# ------------------------------------------------------------------ normal
+
+func _rugido_titanico() -> void:
+	# El rugido hace temblar el suelo y el rival se encoge.
+	_terremoto(1.0)
+	_saltan("polvo", _pies(_usuario), 6, 50.0, 100.0)
+	await _rugir("aro_tierra")
+	await _baja(_objetivo)
+
+
+func _enredo() -> void:
+	# Cuatro tentáculos salen del suelo y lo envuelven.
+	var brazos: Array[Sprite2D] = []
+	for i: int in 4:
+		var x: float = (i - 1.5) * 16.0
+		var brazo: Sprite2D = _pieza("tentaculo", Vector2(_rival.x + x, _pies(_objetivo).y + 20))
+		brazo.flip_h = x > 0.0
+		_volar(brazo, brazo.position - Vector2(0, 40), 0.2)
+		brazos.append(brazo)
+		await _espera(0.05)
+	await _espera(0.15)
+	for paso: int in 6:
+		for i: int in brazos.size():
+			brazos[i].frame = (paso + i) % CUADROS["tentaculo"]
+		if paso % 2 == 0:
+			_sacudir(_objetivo, 0.12)
+		await _espera(0.09)
+
+
+func _ecorracido() -> void:
+	# Patalea, levanta la cabeza y se crece.
+	for i: int in 3:
+		await _ir(_usuario, Vector2(0, -6), 0.06)
+		await _ir(_usuario, Vector2.ZERO, 0.06)
+		_polvareda(_usuario)
+	await _sube(_usuario, ROJO)
+
+
+func _aullido_boreal() -> void:
+	await _rugir("aro_hielo")
+	_saltan("copo", _rival, 8, 50.0, 40.0)
+	await _baja(_objetivo)
+
+
+func _bramido_ancestral() -> void:
+	# Retumba todo el bosque: caen hojas y el rival se encoge.
+	_terremoto(0.8)
+	_llueven("hoja", 10, 0.04, 70.0, 0.5)
+	await _rugir("aro_tierra")
+	await _baja(_objetivo)
+
+
+# ------------------------------------------------------------------ fuego
+
+func _quemador_de_almas() -> void:
+	# Almas encendidas rodean al rival y arden sobre él.
+	var noche: ColorRect = _velo(Color(0.2, 0.02, 0.05, 0.55))
+	_tenir(_usuario, FUEGO, 0.8)
+	await _rafaga("alma", 6, 0.3, 0.06, 14.0, 10.0)
+	_tenir(_objetivo, FUEGO, 0.8)
+	_rafaga("fuego", 10, 0.2, 0.02, 14.0)
+	await _espera(0.22)
+	_terremoto(0.3)
+	_estallar("explosion", _rival)
+	await _estallar("explosion_alma", _rival)
+	noche.visible = false
+
+
+func _colmillo_volcanico() -> void:
+	# Los sables al rojo se clavan y la vida vuelve al usuario.
+	_tenir(_usuario, FUEGO, 0.6)
+	for lado: float in [-1.0, 1.0]:
+		var sable: Sprite2D = _pieza("sable", _rival + Vector2(lado * 20, -40))
+		sable.flip_h = lado > 0.0
+		sable.modulate = FUEGO
+		_volar(sable, _rival + Vector2(-lado * 4, 4), 0.2)
+	await _espera(0.2)
+	_sacudir(_objetivo, 0.3)
+	_saltan("lava", _rival, 6, 40.0, 60.0)
+	await _espera(0.3)
+	await _absorber()
+
+
+func _embite_solar() -> void:
+	# Junta la luz del sol (el turno anterior) y la descarga de un golpe.
+	for x: float in [-20.0, 0.0, 20.0]:
+		_parpadeo(_pieza("rayo", Vector2(_yo.x + x, 50)), 3)
+	_tenir(_usuario, Color(1.8, 1.4, 0.6), 0.6)
+	await _subir("brillo", _usuario, 8, 0.3)
+	await _ir(_usuario, Vector2(-_dir * 10, 0), 0.1)
+	for i: int in 4:
+		_apagar(_pieza("fuego", _yo + (_rival - _yo) * 0.15 * i + Vector2(0, 14)), 0.4)
+	await _ir(_usuario, (_rival - _yo) * 0.62, 0.12)
+	_terremoto(0.4)
+	_estallar("explosion", _rival)
+	_saltan("fuego", _rival, 10, 60.0, -40.0)
+	await _volver(0.3)
+
+
+func _mandibula_volcanica() -> void:
+	_tenir(_usuario, FUEGO, 0.5)
+	await _morder("mandibula_lava")
+	_saltan("lava", _rival, 8, 40.0, 80.0)
+	await _espera(0.3)
+
+
+func _giro_de_lava() -> void:
+	# Lo atrapa y gira con él dentro de la lava.
+	await _morder("mandibula_lava")
+	var giro: Sprite2D = _pieza("remolino", _rival)
+	giro.modulate = FUEGO
+	_animada(giro, 0.05)
+	for i: int in 8:
+		_objetivo.position.x = _sitios[_objetivo].x + (3.0 if i % 2 == 0 else -3.0)
+		_apagar(_pieza("lava", _rival + Vector2.from_angle(i * 0.8) * 30.0), 0.3)
+		await _espera(0.08)
+	_objetivo.position.x = _sitios[_objetivo].x
+	giro.visible = false
+	await _estallar("explosion", _rival)
+
+
+# ------------------------------------------------------------------ agua
+
+func _zambullida() -> void:
+	# Se lanza desde lo alto con todo su peso.
+	await _ir(_usuario, (_rival - _yo) * 0.4 + Vector2(0, -70), 0.26)
+	await _ir(_usuario, (_rival - _yo) * 0.72, 0.1)
+	_terremoto(0.35)
+	_estallar("explosion_agua", _rival + Vector2(0, 10))
+	_saltan("burbuja", _rival, 16, 90.0, 200.0)
+	await _espera(0.3)
+	await _volver(0.25)
+
+
+func _giro_torpedo() -> void:
+	# Gira como un torpedo y deja una estela de agua.
+	await _ir(_usuario, Vector2(-_dir * 8, 0), 0.08)
+	for i: int in 4:
+		var estela: Sprite2D = _pieza("corriente", _yo + (_rival - _yo) * 0.15 * i)
+		_animada(estela, 0.05)
+		_apagar(estela, 0.35)
+	await _ir(_usuario, (_rival - _yo) * 0.6, 0.12)
+	_sacudir(_objetivo, 0.25)
+	_estallar("explosion_agua", _rival)
+	await _volver(0.25)
+
+
+func _pesca_submarina() -> void:
+	# Se hunde y sale de golpe bajo el rival, como un gran pescador.
+	var hundir: Tween = _tween()
+	hundir.tween_property(_usuario, "modulate:a", 0.0, 0.2)
+	await _ir(_usuario, Vector2(0, 16), 0.2)
+	_saltan("burbuja", _pies(_objetivo), 6, 24.0)
+	await _espera(0.25)
+	var chorro: Sprite2D = _pieza("columna", Vector2(_rival.x, _pies(_objetivo).y - 40))
+	_tween().tween_property(_objetivo, "position:y", _sitios[_objetivo].y - 12.0, 0.12)
+	_saltan("burbuja", _rival - Vector2(0, 20), 12, 80.0, 200.0)
+	await _pasar_cuadros(chorro, 0.24)
+	chorro.visible = false
+	_usuario.modulate.a = 1.0
+	await _ir(_usuario, Vector2.ZERO, 0.15)
+	await _ir(_objetivo, Vector2.ZERO, 0.1)
+
+
+func _prensa_marina() -> void:
+	# La mordida más fuerte de los mares: enorme y con agua.
+	_embestir(0.35, 0.2, 0.3)
+	var dientes: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var mandibula: Sprite2D = _pieza("mandibula_hierro", _rival + Vector2(0, lado * 46))
+		mandibula.flip_v = lado > 0.0
+		mandibula.scale = Vector2(1.4, 1.4)
+		dientes.append(mandibula)
+		_volar(mandibula, _rival + Vector2(0, lado * 34), 0.2)
+	await _espera(0.22)
+	for mandibula: Sprite2D in dientes:
+		_volar(mandibula, _rival + Vector2(0, signf(mandibula.position.y - _rival.y) * 10), 0.05)
+	await _espera(0.05)
+	_terremoto(0.3)
+	_sacudir(_objetivo, 0.35)
+	_estallar("explosion_agua", _rival)
+	await _espera(0.35)
+	for mandibula: Sprite2D in dientes:
+		mandibula.visible = false
+
+
+func _criocontrol() -> void:
+	# El agua helada gira alrededor del rival y se congela bajo él.
+	var copos: Array[Sprite2D] = []
+	for i: int in 6:
+		var copo: Sprite2D = _pieza("copo", _yo)
+		_animada(copo, 0.08)
+		copos.append(copo)
+	var mover: Callable = func(t: float) -> void:
+		for i: int in copos.size():
+			var angulo: float = i * TAU / copos.size() + t * 7.0
+			var sitio: Vector2 = _rival + Vector2(cos(angulo) * 40.0, sin(angulo) * 18.0)
+			copos[i].position = _yo.lerp(sitio, clampf(t * 2.6 - i * 0.1, 0.0, 1.0)).round()
+	var giro: Tween = _tween()
+	giro.tween_method(mover, 0.0, 1.0, 0.7)
+	await giro.finished
+	for copo: Sprite2D in copos:
+		copo.visible = false
+	var hielo: Sprite2D = _pieza("columna_hielo", Vector2(_rival.x, _pies(_objetivo).y - 40))
+	_tenir(_objetivo, HIELO, 0.8)
+	await _pasar_cuadros(hielo, 0.28)
+	await _espera(0.2)
+	hielo.visible = false
+
+
+# ------------------------------------------------------------------ planta
+
+func _escudo_hoja() -> void:
+	# Las hojas duras se juntan en un escudo.
+	var escudo: Sprite2D = _pieza("escudo_hoja", _yo + Vector2(_dir * 30, 0))
+	escudo.modulate.a = 0.0
+	for i: int in 8:
+		var hoja: Sprite2D = _pieza("hoja", _yo + Vector2.from_angle(i * 0.8) * 44.0)
+		_volar(hoja, escudo.position, 0.25, 0.0, true)
+		await _espera(0.03)
+	_tween().tween_property(escudo, "modulate:a", 1.0, 0.15)
+	await _espera(0.2)
+	await _parpadeo(escudo, 2)
+	await _sube(_usuario, VERDE)
+	escudo.visible = false
+
+
+func _puas_vitales() -> void:
+	# Clava sus púas y le roba la vida.
+	_embestir(0.06, 0.1, 0.4)
+	for i: int in 6:
+		var pua: Sprite2D = _pieza("placa", _boca())
+		pua.modulate = VERDE
+		pua.create_tween().tween_property(pua, "rotation", 9.0 * _dir, 0.24)
+		_volar(pua, _rival + Vector2(randf_range(-14, 14), randf_range(-14, 14)), 0.24, 20.0, true)
+		await _espera(0.06)
+	await _espera(0.24)
+	_sacudir(_objetivo, 0.25)
+	await _absorber()
+
+
+func _parallamado() -> void:
+	# El llamado de la cresta suena como un cuerno y entumece al rival.
+	_sacudir(_usuario, 0.3)
+	for i: int in 3:
+		var nota: Sprite2D = _pieza("nota", _boca() + Vector2(0, -10))
+		nota.frame = i
+		_volar(nota, _rival + Vector2(0, -10 + i * 8), 0.4, 16.0, true)
+		await _espera(0.15)
+	await _espera(0.3)
+	_tenir(_objetivo, AMARILLO, 0.6)
+	await _chispear(_objetivo, 6)
+
+
+func _cola_latigo() -> void:
+	# Un restallido por golpe (se anima en cada golpe).
+	_embestir(0.2, 0.06, 0.12)
+	await _espera(0.04)
+	var raya: Sprite2D = _pieza("barrido", _rival + Vector2(randf_range(-8, 8), randf_range(-10, 10)))
+	raya.flip_v = randf() < 0.5
+	await _pasar_cuadros(raya, 0.12)
+
+
+func _latigo_de_lianas() -> void:
+	# Se cuelga de las lianas y azota.
+	await _ir(_usuario, Vector2(-_dir * 6, -8), 0.14)
+	var liana: Sprite2D = _pieza("lazo", _yo + (_rival - _yo) * 0.5)
+	liana.modulate = VERDE
+	liana.rotation = -_dir * 0.4
+	liana.create_tween().tween_property(liana, "rotation", _dir * 0.3, 0.16)
+	await _espera(0.16)
+	liana.visible = false
+	_ir(_usuario, Vector2.ZERO, 0.15)
+	await _pasar_cuadros(_pieza("barrido_hoja", _rival), 0.18)
+	_sacudir(_objetivo, 0.25)
+	_saltan("hoja", _rival, 6, 50.0, 60.0, 300.0)
+	await _espera(0.3)
+
+
+func _ramoneo() -> void:
+	# Estira el cuello hasta las copas y come hojas.
+	await _ir(_usuario, Vector2(0, -16), 0.25)
+	for i: int in 8:
+		var hoja: Sprite2D = _pieza("hoja", Vector2(_yo.x + randf_range(-30, 30), 4))
+		_volar(hoja, _boca() + Vector2(0, -16), 0.3, 0.0, true)
+		await _espera(0.06)
+	await _ir(_usuario, Vector2.ZERO, 0.2)
+	_tenir(_usuario, Color(1.15, 1.5, 0.9), 0.6)
+	await _subir("brillo", _usuario, 10, 0.5)
+
+
+func _savia_letal() -> void:
+	# Lo baña en savia venenosa.
+	_embestir(0.06, 0.1, 0.5)
+	await _rafaga("gota_veneno", 16, 0.26, 0.025, 12.0, 24.0)
+	_estallar("explosion_veneno", _rival)
+	_tenir(_objetivo, VENENO, 1.0)
+	_sacudir(_objetivo, 0.4)
+	_saltan("gota_veneno", _rival, 10, 60.0, 180.0)
+	await _espera(0.45)
+
+
+# ------------------------------------------------------------------ tierra
+
+func _cornada_subterranea() -> void:
+	# Se mete bajo tierra y embiste desde abajo con el cuerno.
+	_polvareda(_usuario)
+	_tween().tween_property(_usuario, "modulate:a", 0.0, 0.2)
+	await _ir(_usuario, Vector2(0, 20), 0.2)
+	_terremoto(0.4)
+	_saltan("polvo", _pies(_objetivo), 6, 30.0)
+	await _espera(0.3)
+	var cuerno: Sprite2D = _pieza("cuerno", _pies(_objetivo) + Vector2(0, 30))
+	_volar(cuerno, _rival, 0.12)
+	_ir(_objetivo, Vector2(0, -16), 0.12)
+	await _espera(0.12)
+	_estallar("explosion_polvo", _pies(_objetivo))
+	_sacudir(_objetivo, 0.3)
+	await _espera(0.15)
+	cuerno.visible = false
+	_usuario.modulate.a = 1.0
+	_ir(_objetivo, Vector2.ZERO, 0.15)
+	await _volver(0.2)
+
+
+func _sismo() -> void:
+	_terremoto(1.0)
+	for i: int in 3:
+		_polvareda(_usuario)
+		_polvareda(_objetivo)
+		_saltan("roca", _pies(_objetivo), 4, 50.0, 160.0, 360.0)
+		_sacudir(_objetivo, 0.2)
+		await _espera(0.3)
+	await _espera(0.15)
+
+
+func _grito_de_la_montana() -> void:
+	# El rugido hace caer rocas sobre el rival.
+	await _rugir("aro_tierra")
+	_terremoto(0.5)
+	await _llueven("roca", 6, 0.07, 30.0, 0.3)
+	_estallar("explosion_polvo", _rival)
+	await _baja(_objetivo)
+
+
+func _patadon_terrestre() -> void:
+	await _ir(_usuario, Vector2(-_dir * 8, -14), 0.12)
+	await _ir(_usuario, (_rival - _yo) * 0.55, 0.12)
+	_terremoto(0.3)
+	_golpe_seco()
+	_polvareda(_objetivo)
+	await _volver(0.3)
+
+
+func _marea_de_lodo() -> void:
+	var ola: Sprite2D = _pieza("ola_lodo", Vector2(120 - _dir * 170, 82))
+	_animada(ola, 0.09)
+	_terremoto(0.7)
+	await _volar(ola, Vector2(_rival.x - _dir * 20, 72), 0.5)
+	_sacudir(_objetivo, 0.4)
+	_tenir(_objetivo, Color(0.75, 0.6, 0.45), 0.8)
+	_saltan("lodo", _rival, 12, 80.0, 180.0)
+	await _volar(ola, Vector2(120 + _dir * 170, 78), 0.3)
+
+
+func _emboscada_de_magma() -> void:
+	# Estaba sumergido en la lava (el turno anterior): sale bajo el rival.
+	_terremoto(0.5)
+	_saltan("lava", _pies(_objetivo), 6, 30.0)
+	await _espera(0.25)
+	var lava: Sprite2D = _pieza("columna_lava", Vector2(_rival.x, _pies(_objetivo).y - 40))
+	_tween().tween_property(_objetivo, "position:y", _sitios[_objetivo].y - 12.0, 0.12)
+	await _pasar_cuadros(lava, 0.28)
+	_estallar("explosion", _rival)
+	_tenir(_objetivo, FUEGO, 0.6)
+	await _ir(_objetivo, Vector2.ZERO, 0.15)
+	await _espera(0.15)
+	lava.visible = false
+
+
+func _escamas_de_obsidiana() -> void:
+	var escudo: Sprite2D = _pieza("escudo_obsidiana", _yo + Vector2(_dir * 30, 0))
+	_tenir(_usuario, Color(0.55, 0.5, 0.65), 0.8)
+	await _parpadeo(escudo, 3)
+	_saltan("lava", _yo, 6, 40.0, 60.0)
+	await _sube(_usuario, Color(0.8, 0.7, 1.0))
+	escudo.visible = false
+
+
+func _pisoton_colosal() -> void:
+	await _ir(_usuario, Vector2(0, -20), 0.25)
+	await _ir(_usuario, Vector2.ZERO, 0.08)
+	_terremoto(0.6)
+	_polvareda(_usuario)
+	_estallar("explosion_polvo", _pies(_objetivo))
+	_saltan("roca", _pies(_objetivo), 5, 50.0, 160.0, 360.0)
+	_sacudir(_objetivo, 0.4)
+	await _espera(0.45)
+
+
+func _bloque_de_piramide() -> void:
+	# Arranca un bloque de piedra y lo lanza.
+	var bloque: Sprite2D = _pieza("bloque", _pies(_usuario))
+	await _volar(bloque, _yo + Vector2(0, -44), 0.3)
+	_saltan("polvo", _pies(_usuario), 4, 30.0)
+	await _espera(0.1)
+	await _volar(bloque, _rival, 0.3, 30.0)
+	bloque.visible = false
+	_terremoto(0.3)
+	_estallar("explosion_polvo", _rival)
+	_saltan("roca", _rival, 6, 70.0, 180.0, 360.0)
+	_sacudir(_objetivo, 0.3)
+	await _espera(0.35)
+
+
+# ------------------------------------------------------------------ hielo
+
+func _marfil_helado() -> void:
+	# Embiste con los colmillos cubiertos de hielo.
+	_tenir(_usuario, HIELO, 0.6)
+	await _ir(_usuario, Vector2(-_dir * 10, 0), 0.16)
+	_polvareda(_usuario)
+	await _ir(_usuario, (_rival - _yo) * 0.6, 0.14)
+	_estallar("explosion_hielo", _rival)
+	_saltan("copo", _rival, 8, 70.0, 60.0)
+	_sacudir(_objetivo, 0.3)
+	await _volver(0.3)
+
+
+func _aurora_boreal() -> void:
+	# Luces heladas que caen del cielo.
+	var noche: ColorRect = _velo(Color(0.02, 0.06, 0.2, 0.6))
+	var luces: Sprite2D = _pieza("aurora", Vector2(120, 32))
+	_al_fondo(luces)
+	_animada(luces, 0.14)
+	await _espera(0.3)
+	await _llueven("carambano", 8, 0.06, 30.0, 0.25)
+	_estallar("explosion_hielo", _rival)
+	_tenir(_objetivo, HIELO, 0.6)
+	await _espera(0.35)
+	noche.visible = false
+
+
+func _serenata() -> void:
+	# Toca una pequeña serenata con la trompa.
+	for i: int in 5:
+		var nota: Sprite2D = _pieza("nota", _boca() + Vector2(0, -8))
+		nota.frame = i % CUADROS["nota"]
+		_volar(nota, nota.position + Vector2(_dir * randf_range(10, 30), -40), 0.6, 0.0, true)
+		_ir(_usuario, Vector2(0, -3 if i % 2 == 0 else 0), 0.12)
+		await _espera(0.14)
+	_tenir(_usuario, Color(1.15, 1.5, 0.9), 0.6)
+	await _subir("brillo", _usuario, 8, 0.4)
+
+
+func _cresta_helada() -> void:
+	_embestir(0.4, 0.15, 0.25)
+	await _espera(0.12)
+	await _pasar_cuadros(_pieza("tajo_hielo", _rival + Vector2(0, -10)), 0.2)
+	_sacudir(_objetivo, 0.25)
+	_saltan("copo", _rival, 6, 50.0, 60.0)
+	await _espera(0.25)
+
+
+func _aliento_gelido() -> void:
+	_embestir(0.05, 0.1, 0.5)
+	await _rafaga("copo", 14, 0.3, 0.03, 10.0)
+	_tenir(_objetivo, HIELO, 0.7)
+	_sacudir(_objetivo, 0.3)
+	await _espera(0.3)
+
+
+func _avalancha() -> void:
+	# Cae una avalancha de hielo sobre el rival.
+	_terremoto(0.9)
+	await _llueven("carambano", 6, 0.05, 30.0, 0.25)
+	_llueven("roca", 5, 0.05, 30.0, 0.25)
+	await _espera(0.25)
+	_estallar("explosion_hielo", _rival)
+	_sacudir(_objetivo, 0.4)
+	_saltan("copo", _rival, 10, 80.0, 120.0)
+	await _espera(0.4)
+
+
+func _colmillo_de_escarcha() -> void:
+	_tenir(_usuario, HIELO, 0.5)
+	await _morder("mandibula_hielo")
+	_tenir(_objetivo, HIELO, 0.6)
+	_saltan("copo", _rival, 8, 50.0, 60.0)
+	await _espera(0.3)
+
+
+func _ventisca() -> void:
+	# Una tormenta de nieve cruza toda la pantalla.
+	var blanco: ColorRect = _velo(Color(0.8, 0.9, 1.0, 0.35))
+	for i: int in 26:
+		var copo: Sprite2D = _pieza("copo", Vector2(120 - _dir * 140, randf_range(10, 130)))
+		copo.frame = i % 2
+		_volar(copo, Vector2(120 + _dir * 140, copo.position.y + randf_range(10, 40)), 0.45, 0.0, true)
+		await _espera(0.03)
+	_tenir(_objetivo, HIELO, 0.7)
+	_sacudir(_objetivo, 0.4)
+	await _espera(0.45)
+	blanco.visible = false
+
+
+func _garra_helada() -> void:
+	_embestir(0.3, 0.12, 0.25)
+	await _espera(0.1)
+	_sacudir(_objetivo, 0.4)
+	await _tajos("tajo_hielo", 3, 14.0, 0.06)
+	_estallar("explosion_hielo", _rival)
+	await _espera(0.2)
+
+
+# ------------------------------------------------------------------ eléctrico
+
+func _choque_estatico() -> void:
+	_chispear(_usuario, 5)
+	await _espera(0.2)
+	await _ir(_usuario, (_rival - _yo) * 0.5, 0.12)
+	_estallar("explosion_rayo", _rival)
+	_sacudir(_objetivo, 0.3)
+	await _volver(0.25)
+
+
+func _desgarro_electrico() -> void:
+	# Un zarpazo eléctrico por golpe (se anima en cada golpe).
+	_embestir(0.25, 0.06, 0.14)
+	await _espera(0.05)
+	var tajo: Sprite2D = _pieza("tajo_rayo", _rival + Vector2(randf_range(-10, 10), randf_range(-8, 8)))
+	tajo.flip_h = randf() < 0.5
+	_chispear(_objetivo, 3)
+	await _pasar_cuadros(tajo, 0.15)
+
+
+func _octopunzada() -> void:
+	# Los ocho tentáculos cargados pinchan uno tras otro.
+	_tenir(_usuario, AMARILLO, 0.6)
+	for i: int in 4:
+		var brazo: Sprite2D = _pieza("tentaculo", _yo + Vector2(_dir * 20, (i - 1.5) * 10))
+		brazo.modulate = AMARILLO
+		_volar(brazo, _rival + Vector2(-_dir * 18, (i - 1.5) * 10), 0.12, 0.0, true)
+		await _espera(0.08)
+	_estallar("explosion_rayo", _rival)
+	_sacudir(_objetivo, 0.3)
+	await _chispear(_objetivo, 6)
+
+
+func _carga_aleta() -> void:
+	# Las placas se cargan y embiste.
+	_tenir(_usuario, AMARILLO, 0.7)
+	await _chispear(_usuario, 5)
+	await _ir(_usuario, (_rival - _yo) * 0.6, 0.14)
+	_estallar("explosion_rayo", _rival)
+	_sacudir(_objetivo, 0.3)
+	await _volver(0.3)
+
+
+func _chispazo() -> void:
+	# Chispa rápida de la cola.
+	var chispa: Sprite2D = _pieza("chispa", _yo + Vector2(-_dir * 18, -6))
+	_animada(chispa, 0.03)
+	await _volar(chispa, _rival, 0.18, 14.0)
+	chispa.visible = false
+	_sacudir(_objetivo, 0.2)
+	await _estallar("explosion_rayo", _rival)
+
+
+func _rayo_de_tormenta() -> void:
+	# Llama a un rayo de las tormentas de ceniza.
+	var cielo: ColorRect = _velo(Color(0.1, 0.08, 0.15, 0.55))
+	_chispear(_usuario, 4)
+	await _espera(0.3)
+	await _relampago(_rival + Vector2(-8, 0))
+	_terremoto(0.3)
+	await _relampago(_rival + Vector2(8, 0))
+	_tenir(_objetivo, AMARILLO, 0.5)
+	await _espera(0.2)
+	cielo.visible = false
+
+
+func _abrazo_voltaico() -> void:
+	# Se enrosca y descarga.
+	var lazos: Array[Sprite2D] = []
+	for i: int in 3:
+		var lazo: Sprite2D = _pieza("lazo", _rival + Vector2(_dir * -40, 16 - i * 14))
+		_volar(lazo, _rival + Vector2(0, 16 - i * 14), 0.12)
+		lazos.append(lazo)
+		await _espera(0.1)
+	for lazo: Sprite2D in lazos:
+		lazo.modulate = AMARILLO
+	_estallar("explosion_rayo", _rival)
+	_sacudir(_objetivo, 0.4)
+	await _chispear(_objetivo, 8)
+	for lazo: Sprite2D in lazos:
+		lazo.visible = false
+
+
+# ------------------------------------------------------------------ volador
+
+func _ventarron() -> void:
+	_aletear(3)
+	for i: int in 3:
+		var raya: Sprite2D = _pieza("barrido_viento", _rival + Vector2(0, (i - 1) * 12))
+		_pasar_cuadros(raya, 0.2)
+		await _espera(0.12)
+	_sacudir(_objetivo, 0.35)
+	_saltan("polvo", _pies(_objetivo), 4, 40.0)
+	await _espera(0.3)
+
+
+func _aleteo() -> void:
+	await _aletear(2)
+	_saltan("pluma", _yo, 5, 40.0, 40.0, 180.0)
+	await _barrer("barrido_viento")
+
+
+func _vuelo_bajo() -> void:
+	# Rasante sobre el agua, muy rápido.
+	await _ir(_usuario, Vector2(-_dir * 6, 8), 0.06)
+	for i: int in 4:
+		_saltan("burbuja", _pies(_usuario) + (_rival - _yo) * 0.15 * i, 3, 30.0, 120.0)
+	await _ir(_usuario, (_rival - _yo) * 0.6 + Vector2(0, 8), 0.1)
+	_golpe_seco()
+	await _volver(0.2)
+
+
+func _vuelo_veloz() -> void:
+	# Sale volando y vuelve más rápido.
+	_saltan("pluma", _yo, 4, 40.0, 40.0, 180.0)
+	await _ir(_usuario, Vector2(_dir * 30, -60), 0.15)
+	_usuario.position = _sitios[_usuario] + Vector2(-_dir * 40, -50)
+	await _ir(_usuario, Vector2.ZERO, 0.15)
+	await _sube(_usuario, Color(1.3, 1.4, 1.6))
+
+
+func _picotazo() -> void:
+	_embestir(0.45, 0.08, 0.15)
+	await _espera(0.08)
+	_sacudir(_objetivo, 0.2)
+	_saltan("pluma", _rival, 3, 30.0, 40.0, 180.0)
+	await _estallar("explosion_polvo", _rival + Vector2(-_dir * 8, -6))
+
+
+func _emboscada_voladora() -> void:
+	await _en_picada()
+	_terremoto(0.3)
+	_golpe_seco()
+	_saltan("pluma", _rival, 6, 50.0, 40.0, 180.0)
+	await _volver(0.3)
+
+
+func _hacha_pico() -> void:
+	# El pico cae como un hacha.
+	await _ir(_usuario, Vector2(-_dir * 6, -18), 0.16)
+	await _ir(_usuario, (_rival - _yo) * 0.5, 0.08)
+	var corte: Sprite2D = _pieza("tajo_tierra", _rival)
+	corte.rotation = _dir * 1.2
+	_sacudir(_objetivo, 0.35)
+	_saltan("pluma", _rival, 4, 40.0, 40.0, 180.0)
+	await _pasar_cuadros(corte, 0.2)
+	await _volver(0.25)
+
+
+func _ciclon() -> void:
+	# Un remolino de viento y agua lo levanta.
+	var remolino: Sprite2D = _pieza("remolino", Vector2(_yo.x, _rival.y))
+	_animada(remolino, 0.05)
+	await _volar(remolino, _rival, 0.3)
+	_ir(_objetivo, Vector2(0, -14), 0.2)
+	for i: int in 3:
+		_saltan("burbuja", _rival, 5, 60.0, 80.0)
+		await _espera(0.12)
+	remolino.visible = false
+	_sacudir(_objetivo, 0.3)
+	await _ir(_objetivo, Vector2.ZERO, 0.12)
+	await _espera(0.15)
+
+
+func _perforadora() -> void:
+	# Sube y baja girando como un taladro.
+	await _ir(_usuario, Vector2(0, -70), 0.2)
+	var giro: Sprite2D = _pieza("remolino", _rival - Vector2(0, 40))
+	_animada(giro, 0.04)
+	giro.scale = Vector2(0.6, 0.6)
+	_volar(giro, _rival, 0.12)
+	await _ir(_usuario, (_rival - _yo) * 0.7, 0.12)
+	giro.visible = false
+	_golpe_seco()
+	_terremoto(0.3)
+	await _volver(0.3)
+
+
+func _planeo() -> void:
+	# Planea en una curva suave y no falla.
+	var camino: Callable = func(t: float) -> void:
+		_usuario.position = (_sitios[_usuario] + (_rival - _yo) * 0.6 * t - Vector2(0, sin(t * PI) * 30.0)).round()
+	var tween: Tween = _tween()
+	tween.tween_method(camino, 0.0, 1.0, 0.35)
+	await tween.finished
+	_golpe_seco()
+	_saltan("pluma", _rival, 4, 40.0, 40.0, 180.0)
+	await _volver(0.25)
+
+
+# ------------------------------------------------------------------ lucha
+
+func _cornada() -> void:
+	var cuerno: Sprite2D = _pieza("cuerno", _yo + Vector2(_dir * 24, -6))
+	cuerno.rotation = _dir * PI / 2
+	await _ir(_usuario, Vector2(-_dir * 8, 0), 0.1)
+	_volar(cuerno, _rival + Vector2(-_dir * 14, 0), 0.12, 0.0, true)
+	await _ir(_usuario, (_rival - _yo) * 0.55, 0.12)
+	_golpe_seco()
+	await _volver(0.25)
+
+
+func _impulso_cerox() -> void:
+	# Escarba y carga con todos sus cuernos.
+	for i: int in 2:
+		await _ir(_usuario, Vector2(-_dir * 8, 0), 0.1)
+		_polvareda(_usuario)
+		await _ir(_usuario, Vector2(-_dir * 3, 0), 0.08)
+	for i: int in 3:
+		var cuerno: Sprite2D = _pieza("cuerno", _yo + Vector2(_dir * 24, -14 + i * 10))
+		cuerno.rotation = _dir * PI / 2
+		_volar(cuerno, _rival + Vector2(-_dir * 14, -14 + i * 10), 0.14, 0.0, true)
+	await _ir(_usuario, (_rival - _yo) * 0.6, 0.14)
+	_terremoto(0.3)
+	_golpe_seco()
+	_saltan("hoja", _rival, 6, 50.0, 60.0, 300.0)
+	await _volver(0.3)
+
+
+func _azote_osuno() -> void:
+	# Un zarpazo por golpe (se anima en cada golpe).
+	var lado: float = 1.0 if randf() < 0.5 else -1.0
+	var zarpa: Sprite2D = _pieza("zarpa", _rival + Vector2(lado * 40, -20))
+	zarpa.flip_h = lado > 0.0
+	await _volar(zarpa, _rival + Vector2(-lado * 6, 6), 0.1)
+	_sacudir(_objetivo, 0.15)
+	zarpa.visible = false
+	await _pasar_cuadros(_pieza("tajo_tierra", _rival), 0.12)
+
+
+func _patada_aviar() -> void:
+	await _ir(_usuario, Vector2(-_dir * 6, -16), 0.12)
+	await _ir(_usuario, (_rival - _yo) * 0.55 + Vector2(0, -6), 0.1)
+	_golpe_seco()
+	_estallar("explosion_polvo", _rival + Vector2(0, -10))
+	_saltan("pluma", _yo + (_rival - _yo) * 0.5, 4, 40.0, 40.0, 180.0)
+	await _volver(0.3)
+
+
+func _llave_polar() -> void:
+	# Lo agarra y lo derriba en la nieve.
+	await _ir(_usuario, (_rival - _yo) * 0.5, 0.18)
+	for lado: float in [-1.0, 1.0]:
+		var brazo: Sprite2D = _pieza("zarpa", _rival + Vector2(lado * 50, 0))
+		brazo.flip_h = lado > 0.0
+		_volar(brazo, _rival + Vector2(lado * 34, 0), 0.12, 0.0, true)
+	await _espera(0.14)
+	await _ir(_objetivo, Vector2(0, -24), 0.14)
+	await _ir(_objetivo, Vector2(0, 4), 0.08)
+	_terremoto(0.3)
+	_estallar("explosion_hielo", _pies(_objetivo))
+	_saltan("copo", _pies(_objetivo), 8, 60.0, 120.0)
+	await _ir(_objetivo, Vector2.ZERO, 0.1)
+	await _volver(0.25)
+
+
+func _cabezazo() -> void:
+	await _ir(_usuario, Vector2(-_dir * 12, 0), 0.18)
+	_polvareda(_usuario)
+	await _ir(_usuario, (_rival - _yo) * 0.6, 0.12)
+	_golpe_seco()
+	_sacudir(_usuario, 0.25)
+	await _espera(0.15)
+	await _volver(0.3)
+
+
+func _ataque_en_manada() -> void:
+	# Un lobo de la manada por golpe (se anima en cada golpe).
+	var lado: float = [-1.0, 1.0].pick_random()
+	var tajo: Sprite2D = _pieza("tajo", _rival + Vector2(lado * 6, randf_range(-8, 8)))
+	tajo.flip_h = lado > 0.0
+	_embestir(0.3, 0.06, 0.12)
+	_sacudir(_objetivo, 0.15)
+	await _pasar_cuadros(tajo, 0.14)
+
+
+func _puno_colosal() -> void:
+	_embestir(0.3, 0.12, 0.25)
+	var puno: Sprite2D = _pieza("puno_pelo", _yo + Vector2(_dir * 20, 0))
+	puno.scale = Vector2(1.5, 1.5)
+	await _volar(puno, _rival + Vector2(-_dir * 10, 0), 0.14)
+	puno.visible = false
+	_terremoto(0.3)
+	_golpe_seco()
+	await _espera(0.3)
+
+
+func _golpes_de_pecho() -> void:
+	# Se golpea el pecho, como los gorilas.
+	for i: int in 6:
+		var puno: Sprite2D = _pieza("puno_pelo", _yo + Vector2(_dir * 10 + (i % 2) * 8 - 4, -4))
+		puno.flip_h = i % 2 == 0
+		_fugaz(puno, 0.07)
+		_sacudir(_usuario, 0.06)
+		await _espera(0.11)
+	await _sube(_usuario, ROJO)
+
+
+func _gran_aplastamiento() -> void:
+	# Salta y cae con los dos puños.
+	await _ir(_usuario, (_rival - _yo) * 0.45 + Vector2(0, -70), 0.3)
+	var punos: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var puno: Sprite2D = _pieza("puno_pelo", _rival + Vector2(lado * 12, -50))
+		puno.scale = Vector2(1.4, 1.4)
+		puno.flip_h = lado < 0.0
+		_volar(puno, _rival + Vector2(lado * 10, -6), 0.1, 0.0, true)
+		punos.append(puno)
+	await _ir(_usuario, (_rival - _yo) * 0.7, 0.1)
+	_terremoto(0.6)
+	_estallar("explosion_polvo", _rival)
+	_saltan("roca", _pies(_objetivo), 6, 60.0, 160.0, 360.0)
+	_sacudir(_objetivo, 0.4)
+	await _espera(0.3)
+	await _volver(0.35)
+
+
+# ------------------------------------------------------------------ hierro
+
+func _cola_ferroza() -> void:
+	await _barrer("barrido_hierro")
+	await _estallar("explosion_hierro", _rival)
+
+
+func _contraplaca() -> void:
+	# Las placas devuelven el golpe.
+	var placa: Sprite2D = _pieza("escudo", _yo + Vector2(_dir * 30, 0))
+	await _parpadeo(placa, 2)
+	_tenir(_usuario, HIERRO, 0.5)
+	await _volar(placa, _rival, 0.18)
+	placa.visible = false
+	_sacudir(_objetivo, 0.35)
+	await _estallar("explosion_hierro", _rival)
+
+
+func _hachazo() -> void:
+	_embestir(0.4, 0.14, 0.25)
+	await _espera(0.12)
+	var corte: Sprite2D = _pieza("tajo_hierro", _rival)
+	corte.scale = Vector2(1.3, 1.3)
+	_sacudir(_objetivo, 0.35)
+	await _pasar_cuadros(corte, 0.2)
+	await _espera(0.15)
+
+
+func _garras_de_oro() -> void:
+	_embestir(0.3, 0.12, 0.25)
+	await _espera(0.1)
+	_sacudir(_objetivo, 0.3)
+	await _tajos("tajo_oro", 3, 12.0, 0.06)
+	await _absorber()
+
+
+func _cupula_de_hierro() -> void:
+	_tenir(_usuario, HIERRO, 0.7)
+	await _ir(_usuario, Vector2(-_dir * 12, 0), 0.18)
+	_polvareda(_usuario)
+	await _ir(_usuario, (_rival - _yo) * 0.6, 0.12)
+	_terremoto(0.25)
+	_sacudir(_objetivo, 0.3)
+	_estallar("explosion_hierro", _rival)
+	_sacudir(_usuario, 0.25)
+	await _espera(0.15)
+	await _volver(0.3)
+
+
+func _blindaje() -> void:
+	var escudo: Sprite2D = _pieza("escudo", _yo + Vector2(_dir * 30, 0))
+	_tenir(_usuario, HIERRO, 0.8)
+	await _parpadeo(escudo, 3)
+	await _sube(_usuario, HIERRO)
+	escudo.visible = false
+
+
+func _maza_de_hierro() -> void:
+	# La maza de la cola cae sobre el rival.
+	var maza: Sprite2D = _pieza("maza", _yo + Vector2(-_dir * 20, 0))
+	await _volar(maza, _rival + Vector2(0, -50), 0.3, 30.0)
+	await _volar(maza, _rival, 0.08)
+	maza.visible = false
+	_terremoto(0.4)
+	_sacudir(_objetivo, 0.35)
+	await _estallar("explosion_hierro", _rival)
+
+
+func _constrictor_de_acero() -> void:
+	var lazos: Array[Sprite2D] = []
+	for i: int in 3:
+		var lazo: Sprite2D = _pieza("lazo", _rival + Vector2(_dir * -40, 16 - i * 14))
+		lazo.modulate = HIERRO
+		_volar(lazo, _rival + Vector2(0, 16 - i * 14), 0.12)
+		lazos.append(lazo)
+		await _espera(0.13)
+	for apreton: int in 2:
+		for lazo: Sprite2D in lazos:
+			lazo.scale.x = 0.8
+		_sacudir(_objetivo, 0.1)
+		_estallar("explosion_hierro", _rival + Vector2(randf_range(-14, 14), randf_range(-10, 10)))
+		await _espera(0.14)
+		for lazo: Sprite2D in lazos:
+			lazo.scale.x = 1.0
+		await _espera(0.08)
+	for lazo: Sprite2D in lazos:
+		lazo.visible = false
+
+
+# ------------------------------------------------------------------ dragón
+
+func _tornado_dragon() -> void:
+	var tornado: Sprite2D = _pieza("remolino_dragon", _boca())
+	_animada(tornado, 0.05)
+	await _volar(tornado, _rival, 0.4)
+	_sacudir(_objetivo, 0.4)
+	_saltan("fuego_dragon", _rival, 8, 60.0)
+	await _espera(0.35)
+	tornado.visible = false
+
+
+func _furia_abisal() -> void:
+	var abismo: ColorRect = _velo(Color(0.08, 0.02, 0.18, 0.55))
+	_tenir(_usuario, DRAGON, 0.8)
+	_sacudir(_usuario, 0.3)
+	await _espera(0.25)
+	await _rafaga("fuego_dragon", 14, 0.24, 0.025, 12.0)
+	_estallar("explosion_dragon", _rival)
+	_sacudir(_objetivo, 0.35)
+	await _espera(0.35)
+	abismo.visible = false
+
+
+func _grito_terrible() -> void:
+	await _rugir("aro_dragon")
+	await _baja(_objetivo)
+
+
+func _ira_del_rey() -> void:
+	# La ira del rey de los tiranos.
+	var noche: ColorRect = _velo(Color(0.1, 0.0, 0.15, 0.6))
+	_tenir(_usuario, DRAGON, 1.2)
+	_terremoto(0.4)
+	await _subir("fuego_dragon", _usuario, 10, 0.3)
+	_embestir(0.4, 0.12, 0.3)
+	await _espera(0.1)
+	for lado: float in [-1.0, 1.0]:
+		var corte: Sprite2D = _pieza("tajo_dragon", _rival)
+		corte.flip_v = lado > 0.0
+		_pasar_cuadros(corte, 0.2)
+		await _espera(0.1)
+	_terremoto(0.5)
+	_estallar("explosion_dragon", _rival)
+	_sacudir(_objetivo, 0.45)
+	await _espera(0.45)
+	noche.visible = false
+
+
+# ------------------------------------------------------------------ Dino-dots 2: movimientos comunes
+
+## Piezas que caen del cielo sobre el rival.
+func _llueven(nombre: String, cuantas: int, cada: float, ancho: float, segundos: float) -> void:
+	for i: int in cuantas:
+		var x: float = _rival.x + randf_range(-ancho, ancho)
+		var pieza: Sprite2D = _pieza(nombre, Vector2(x, -12))
+		pieza.frame = i % pieza.hframes
+		_volar(pieza, Vector2(x + _dir * 8, _rival.y + randf_range(-12, 16)), segundos, 0.0, true)
+		await _espera(cada)
+	await _espera(segundos)
+
+
+## Un rayo cae en el sitio, con un destello.
+func _relampago(sitio: Vector2) -> void:
+	var rayo: Sprite2D = _pieza("relampago", Vector2(sitio.x, sitio.y - 40))
+	rayo.flip_h = randf() < 0.5
+	_animada(rayo, 0.04)
+	var destello: ColorRect = _velo(Color(1.0, 1.0, 0.8, 0.5))
+	await _espera(0.08)
+	destello.visible = false
+	_sacudir(_objetivo, 0.3)
+	_estallar("explosion_rayo", sitio)
+	await _espera(0.22)
+	rayo.visible = false
+
+
+## Chispas que saltan sobre un dino.
+func _chispear(sprite: SpriteDino, cuantas: int) -> void:
+	var centro: Vector2 = _centro(sprite)
+	for i: int in cuantas:
+		var chispa: Sprite2D = _pieza("chispa", centro + Vector2(randf_range(-22, 22), randf_range(-18, 18)))
+		chispa.frame = i % 2
+		chispa.flip_v = randf() < 0.5
+		_fugaz(chispa, 0.1)
+		await _espera(0.05)
+	await _espera(0.1)
+
+
+## La pieza desaparece al cabo de `segundos`.
+func _fugaz(pieza: Sprite2D, segundos: float) -> void:
+	pieza.create_tween().tween_callback(pieza.hide).set_delay(segundos)
+
+
+## Una estadística del dino sube: brilla y suben destellos.
+func _sube(sprite: SpriteDino, color: Color) -> void:
+	_tenir(sprite, color, 0.6)
+	await _subir("brillo", sprite, 8, 0.35)
+
+
+## Una estadística del rival baja: se oscurece y le caen destellos encima.
+func _baja(sprite: SpriteDino) -> void:
+	_tenir(sprite, Color(0.55, 0.55, 0.85), 0.6)
+	var centro: Vector2 = _centro(sprite)
+	for i: int in 6:
+		var pieza: Sprite2D = _pieza("brillo", centro + Vector2(randf_range(-24, 24), -40))
+		pieza.modulate = Color(0.6, 0.6, 1.0)
+		_volar(pieza, pieza.position + Vector2(0, 50), 0.35, 0.0, true)
+		await _espera(0.05)
+	await _espera(0.3)
+
+
+func _aletear(veces: int) -> void:
+	for i: int in veces:
+		await _ir(_usuario, Vector2(0, -10), 0.08)
+		await _ir(_usuario, Vector2(0, -2), 0.08)
+	await _ir(_usuario, Vector2.ZERO, 0.06)
+
+
+## Sube fuera de la vista y cae en picada sobre el rival.
+func _en_picada() -> void:
+	await _ir(_usuario, Vector2(-_dir * 10, -90), 0.22)
+	await _ir(_usuario, (_rival - _yo) * 0.7, 0.1)
 
 
 # ------------------------------------------------------------------ movimientos comunes

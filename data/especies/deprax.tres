@@ -7,11 +7,14 @@
 [ext_resource type="Resource" path="res://data/movimientos/prensa_marina.tres" id="5_rmvxj"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_t7med"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/dinos/deprax.png" id="sprite_deprax"]
+
 [resource]
 script = ExtResource("6_t7med")
 id = &"deprax"
 numero = 20
 nombre = "Deprax"
+sprite_frente = ExtResource("sprite_deprax")
 tipo = "Agua"
 tipo_secundario = "Lucha"
 total_stats = 460

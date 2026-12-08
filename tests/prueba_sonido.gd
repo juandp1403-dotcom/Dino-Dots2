@@ -1,6 +1,8 @@
 extends PruebaBase
 ## Hito 15: los sonidos existen, la música y el ambiente se repiten, los gritos no se mezclan y
 ## suenan donde deben (al entrar en combate, al caer y en la hoja de datos).
+## Dino-dots 2 (Hito 4): todos los dinos tienen su grito y todos los ataques su sonido y su animación,
+## y las piezas que usan las animaciones existen con sus cuadros.
 
 const ESCENA_COMBATE: String = "res://scenes/combate/pantalla_combate.tscn"
 const MAX_CUADROS: int = 40000
@@ -33,14 +35,7 @@ func _existe(carpeta: String, nombre: String) -> bool:
 
 
 func _prueba_archivos() -> void:
-	# 🟡 Hasta el Hito 4 (arte y sonido de los dinos nuevos) solo se exigen los de Dino-dots 1.
-	var de_dino_dots_1: Array[StringName] = [_catalogo.ID_FORCEJEO]
 	for id: StringName in _catalogo.ids_especies():
-		var especie: DinoEspecie = _catalogo.obtener_especie(id)
-		if not _catalogo.es_de_dino_dots_1(especie):
-			continue
-		for mov: Movimiento in especie.movimientos:
-			de_dino_dots_1.append(mov.id)
 		if comprobar(_existe("gritos", id), "%s tiene su grito" % id):
 			var largo: float = (load("res://assets/audio/gritos/%s.wav" % id) as AudioStreamWAV).get_length()
 			comprobar(largo > 0.5 and largo < 2.5, "El grito de %s dura lo justo (%.1f s)" % [id, largo])
@@ -56,13 +51,27 @@ func _prueba_archivos() -> void:
 				comprobar(_existe(carpetas[uso.get_string(1)], pieza.get_string(1)), "%s pide un sonido que existe: %s" % [ruta.get_file(), pieza.get_string(1)])
 	comprobar(vistos > 30, "Se revisaron los sonidos del código (%d)" % vistos)
 	# Cada ataque tiene su sonido y su animación.
-	var animacion: Node = load("res://scripts/combate/animacion_ataque.gd").new()
+	var guion: GDScript = load("res://scripts/combate/animacion_ataque.gd")
+	var animacion: Node = guion.new()
+	var ataques: int = 0
 	for archivo: String in ResourceLoader.list_directory("res://data/movimientos"):
 		var id: String = archivo.get_basename()
-		if StringName(id) not in de_dino_dots_1:
-			continue
+		ataques += 1
 		comprobar(_existe("efectos", "ataque_" + id) and animacion.has_method("_" + id), "%s tiene su sonido y su animación" % id)
+	comprobar(ataques > 100, "Se revisaron todos los ataques (%d)" % ataques)
 	animacion.free()
+	# Las piezas que nombran las animaciones existen, y las de varios cuadros se dividen bien.
+	var piezas: Dictionary[String, bool] = {}
+	var cita: RegEx = RegEx.create_from_string("\\b(?:_pieza|_rafaga|_saltan|_subir|_estallar|_tajos|_morder|_barrer|_rugir|_llueven)\\(\"(\\w+)\"")
+	for uso: RegExMatch in cita.search_all(guion.source_code):
+		piezas[uso.get_string(1)] = true
+	for pieza_id: String in guion.get_script_constant_map()["CUADROS"]:
+		piezas[pieza_id] = true
+	for pieza_id: String in piezas:
+		var textura: Texture2D = load("res://assets/sprites/ui/ataques/%s.png" % pieza_id) if ResourceLoader.exists("res://assets/sprites/ui/ataques/%s.png" % pieza_id) else null
+		var cuadros: int = guion.get_script_constant_map()["CUADROS"].get(pieza_id, 1)
+		comprobar(textura != null and textura.get_width() % cuadros == 0, "La pieza %s existe y tiene %d cuadros" % [pieza_id, cuadros])
+	comprobar(piezas.size() > 80, "Se revisaron las piezas de las animaciones (%d)" % piezas.size())
 	for sonidos: Array in _sonido.ESCENAS.values() + load("res://scripts/cinematicas/final.gd").SONIDOS.values():
 		for i: int in 2:
 			if sonidos[i] != &"":
