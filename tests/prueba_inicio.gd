@@ -1,5 +1,6 @@
 extends PruebaBase
-## Hito 10: título → cinemática → elegir personaje y nombre → Nivel 0, con teclas simuladas.
+## Hito 10 (y Hito 5 de Dino-dots 2): título → PULSA ACEPTAR → menú → cinemática (6 escenas que terminan en el título)
+## → elegir personaje y nombre → Nivel 0, con teclas simuladas.
 
 const TITULO: String = "res://scenes/ui/titulo.tscn"
 const INTRO: String = "res://scenes/cinematicas/intro.tscn"
@@ -18,43 +19,57 @@ func ejecutar() -> void:
 	_estado.ruta_guardado = "user://prueba_inicio.json"
 	comprobar(ProjectSettings.get_setting("application/run/main_scene") == TITULO, "El juego empieza en la pantalla de título")
 
-	# Título → Nueva partida → cinemática completa, pasando las 6 escenas con `aceptar`.
+	# Título → PULSA ACEPTAR → Nueva partida → cinemática completa, pasando las 6 escenas con `aceptar`.
 	await _abrir(TITULO)
-	await _hasta(func() -> bool: return current_scene.get("_menu").activo)
+	await _cuadros(5)
+	comprobar(current_scene.esperando_aceptar and not current_scene.get("_capa_menu").visible, "El título espera ACEPTAR antes de mostrar el menú")
+	await _abrir_menu()
+	comprobar(current_scene.get("_capa_menu").visible, "ACEPTAR abre el menú")
 	await _tocar(&"aceptar")
 	await _en_escena(INTRO)
 	comprobar(not _estado.partida_iniciada, "La partida no empieza hasta elegir personaje")
 	for i: int in 6:
 		await _hasta(func() -> bool: return current_scene.indice == i and current_scene.get("_cortina").modulate.a <= 0.0)
 		comprobar(current_scene.indice == i, "Se ve la escena %d de la cinemática" % (i + 1))
-		comprobar(current_scene.get("_escena").capas[1].get_child_count() > 0, "La escena %d tiene dinos o gente en movimiento" % (i + 1))
-		await _tocar(&"aceptar")   # completa el subtítulo
-		await _cuadros(3)
-		comprobar(current_scene.get("_texto").visible_ratio >= 1.0, "`aceptar` completa el subtítulo %d" % (i + 1))
-		await _cuadros(2)
-		await _tocar(&"aceptar")   # siguiente
+		comprobar(current_scene.get("_escena").vivos() > 0, "La escena %d tiene dinos vivos" % (i + 1))
+		var partes: int = current_scene.ESCENAS[i]["textos"].size()
+		for k: int in partes:
+			await _hasta(func() -> bool: return current_scene.get("_texto").text == current_scene.ESCENAS[i]["textos"][k])
+			await _tocar(&"aceptar")   # completa el subtítulo
+			await _cuadros(3)
+			comprobar(current_scene.get("_texto").visible_ratio >= 1.0, "`aceptar` completa el subtítulo %d.%d" % [i + 1, k + 1])
+			await _cuadros(2)
+			await _tocar(&"aceptar")   # siguiente
+	await _hasta(func() -> bool: return current_scene.esperando_titulo)
+	comprobar(current_scene.get("_escena").titulo.con_logo, "La cinemática termina en la pantalla de título, con el logo")
+	await _tocar(&"aceptar")
 	await _en_escena(ELEGIR)
 
 	# Cancelar vuelve al título; la cinemática se salta con `menu` y manteniendo `aceptar`.
 	await _hasta(func() -> bool: return current_scene.menu.activo)
 	await _tocar(&"cancelar")
 	await _en_escena(TITULO)
-	await _hasta(func() -> bool: return current_scene.get("_menu").activo)
+	await _abrir_menu()
 	await _tocar(&"aceptar")
 	await _en_escena(INTRO)
 	await _tocar(&"menu")
+	await _hasta(func() -> bool: return current_scene.esperando_titulo)
+	comprobar(current_scene.indice == 5, "`menu` salta la cinemática hasta la pantalla de título")
+	await _tocar(&"aceptar")
 	await _en_escena(ELEGIR)
-	comprobar(true, "`menu` salta la cinemática")
 	await _hasta(func() -> bool: return current_scene.menu.activo)
 	await _tocar(&"cancelar")
 	await _en_escena(TITULO)
-	await _hasta(func() -> bool: return current_scene.get("_menu").activo)
+	await _abrir_menu()
 	await _tocar(&"aceptar")
 	await _en_escena(INTRO)
 	_enviar(&"aceptar", true)
-	await _en_escena(ELEGIR)
+	await _hasta(func() -> bool: return current_scene.esperando_titulo)
 	_enviar(&"aceptar", false)
-	comprobar(true, "Mantener `aceptar` salta la cinemática")
+	comprobar(current_scene.indice == 5, "Mantener `aceptar` salta la cinemática hasta la pantalla de título")
+	await _cuadros(3)
+	await _tocar(&"aceptar")
+	await _en_escena(ELEGIR)
 
 	# Mujer, con nombre escrito en el teclado.
 	await _hasta(func() -> bool: return current_scene.menu.activo)
@@ -97,6 +112,13 @@ func ejecutar() -> void:
 	current_scene.queue_free()
 	_estado.ruta_guardado = _estado.RUTA_GUARDADO_POR_DEFECTO
 	await _cuadros(2)
+
+
+## En el título: PULSA ACEPTAR y espera a que el menú esté listo.
+func _abrir_menu() -> void:
+	await _hasta(func() -> bool: return current_scene.esperando_aceptar)
+	await _tocar(&"aceptar")
+	await _hasta(func() -> bool: return current_scene.get("_menu").activo)
 
 
 func _abrir(ruta: String) -> void:

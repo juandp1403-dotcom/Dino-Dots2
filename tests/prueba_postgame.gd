@@ -152,7 +152,9 @@ func _continuar() -> void:
 	estado.reiniciar()
 	if current_scene == null or current_scene.scene_file_path != TITULO:
 		change_scene_to_file(TITULO)
-	await _esperar(func() -> bool: return current_scene != null and current_scene.scene_file_path == TITULO and current_scene._menu.activo)
+	await _esperar(func() -> bool: return current_scene != null and current_scene.scene_file_path == TITULO and current_scene.esperando_aceptar)
+	await _tocar(&"aceptar")   # PULSA ACEPTAR
+	await _esperar(func() -> bool: return current_scene._menu.activo)
 	await _tocar(&"aceptar")
 	await _esperar(func() -> bool: return current_scene._lista_partidas != null)
 	await _tocar(&"aceptar")

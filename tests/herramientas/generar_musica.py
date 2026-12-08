@@ -208,7 +208,34 @@ def final_triste() -> Cancion:
 	return c
 
 
-CANCIONES = [titulo, prado, aldea, volcan, combate, victoria, final_feliz, final_triste]
+def intro_tension() -> Cancion:
+	"""Cinemática inicial de Dino-dots 2, escenas 1 a 4: la caída, los refugios, la batalla y Tova. Grave y tensa;
+	los tambores entran poco a poco."""
+	c = Cancion(76, 16)
+	c.ritmo(0, 4, 0.7, bombo="x...............", grave="........o.......")
+	c.ritmo(4, 4, 0.85, bombo="x.....o...x.....", grave="........o...o...", sonajero="........o.......")
+	c.ritmo(8, 8, bombo="x..o..x...x..o..", grave="......o...o.x.x.", medio="..............xo", palos="....o.......o...")
+	c.voz(chip.tronco, 0.55, 0, "D2:15 .:1 | D2:8 C2:7 .:1 | A#1:15 .:1 | A1:15 .:1 |" * 4)
+	c.voz(chip.grunido, 0.42, 4, "D3:14 .:2 | C3:14 .:2 | A#2:14 .:2 | A2:14 .:2 |" * 3)
+	c.voz(chip.coro, 0.45, 8, """D3:3 .:1 D3:3 .:1 F3:6 .:2 | E3:3 .:1 D3:3 .:1 C3:6 .:2 |
+		D3:3 .:1 D3:3 .:1 F3:6 .:2 | E3:3 .:1 C#3:3 .:1 D3:6 .:2 |""" * 2)
+	c.voz(chip.flauta, 0.4, 8, """A4:8 G4:4 F4:4 | E4:4 F4:8 .:4 | D4:6 E4:2 F4:4 G4:4 | A4:12 .:4 |
+		D5:8 C5:4 A4:4 | A#4:4 A4:8 .:4 | G4:4 F4:4 E4:4 F4:4 | D4:12 .:4""", 0.5)
+	return c
+
+
+def intro_invierno() -> Cancion:
+	"""Cinemática inicial, escena 5: el invierno volcánico. Fría y lenta; una flauta con mucho eco sobre un bajo que no se mueve."""
+	c = Cancion(58, 8)
+	c.ritmo(0, 8, 0.55, bombo="x...............", sonajero="........o.......")
+	c.voz(chip.tronco, 0.45, 0, "D2:16 | D2:16 | A#1:16 | C2:16 |" * 2)
+	c.voz(chip.flauta, 0.5, 0, """.:4 A4:4 D5:8 | E5:4 D5:4 A4:8 | F4:8 G4:4 A4:4 | E4:16 |
+		.:4 A4:4 D5:8 | F5:4 E5:4 D5:8 | C5:4 A#4:4 G4:4 E4:4 | D4:16""", 0.6)
+	c.voz(chip.hueso, 0.18, 0, "D5:2 .:6 A4:2 .:6 | D5:2 .:6 F5:2 .:6 | A#4:2 .:6 F4:2 .:6 | C5:2 .:6 G4:2 .:6 |" * 2)
+	return c
+
+
+CANCIONES = [titulo, prado, aldea, volcan, combate, victoria, final_feliz, final_triste, intro_tension, intro_invierno]
 
 if __name__ == "__main__":
 	for cancion in CANCIONES:

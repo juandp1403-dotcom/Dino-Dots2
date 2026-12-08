@@ -87,7 +87,15 @@ func _prueba_final(carta: int, gana: bool) -> void:
 
 	# "Continuar" empieza el postgame.
 	estado.reiniciar()
-	await _fisica(6)
+	for i: int in 600:   # el título espera PULSA ACEPTAR antes del menú
+		if current_scene.get("esperando_aceptar"):
+			break
+		await process_frame
+	await _tocar(&"aceptar")
+	for i: int in 600:
+		if current_scene.get("_menu") != null and current_scene._menu.activo:
+			break
+		await process_frame
 	await _tocar(&"aceptar")
 	await _fisica(6)
 	await _tocar(&"aceptar")   # la partida de la lista

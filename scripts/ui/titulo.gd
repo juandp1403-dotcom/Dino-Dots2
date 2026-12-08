@@ -1,5 +1,6 @@
 extends Control
-## Pantalla de título (GDD 3): Nueva partida → cinemática → elegir personaje → Nivel 0,
+## Pantalla de título (GDD 3, interfaz.md 2): la escena viva del risco (`EscenaTitulo`) con el logo y "PULSA ACEPTAR".
+## Al pulsar suena un tambor, la nieve destella y entra el menú: Nueva partida → cinemática → elegir personaje → Nivel 0,
 ## o Continuar → la última partida guardada → el escenario donde quedó. Abajo, la guía de teclas (cada una se ilumina al pulsarla).
 
 const ESCENA_INTRO: String = "res://scenes/cinematicas/intro.tscn"
@@ -7,11 +8,9 @@ const ESCENA_NIVEL_0: String = "res://scenes/niveles/nivel_0_prado.tscn"
 const CARPETA_NIVELES: String = "res://scenes/niveles/"
 const ESCENA_PRUEBA_COMBATE: String = "res://tests/escenas/prueba_pantalla_combate.tscn"
 
-const FONDO: Texture2D = preload("res://assets/sprites/ui/titulo_fondo.png")
-const LOGO: Texture2D = preload("res://assets/sprites/ui/logo.png")
-const HUMO: Color = Color("#9C8C7A")
-const CRATER: Vector2 = Vector2(54, 52)
 const CONTORNO: Color = Color("#2B1D12")
+## Con el menú abierto, la escena se oscurece un poco.
+const VELO_MENU: Color = Color(0.1, 0.07, 0.04, 0.18)
 const TECLA_ACTIVA: Color = Color("#C83C28")
 
 enum Opcion { NUEVA, CONTINUAR, COMBATE, SALIR }
@@ -41,8 +40,12 @@ var _panel_menu: Panel
 var _lista_partidas: MenuOpciones = null
 var _ayuda: Label
 var _teclas: Array[Panel] = []
-var _tiempo: float = 0.0
 var _hay_partida: bool = false
+var escena: EscenaTitulo
+## Todo lo del menú: aparece al pulsar ACEPTAR.
+var _capa_menu: Control
+## True mientras espera ACEPTAR para abrir el menú.
+var esperando_aceptar: bool = true
 
 
 func _ready() -> void:
@@ -52,19 +55,23 @@ func _ready() -> void:
 		_opciones.erase(Opcion.COMBATE)
 	if OS.has_feature("web"):
 		_opciones.erase(Opcion.SALIR)
-	_crear_titulo()
+	escena = EscenaTitulo.new()
+	add_child(escena)
+	_capa_menu = Control.new()
+	_capa_menu.size = Vector2(240, 160)
+	_capa_menu.visible = false
+	add_child(_capa_menu)
+	var velo: ColorRect = ColorRect.new()
+	velo.color = VELO_MENU
+	velo.position = Vector2(0, 40)
+	velo.size = Vector2(240, 120)
+	_capa_menu.add_child(velo)
 	_crear_menu()
 	_crear_guia_teclas()
 	_bucle_menu()
 	if await EstadoJuego.recuperar_partida() and is_inside_tree():
 		_hay_partida = true
 		_llenar_menu()
-
-
-func _crear_titulo() -> void:
-	var subtitulo: Label = _etiqueta("La evolución inminente", Vector2(0, 32))
-	subtitulo.size = Vector2(240, 13)
-	subtitulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _crear_menu() -> void:
@@ -118,6 +125,7 @@ func _bucle_menu() -> void:
 	# Una elección durante el fundido de entrada se perdería.
 	while Transicion.ocupada:
 		await get_tree().process_frame
+	await _pulsar_aceptar()
 	while true:
 		var eleccion: int = await _menu.elegir()
 		match _opciones[eleccion]:
@@ -138,6 +146,24 @@ func _bucle_menu() -> void:
 			Opcion.SALIR:
 				Sonido.cerrar_juego()
 				return
+
+
+## "PULSA ACEPTAR": el tambor, un destello blanco como de nieve, y el menú entra desde la derecha.
+func _pulsar_aceptar() -> void:
+	while not Input.is_action_just_pressed(&"aceptar"):
+		await get_tree().process_frame
+	esperando_aceptar = false
+	Sonido.suceso(&"tambor_piel")
+	escena.con_pulsa = false
+	var destello: ColorRect = ColorRect.new()
+	destello.color = Color(1, 1, 1, 0.85)
+	destello.size = Vector2(240, 160)
+	add_child(destello)
+	destello.create_tween().tween_property(destello, "modulate:a", 0.0, 0.45).finished.connect(destello.queue_free)
+	_capa_menu.visible = true
+	_panel_menu.position.x += 120.0
+	create_tween().tween_property(_panel_menu, "position:x", _panel_menu.position.x - 120.0, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await get_tree().process_frame
 
 
 ## Lista con la última partida guardada. True si el jugador la elige.
@@ -172,28 +198,13 @@ func _elegir_partida() -> bool:
 	return elegida
 
 
-func _process(delta: float) -> void:
-	_tiempo += delta
+func _process(_delta: float) -> void:
 	for i: int in TECLAS.size():
 		var activa: bool = false
 		for accion: StringName in TECLAS[i][2]:
 			activa = activa or Input.is_action_pressed(accion)
 		_teclas[i].self_modulate = Color(1.0, 0.78, 0.6) if activa else Color.WHITE
 		_teclas[i].get_child(0).add_theme_color_override(&"font_color", TECLA_ACTIVA if activa else CONTORNO)
-	queue_redraw()
-
-
-func _draw() -> void:
-	draw_texture(FONDO, Vector2.ZERO)
-	# Humo del volcán en bloques de píxeles, detrás del logo.
-	for j: int in 12:
-		var t: float = fmod(_tiempo * 0.12 + j / 12.0, 1.0)
-		var lado: float = 5.0 + roundf(t * 13.0)
-		var centro: Vector2 = (CRATER + Vector2(sin(t * 7.0) * 4.0 + t * 12.0, -t * 56.0)).round()
-		var color: Color = Color(HUMO.lightened(t * 0.3), 0.9 * (1.0 - t))
-		draw_rect(Rect2(centro - Vector2(lado, lado - 2.0) / 2.0, Vector2(lado, lado - 2.0)), color)
-		draw_rect(Rect2(centro - Vector2(lado - 2.0, lado) / 2.0, Vector2(lado - 2.0, lado)), color)
-	draw_texture(LOGO, Vector2(floorf((240.0 - LOGO.get_width()) / 2.0), 4))
 
 
 func _panel(rect: Rect2, variacion: StringName = &"") -> Panel:
@@ -201,11 +212,13 @@ func _panel(rect: Rect2, variacion: StringName = &"") -> Panel:
 	panel.theme_type_variation = variacion
 	panel.position = rect.position
 	panel.size = rect.size
-	add_child(panel)
+	_capa_menu.add_child(panel)
 	return panel
 
 
-func _etiqueta(texto: String, posicion: Vector2, padre: Node = self) -> Label:
+func _etiqueta(texto: String, posicion: Vector2, padre: Node = null) -> Label:
+	if padre == null:
+		padre = _capa_menu
 	var etiqueta: Label = Label.new()
 	etiqueta.text = texto
 	etiqueta.position = posicion

@@ -1,6 +1,6 @@
 """Crea los gritos de los dinos, los efectos y los ruidos de ambiente en 8 bits (GDD 15.1).
 
-Uso (desde la raíz del proyecto):  python tests/herramientas/generar_sonidos.py [ataque…]   (sin nada, todos; --efectos nombre… solo esos efectos; --gritos especie… solo esos gritos)
+Uso (desde la raíz del proyecto):  python tests/herramientas/generar_sonidos.py [ataque…]   (sin nada, todos; --efectos nombre… solo esos efectos; --gritos especie… solo esos gritos; --ambiente nombre… solo esos ruidos de ambiente)
 Salida: assets/audio/gritos/<id de la especie>.wav, assets/audio/efectos/*.wav y
 assets/audio/ambiente/*.wav (en bucle).
 """
@@ -547,13 +547,50 @@ def temblor():
 	return fondo(s, 700, 190) * 2 * vaiven(s, 0.4, 9) + crepitar(s, 14) * 0.25 + banda(ruido(int(s * SRX), 900), 150, 420) * 0.5 * vaiven(s, 0.3, 6)
 
 
-BUCLES = {"lava": lava, "fuego": fuego, "pajaros": pajaros, "grillos": grillos, "viento": viento, "temblor": temblor}
+def viento_helado():
+	"""Invierno volcánico (cinemática de Dino-dots 2): más agudo que el viento, con silbidos."""
+	s = 10.6
+	fuerza = vaiven(s, 0.2, 0.7)
+	silbido = sum(barrido(s, [f, f * 1.08, f * 0.95, f], [0, 0.6, 0.3, 0.7, 0], triangulo) for f in (880, 1310))
+	return banda(ruido(int(s * SRX), 14000), 600, 1800) * 0.8 * fuerza + 0.05 * silbido * fuerza
+
+
+def viento_caliente():
+	"""El mundo que arde: viento grave con brasas que crepitan."""
+	s = 10.6
+	fuerza = vaiven(s, 0.3, 0.8)
+	return banda(ruido(int(s * SRX), 9000), 150, 500) * 1.2 * fuerza + crepitar(s, 9) * 0.35
+
+
+def tambor_lejano():
+	"""La música de la tribu, lejos: tambores amortiguados."""
+	s = 4.0
+	x = np.zeros(int(s * SRX))
+	for d, f in [(0, 0.9), (0.75, 0.5), (1.0, 0.7), (2.0, 0.9), (2.75, 0.5), (3.0, 0.5), (3.25, 0.7)]:
+		golpe = grave(tambor(150, 52, 0.5), 600) * f * 0.6
+		x[int(d * SRX):int(d * SRX) + len(golpe)] += golpe[:len(x) - int(d * SRX)]
+	return x
+
+
+BUCLES = {"lava": lava, "fuego": fuego, "pajaros": pajaros, "grillos": grillos, "viento": viento, "temblor": temblor,
+		  "viento_helado": viento_helado, "viento_caliente": viento_caliente, "tambor_lejano": tambor_lejano}
 # Sueltos, para las cinemáticas.
 SUELTOS = {
 	"salpicar": lambda: juntar((0, soplo(1.0, 250, 1500, [(0, 0), (0.1, 1), (0.4, 0.5), (1, 0)], 7000), 1), (0, tambor(170, 45, 0.5, 0.8), 1.1), (0.25, burbujas(0.9, 12, 120, 380), 0.6)),
 	"destello": lambda: juntar((0, barrido(0.5, [200, 2400], [0.2, 1], triangulo), 0.5), (0.45, grave(ruido(int(1.6 * SRX), 5000), 1400) * escalones(curva([(0, 1), (0.2, 0.7), (1, 0)], int(1.6 * SRX))), 1.5), (0.45, tambor(220, 34, 1.2, 1.2), 1.4)),
 	"apagar": lambda: soplo(1.3, 1200, 6000, [(0, 0), (0.08, 1), (0.3, 0.6), (1, 0)], 16000),
 	"piedra": lambda: juntar(*[(i * 0.11, soplo(0.07, 600, 2000, [0, 1, 0]), 0.5) for i in range(10)], (1.1, chip.palos(), 1.3), (1.2, chip.palos(), 0.7)),
+	# Cinemática inicial de Dino-dots 2 (cinematica.md)
+	"erupcion": lambda: juntar((0, explosion(1.6), 1.3), (0.1, retumbo(2.6, 200), 1.0), (0.3, crepitar(2.0, 30), 0.4)),
+	"trueno": lambda: trueno(),
+	"estruendo": lambda: juntar((0, explosion(2.2), 1.5), (0, retumbo(3.0, 300), 1.2), (0.15, crujido(1.2, 18, 700), 0.6)),
+	"retumbar": lambda: grave(ruido(int(4.0 * SRX), 900), 220) * 2.4 * escalones(curva([(0, 0), (0.8, 0.9), (0.95, 1), (1, 0)], int(4.0 * SRX))) * vaiven(4.0, 0.5, 7),
+	"golpe_piedra": lambda: juntar((0, tambor(260, 70, 0.25, 1.2), 1), (0, chip.palos(), 0.9), (0.02, soplo(0.12, 400, 2200, [1, 0.3, 0]), 0.7)),
+	"soplido": lambda: juntar((0, soplo(0.7, 300, 2400, [(0, 0), (0.2, 1), (1, 0)], 9000), 1.0), (0.4, crepitar(0.8, 30), 0.6)),
+	"carga": lambda: juntar(*[(d, tambor(160, 40, 0.3, 1.0), 0.6 + i * 0.05) for i, d in enumerate([0, 0.32, 0.6, 0.84, 1.04, 1.2, 1.34, 1.46, 1.56, 1.64])]),
+	"nota_grave": lambda: juntar((0, barrido(2.2, [73.4, 73.4], [(0, 0), (0.2, 0.8), (0.7, 0.6), (1, 0)], triangulo), 0.9), (0, barrido(2.2, [146.8, 146.8], [(0, 0), (0.3, 0.3), (1, 0)], triangulo), 0.5)),
+	"tambor_piel": lambda: juntar((0, tambor(150, 52, 0.5), 1.2), (0.12, tambor(190, 82, 0.3), 0.6)),
+	"chillido_lejano": lambda: grave(chillido(0.7, 1900, 1300), 3500) * 0.5,
 }
 
 
@@ -869,6 +906,13 @@ if __name__ == "__main__":
 		for grito in GRITOS:
 			if grito.__name__ in sys.argv[2:]:
 				guardar(a_8_bits(comprimir(bajar(grito()), 0.24)), "gritos/%s.wav" % grito.__name__)
+		sys.exit()
+	if len(sys.argv) > 2 and sys.argv[1] == "--ambiente":
+		for nombre in sys.argv[2:]:
+			if nombre in BUCLES:
+				guardar(comprimir(bajar(en_bucle(BUCLES[nombre]()), True), 0.14), "ambiente/%s.wav" % nombre, True)
+			else:
+				guardar(comprimir(bajar(SUELTOS[nombre]()), 0.2), "ambiente/%s.wav" % nombre)
 		sys.exit()
 	if len(sys.argv) > 2 and sys.argv[1] == "--efectos":
 		for nombre in sys.argv[2:]:
