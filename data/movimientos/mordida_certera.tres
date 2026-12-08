@@ -8,6 +8,7 @@ id = &"mordida_certera"
 nombre = "Mordida certera"
 tipo = "Tierra"
 categoria = "Dano"
+emblema = true
 potencia = 90
 pa_max = 5
 precision = 75

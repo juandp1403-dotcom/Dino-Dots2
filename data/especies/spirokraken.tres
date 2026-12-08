@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_q8h44")]([ExtResource("2_ojbfe"), ExtResource("3_wtvey"), ExtResource("4_vasl5"), ExtResource("5_b55ov")])
 color_principal = Color(0.48235294, 0.24705882, 0.627451, 1)
 sprite_frente = ExtResource("sprite_spirokraken")
+evoluciona_a = &"gigactopus"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"atadura",
+"nivel": 5
+}, {
+"movimiento": &"octocontrol",
+"nivel": 5
+}, {
+"movimiento": &"agua_control",
+"nivel": 6
+}, {
+"movimiento": &"mordisco",
+"nivel": 10
+}, {
+"movimiento": &"geiser",
+"nivel": 12
+}, {
+"movimiento": &"chapoteo",
+"nivel": 14
+}, {
+"movimiento": &"tintazo",
+"nivel": 18
+}, {
+"movimiento": &"choque_estatico",
+"nivel": 19
+}])

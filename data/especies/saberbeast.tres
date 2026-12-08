@@ -14,7 +14,7 @@ id = &"saberbeast"
 numero = 13
 nombre = "Saberbeast"
 tipo = "Tierra"
-total_stats = 360
+total_stats = 320
 perfil = Dictionary[String, String]({
 "atq": "alta",
 "atqe": "alta",
@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_blo8d")]([ExtResource("2_qeg2g"), ExtResource("3_243gw"), ExtResource("4_5x684"), ExtResource("5_hsqhp")])
 color_principal = Color(0.78431374, 0.5882353, 0.24313726, 1)
 sprite_frente = ExtResource("sprite_saberbeast")
+evoluciona_a = &"meganflow"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"salto_agil",
+"nivel": 5
+}, {
+"movimiento": &"aranazo",
+"nivel": 6
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 9
+}, {
+"movimiento": &"sables_de_historia",
+"nivel": 11
+}, {
+"movimiento": &"mordisco_pirico",
+"nivel": 13
+}, {
+"movimiento": &"mordida_certera",
+"nivel": 16
+}, {
+"movimiento": &"rugido_del_oso",
+"nivel": 17
+}])

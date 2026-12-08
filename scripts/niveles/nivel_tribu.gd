@@ -128,7 +128,7 @@ func sortear_regalo(excluidas: Array[StringName], bandera: StringName = &"") -> 
 	var cartas: Array[StringName] = []
 	for tipo: String in TIPOS_REGALO:
 		var candidatos: Array[StringName] = []
-		for especie: DinoEspecie in Catalogo.especies_de_tipo(tipo):
+		for especie: DinoEspecie in Catalogo.especies_de_tipo(tipo, true):
 			if especie.id not in fuera:
 				candidatos.append(especie.id)
 		candidatos = _preferir(candidatos, func(id: StringName) -> bool: return String(id) not in vistas and not Catalogo.obtener_especie(id).es_inicial)

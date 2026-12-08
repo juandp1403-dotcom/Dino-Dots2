@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_pu64v"]
+
+[resource]
+script = ExtResource("1_pu64v")
+id = &"avalancha"
+nombre = "Avalancha"
+tipo = "Hielo"
+categoria = "Dano"
+emblema = true
+potencia = 60
+efectos = Array[Dictionary]([{
+"efecto": "siempre_ultimo"
+}, {
+"condicion": "golpeado_este_turno",
+"efecto": "potencia_si",
+"potencia": 120
+}])

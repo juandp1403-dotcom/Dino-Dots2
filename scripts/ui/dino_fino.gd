@@ -4,6 +4,8 @@ extends TextureRect
 ## Mientras haya alguno en pantalla, la ventana dibuja a su resolución real; lo demás se ve igual.
 
 const ESCALA: float = 0.4
+## Lado de la caja de color de los dinos que aún no tienen sprite.
+const TAMANO_PROVISIONAL: int = 48
 ## Píxeles nítidos a cualquier tamaño: solo se mezclan los colores justo en el borde entre dos.
 const SHADER: String = """
 shader_type canvas_item;
@@ -52,6 +54,11 @@ func mostrar(especie: DinoEspecie, pies: Vector2, caja: Vector2 = Vector2.ZERO) 
 	material = _material
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	texture = especie.sprite_frente
+	if texture == null:
+		# 🟡 Los dinos nuevos aún no tienen sprite (Hito 4): una caja de su color, como el arte provisional.
+		var caja_color: Image = Image.create(TAMANO_PROVISIONAL, TAMANO_PROVISIONAL, false, Image.FORMAT_RGBA8)
+		caja_color.fill(especie.color_principal)
+		texture = ImageTexture.create_from_image(caja_color)
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	var tamano: Vector2 = texture.get_size()
 	size = tamano * (ESCALA if caja == Vector2.ZERO else minf(1.0, minf(caja.x / tamano.x, caja.y / tamano.y)))

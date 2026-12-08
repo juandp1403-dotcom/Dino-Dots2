@@ -27,3 +27,30 @@ movimientos = Array[ExtResource("1_n5317")]([ExtResource("2_bk4ti"), ExtResource
 es_inicial = true
 color_principal = Color(0.78431374, 0.2509804, 0.16470589, 1)
 sprite_frente = ExtResource("sprite_t_rey")
+evoluciona_a = &"t_doom"
+nivel_evolucion = 16
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"aranazo",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 6
+}, {
+"movimiento": &"mordisco_pirico",
+"nivel": 8
+}, {
+"movimiento": &"bola_de_fuego",
+"nivel": 10
+}, {
+"movimiento": &"salto_agil",
+"nivel": 12
+}, {
+"movimiento": &"explosion_de_almas",
+"nivel": 14
+}, {
+"movimiento": &"garrazo",
+"nivel": 15
+}])

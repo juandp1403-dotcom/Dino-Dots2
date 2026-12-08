@@ -8,6 +8,7 @@ id = &"cuello_hoja"
 nombre = "Cuello hoja"
 tipo = "Planta"
 categoria = "Dano"
+emblema = true
 potencia = 80
 precision = 80
 efectos = Array[Dictionary]([{

@@ -8,6 +8,7 @@ id = &"placas_vitales"
 nombre = "Placas vitales"
 tipo = "Planta"
 categoria = "Dano"
+emblema = true
 potencia = 50
 efectos = Array[Dictionary]([{
 "efecto": "robo_vida",

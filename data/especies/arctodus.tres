@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_oxrtl")]([ExtResource("2_kyqhu"), ExtResource("3_kyojq"), ExtResource("4_fyv8h"), ExtResource("5_1pbic")])
 color_principal = Color(0.36, 0.34, 0.33, 1)
 sprite_frente = ExtResource("sprite_arctodus")
+evoluciona_a = &"angusurus"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"rugido_del_oso",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 6
+}, {
+"movimiento": &"aranazo",
+"nivel": 10
+}, {
+"movimiento": &"rompehuesos",
+"nivel": 12
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 14
+}, {
+"movimiento": &"abrazo_de_oso",
+"nivel": 18
+}, {
+"movimiento": &"salto_agil",
+"nivel": 19
+}])

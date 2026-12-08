@@ -110,6 +110,9 @@ func suceso(nombre: StringName, segundos: float = 0.0) -> void:
 
 
 func grito(id: StringName, herido: bool = false) -> void:
+	# 🟡 Los dinos nuevos aún no tienen grito (Hito 4).
+	if not ResourceLoader.exists(RUTA % ["gritos", id]):
+		return
 	_cola.append([id, herido])
 	if not _gritos.playing:
 		_siguiente_grito()

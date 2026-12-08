@@ -17,6 +17,11 @@ const POR_GOLPE: Array[StringName] = [&"corte_volcanico"]
 const ESCENARIO: Vector2 = Vector2(240, 160)
 const Y_SUELO: float = 4.0
 const FUEGO: Color = Color(1.6, 0.8, 0.45)
+## 🟡 Hasta el Hito 4, los ataques sin animación propia usan una de Dino-dots 1 según su categoría.
+const PROVISIONAL: Dictionary[String, StringName] = {
+	Movimiento.CATEGORIA_DANO: &"embestida", Movimiento.CATEGORIA_ESTADO: &"salto_agil",
+	Movimiento.CATEGORIA_CURACION: &"fotosintesis",
+}
 
 var _usuario: SpriteDino
 var _objetivo: SpriteDino
@@ -36,6 +41,8 @@ func animar(id: StringName, usuario: SpriteDino, objetivo: SpriteDino) -> void:
 	_rival = _centro(objetivo)
 	_dir = signf(_rival.x - _yo.x)
 	_sitios = {usuario: usuario.position, objetivo: objetivo.position}
+	if not has_method("_" + id):
+		id = PROVISIONAL.get(Catalogo.obtener_movimiento(id).categoria if Catalogo.existe_movimiento(id) else "", &"embestida")
 	Sonido.efecto("ataque_" + id)
 	await call("_" + id)
 	for tween: Tween in _tweens:

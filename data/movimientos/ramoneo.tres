@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_45llq"]
+
+[resource]
+script = ExtResource("1_45llq")
+id = &"ramoneo"
+nombre = "Ramoneo"
+tipo = "Planta"
+categoria = "Curacion"
+efectos = Array[Dictionary]([{
+"efecto": "curar",
+"porcentaje": 30
+}])

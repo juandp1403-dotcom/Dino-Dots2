@@ -8,6 +8,7 @@ id = &"embestida"
 nombre = "Embestida"
 tipo = "Normal"
 categoria = "Dano"
+emblema = true
 potencia = 25
 pa_max = 15
 efectos = Array[Dictionary]([{

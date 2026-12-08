@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_282sa"]
+
+[resource]
+script = ExtResource("1_282sa")
+id = &"picotazo"
+nombre = "Picotazo"
+tipo = "Volador"
+categoria = "Dano"
+potencia = 35
+pa_max = 20

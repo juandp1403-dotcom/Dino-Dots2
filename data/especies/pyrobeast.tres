@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_dq3nc"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="2_frvk6"]
+[ext_resource type="Resource" path="res://data/movimientos/tornado_dragon.tres" id="3_42oo1"]
+[ext_resource type="Resource" path="res://data/movimientos/fragua_viva.tres" id="4_rcaql"]
+[ext_resource type="Resource" path="res://data/movimientos/embite_solar.tres" id="5_2ydao"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_googe"]
+
+[resource]
+script = ExtResource("6_googe")
+id = &"pyrobeast"
+numero = 19
+nombre = "Pyrobeast"
+tipo = "Fuego"
+tipo_secundario = "Dragón"
+total_stats = 540
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "alta",
+"def": "normal",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_dq3nc")]([ExtResource("2_frvk6"), ExtResource("3_42oo1"), ExtResource("4_rcaql"), ExtResource("5_2ydao")])
+color_principal = Color(0.10980392, 0.13333334, 0.21960784, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"tornado_dragon",
+"nivel": 20
+}, {
+"movimiento": &"vuelo_veloz",
+"nivel": 21
+}, {
+"movimiento": &"ventarron",
+"nivel": 24
+}, {
+"movimiento": &"mordisco_pirico",
+"nivel": 26
+}, {
+"movimiento": &"embite_solar",
+"nivel": 28
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 30
+}])

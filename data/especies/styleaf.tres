@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_22bks"]
+[ext_resource type="Resource" path="res://data/movimientos/cornada.tres" id="2_gb4nm"]
+[ext_resource type="Resource" path="res://data/movimientos/impulso_cerox.tres" id="3_7jeb4"]
+[ext_resource type="Resource" path="res://data/movimientos/escudo_hoja.tres" id="4_70djm"]
+[ext_resource type="Resource" path="res://data/movimientos/golpe_otonal.tres" id="5_vhqnq"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_6teja"]
+
+[resource]
+script = ExtResource("6_6teja")
+id = &"styleaf"
+numero = 24
+nombre = "Styleaf"
+tipo = "Planta"
+tipo_secundario = "Lucha"
+total_stats = 460
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "baja",
+"def": "alta",
+"defe": "normal",
+"ps": "alta",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_22bks")]([ExtResource("2_gb4nm"), ExtResource("3_7jeb4"), ExtResource("4_70djm"), ExtResource("5_vhqnq")])
+color_principal = Color(0.30980393, 0.43137255, 0.22745098, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"escudo_hoja",
+"nivel": 16
+}, {
+"movimiento": &"llave_polar",
+"nivel": 17
+}, {
+"movimiento": &"ecorracido",
+"nivel": 21
+}, {
+"movimiento": &"cornada",
+"nivel": 22
+}, {
+"movimiento": &"patadon_terrestre",
+"nivel": 25
+}, {
+"movimiento": &"impulso_cerox",
+"nivel": 28
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 30
+}])

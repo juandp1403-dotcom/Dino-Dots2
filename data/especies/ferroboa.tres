@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_vaaj7"]
+[ext_resource type="Resource" path="res://data/movimientos/atadura.tres" id="2_ry3jh"]
+[ext_resource type="Resource" path="res://data/movimientos/cola_ferroza.tres" id="3_177mm"]
+[ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_nge65"]
+[ext_resource type="Resource" path="res://data/movimientos/latigo_de_lianas.tres" id="5_swyya"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1xl2c"]
+
+[resource]
+script = ExtResource("6_1xl2c")
+id = &"ferroboa"
+numero = 50
+nombre = "Ferroboa"
+tipo = "Planta"
+tipo_secundario = "Hierro"
+total_stats = 330
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "alta",
+"defe": "normal",
+"ps": "normal",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_vaaj7")]([ExtResource("2_ry3jh"), ExtResource("3_177mm"), ExtResource("4_nge65"), ExtResource("5_swyya")])
+color_principal = Color(0.24705882, 0.47843137, 0.2901961, 1)
+evoluciona_a = &"tormentoboa"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"atadura",
+"nivel": 5
+}, {
+"movimiento": &"cola_ferroza",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 6
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 10
+}, {
+"movimiento": &"blindaje",
+"nivel": 12
+}, {
+"movimiento": &"golpe_otonal",
+"nivel": 14
+}, {
+"movimiento": &"latigo_de_lianas",
+"nivel": 18
+}, {
+"movimiento": &"choque_estatico",
+"nivel": 19
+}])

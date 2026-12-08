@@ -33,7 +33,14 @@ func _existe(carpeta: String, nombre: String) -> bool:
 
 
 func _prueba_archivos() -> void:
+	# 🟡 Hasta el Hito 4 (arte y sonido de los dinos nuevos) solo se exigen los de Dino-dots 1.
+	var de_dino_dots_1: Array[StringName] = [_catalogo.ID_FORCEJEO]
 	for id: StringName in _catalogo.ids_especies():
+		var especie: DinoEspecie = _catalogo.obtener_especie(id)
+		if not _catalogo.es_de_dino_dots_1(especie):
+			continue
+		for mov: Movimiento in especie.movimientos:
+			de_dino_dots_1.append(mov.id)
 		if comprobar(_existe("gritos", id), "%s tiene su grito" % id):
 			var largo: float = (load("res://assets/audio/gritos/%s.wav" % id) as AudioStreamWAV).get_length()
 			comprobar(largo > 0.5 and largo < 2.5, "El grito de %s dura lo justo (%.1f s)" % [id, largo])
@@ -52,6 +59,8 @@ func _prueba_archivos() -> void:
 	var animacion: Node = load("res://scripts/combate/animacion_ataque.gd").new()
 	for archivo: String in ResourceLoader.list_directory("res://data/movimientos"):
 		var id: String = archivo.get_basename()
+		if StringName(id) not in de_dino_dots_1:
+			continue
 		comprobar(_existe("efectos", "ataque_" + id) and animacion.has_method("_" + id), "%s tiene su sonido y su animación" % id)
 	animacion.free()
 	for sonidos: Array in _sonido.ESCENAS.values() + load("res://scripts/cinematicas/final.gd").SONIDOS.values():

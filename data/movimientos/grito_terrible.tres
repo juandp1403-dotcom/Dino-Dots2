@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_rbk2w"]
+
+[resource]
+script = ExtResource("1_rbk2w")
+id = &"grito_terrible"
+nombre = "Grito terrible"
+tipo = "Dragón"
+categoria = "Estado"
+pa_max = 5
+efectos = Array[Dictionary]([{
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 100,
+"stat": "atq"
+}, {
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 100,
+"stat": "atqe"
+}, {
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 100,
+"stat": "vel"
+}])

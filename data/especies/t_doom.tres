@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_kki8t"]
+[ext_resource type="Resource" path="res://data/movimientos/cola_ferroza.tres" id="2_xb3fw"]
+[ext_resource type="Resource" path="res://data/movimientos/rugido_titanico.tres" id="3_miw6e"]
+[ext_resource type="Resource" path="res://data/movimientos/lanzallamas.tres" id="4_k64mj"]
+[ext_resource type="Resource" path="res://data/movimientos/quemador_de_almas.tres" id="5_5ktkn"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1ro5k"]
+
+[resource]
+script = ExtResource("6_1ro5k")
+id = &"t_doom"
+numero = 16
+nombre = "T-Doom"
+tipo = "Fuego"
+tipo_secundario = "Hierro"
+total_stats = 460
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "alta",
+"def": "normal",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_kki8t")]([ExtResource("2_xb3fw"), ExtResource("3_miw6e"), ExtResource("4_k64mj"), ExtResource("5_5ktkn")])
+color_principal = Color(0.47843137, 0.49803922, 0.54901963, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"lanzallamas",
+"nivel": 16
+}, {
+"movimiento": &"tornado_dragon",
+"nivel": 17
+}, {
+"movimiento": &"cola_ferroza",
+"nivel": 20
+}, {
+"movimiento": &"blindaje",
+"nivel": 21
+}, {
+"movimiento": &"rugido_titanico",
+"nivel": 24
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 26
+}, {
+"movimiento": &"quemador_de_almas",
+"nivel": 28
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 30
+}])

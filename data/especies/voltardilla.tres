@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_ybire"]
+[ext_resource type="Resource" path="res://data/movimientos/mordisco.tres" id="2_5ybbl"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="3_6mtd4"]
+[ext_resource type="Resource" path="res://data/movimientos/choque_estatico.tres" id="4_jt3vs"]
+[ext_resource type="Resource" path="res://data/movimientos/chispazo.tres" id="5_0gnm3"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_xdm0u"]
+
+[resource]
+script = ExtResource("6_xdm0u")
+id = &"voltardilla"
+numero = 37
+nombre = "Voltardilla"
+tipo = "Eléctrico"
+total_stats = 300
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_ybire")]([ExtResource("2_5ybbl"), ExtResource("3_6mtd4"), ExtResource("4_jt3vs"), ExtResource("5_0gnm3")])
+color_principal = Color(0.2901961, 0.2901961, 0.3137255, 1)
+evoluciona_a = &"fulgopetauro"
+nivel_evolucion = 16
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"mordisco",
+"nivel": 5
+}, {
+"movimiento": &"salto_agil",
+"nivel": 5
+}, {
+"movimiento": &"aranazo",
+"nivel": 6
+}, {
+"movimiento": &"coletazo",
+"nivel": 8
+}, {
+"movimiento": &"choque_estatico",
+"nivel": 10
+}, {
+"movimiento": &"meneo",
+"nivel": 12
+}, {
+"movimiento": &"chispazo",
+"nivel": 14
+}, {
+"movimiento": &"ecorracido",
+"nivel": 15
+}])

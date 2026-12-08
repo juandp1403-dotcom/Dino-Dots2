@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_tyg4t"]
+
+[resource]
+script = ExtResource("1_tyg4t")
+id = &"quemador_de_almas"
+nombre = "Quemador de almas"
+tipo = "Fuego"
+categoria = "Dano"
+emblema = true
+potencia = 90
+pa_max = 5
+precision = 90
+efectos = Array[Dictionary]([{
+"efecto": "quemar",
+"prob": 100
+}, {
+"condicion": "rival_quemado",
+"efecto": "potencia_si",
+"potencia": 120
+}])

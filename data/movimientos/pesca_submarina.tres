@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_cf0ee"]
+
+[resource]
+script = ExtResource("1_cf0ee")
+id = &"pesca_submarina"
+nombre = "Pesca submarina"
+tipo = "Agua"
+categoria = "Dano"
+emblema = true
+potencia = 65
+efectos = Array[Dictionary]([{
+"condicion": "rival_de_tipo",
+"efecto": "potencia_si",
+"potencia": 100,
+"tipo": "Agua"
+}])

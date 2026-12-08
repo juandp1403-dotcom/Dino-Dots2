@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_mf6gb"]
+
+[resource]
+script = ExtResource("1_mf6gb")
+id = &"patada_aviar"
+nombre = "Patada aviar"
+tipo = "Lucha"
+categoria = "Dano"
+emblema = true
+potencia = 65
+efectos = Array[Dictionary]([{
+"efecto": "aturdir",
+"prob": 30
+}])

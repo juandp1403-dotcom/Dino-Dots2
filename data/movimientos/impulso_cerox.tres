@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_o2hds"]
+
+[resource]
+script = ExtResource("1_o2hds")
+id = &"impulso_cerox"
+nombre = "Impulso Cerox"
+tipo = "Lucha"
+categoria = "Dano"
+emblema = true
+potencia = 70
+precision = 95
+efectos = Array[Dictionary]([{
+"condicion": "mas_ps_que_rival",
+"efecto": "potencia_si",
+"potencia": 100
+}])

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_mlvwx"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="2_agpce"]
+[ext_resource type="Resource" path="res://data/movimientos/picotazo.tres" id="3_ge03e"]
+[ext_resource type="Resource" path="res://data/movimientos/aleteo.tres" id="4_m4bi2"]
+[ext_resource type="Resource" path="res://data/movimientos/emboscada_voladora.tres" id="5_xfxy1"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_gbumm"]
+
+[resource]
+script = ExtResource("6_gbumm")
+id = &"hieratorei"
+numero = 35
+nombre = "Hieratorei"
+tipo = "Volador"
+total_stats = 360
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_mlvwx")]([ExtResource("2_agpce"), ExtResource("3_ge03e"), ExtResource("4_m4bi2"), ExtResource("5_xfxy1")])
+color_principal = Color(0.47843137, 0.33333334, 0.1882353, 1)
+evoluciona_a = &"argelenken"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"picotazo",
+"nivel": 5
+}, {
+"movimiento": &"ventarron",
+"nivel": 6
+}, {
+"movimiento": &"planeo",
+"nivel": 10
+}, {
+"movimiento": &"aleteo",
+"nivel": 12
+}, {
+"movimiento": &"aranazo",
+"nivel": 14
+}, {
+"movimiento": &"emboscada_voladora",
+"nivel": 18
+}, {
+"movimiento": &"salto_agil",
+"nivel": 19
+}])

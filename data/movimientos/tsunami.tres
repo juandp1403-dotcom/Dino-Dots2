@@ -8,6 +8,7 @@ id = &"tsunami"
 nombre = "Tsunami"
 tipo = "Agua"
 categoria = "Dano"
+emblema = true
 potencia = 30
 efectos = Array[Dictionary]([{
 "efecto": "infalible"

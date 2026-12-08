@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_0d6ru"]
+[ext_resource type="Resource" path="res://data/movimientos/colmillo_de_escarcha.tres" id="2_rfsao"]
+[ext_resource type="Resource" path="res://data/movimientos/desgarro_electrico.tres" id="3_sg2iw"]
+[ext_resource type="Resource" path="res://data/movimientos/ventisca.tres" id="4_vwii4"]
+[ext_resource type="Resource" path="res://data/movimientos/aullido_boreal.tres" id="5_iss6p"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_qwkva"]
+
+[resource]
+script = ExtResource("6_qwkva")
+id = &"aenoborus"
+numero = 47
+nombre = "Aenoborus"
+tipo = "Eléctrico"
+tipo_secundario = "Hielo"
+total_stats = 480
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_0d6ru")]([ExtResource("2_rfsao"), ExtResource("3_sg2iw"), ExtResource("4_vwii4"), ExtResource("5_iss6p")])
+color_principal = Color(0.9098039, 0.9411765, 0.972549, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"aullido_boreal",
+"nivel": 18
+}, {
+"movimiento": &"aurora_boreal",
+"nivel": 19
+}, {
+"movimiento": &"desgarro_electrico",
+"nivel": 21
+}, {
+"movimiento": &"carga_aleta",
+"nivel": 23
+}, {
+"movimiento": &"ventisca",
+"nivel": 25
+}, {
+"movimiento": &"ventarron",
+"nivel": 26
+}, {
+"movimiento": &"colmillo_de_escarcha",
+"nivel": 28
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 30
+}])

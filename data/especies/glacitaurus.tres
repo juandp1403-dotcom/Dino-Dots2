@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_5dinv"]
+[ext_resource type="Resource" path="res://data/movimientos/cresta_helada.tres" id="2_crss4"]
+[ext_resource type="Resource" path="res://data/movimientos/avalancha.tres" id="3_hjj8y"]
+[ext_resource type="Resource" path="res://data/movimientos/llave_polar.tres" id="4_dxx5j"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_nha35"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_p0ee4"]
+
+[resource]
+script = ExtResource("6_p0ee4")
+id = &"glacitaurus"
+numero = 40
+nombre = "Glacitaurus"
+tipo = "Hielo"
+tipo_secundario = "Lucha"
+total_stats = 480
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_5dinv")]([ExtResource("2_crss4"), ExtResource("3_hjj8y"), ExtResource("4_dxx5j"), ExtResource("5_nha35")])
+color_principal = Color(0.78431374, 0.89411765, 0.9411765, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"llave_polar",
+"nivel": 18
+}, {
+"movimiento": &"cornada",
+"nivel": 19
+}, {
+"movimiento": &"aurora_boreal",
+"nivel": 22
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 26
+}, {
+"movimiento": &"avalancha",
+"nivel": 28
+}, {
+"movimiento": &"patadon_terrestre",
+"nivel": 30
+}])

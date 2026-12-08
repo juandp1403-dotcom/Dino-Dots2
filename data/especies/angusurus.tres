@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_w65o1"]
+[ext_resource type="Resource" path="res://data/movimientos/abrazo_de_oso.tres" id="2_5fw4l"]
+[ext_resource type="Resource" path="res://data/movimientos/azote_osuno.tres" id="3_d4x0q"]
+[ext_resource type="Resource" path="res://data/movimientos/rompehuesos.tres" id="4_ty4xg"]
+[ext_resource type="Resource" path="res://data/movimientos/grito_de_la_montana.tres" id="5_slwmg"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_s2a3y"]
+
+[resource]
+script = ExtResource("6_s2a3y")
+id = &"angusurus"
+numero = 30
+nombre = "Angusurus"
+tipo = "Tierra"
+tipo_secundario = "Lucha"
+total_stats = 540
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "alta",
+"def": "baja",
+"defe": "normal",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_w65o1")]([ExtResource("2_5fw4l"), ExtResource("3_d4x0q"), ExtResource("4_ty4xg"), ExtResource("5_slwmg")])
+color_principal = Color(0.43137255, 0.41568628, 0.4, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"grito_de_la_montana",
+"nivel": 20
+}, {
+"movimiento": &"llave_polar",
+"nivel": 21
+}, {
+"movimiento": &"patadon_terrestre",
+"nivel": 24
+}, {
+"movimiento": &"sismo",
+"nivel": 26
+}, {
+"movimiento": &"azote_osuno",
+"nivel": 28
+}, {
+"movimiento": &"ecorracido",
+"nivel": 30
+}])

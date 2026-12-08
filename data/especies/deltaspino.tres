@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_lm6rb"]
+[ext_resource type="Resource" path="res://data/movimientos/pesca_submarina.tres" id="2_kh7ch"]
+[ext_resource type="Resource" path="res://data/movimientos/pulsochorro.tres" id="3_coh50"]
+[ext_resource type="Resource" path="res://data/movimientos/marea_de_lodo.tres" id="4_o4lml"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_y7ije"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_td680"]
+
+[resource]
+script = ExtResource("6_td680")
+id = &"deltaspino"
+numero = 49
+nombre = "Deltaspino"
+tipo = "Agua"
+tipo_secundario = "Tierra"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "alta",
+"defe": "normal",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_lm6rb")]([ExtResource("2_kh7ch"), ExtResource("3_coh50"), ExtResource("4_o4lml"), ExtResource("5_y7ije")])
+color_principal = Color(0.627451, 0.5019608, 0.3764706, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 18
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 19
+}, {
+"movimiento": &"zambullida",
+"nivel": 22
+}, {
+"movimiento": &"pulsochorro",
+"nivel": 23
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 26
+}, {
+"movimiento": &"marea_de_lodo",
+"nivel": 28
+}, {
+"movimiento": &"sismo",
+"nivel": 30
+}])

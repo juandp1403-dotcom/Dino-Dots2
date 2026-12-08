@@ -11,7 +11,7 @@ categoria = "Dano"
 potencia = 100
 pa_max = 7
 efectos = Array[Dictionary]([{
-"efecto": "retroceso",
+"efecto": "aturdir",
 "prob": 15
 }, {
 "efecto": "robo_vida",

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_1f64u"]
+[ext_resource type="Resource" path="res://data/movimientos/puno_colosal.tres" id="2_uhwm1"]
+[ext_resource type="Resource" path="res://data/movimientos/golpes_de_pecho.tres" id="3_xpkj8"]
+[ext_resource type="Resource" path="res://data/movimientos/bloque_de_piramide.tres" id="4_8j6or"]
+[ext_resource type="Resource" path="res://data/movimientos/gran_aplastamiento.tres" id="5_3vpl4"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_i46lm"]
+
+[resource]
+script = ExtResource("6_i46lm")
+id = &"gigantopitlan"
+numero = 55
+nombre = "Gigantopitlán"
+tipo = "Lucha"
+total_stats = 600
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "normal",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_1f64u")]([ExtResource("2_uhwm1"), ExtResource("3_xpkj8"), ExtResource("4_8j6or"), ExtResource("5_3vpl4")])
+es_legendario = true
+color_principal = Color(0.7529412, 0.3764706, 0.16470589, 1)

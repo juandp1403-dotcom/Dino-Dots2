@@ -8,6 +8,7 @@ id = &"carga_pesada"
 nombre = "Carga pesada"
 tipo = "Tierra"
 categoria = "Dano"
+emblema = true
 potencia = 100
 pa_max = 3
 precision = 75

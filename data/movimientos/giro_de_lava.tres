@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_tm33t"]
+
+[resource]
+script = ExtResource("1_tm33t")
+id = &"giro_de_lava"
+nombre = "Giro de lava"
+tipo = "Fuego"
+categoria = "Dano"
+emblema = true
+potencia = 100
+pa_max = 5
+precision = 85
+efectos = Array[Dictionary]([{
+"efecto": "quemar",
+"prob": 50
+}, {
+"efecto": "no_consecutivo"
+}])

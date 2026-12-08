@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_rv74o")]([ExtResource("2_dt0gi"), ExtResource("3_o4w6h"), ExtResource("4_lbm1i"), ExtResource("5_8k1of")])
 color_principal = Color(0.13725491, 0.10980392, 0.10980392, 1)
 sprite_frente = ExtResource("sprite_dracobeast")
+evoluciona_a = &"pyrobeast"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 6
+}, {
+"movimiento": &"bola_de_fuego",
+"nivel": 10
+}, {
+"movimiento": &"lanzallamas",
+"nivel": 12
+}, {
+"movimiento": &"aleteo",
+"nivel": 14
+}, {
+"movimiento": &"fragua_viva",
+"nivel": 18
+}, {
+"movimiento": &"coletazo",
+"nivel": 19
+}])

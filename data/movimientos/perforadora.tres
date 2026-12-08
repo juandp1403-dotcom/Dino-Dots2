@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_8jcos"]
+
+[resource]
+script = ExtResource("1_8jcos")
+id = &"perforadora"
+nombre = "Perforadora"
+tipo = "Volador"
+categoria = "Dano"
+potencia = 75
+precision = 90
+efectos = Array[Dictionary]([{
+"efecto": "ignora_defensa"
+}])

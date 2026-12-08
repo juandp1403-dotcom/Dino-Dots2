@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_qdneu"]
+
+[resource]
+script = ExtResource("1_qdneu")
+id = &"latigo_de_lianas"
+nombre = "Látigo de lianas"
+tipo = "Planta"
+categoria = "Dano"
+emblema = true
+potencia = 45
+pa_max = 15
+efectos = Array[Dictionary]([{
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 30,
+"stat": "vel"
+}])

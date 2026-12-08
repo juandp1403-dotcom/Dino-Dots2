@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_trnr5"]
+
+[resource]
+script = ExtResource("1_trnr5")
+id = &"colmillo_de_escarcha"
+nombre = "Colmillo de escarcha"
+tipo = "Hielo"
+categoria = "Dano"
+emblema = true
+potencia = 60
+pa_max = 15
+precision = 95
+efectos = Array[Dictionary]([{
+"efecto": "congelar",
+"prob": 10
+}, {
+"efecto": "retroceso",
+"prob": 10
+}, {
+"condicion": "rival_paralizado",
+"efecto": "potencia_si",
+"potencia": 120
+}])

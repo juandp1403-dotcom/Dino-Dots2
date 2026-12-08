@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_3jljb"]
+
+[resource]
+script = ExtResource("1_3jljb")
+id = &"puno_colosal"
+nombre = "Puño colosal"
+tipo = "Lucha"
+categoria = "Dano"
+potencia = 60
+pa_max = 15

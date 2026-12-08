@@ -16,9 +16,9 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Git: solo commits locales, sin push. Un commit por hito: "Hito N: ...".
 
 ## Estado actual
-- Último hito completado: **2 · Evolución** ✅ (GDD 14). Antes, **0 · Proyecto** y **1 · Experiencia y niveles** ✅.
+- Último hito completado: **3 · Dinos nuevos (datos)** ✅ (GDD 14). Antes, **0 · Proyecto**, **1 · Experiencia y niveles** y **2 · Evolución** ✅.
 - El proyecto es una **copia de Dino-dots 1** (`C:\Users\ASUS\Documents\Juego Dino-dots`, commit `9b9654d`) con la versión Android integrada. Todo lo que se describe abajo viene de allí y funciona igual.
-- **Todavía es contenido de Dino-dots 1** y se irá reemplazando en los hitos siguientes: los Niveles 0 a 5, la cinemática inicial, los finales, el postgame, los textos de la historia, las 15 especies y los 40 movimientos. Sus pruebas (`prueba_nivel_*`, `prueba_postgame`, `prueba_inicio`) se mantienen mientras ese contenido exista.
+- **Todavía es contenido de Dino-dots 1** y se irá reemplazando en los hitos siguientes: los Niveles 0 a 5, la cinemática inicial, los finales, el postgame, los textos de la historia y los equipos de los líderes (sortean solo entre las 15 especies de Dino-dots 1: `Catalogo.especies_de_tipo(tipo, true)`). Sus pruebas (`prueba_nivel_*`, `prueba_postgame`, `prueba_inicio`) se mantienen mientras ese contenido exista.
 - Lo nuevo de Dino-dots 2 está en los documentos del autor (raíz del repositorio) y en `docs/GDD.md`.
 
 | Hito | Estado |
@@ -26,7 +26,8 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 | 0 · Proyecto | ✅ (todas las pruebas heredadas; manual: F5 → título "DINO-DOTS 2") |
 | 1 · Experiencia y niveles | ✅ (`tests/prueba_experiencia.gd`; capturas: `captura_experiencia.gd -- <carpeta>`) |
 | 2 · Evolución | ✅ (`tests/prueba_evolucion.gd`; capturas: `captura_evolucion.gd -- <carpeta> [cancelar]`) |
-| 3 · Dinos nuevos (datos) | 🔴 siguiente |
+| 3 · Dinos nuevos (datos) | ✅ (`tests/prueba_catalogo.gd` contra los documentos; `prueba_tabla_tipos.gd`) |
+| 3b · Combate con los efectos nuevos | 🔴 siguiente (GDD 14) |
 
 ## Niveles y experiencia (GDD 6.1)
 - `Niveles` (`scripts/datos/niveles.gd`): `factor(nivel)` = (nivel + 20) / 50, `stat_en_nivel(maxima, nivel)`, `exp_para_subir(nivel)` = 3 × n² (0 en el 30), `exp_por_vencer(vencido, nivel_ganador, de_entrenador)` y `parte_equipo(puntos)`. Las constantes están en `Balance` (`NIVEL_MINIMO` 5, `NIVEL_MAXIMO` 30, `EXP_POR_NIVEL`…).
@@ -37,7 +38,7 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Guardado: `VERSION_GUARDADO` = 3 (con `nivel`, `experiencia` y `evolucion_pendiente`); también lee la versión 1.
 
 ## Evolución (GDD 6.2)
-- `DinoEspecie`: `evoluciona_a` (id de la especie siguiente) y `nivel_evolucion`; `evoluciona()`. Ninguna especie de Dino-dots 1 los tiene todavía: llegan con los datos del hito 3.
+- `DinoEspecie`: `evoluciona_a` (id de la especie siguiente) y `nivel_evolucion`; `evoluciona()`. Desde el hito 3 vienen de `aprendizaje.md` (25 evoluciones; T-Rey → T-Doom al 16…).
 - `DinoInstancia`: `evolucion_pendiente` (se pone en `subir_nivel()` si `puede_evolucionar()`), `puede_evolucionar()` y `evolucionar(especie, stats)` (conserva nivel y experiencia; PS y PA de cada hueco en proporción; nunca deja debilitado a un dino con PS).
 - `EstadoJuego.evolucionar(dino) -> bool`: busca la especie en `Catalogo` y sus stats en `stats_especies` (si faltan, las sortea y las guarda).
 - `PantallaEvolucion` (`scripts/ui/pantalla_evolucion.gd`, CanvasLayer capa 13): `await evolucionar(dino, permite_cancelar = true) -> bool`. Textos por `Dialogo`. `cancelar` durante el cambio la detiene y borra la marca. `fase` ("inicio", "cambio", "final", "terminada") es para las pruebas.
@@ -73,17 +74,21 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Orden de los autoloads: Sonido → Catalogo → EstadoJuego → Transicion → Dialogo → Movil.
 - `EstadoJuego.punto_entrada` (no se guarda): marcador por el que se entra al siguiente nivel.
 
-## Datos
-- `scripts/datos/movimiento.gd` (`Movimiento`): constantes de tipos, categorías y nombres de efectos, y los métodos `obtener_efecto()` y `obtener_efectos()`.
-- `scripts/datos/dino_especie.gd` (`DinoEspecie`): `STATS = [ps, atq, def, atqe, defe, vel]`, perfil alta/normal/baja, 4 movimientos, `es_inicial` y `color_principal`.
+## Datos (hito 3: los documentos del autor)
+- **Los `.tres` salen de los documentos del autor**: `godot --headless --path . -s res://tests/herramientas/generar_datos_dd2.gd` los crea o actualiza leyendo `DiseñoDinos.md`, `Diseñoataques.md` y `aprendizaje.md` con `LectorDiseno` (`tests/herramientas/lector_diseno.gd`). Los efectos de los ataques nuevos están en `efectos()` del generador (el documento los cuenta en palabras). Las especies de Dino-dots 1 conservan número, nombre, color, sprite y `es_inicial`. **Si el autor cambia un documento, `prueba_catalogo.gd` falla hasta regenerar.**
+- 55 especies (1–15 de Dino-dots 1, 16–55 nuevas en el orden de `DiseñoDinos.md`; 4 legendarios) y 119 ataques (118 del documento + Forcejeo). Dracobeast e Ictiorey no dicen su tipo en `DiseñoDinos.md`: conservan el de Dino-dots 1.
+- `scripts/datos/movimiento.gd` (`Movimiento`): los 11 tipos (`TIPOS`, `TIPO_HIELO`, `TIPO_ELECTRICO` = "Eléctrico", `TIPO_DRAGON` = "Dragón"…), categorías, `emblema` (★) y los efectos, también los nuevos (`paralizar`, `congelar`, `envenenar`, `atrapar`, `aturdir`, `carga`, `critico_alto`, `ignora_defensa`, `siempre_ultimo`, `potencia_si` con `CONDICION_*`, `devolver_dano`, `manada`, `nunca_poco_eficaz`, `criticos_si_aturdido`), con su texto en `describir()`. **Los efectos nuevos aún no hacen nada en combate (hito 3b)**, salvo `aturdir`, que por ahora funciona como el retroceso.
+- `scripts/datos/dino_especie.gd` (`DinoEspecie`): `STATS = [ps, atq, def, atqe, defe, vel]`, perfil alta/normal/baja, 4 movimientos, `tipo` + `tipo_secundario` (`tipos()`, `tiene_tipo()`, `texto_tipos()` = "Fuego/Hierro"), `es_inicial`, `es_legendario`, `color_principal`, evolución y `aprendizaje` (`[{nivel, movimiento}]`, solo los de su forma; aún no se usa en el juego, hito 3b).
 - `scripts/datos/balance.gd` (`Balance`): TODAS las constantes de balance y economía.
 - `scripts/datos/generador_stats.gd` (`GeneradorStats`): `generar(especie, rng)`, `generar_todas()`, `es_valido()`, `cumple_perfil()` y `ps_maximos()` (= PS + 30).
 - `scripts/datos/dino_instancia.gd` (`DinoInstancia`): especie, nivel, stats, `ps_actual` y `pa_actuales`, con `a_diccionario()` y `desde_diccionario()`.
 - `scripts/datos/objetos.gd` (`Objetos`): `POCION` y `SUPERPOCION` (nombre y cura).
-- 40 movimientos en `data/movimientos/` y 15 especies en `data/especies/`. Ids en snake_case sin tildes (`t_rey`, `golpe_otonal`).
+- Ids en snake_case sin tildes ni eñes (`t_rey`, `golpe_otonal`, `puno_colosal`): `LectorDiseno.id_de(nombre)`.
+- `despliegue/base_de_datos.sql`: los 55 dinos, con la columna nueva `tipo_secundario`.
 
 ## Combate (scripts/combate/)
-- `tabla_tipos.gd` (`TablaTipos`): `efectividad()`, `ataque_efectivo()` y `defensa_efectiva()` (9.2, con etapas).
+- `tabla_tipos.gd` (`TablaTipos`): la tabla de `tipos.md` (×2 / ×½ / ×0). `efectividad(tipo_ataque, tipo)` y `efectividad_contra(tipo_ataque, tipos)` (multiplica los dos tipos: ×4, ×¼, ×0), `no_afecta()`, `es_inmune(tipos, efecto)` (Fuego/quemar, Hielo/congelar, Hierro/envenenar), `ataque_efectivo()` y `defensa_efectiva()` para los 11 tipos (Diseñoataques.md, con etapas). El motor dice "No afecta a X…" y no hace daño con ×0.
+- 🟡 Hasta el hito 4, un ataque sin animación usa una de Dino-dots 1 según su categoría (`AnimacionAtaque.PROVISIONAL`), un dino sin grito no suena y uno sin sprite se ve como una caja de su `color_principal`.
 - `luchador.gd` (`Luchador`): DinoInstancia + etapas, `quemadura_turnos`, `debe_recargar`, `retrocedio`, `bloqueado` (no consecutivo) y `etiqueta` ("T-REY" / "TRICE rival").
 - `ia_rival.gd` (`IaRival`): `elegir(modo, propio, oponente, disponibles, rng)`, con los modos `suave`, `entrenador` (50 % el mejor), `lider` (70 %) y `azar`. Los rivales nunca cambian de dino.
 - `motor_combate.gd` (`MotorCombate`, RefCounted): `MotorCombate.new(equipo_jugador, rivales, opciones, rng)` (los dos son `Array[DinoInstancia]`), con las opciones `modo_ia`, `nombre_entrenador`, `textos_entre_dinos` (`{n: [textos]}`: lo que dice el entrenador después de que cae su dino n, desde 0) y `criticos` (true por defecto; las pruebas de daño exacto lo apagan). Ya no se puede huir. Después `iniciar()` y `elegir_accion({"tipo":"movimiento","indice":i} | {"tipo":"objeto","id":&"pocion","indice":dino} | {"tipo":"cambio","indice":dino})`. Un cambio no válido se ignora sin gastar el turno. El cambio y los objetos van primero. Corrige la acción solo si toca recargar o usar Forcejeo. Estado `CAMBIO_OBLIGADO` cuando cae el dino del jugador y le quedan otros: `esperando_cambio_obligado()` y `elegir_cambio_obligado(i)`. `equipo`, `indice_activo` y `jugador` (el activo). Señales: `mensaje`, `ps_cambiado`, `golpe_recibido`, `movimiento_usado`, `estado_cambiado`, `etapa_cambiada`, `dino_debilitado`, `rival_enviado`, `jugador_retirado`, `jugador_enviado`, `entrenador_habla(textos)`, `objeto_usado` y `combate_terminado(Resultado)`. Consultas: `movimientos_disponibles()`, `movimiento_seleccionable()`, `debe_usar_forcejeo()`, `jugador_debe_recargar()`, `puede_usar_objeto(id, indice)`, `puede_cambiar_a(i)`, `dinos_para_cambio()`, `estado_equipo_jugador()`/`estado_equipo_rival()` y `ha_terminado()`.
@@ -121,10 +126,11 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Todas: `bash tests/ejecutar_pruebas.sh [filtro]` (importa y ejecuta `tests/prueba_*.gd`; falla si hay errores o advertencias).
 - En los scripts `-s`, los autoloads NO existen como identificadores globales al compilar: usa `autoload("Nombre")` de `PruebaBase`.
 - `tests/prueba_base.gd` (`PruebaBase`): base con `comprobar()`. Sale con código 1 si algo falla.
-- `tests/prueba_catalogo.gd`: comprueba los 40 movimientos y las 15 especies contra el GDD.
+- `tests/prueba_catalogo.gd`: compara los 119 ataques y las 55 especies con `DiseñoDinos.md`, `Diseñoataques.md` y `aprendizaje.md` (valores, efectos frente al texto, columna "Lo usan", evoluciones y reglas de los ataques extra) y con la base de datos.
 - `tests/prueba_generador_stats.gd`: 1000 generaciones por especie (suma, mínimo y perfil).
 - `tests/prueba_guardado.gd`: guardar, instancia nueva, cargar y comparar; equipo de 5 (límite, orden e intercambio); monedas ≥ 0; guardado dañado.
-- `tests/prueba_tabla_tipos.gd`: tabla 9.1, estadísticas por tipo (9.2) y etapas.
+- `tests/prueba_tabla_tipos.gd`: la tabla de `tipos.md` celda por celda, tipos combinados, ×0, inmunidades, estadísticas de los 11 tipos y etapas.
+- `tests/prueba_sonido.gd`: 🟡 hasta el hito 4 solo exige gritos, sonidos y animaciones de las especies y ataques de Dino-dots 1.
 - `tests/prueba_combate.gd`: fórmula, golpe único, quemadura, retroceso, recarga, no consecutivo, robo de vida, multigolpe, Forcejeo, golpe propio de Cuello hoja, objetos sobre cualquier dino del equipo, cambio voluntario y obligado, textos entre dinos, etapas, cambio de rival, curación y 100 combates simulados con equipos de 1 a 3 dinos.
 - `tests/prueba_mapa.gd`: Nivel 0 con teclas simuladas: giro, choques, 220 pulsaciones al azar sin quedar entre casillas ni pisar obstáculos, esqueleto, salida norte (cerrada; luego ida y vuelta al Nivel 1), menú de pausa y posición guardada.
 - `tests/prueba_nivel_1.gd`: Nivel 1 con teclas simuladas: distribución (tiendas de pieles junto a Arthur y Josefina, no junto a Steller), tienda (cantidad, NO, cancelar, sin monedas), curar, perder contra Steller (−15, curado, junto a Josefina), ganar (+100, Superpoción, Steller se aparta), salida al Nivel 2, guardar y cargar.

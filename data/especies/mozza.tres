@@ -27,3 +27,30 @@ movimientos = Array[ExtResource("1_x2lk1")]([ExtResource("2_0rrry"), ExtResource
 es_inicial = true
 color_principal = Color(0.43137255, 0.7764706, 0.9411765, 1)
 sprite_frente = ExtResource("sprite_mozza")
+evoluciona_a = &"deprax"
+nivel_evolucion = 16
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"mordisco",
+"nivel": 5
+}, {
+"movimiento": &"chapoteo",
+"nivel": 5
+}, {
+"movimiento": &"coletazo",
+"nivel": 6
+}, {
+"movimiento": &"coletazo_marino",
+"nivel": 8
+}, {
+"movimiento": &"agua_control",
+"nivel": 10
+}, {
+"movimiento": &"salto_agil",
+"nivel": 12
+}, {
+"movimiento": &"geiser",
+"nivel": 14
+}, {
+"movimiento": &"pulsochorro",
+"nivel": 15
+}])

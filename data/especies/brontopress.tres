@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_30ke7")]([ExtResource("2_8av6h"), ExtResource("3_4ytyb"), ExtResource("4_24rep"), ExtResource("5_s5cnb")])
 color_principal = Color(0.18431373, 0.30980393, 0.16470589, 1)
 sprite_frente = ExtResource("sprite_brontopress")
+evoluciona_a = &"diploquake"
+nivel_evolucion = 17
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"coletazo",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"golpe_otonal",
+"nivel": 6
+}, {
+"movimiento": &"fotosintesis",
+"nivel": 9
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 10
+}, {
+"movimiento": &"escudo_hoja",
+"nivel": 12
+}, {
+"movimiento": &"cuello_hoja",
+"nivel": 15
+}, {
+"movimiento": &"chapoteo",
+"nivel": 16
+}])

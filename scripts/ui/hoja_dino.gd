@@ -16,6 +16,7 @@ const FONDO_CARTA: Rect2 = Rect2(160, 6, 74, 148)
 const COLOR_CLARO: Color = Color("#FFF6E0")
 ## Lo que ocupa "Nv30" a la derecha de la banda del nombre.
 const ANCHO_NIVEL: float = 28.0
+const ANCHO_INSIGNIA_DOBLE: float = 45.0
 const TEXTO_AYUDA: String = "Z: ver ataque   X: volver"
 
 ## Para las pruebas: la lista de ataques y el detalle abierto (o null).
@@ -44,11 +45,20 @@ func mostrar(dino: DinoInstancia) -> void:
 	if ancho * 2.0 <= ANCHO - 8.0 - ANCHO_NIVEL:
 		nombre.scale = Vector2(2, 2)
 		nombre.position = Vector2(11, 4)
-	insignia(self, dino.tipo(), Vector2(6, 30))
-	_etiqueta(self, "PS %d/%d" % [dino.ps_actual, dino.ps_max()], Vector2(60, 29))
+	# Con dos tipos (Dino-dots 2), dos insignias más estrechas y la barra de PS más corta.
+	var tipos: Array[String] = dino.tipos()
+	var ancho_insignia: float = 48.0 if tipos.size() == 1 else ANCHO_INSIGNIA_DOBLE
+	for i: int in tipos.size():
+		insignia(self, tipos[i], Vector2(6 + i * (ancho_insignia + 2.0), 30), ancho_insignia)
+	var doble: bool = tipos.size() > 1
+	var x_ps: float = 60.0 if not doble else 6.0 + 2.0 * (ancho_insignia + 2.0) + 1.0
+	# Con dos tipos no cabe "PS": quedan los números y la barra.
+	var texto_ps: String = ("%d/%d" if doble else "PS %d/%d") % [dino.ps_actual, dino.ps_max()]
+	var etiqueta_ps: Label = _etiqueta(self, texto_ps, Vector2(x_ps, 29))
+	var ancho_ps: float = etiqueta_ps.get_theme_font(&"font").get_string_size(texto_ps, HORIZONTAL_ALIGNMENT_LEFT, -1, etiqueta_ps.get_theme_font_size(&"font_size")).x
 	var barra: BarraPS = BarraPS.new()
-	barra.position = Vector2(112, 33)
-	barra.size = Vector2(43, 5)
+	barra.position = Vector2(112.0 if not doble else ceilf(x_ps + ancho_ps + 3.0), 33)
+	barra.size = Vector2(155.0 - barra.position.x, 5)
 	add_child(barra)
 	barra.fijar(dino.ps_actual, dino.ps_max())
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_kffg1"]
+
+[resource]
+script = ExtResource("1_kffg1")
+id = &"mandibula_volcanica"
+nombre = "Mandíbula volcánica"
+tipo = "Fuego"
+categoria = "Dano"
+potencia = 70
+efectos = Array[Dictionary]([{
+"efecto": "quemar",
+"prob": 30
+}])

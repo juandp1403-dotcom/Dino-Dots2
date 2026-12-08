@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_bv0fl"]
+[ext_resource type="Resource" path="res://data/movimientos/zambullida.tres" id="2_u2r10"]
+[ext_resource type="Resource" path="res://data/movimientos/coletazo_marino.tres" id="3_pjslu"]
+[ext_resource type="Resource" path="res://data/movimientos/criocontrol.tres" id="4_w06pf"]
+[ext_resource type="Resource" path="res://data/movimientos/tsunami.tres" id="5_iofox"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_r5lfp"]
+
+[resource]
+script = ExtResource("6_r5lfp")
+id = &"shastatitan"
+numero = 21
+nombre = "Shastatitan"
+tipo = "Agua"
+tipo_secundario = "Hielo"
+total_stats = 480
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "alta",
+"defe": "alta",
+"ps": "normal",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_bv0fl")]([ExtResource("2_u2r10"), ExtResource("3_pjslu"), ExtResource("4_w06pf"), ExtResource("5_iofox")])
+color_principal = Color(0.16862746, 0.2901961, 0.36862746, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"zambullida",
+"nivel": 18
+}, {
+"movimiento": &"aullido_boreal",
+"nivel": 19
+}, {
+"movimiento": &"aurora_boreal",
+"nivel": 22
+}, {
+"movimiento": &"giro_torpedo",
+"nivel": 26
+}, {
+"movimiento": &"criocontrol",
+"nivel": 28
+}, {
+"movimiento": &"meneo",
+"nivel": 30
+}])

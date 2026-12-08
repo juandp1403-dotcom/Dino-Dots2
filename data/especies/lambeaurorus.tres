@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_glw5v"]
+[ext_resource type="Resource" path="res://data/movimientos/aurora_boreal.tres" id="2_0ud2b"]
+[ext_resource type="Resource" path="res://data/movimientos/parallamado.tres" id="3_p82be"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="4_r22c8"]
+[ext_resource type="Resource" path="res://data/movimientos/hojas_vibrantes.tres" id="5_um1fg"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_heys3"]
+
+[resource]
+script = ExtResource("6_heys3")
+id = &"lambeaurorus"
+numero = 25
+nombre = "Lambeaurorus"
+tipo = "Planta"
+tipo_secundario = "Hielo"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "alta",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_glw5v")]([ExtResource("2_0ud2b"), ExtResource("3_p82be"), ExtResource("4_r22c8"), ExtResource("5_um1fg")])
+color_principal = Color(0.56078434, 0.78431374, 0.8784314, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"aurora_boreal",
+"nivel": 18
+}, {
+"movimiento": &"escudo_hoja",
+"nivel": 19
+}, {
+"movimiento": &"aullido_boreal",
+"nivel": 22
+}, {
+"movimiento": &"ventarron",
+"nivel": 26
+}, {
+"movimiento": &"parallamado",
+"nivel": 28
+}, {
+"movimiento": &"meneo",
+"nivel": 30
+}])

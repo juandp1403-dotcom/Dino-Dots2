@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_6bi3h"]
+[ext_resource type="Resource" path="res://data/movimientos/carga_pesada.tres" id="2_bi2t2"]
+[ext_resource type="Resource" path="res://data/movimientos/marfil_helado.tres" id="3_t33xa"]
+[ext_resource type="Resource" path="res://data/movimientos/trompada.tres" id="4_wg03j"]
+[ext_resource type="Resource" path="res://data/movimientos/serenata.tres" id="5_f16t6"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_pbise"]
+
+[resource]
+script = ExtResource("6_pbise")
+id = &"tundruthus"
+numero = 29
+nombre = "Tundruthus"
+tipo = "Tierra"
+tipo_secundario = "Hielo"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "alta",
+"defe": "normal",
+"ps": "alta",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_6bi3h")]([ExtResource("2_bi2t2"), ExtResource("3_t33xa"), ExtResource("4_wg03j"), ExtResource("5_f16t6")])
+color_principal = Color(0.47843137, 0.3529412, 0.2509804, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"serenata",
+"nivel": 18
+}, {
+"movimiento": &"aullido_boreal",
+"nivel": 19
+}, {
+"movimiento": &"sismo",
+"nivel": 22
+}, {
+"movimiento": &"aurora_boreal",
+"nivel": 26
+}, {
+"movimiento": &"marfil_helado",
+"nivel": 28
+}, {
+"movimiento": &"patadon_terrestre",
+"nivel": 30
+}])

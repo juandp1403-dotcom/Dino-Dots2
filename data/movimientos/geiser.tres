@@ -8,6 +8,7 @@ id = &"geiser"
 nombre = "Géiser"
 tipo = "Agua"
 categoria = "Dano"
+emblema = true
 potencia = 45
 pa_max = 7
 efectos = Array[Dictionary]([{

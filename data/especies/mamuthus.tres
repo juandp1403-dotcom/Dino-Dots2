@@ -14,7 +14,7 @@ id = &"mamuthus"
 numero = 14
 nombre = "Mamuthus"
 tipo = "Tierra"
-total_stats = 360
+total_stats = 320
 perfil = Dictionary[String, String]({
 "atq": "alta",
 "atqe": "normal",
@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_oxrtl")]([ExtResource("2_kyqhu"), ExtResource("3_kyojq"), ExtResource("4_fyv8h"), ExtResource("5_1pbic")])
 color_principal = Color(0.54509807, 0.2901961, 0.16862746, 1)
 sprite_frente = ExtResource("sprite_mamuthus")
+evoluciona_a = &"tundruthus"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"trompada",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"coletazo",
+"nivel": 6
+}, {
+"movimiento": &"aliento_gelido",
+"nivel": 9
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 11
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 13
+}, {
+"movimiento": &"carga_pesada",
+"nivel": 16
+}, {
+"movimiento": &"cornada",
+"nivel": 17
+}])

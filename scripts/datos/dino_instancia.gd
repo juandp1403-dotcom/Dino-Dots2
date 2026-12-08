@@ -38,8 +38,14 @@ func nombre_mayusculas() -> String:
 	return especie.nombre.to_upper()
 
 
+## Tipo principal.
 func tipo() -> String:
 	return especie.tipo
+
+
+## Uno o dos tipos.
+func tipos() -> Array[String]:
+	return especie.tipos()
 
 
 ## PS máximos a su nivel: round((PS + 30) × factor).

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_58w5j"]
+[ext_resource type="Resource" path="res://data/movimientos/abrazo_voltaico.tres" id="2_bwvc7"]
+[ext_resource type="Resource" path="res://data/movimientos/constrictor_de_acero.tres" id="3_twpoi"]
+[ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_g8hus"]
+[ext_resource type="Resource" path="res://data/movimientos/rayo_de_tormenta.tres" id="5_dsqyc"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_6etkk"]
+
+[resource]
+script = ExtResource("6_6etkk")
+id = &"tormentoboa"
+numero = 51
+nombre = "Tormentoboa"
+tipo = "Eléctrico"
+tipo_secundario = "Hierro"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "alta",
+"defe": "normal",
+"ps": "alta",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_58w5j")]([ExtResource("2_bwvc7"), ExtResource("3_twpoi"), ExtResource("4_g8hus"), ExtResource("5_dsqyc")])
+color_principal = Color(0.3529412, 0.3764706, 0.40784314, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"abrazo_voltaico",
+"nivel": 20
+}, {
+"movimiento": &"carga_aleta",
+"nivel": 21
+}, {
+"movimiento": &"enredo",
+"nivel": 23
+}, {
+"movimiento": &"rayo_de_tormenta",
+"nivel": 24
+}, {
+"movimiento": &"llave_polar",
+"nivel": 27
+}, {
+"movimiento": &"constrictor_de_acero",
+"nivel": 28
+}, {
+"movimiento": &"zambullida",
+"nivel": 30
+}])

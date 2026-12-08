@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_miguv"]
+[ext_resource type="Resource" path="res://data/movimientos/chispazo.tres" id="2_iupp7"]
+[ext_resource type="Resource" path="res://data/movimientos/planeo.tres" id="3_s3on0"]
+[ext_resource type="Resource" path="res://data/movimientos/vuelo_veloz.tres" id="4_npljq"]
+[ext_resource type="Resource" path="res://data/movimientos/rayo_de_tormenta.tres" id="5_3l3ry"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_uhs66"]
+
+[resource]
+script = ExtResource("6_uhs66")
+id = &"fulgopetauro"
+numero = 38
+nombre = "Fulgopetauro"
+tipo = "Eléctrico"
+tipo_secundario = "Volador"
+total_stats = 470
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_miguv")]([ExtResource("2_iupp7"), ExtResource("3_s3on0"), ExtResource("4_npljq"), ExtResource("5_3l3ry")])
+color_principal = Color(0.33333334, 0.33333334, 0.36078432, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"planeo",
+"nivel": 16
+}, {
+"movimiento": &"aleteo",
+"nivel": 17
+}, {
+"movimiento": &"ventarron",
+"nivel": 21
+}, {
+"movimiento": &"vuelo_veloz",
+"nivel": 22
+}, {
+"movimiento": &"carga_aleta",
+"nivel": 25
+}, {
+"movimiento": &"rayo_de_tormenta",
+"nivel": 28
+}, {
+"movimiento": &"perforadora",
+"nivel": 30
+}])

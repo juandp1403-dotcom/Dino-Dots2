@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_58roc"]
+
+[resource]
+script = ExtResource("1_58roc")
+id = &"ciclon"
+nombre = "Ciclón"
+tipo = "Volador"
+categoria = "Dano"
+emblema = true
+potencia = 85
+pa_max = 5
+precision = 85
+efectos = Array[Dictionary]([{
+"efecto": "aturdir",
+"prob": 20
+}])

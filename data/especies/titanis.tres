@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_nyy5n"]
+[ext_resource type="Resource" path="res://data/movimientos/hacha_pico.tres" id="2_hs83n"]
+[ext_resource type="Resource" path="res://data/movimientos/patadon_terrestre.tres" id="3_ii428"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="4_on3iw"]
+[ext_resource type="Resource" path="res://data/movimientos/picotazo.tres" id="5_ghtby"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_u5gc5"]
+
+[resource]
+script = ExtResource("6_u5gc5")
+id = &"titanis"
+numero = 34
+nombre = "Titanis"
+tipo = "Volador"
+tipo_secundario = "Tierra"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_nyy5n")]([ExtResource("2_hs83n"), ExtResource("3_ii428"), ExtResource("4_on3iw"), ExtResource("5_ghtby")])
+color_principal = Color(0.36862746, 0.2901961, 0.21960784, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"patadon_terrestre",
+"nivel": 17
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 18
+}, {
+"movimiento": &"llave_polar",
+"nivel": 22
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 25
+}, {
+"movimiento": &"hacha_pico",
+"nivel": 28
+}, {
+"movimiento": &"aranazo",
+"nivel": 30
+}])

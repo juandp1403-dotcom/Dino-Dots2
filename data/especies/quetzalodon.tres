@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_cegx5"]
+[ext_resource type="Resource" path="res://data/movimientos/ciclon.tres" id="2_7vyu8"]
+[ext_resource type="Resource" path="res://data/movimientos/pesca_submarina.tres" id="3_lt04m"]
+[ext_resource type="Resource" path="res://data/movimientos/vuelo_veloz.tres" id="4_ihmu1"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_d2ea5"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_sn8gr"]
+
+[resource]
+script = ExtResource("6_sn8gr")
+id = &"quetzalodon"
+numero = 32
+nombre = "Quetzalodon"
+tipo = "Volador"
+tipo_secundario = "Agua"
+total_stats = 400
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_cegx5")]([ExtResource("2_7vyu8"), ExtResource("3_lt04m"), ExtResource("4_ihmu1"), ExtResource("5_d2ea5")])
+color_principal = Color(0.18431373, 0.49803922, 0.65882355, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"vuelo_veloz",
+"nivel": 14
+}, {
+"movimiento": &"giro_torpedo",
+"nivel": 15
+}, {
+"movimiento": &"zambullida",
+"nivel": 19
+}, {
+"movimiento": &"pesca_submarina",
+"nivel": 21
+}, {
+"movimiento": &"agua_control",
+"nivel": 25
+}, {
+"movimiento": &"ciclon",
+"nivel": 28
+}, {
+"movimiento": &"planeo",
+"nivel": 30
+}])

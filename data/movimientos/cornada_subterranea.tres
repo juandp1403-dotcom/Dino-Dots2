@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_ctcfe"]
+
+[resource]
+script = ExtResource("1_ctcfe")
+id = &"cornada_subterranea"
+nombre = "Cornada subterránea"
+tipo = "Tierra"
+categoria = "Dano"
+emblema = true
+potencia = 80
+precision = 90
+efectos = Array[Dictionary]([{
+"efecto": "ignora_defensa"
+}, {
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 30,
+"stat": "def"
+}])

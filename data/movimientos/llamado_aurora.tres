@@ -8,6 +8,7 @@ id = &"llamado_aurora"
 nombre = "Llamado aurora"
 tipo = "Planta"
 categoria = "Dano"
+emblema = true
 potencia = 55
 efectos = Array[Dictionary]([{
 "cambio": 1,

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_w2kxj"]
+[ext_resource type="Resource" path="res://data/movimientos/ventarron.tres" id="2_m378g"]
+[ext_resource type="Resource" path="res://data/movimientos/aleteo.tres" id="3_h7y54"]
+[ext_resource type="Resource" path="res://data/movimientos/vuelo_bajo.tres" id="4_rnobk"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_kgikw"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_gdp80"]
+
+[resource]
+script = ExtResource("6_gdp80")
+id = &"pterocatcher"
+numero = 31
+nombre = "Pterocatcher"
+tipo = "Volador"
+total_stats = 280
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_w2kxj")]([ExtResource("2_m378g"), ExtResource("3_h7y54"), ExtResource("4_rnobk"), ExtResource("5_kgikw")])
+color_principal = Color(0.30980393, 0.627451, 0.2509804, 1)
+evoluciona_a = &"quetzalodon"
+nivel_evolucion = 14
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"ventarron",
+"nivel": 5
+}, {
+"movimiento": &"aleteo",
+"nivel": 5
+}, {
+"movimiento": &"picotazo",
+"nivel": 6
+}, {
+"movimiento": &"chapoteo",
+"nivel": 8
+}, {
+"movimiento": &"garrazo",
+"nivel": 9
+}, {
+"movimiento": &"salto_agil",
+"nivel": 10
+}, {
+"movimiento": &"vuelo_bajo",
+"nivel": 12
+}, {
+"movimiento": &"mordisco",
+"nivel": 13
+}])

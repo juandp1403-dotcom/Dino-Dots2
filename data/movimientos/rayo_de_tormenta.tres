@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_yhroh"]
+
+[resource]
+script = ExtResource("1_yhroh")
+id = &"rayo_de_tormenta"
+nombre = "Rayo de tormenta"
+tipo = "Eléctrico"
+categoria = "Dano"
+emblema = true
+potencia = 90
+pa_max = 5
+precision = 80
+efectos = Array[Dictionary]([{
+"efecto": "paralizar",
+"prob": 30
+}])

@@ -328,6 +328,8 @@ func _sortear_sekita(rng: RandomNumberGenerator) -> Array[StringName]:
 	var otros: Array[StringName] = []
 	for id: StringName in Catalogo.ids_especies():
 		var especie: DinoEspecie = Catalogo.obtener_especie(id)
+		if not Catalogo.es_de_dino_dots_1(especie):
+			continue
 		if especie.es_inicial:
 			iniciales.append(id)
 		elif especie.tipo != Movimiento.TIPO_TIERRA:
@@ -361,7 +363,7 @@ func _crear_dinos(ids: Array[StringName]) -> Array[DinoInstancia]:
 
 func _ids_de_tipo(tipo: String, excluidas: Array[StringName] = []) -> Array[StringName]:
 	var ids: Array[StringName] = []
-	for especie: DinoEspecie in Catalogo.especies_de_tipo(tipo):
+	for especie: DinoEspecie in Catalogo.especies_de_tipo(tipo, true):
 		if especie.id not in excluidas:
 			ids.append(especie.id)
 	return ids

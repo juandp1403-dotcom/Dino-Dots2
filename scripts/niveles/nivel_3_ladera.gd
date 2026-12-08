@@ -196,7 +196,7 @@ func cartas_mas_fuertes() -> Array[StringName]:
 	var cartas: Array[StringName] = []
 	for id: StringName in EstadoJuego.MAS_FUERTES:
 		if EstadoJuego.tiene_dino(id):
-			var otros: Array = Catalogo.especies_de_tipo(Catalogo.obtener_especie(id).tipo).filter(
+			var otros: Array = Catalogo.especies_de_tipo(Catalogo.obtener_especie(id).tipo, true).filter(
 					func(e: DinoEspecie) -> bool: return not EstadoJuego.tiene_dino(e.id))
 			otros.sort_custom(func(a: DinoEspecie, b: DinoEspecie) -> bool: return a.total_stats > b.total_stats)
 			id = otros[0].id

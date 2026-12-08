@@ -127,9 +127,9 @@ func _prueba_formula() -> void:
 	# Ataque: (50 + 80) / 4 × 0.02 × 90 = 58.5. Daño: 40 × (58.5/40) × 0.4 = 23
 	comprobar(motor.calcular_dano(a, d, mov_normal, 1.0) == 23, "Fórmula: 40 × 58.5/40 × 0.4 = 23")
 	comprobar(motor.calcular_dano(a, d, mov_normal, 0.85) == 20, "Fórmula con azar 0.85 = 20")
-	# Fuego (40) contra Planta: 40 × 70/30 × 0.4 × 1.5 = 56
+	# Fuego (40) contra Planta: 40 × 70/30 × 0.4 × 2 = 75 (Dino-dots 2: ×2, tipos.md)
 	var mov_fuego: Movimiento = _mov(&"lanzallamas")
-	comprobar(motor.calcular_dano(a, d, mov_fuego, 1.0) == 56, "Fuego vs Planta ×1.5 = 56 (obtenido %d)" % motor.calcular_dano(a, d, mov_fuego, 1.0))
+	comprobar(motor.calcular_dano(a, d, mov_fuego, 1.0) == 75, "Fuego vs Planta ×2 = 75 (obtenido %d)" % motor.calcular_dano(a, d, mov_fuego, 1.0))
 	for i: int in 200:
 		var dano: int = motor.calcular_dano(a, d, mov_normal)
 		if not comprobar(dano >= 20 and dano <= 23, "El azar queda entre 0.85 y 1.00 (%d)" % dano):

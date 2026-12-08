@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_2a0rc"]
+
+[resource]
+script = ExtResource("1_2a0rc")
+id = &"garras_de_oro"
+nombre = "Garras de oro"
+tipo = "Hierro"
+categoria = "Dano"
+emblema = true
+potencia = 75
+precision = 95
+efectos = Array[Dictionary]([{
+"efecto": "robo_vida",
+"porcentaje": 25
+}])

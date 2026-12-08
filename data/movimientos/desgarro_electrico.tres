@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_s7g81"]
+
+[resource]
+script = ExtResource("1_s7g81")
+id = &"desgarro_electrico"
+nombre = "Desgarro eléctrico"
+tipo = "Eléctrico"
+categoria = "Dano"
+emblema = true
+potencia = 20
+precision = 95
+efectos = Array[Dictionary]([{
+"efecto": "multigolpe",
+"max": 4,
+"min": 2
+}, {
+"efecto": "paralizar",
+"prob": 10
+}])

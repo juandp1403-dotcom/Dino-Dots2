@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_bwljs"]
+[ext_resource type="Resource" path="res://data/movimientos/coletazo.tres" id="2_ji8cp"]
+[ext_resource type="Resource" path="res://data/movimientos/grito_dragon.tres" id="3_wdsl6"]
+[ext_resource type="Resource" path="res://data/movimientos/embestida_de_calor.tres" id="4_lrmxx"]
+[ext_resource type="Resource" path="res://data/movimientos/cornada_subterranea.tres" id="5_53j3d"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_mvc7c"]
+
+[resource]
+script = ExtResource("6_mvc7c")
+id = &"carnopress"
+numero = 18
+nombre = "Carnopress"
+tipo = "Fuego"
+tipo_secundario = "Tierra"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "alta",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_bwljs")]([ExtResource("2_ji8cp"), ExtResource("3_wdsl6"), ExtResource("4_lrmxx"), ExtResource("5_53j3d")])
+color_principal = Color(0.41960785, 0.2901961, 0.18039216, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"grito_dragon",
+"nivel": 18
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 19
+}, {
+"movimiento": &"lanzallamas",
+"nivel": 22
+}, {
+"movimiento": &"coletazo",
+"nivel": 23
+}, {
+"movimiento": &"patadon_terrestre",
+"nivel": 26
+}, {
+"movimiento": &"cornada_subterranea",
+"nivel": 28
+}, {
+"movimiento": &"sismo",
+"nivel": 30
+}])

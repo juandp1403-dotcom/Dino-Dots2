@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_k0jay"]
+
+[resource]
+script = ExtResource("1_k0jay")
+id = &"bloque_de_piramide"
+nombre = "Bloque de pirámide"
+tipo = "Tierra"
+categoria = "Dano"
+potencia = 75
+precision = 90
+efectos = Array[Dictionary]([{
+"efecto": "retroceso",
+"prob": 20
+}])

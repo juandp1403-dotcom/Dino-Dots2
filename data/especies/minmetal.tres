@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_l4piq"]
+[ext_resource type="Resource" path="res://data/movimientos/contraplaca.tres" id="2_6dp5e"]
+[ext_resource type="Resource" path="res://data/movimientos/meneo.tres" id="3_nbn0w"]
+[ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_d0od3"]
+[ext_resource type="Resource" path="res://data/movimientos/cola_ferroza.tres" id="5_wpl8e"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_yuwva"]
+
+[resource]
+script = ExtResource("6_yuwva")
+id = &"minmetal"
+numero = 43
+nombre = "Minmetal"
+tipo = "Hierro"
+total_stats = 330
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "baja",
+"def": "alta",
+"defe": "alta",
+"ps": "normal",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_l4piq")]([ExtResource("2_6dp5e"), ExtResource("3_nbn0w"), ExtResource("4_d0od3"), ExtResource("5_wpl8e")])
+color_principal = Color(0.65882355, 0.6666667, 0.6901961, 1)
+evoluciona_a = &"ankylomaza"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"cola_ferroza",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"coletazo",
+"nivel": 6
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 10
+}, {
+"movimiento": &"blindaje",
+"nivel": 12
+}, {
+"movimiento": &"aranazo",
+"nivel": 14
+}, {
+"movimiento": &"contraplaca",
+"nivel": 18
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 19
+}])

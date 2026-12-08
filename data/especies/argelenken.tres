@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_x1fuw"]
+[ext_resource type="Resource" path="res://data/movimientos/garras_de_oro.tres" id="2_ijqlu"]
+[ext_resource type="Resource" path="res://data/movimientos/perforadora.tres" id="3_imqhi"]
+[ext_resource type="Resource" path="res://data/movimientos/vuelo_veloz.tres" id="4_lqvxk"]
+[ext_resource type="Resource" path="res://data/movimientos/emboscada_voladora.tres" id="5_al6p5"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ikp2y"]
+
+[resource]
+script = ExtResource("6_ikp2y")
+id = &"argelenken"
+numero = 36
+nombre = "Argelenken"
+tipo = "Volador"
+tipo_secundario = "Hierro"
+total_stats = 540
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_x1fuw")]([ExtResource("2_ijqlu"), ExtResource("3_imqhi"), ExtResource("4_lqvxk"), ExtResource("5_al6p5")])
+color_principal = Color(0.1254902, 0.1254902, 0.1254902, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"vuelo_veloz",
+"nivel": 20
+}, {
+"movimiento": &"cola_ferroza",
+"nivel": 21
+}, {
+"movimiento": &"blindaje",
+"nivel": 23
+}, {
+"movimiento": &"perforadora",
+"nivel": 24
+}, {
+"movimiento": &"ecorracido",
+"nivel": 27
+}, {
+"movimiento": &"garras_de_oro",
+"nivel": 28
+}, {
+"movimiento": &"llave_polar",
+"nivel": 30
+}])

@@ -25,6 +25,10 @@ const PROTECCION_GOLPE_UNICO: bool = true
 const NORMALIZAR_ATAQUES: bool = true
 const FACTOR_VEL_AGUA: float = 0.25
 const FACTOR_PS_PLANTA: float = 0.5
+## Dino-dots 2 (Diseñoataques.md): Eléctrico = (AtqE + 0.25·Vel), Volador = (Atq + 0.5·Vel), Hierro = (Atq + 0.5·Def).
+const FACTOR_VEL_ELECTRICO: float = 0.25
+const FACTOR_VEL_VOLADOR: float = 0.5
+const FACTOR_DEF_HIERRO: float = 0.5
 ## Normal: (Atq + Vel) / 4 × (0.02 × PS máximos).
 const DIVISOR_NORMAL: float = 4.0
 const FACTOR_PS_NORMAL: float = 0.02

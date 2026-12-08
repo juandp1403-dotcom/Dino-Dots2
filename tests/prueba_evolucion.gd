@@ -1,7 +1,8 @@
 extends PruebaBase
 ## Hito 2 (Dino-dots 2): evolución (GDD 6.2).
 ## Criterio: un dino evoluciona al nivel indicado y conserva PS y PA en proporción.
-## Los dinos nuevos (T-Doom…) llegan en el Hito 3: aquí T-Rey "evoluciona" en Carnivex, que ya existe.
+## Desde el Hito 3, T-Rey evoluciona en T-Doom al nivel 16 (datos reales). Para probar con niveles bajos
+## y con una especie que ya tiene sprite, aquí T-Rey "evoluciona" en Carnivex al nivel 7 y al final se restaura.
 
 const RUTA_GUARDADO: String = "user://prueba_evolucion.json"
 const NIVEL_EVOLUCION: int = 7
@@ -23,8 +24,11 @@ func ejecutar() -> void:
 	var ruta_anterior: String = estado.ruta_guardado
 	estado.ruta_guardado = RUTA_GUARDADO
 	estado.nueva_partida("mujer", "PRUEBA", rng)
-	# Solo en esta prueba: T-Rey evoluciona en Carnivex al nivel 7.
+	# Los datos reales (aprendizaje.md): T-Rey → T-Doom al nivel 16.
 	var t_rey: DinoEspecie = catalogo.obtener_especie(&"t_rey")
+	comprobar(t_rey.evoluciona_a == &"t_doom" and t_rey.nivel_evolucion == 16, "En los datos, T-Rey evoluciona en T-Doom al nivel 16")
+	var original: Array = [t_rey.evoluciona_a, t_rey.nivel_evolucion]
+	# Solo en esta prueba: T-Rey evoluciona en Carnivex al nivel 7.
 	t_rey.evoluciona_a = &"carnivex"
 	t_rey.nivel_evolucion = NIVEL_EVOLUCION
 
@@ -37,8 +41,8 @@ func ejecutar() -> void:
 	await _prueba_pantalla(true)
 	await _prueba_tras_combate()
 
-	t_rey.evoluciona_a = &""
-	t_rey.nivel_evolucion = 0
+	t_rey.evoluciona_a = original[0]
+	t_rey.nivel_evolucion = original[1]
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 	estado.ruta_guardado = ruta_anterior
 
@@ -51,9 +55,9 @@ func _t_rey(nivel: int) -> DinoInstancia:
 
 func _prueba_datos() -> void:
 	var t_rey: DinoEspecie = catalogo.obtener_especie(&"t_rey")
-	var mozza: DinoEspecie = catalogo.obtener_especie(&"mozza")
+	var yutyrano: DinoEspecie = catalogo.obtener_especie(&"yutyrano")
 	comprobar(t_rey.evoluciona(), "Con evoluciona_a y nivel_evolucion, la especie evoluciona")
-	comprobar(not mozza.evoluciona(), "Sin ellos, no (las especies de Dino-dots 1 aún no tienen evolución)")
+	comprobar(not yutyrano.evoluciona(), "Sin ellos, no (los legendarios no evolucionan)")
 	comprobar(not _t_rey(6).puede_evolucionar() and _t_rey(7).puede_evolucionar() and _t_rey(12).puede_evolucionar(), "puede_evolucionar() desde su nivel")
 	# Las evoluciones que existan en los datos apuntan a especies del catálogo, con un nivel válido.
 	var malas: PackedStringArray = []
@@ -114,7 +118,7 @@ func _prueba_proporciones() -> void:
 	casi.ps_actual = 1
 	estado.evolucionar(casi)
 	comprobar(casi.ps_actual >= 1, "Con 1 PS no queda debilitado al evolucionar")
-	comprobar(not estado.evolucionar(estado.crear_dino(&"mozza")), "Un dino sin evolución no evoluciona")
+	comprobar(not estado.evolucionar(estado.crear_dino(&"yutyrano")), "Un dino sin evolución (un legendario) no evoluciona")
 
 
 func _prueba_ambar() -> void:

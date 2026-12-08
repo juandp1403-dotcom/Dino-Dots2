@@ -53,6 +53,10 @@ func tipo() -> String:
 	return dino.tipo()
 
 
+func tipos() -> Array[String]:
+	return dino.tipos()
+
+
 func esta_debilitado() -> bool:
 	return dino.esta_debilitado()
 

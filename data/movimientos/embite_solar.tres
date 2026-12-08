@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_dnaos"]
+
+[resource]
+script = ExtResource("1_dnaos")
+id = &"embite_solar"
+nombre = "Embite solar"
+tipo = "Fuego"
+categoria = "Dano"
+emblema = true
+potencia = 120
+pa_max = 5
+efectos = Array[Dictionary]([{
+"efecto": "carga",
+"sumergido": false
+}, {
+"efecto": "quemar",
+"prob": 30
+}])

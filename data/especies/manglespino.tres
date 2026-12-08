@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_iujqv"]
+[ext_resource type="Resource" path="res://data/movimientos/mordisco.tres" id="2_ium3f"]
+[ext_resource type="Resource" path="res://data/movimientos/chapoteo.tres" id="3_p521y"]
+[ext_resource type="Resource" path="res://data/movimientos/hojas_vibrantes.tres" id="4_jqoss"]
+[ext_resource type="Resource" path="res://data/movimientos/pesca_submarina.tres" id="5_gg5v5"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_0gl6e"]
+
+[resource]
+script = ExtResource("6_0gl6e")
+id = &"manglespino"
+numero = 48
+nombre = "Manglespino"
+tipo = "Planta"
+tipo_secundario = "Agua"
+total_stats = 330
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "normal",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_iujqv")]([ExtResource("2_ium3f"), ExtResource("3_p521y"), ExtResource("4_jqoss"), ExtResource("5_gg5v5")])
+color_principal = Color(0.18039216, 0.3529412, 0.22745098, 1)
+evoluciona_a = &"deltaspino"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"mordisco",
+"nivel": 5
+}, {
+"movimiento": &"chapoteo",
+"nivel": 5
+}, {
+"movimiento": &"agua_control",
+"nivel": 6
+}, {
+"movimiento": &"golpe_otonal",
+"nivel": 9
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 11
+}, {
+"movimiento": &"coletazo",
+"nivel": 13
+}, {
+"movimiento": &"pesca_submarina",
+"nivel": 16
+}, {
+"movimiento": &"giro_torpedo",
+"nivel": 17
+}])

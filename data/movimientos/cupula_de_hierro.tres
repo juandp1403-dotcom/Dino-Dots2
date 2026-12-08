@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_h8x1l"]
+
+[resource]
+script = ExtResource("1_h8x1l")
+id = &"cupula_de_hierro"
+nombre = "Cúpula de hierro"
+tipo = "Hierro"
+categoria = "Dano"
+emblema = true
+potencia = 90
+pa_max = 7
+precision = 85
+efectos = Array[Dictionary]([{
+"efecto": "aturdir",
+"prob": 30
+}, {
+"efecto": "autodano",
+"fraccion": 0.25
+}])

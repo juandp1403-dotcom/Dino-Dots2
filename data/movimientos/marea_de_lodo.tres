@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_815kr"]
+
+[resource]
+script = ExtResource("1_815kr")
+id = &"marea_de_lodo"
+nombre = "Marea de lodo"
+tipo = "Tierra"
+categoria = "Dano"
+emblema = true
+potencia = 70
+precision = 95
+efectos = Array[Dictionary]([{
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 100,
+"stat": "prec"
+}])

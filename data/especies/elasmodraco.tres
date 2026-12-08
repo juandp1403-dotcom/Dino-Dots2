@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_05ycb"]
+[ext_resource type="Resource" path="res://data/movimientos/tornado_dragon.tres" id="2_pbn7g"]
+[ext_resource type="Resource" path="res://data/movimientos/tsunami.tres" id="3_ygpyo"]
+[ext_resource type="Resource" path="res://data/movimientos/grito_dragon.tres" id="4_5nx3u"]
+[ext_resource type="Resource" path="res://data/movimientos/furia_abisal.tres" id="5_oqukq"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_8l5hh"]
+
+[resource]
+script = ExtResource("6_8l5hh")
+id = &"elasmodraco"
+numero = 45
+nombre = "Elasmodraco"
+tipo = "Dragón"
+tipo_secundario = "Agua"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "normal",
+"defe": "alta",
+"ps": "alta",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_05ycb")]([ExtResource("2_pbn7g"), ExtResource("3_ygpyo"), ExtResource("4_5nx3u"), ExtResource("5_oqukq")])
+color_principal = Color(0.11764706, 0.30980393, 0.47843137, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"tornado_dragon",
+"nivel": 5
+}, {
+"movimiento": &"tsunami",
+"nivel": 5
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 15
+}, {
+"movimiento": &"furia_abisal",
+"nivel": 25
+}, {
+"movimiento": &"agua_control",
+"nivel": 27
+}, {
+"movimiento": &"pulsochorro",
+"nivel": 28
+}, {
+"movimiento": &"mordisco",
+"nivel": 29
+}, {
+"movimiento": &"zambullida",
+"nivel": 30
+}])

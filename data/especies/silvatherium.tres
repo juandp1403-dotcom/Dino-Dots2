@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_jb48w"]
+[ext_resource type="Resource" path="res://data/movimientos/pisoton_colosal.tres" id="2_kuqb2"]
+[ext_resource type="Resource" path="res://data/movimientos/ramoneo.tres" id="3_3ipr6"]
+[ext_resource type="Resource" path="res://data/movimientos/savia_letal.tres" id="4_jdxtv"]
+[ext_resource type="Resource" path="res://data/movimientos/bramido_ancestral.tres" id="5_qjnqb"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_n35df"]
+
+[resource]
+script = ExtResource("6_n35df")
+id = &"silvatherium"
+numero = 54
+nombre = "Silvatherium"
+tipo = "Planta"
+total_stats = 600
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "normal",
+"defe": "normal",
+"ps": "alta",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_jb48w")]([ExtResource("2_kuqb2"), ExtResource("3_3ipr6"), ExtResource("4_jdxtv"), ExtResource("5_qjnqb")])
+es_legendario = true
+color_principal = Color(0.2901961, 0.41568628, 0.1882353, 1)

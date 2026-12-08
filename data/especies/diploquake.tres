@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_ys4q6"]
+[ext_resource type="Resource" path="res://data/movimientos/plancha_terrestre.tres" id="2_07npo"]
+[ext_resource type="Resource" path="res://data/movimientos/cola_latigo.tres" id="3_4ouk7"]
+[ext_resource type="Resource" path="res://data/movimientos/sismo.tres" id="4_bnufg"]
+[ext_resource type="Resource" path="res://data/movimientos/coletazo.tres" id="5_movqp"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_e2n66"]
+
+[resource]
+script = ExtResource("6_e2n66")
+id = &"diploquake"
+numero = 26
+nombre = "Diploquake"
+tipo = "Planta"
+tipo_secundario = "Tierra"
+total_stats = 480
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "alta",
+"defe": "normal",
+"ps": "alta",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_ys4q6")]([ExtResource("2_07npo"), ExtResource("3_4ouk7"), ExtResource("4_bnufg"), ExtResource("5_movqp")])
+color_principal = Color(0.23137255, 0.2901961, 0.16470589, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"plancha_terrestre",
+"nivel": 17
+}, {
+"movimiento": &"patadon_terrestre",
+"nivel": 18
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 21
+}, {
+"movimiento": &"sismo",
+"nivel": 23
+}, {
+"movimiento": &"ventarron",
+"nivel": 26
+}, {
+"movimiento": &"cola_latigo",
+"nivel": 28
+}, {
+"movimiento": &"salto_agil",
+"nivel": 30
+}])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_eouop"]
+
+[resource]
+script = ExtResource("1_eouop")
+id = &"emboscada_de_magma"
+nombre = "Emboscada de magma"
+tipo = "Tierra"
+categoria = "Dano"
+emblema = true
+potencia = 80
+efectos = Array[Dictionary]([{
+"efecto": "carga",
+"sumergido": true
+}])

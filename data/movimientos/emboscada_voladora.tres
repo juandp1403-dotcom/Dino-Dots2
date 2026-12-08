@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_t32e1"]
+
+[resource]
+script = ExtResource("1_t32e1")
+id = &"emboscada_voladora"
+nombre = "Emboscada voladora"
+tipo = "Volador"
+categoria = "Dano"
+emblema = true
+potencia = 50
+precision = 95
+efectos = Array[Dictionary]([{
+"condicion": "ataca_primero",
+"efecto": "potencia_si",
+"potencia": 100
+}])

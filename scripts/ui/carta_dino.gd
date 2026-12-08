@@ -11,6 +11,13 @@ const COLOR_TIPO: Dictionary[String, Color] = {
 	"Planta": Color("#4E8A2E"),
 	"Tierra": Color("#8A5A2B"),
 	"Normal": Color("#7D7368"),
+	# Tipos nuevos de Dino-dots 2: colores de carta de tipos.md.
+	"Hielo": Color("#8FD3E0"),
+	"Eléctrico": Color("#F2C230"),
+	"Volador": Color("#9AA8E8"),
+	"Lucha": Color("#B4443A"),
+	"Hierro": Color("#8E9AA6"),
+	"Dragón": Color("#5A3FA0"),
 }
 const COLOR_PAPEL: Color = Color("#E8D9B5")
 const COLOR_CONTORNO: Color = Color("#2B1D12")
@@ -20,6 +27,7 @@ const ALTO_FRANJA: float = 14.0
 ## Donde va el dino, entre la franja del nombre y la del tipo.
 const VENTANA: Rect2 = Rect2(4, ALTO_FRANJA + 3.0, 64, 64)
 const ELEVACION_SELECCION: float = 4.0
+const MARGEN_TEXTO: float = 4.0
 
 var especie: DinoEspecie
 ## Carta elegida con el cursor: se eleva y lleva marco dorado.
@@ -83,9 +91,16 @@ func _draw() -> void:
 	# Tipo abajo.
 	var y_tipo: float = VENTANA.end.y + dy
 	draw_rect(Rect2(Vector2(3, y_tipo + 1), Vector2(size.x - 6, 1)), color.darkened(0.3))
-	_texto_centrado(fuente, tam, especie.tipo, y_tipo + 12, color.darkened(0.35))
+	_texto_centrado(fuente, tam, especie.texto_tipos(), y_tipo + 12, color.darkened(0.35))
 
 
+## Si no cabe (nombres largos o "Eléctrico/Volador"), se estrecha en horizontal hasta caber.
 func _texto_centrado(fuente: Font, tam: int, texto: String, linea_base: float, color: Color) -> void:
 	var ancho: float = fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
-	draw_string(fuente, Vector2(roundf((size.x - ancho) / 2.0), linea_base), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
+	var cabe: float = size.x - 2.0 * MARGEN_TEXTO
+	if ancho <= cabe:
+		draw_string(fuente, Vector2(roundf((size.x - ancho) / 2.0), linea_base), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
+		return
+	draw_set_transform(Vector2(MARGEN_TEXTO, 0), 0.0, Vector2(cabe / ancho, 1.0))
+	draw_string(fuente, Vector2(0, linea_base), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
+	draw_set_transform(Vector2.ZERO)

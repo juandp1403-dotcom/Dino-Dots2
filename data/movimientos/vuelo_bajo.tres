@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_h5jd1"]
+
+[resource]
+script = ExtResource("1_h5jd1")
+id = &"vuelo_bajo"
+nombre = "Vuelo bajo"
+tipo = "Volador"
+categoria = "Dano"
+emblema = true
+potencia = 40
+pa_max = 15
+efectos = Array[Dictionary]([{
+"efecto": "prioridad"
+}])

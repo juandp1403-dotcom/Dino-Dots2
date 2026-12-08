@@ -8,6 +8,7 @@ id = &"corte_volcanico"
 nombre = "Corte volcánico"
 tipo = "Fuego"
 categoria = "Dano"
+emblema = true
 potencia = 15
 efectos = Array[Dictionary]([{
 "efecto": "multigolpe",

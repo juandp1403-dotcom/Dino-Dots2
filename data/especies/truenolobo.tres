@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_a3fci"]
+[ext_resource type="Resource" path="res://data/movimientos/mordisco.tres" id="2_j74fd"]
+[ext_resource type="Resource" path="res://data/movimientos/choque_estatico.tres" id="3_cn43r"]
+[ext_resource type="Resource" path="res://data/movimientos/ataque_en_manada.tres" id="4_4i4b0"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_h53og"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ph0ig"]
+
+[resource]
+script = ExtResource("6_ph0ig")
+id = &"truenolobo"
+numero = 46
+nombre = "Truenolobo"
+tipo = "Eléctrico"
+tipo_secundario = "Lucha"
+total_stats = 320
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_a3fci")]([ExtResource("2_j74fd"), ExtResource("3_cn43r"), ExtResource("4_4i4b0"), ExtResource("5_h53og")])
+color_principal = Color(0.41568628, 0.41568628, 0.4392157, 1)
+evoluciona_a = &"aenoborus"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"mordisco",
+"nivel": 5
+}, {
+"movimiento": &"choque_estatico",
+"nivel": 5
+}, {
+"movimiento": &"garrazo",
+"nivel": 6
+}, {
+"movimiento": &"aliento_gelido",
+"nivel": 9
+}, {
+"movimiento": &"salto_agil",
+"nivel": 11
+}, {
+"movimiento": &"llave_polar",
+"nivel": 13
+}, {
+"movimiento": &"ataque_en_manada",
+"nivel": 16
+}, {
+"movimiento": &"meneo",
+"nivel": 17
+}])

@@ -41,7 +41,7 @@ static func dano_esperado(movimiento: Movimiento, oponente: Luchador) -> float:
 	var multigolpe: Dictionary = movimiento.obtener_efecto(Movimiento.EFECTO_MULTIGOLPE)
 	if not multigolpe.is_empty():
 		golpes = (int(multigolpe["min"]) + int(multigolpe["max"])) / 2.0
-	return movimiento.potencia * golpes * TablaTipos.efectividad(movimiento.tipo, oponente.tipo()) * movimiento.precision / 100.0
+	return movimiento.potencia * golpes * TablaTipos.efectividad_contra(movimiento.tipo, oponente.tipos()) * movimiento.precision / 100.0
 
 
 ## El de mayor (o menor) daño esperado; los empates se resuelven por el primero.

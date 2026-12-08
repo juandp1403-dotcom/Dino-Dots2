@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_xkvf4"]
+
+[resource]
+script = ExtResource("1_xkvf4")
+id = &"chispazo"
+nombre = "Chispazo"
+tipo = "Eléctrico"
+categoria = "Dano"
+emblema = true
+potencia = 35
+pa_max = 20
+efectos = Array[Dictionary]([{
+"efecto": "prioridad"
+}, {
+"efecto": "paralizar",
+"prob": 10
+}])

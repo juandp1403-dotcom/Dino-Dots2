@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_choxd")]([ExtResource("2_po4wi"), ExtResource("3_homjd"), ExtResource("4_cpwb8"), ExtResource("5_grtk8")])
 color_principal = Color(0.16862746, 0.29803923, 0.60784316, 1)
 sprite_frente = ExtResource("sprite_carnivex")
+evoluciona_a = &"carnopress"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 6
+}, {
+"movimiento": &"aranazo",
+"nivel": 9
+}, {
+"movimiento": &"mordisco_pirico",
+"nivel": 11
+}, {
+"movimiento": &"bola_de_fuego",
+"nivel": 13
+}, {
+"movimiento": &"embestida_de_calor",
+"nivel": 16
+}, {
+"movimiento": &"cornada",
+"nivel": 17
+}])

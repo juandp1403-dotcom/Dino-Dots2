@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_crj87")]([ExtResource("2_we3sy"), ExtResource("3_hg7do"), ExtResource("4_phmkw"), ExtResource("5_wqkcf")])
 color_principal = Color(0.18039216, 0.8, 0.44313726, 1)
 sprite_frente = ExtResource("sprite_estegostrius")
+evoluciona_a = &"mirambique"
+nivel_evolucion = 20
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"coletazo",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 6
+}, {
+"movimiento": &"blindaje",
+"nivel": 10
+}, {
+"movimiento": &"golpe_otonal",
+"nivel": 12
+}, {
+"movimiento": &"fotosintesis",
+"nivel": 14
+}, {
+"movimiento": &"placas_vitales",
+"nivel": 18
+}, {
+"movimiento": &"choque_estatico",
+"nivel": 19
+}])

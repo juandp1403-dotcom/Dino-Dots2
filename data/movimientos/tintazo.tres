@@ -8,6 +8,7 @@ id = &"tintazo"
 nombre = "Tintazo"
 tipo = "Agua"
 categoria = "Dano"
+emblema = true
 potencia = 75
 efectos = Array[Dictionary]([{
 "cambio": -0.5,

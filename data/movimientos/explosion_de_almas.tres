@@ -8,6 +8,7 @@ id = &"explosion_de_almas"
 nombre = "Explosión de almas"
 tipo = "Fuego"
 categoria = "Dano"
+emblema = true
 potencia = 90
 pa_max = 5
 precision = 80

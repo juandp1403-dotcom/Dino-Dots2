@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_r7f6q"]
+
+[resource]
+script = ExtResource("1_r7f6q")
+id = &"ira_del_rey"
+nombre = "Ira del Rey"
+tipo = "Dragón"
+categoria = "Dano"
+emblema = true
+potencia = 110
+pa_max = 5
+precision = 90
+efectos = Array[Dictionary]([{
+"efecto": "nunca_poco_eficaz"
+}])

@@ -27,3 +27,30 @@ movimientos = Array[ExtResource("1_7b1jh")]([ExtResource("2_manmh"), ExtResource
 es_inicial = true
 color_principal = Color(0.36862746, 0.6039216, 0.22745098, 1)
 sprite_frente = ExtResource("sprite_trice")
+evoluciona_a = &"styleaf"
+nivel_evolucion = 16
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"golpe_otonal",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 5
+}, {
+"movimiento": &"coletazo",
+"nivel": 6
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 8
+}, {
+"movimiento": &"fotosintesis",
+"nivel": 10
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 12
+}, {
+"movimiento": &"embestida",
+"nivel": 14
+}, {
+"movimiento": &"salto_agil",
+"nivel": 15
+}])

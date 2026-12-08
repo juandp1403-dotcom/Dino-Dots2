@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_a26c6"]
+
+[resource]
+script = ExtResource("1_a26c6")
+id = &"savia_letal"
+nombre = "Savia letal"
+tipo = "Planta"
+categoria = "Dano"
+emblema = true
+potencia = 100
+pa_max = 5
+precision = 85
+efectos = Array[Dictionary]([{
+"efecto": "envenenar",
+"prob": 40
+}])

@@ -399,6 +399,11 @@ func _acierta(usuario: Luchador, mov: Movimiento) -> bool:
 
 
 func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) -> void:
+	var efectividad: float = TablaTipos.efectividad_contra(mov.tipo, objetivo.tipos())
+	# ×0 (tipos.md): Eléctrico contra Tierra y Tierra contra Volador no hacen nada.
+	if TablaTipos.no_afecta(efectividad):
+		mensaje.emit("No afecta a %s…" % objetivo.etiqueta)
+		return
 	var golpes: int = 1
 	var multigolpe: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_MULTIGOLPE)
 	if not multigolpe.is_empty():
@@ -417,7 +422,6 @@ func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) ->
 		dano_total += _aplicar_golpe(objetivo, dano, critico)
 		golpes_dados += 1
 
-	var efectividad: float = TablaTipos.efectividad(mov.tipo, objetivo.tipo())
 	if TablaTipos.es_muy_eficaz(efectividad):
 		mensaje.emit("¡Es muy eficaz!")
 	elif TablaTipos.es_poco_eficaz(efectividad):
@@ -448,6 +452,10 @@ func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) ->
 			_intentar_quemar(objetivo)
 		var retroceso_efecto: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_RETROCESO)
 		if not retroceso_efecto.is_empty() and _probabilidad(int(retroceso_efecto["prob"])):
+			objetivo.retrocedio = true
+		# 🟡 Hasta el Hito 3b, aturdir funciona como el retroceso de Dino-dots 1 (así se hizo RompeHuesos).
+		var aturdir: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_ATURDIR)
+		if not aturdir.is_empty() and _probabilidad(int(aturdir["prob"])):
 			objetivo.retrocedio = true
 	_aplicar_etapas(usuario, objetivo, mov)
 
@@ -490,7 +498,7 @@ func cambiar_etapa(destino: Luchador, stat: String, cambio: float) -> void:
 
 func _intentar_quemar(objetivo: Luchador) -> void:
 	# Los de tipo Fuego son inmunes y no hay dos quemaduras a la vez (GDD 10.5).
-	if objetivo.tipo() == Movimiento.TIPO_FUEGO or objetivo.esta_quemado():
+	if TablaTipos.es_inmune(objetivo.tipos(), Movimiento.EFECTO_QUEMAR) or objetivo.esta_quemado():
 		return
 	objetivo.quemadura_turnos = Balance.QUEMADURA_TURNOS
 	estado_cambiado.emit(objetivo.lado, true)
@@ -527,7 +535,7 @@ func calcular_dano_bruto(potencia: float, tipo_mov: String, atacante: Luchador, 
 	# Dino-dots 2 (GDD 6.1): × factor del nivel del atacante. Entre dos dinos del mismo nivel, el
 	# combate dura lo mismo a nivel 5 que a nivel 30.
 	var base: float = potencia * (a / d) * Balance.FACTOR_DANO * Niveles.factor(atacante.dino.nivel)
-	var dano: float = base * TablaTipos.efectividad(tipo_mov, defensor.tipo()) * factor_azar
+	var dano: float = base * TablaTipos.efectividad_contra(tipo_mov, defensor.tipos()) * factor_azar
 	return maxi(Balance.DANO_MINIMO, roundi(dano))
 
 

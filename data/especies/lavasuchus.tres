@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_s564j"]
+[ext_resource type="Resource" path="res://data/movimientos/mandibula_volcanica.tres" id="2_7hnit"]
+[ext_resource type="Resource" path="res://data/movimientos/giro_de_lava.tres" id="3_qo5yx"]
+[ext_resource type="Resource" path="res://data/movimientos/emboscada_de_magma.tres" id="4_xgb32"]
+[ext_resource type="Resource" path="res://data/movimientos/escamas_de_obsidiana.tres" id="5_k0iq1"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_fsya5"]
+
+[resource]
+script = ExtResource("6_fsya5")
+id = &"lavasuchus"
+numero = 53
+nombre = "Lavasuchus"
+tipo = "Fuego"
+tipo_secundario = "Tierra"
+total_stats = 600
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "alta",
+"defe": "baja",
+"ps": "normal",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_s564j")]([ExtResource("2_7hnit"), ExtResource("3_qo5yx"), ExtResource("4_xgb32"), ExtResource("5_k0iq1")])
+es_legendario = true
+color_principal = Color(0.16470589, 0.1254902, 0.1254902, 1)

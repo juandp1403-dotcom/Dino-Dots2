@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_3352k"]
+
+[resource]
+script = ExtResource("1_3352k")
+id = &"gran_aplastamiento"
+nombre = "Gran aplastamiento"
+tipo = "Lucha"
+categoria = "Dano"
+emblema = true
+potencia = 110
+pa_max = 5
+precision = 80
+efectos = Array[Dictionary]([{
+"efecto": "aturdir",
+"prob": 30
+}, {
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "usuario",
+"prob": 100,
+"stat": "vel"
+}])

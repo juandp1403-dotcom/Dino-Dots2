@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_2gwe7"]
+
+[resource]
+script = ExtResource("1_2gwe7")
+id = &"contraplaca"
+nombre = "Contraplaca"
+tipo = "Hierro"
+categoria = "Dano"
+emblema = true
+efectos = Array[Dictionary]([{
+"efecto": "siempre_ultimo"
+}, {
+"efecto": "devolver_dano",
+"multiplicador": 2
+}])

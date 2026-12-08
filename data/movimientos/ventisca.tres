@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_hatap"]
+
+[resource]
+script = ExtResource("1_hatap")
+id = &"ventisca"
+nombre = "Ventisca"
+tipo = "Hielo"
+categoria = "Dano"
+potencia = 90
+pa_max = 5
+precision = 70
+efectos = Array[Dictionary]([{
+"efecto": "congelar",
+"prob": 20
+}])

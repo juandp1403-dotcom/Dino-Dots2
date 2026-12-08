@@ -1,29 +1,71 @@
 -- Dino-dots: base de datos (PostgreSQL 13 o más nuevo). Se ejecuta una sola vez, en una base vacía.
 BEGIN;
 
--- Catálogo fijo: el id de cada dino.
+-- Catálogo fijo: el id de cada dino (1–15 de Dino-dots 1, 16–55 nuevos de Dino-dots 2).
 CREATE TABLE dinos (
 	id_dino  SMALLINT PRIMARY KEY,
 	dino     VARCHAR(20) NOT NULL UNIQUE,
-	tipo     VARCHAR(10) NOT NULL
+	tipo     VARCHAR(10) NOT NULL,
+	-- Dino-dots 2: el segundo tipo de los tipos combinados.
+	tipo_secundario VARCHAR(10)
 );
 
-INSERT INTO dinos (id_dino, dino, tipo) VALUES
-	(1, 'T-Rey', 'Fuego'),
-	(2, 'Trice', 'Planta'),
-	(3, 'Mozza', 'Agua'),
-	(4, 'Veloraz', 'Fuego'),
-	(5, 'Carnivex', 'Fuego'),
-	(6, 'Dracobeast', 'Fuego'),
-	(7, 'Ictiorey', 'Agua'),
-	(8, 'Dunkletipus', 'Agua'),
-	(9, 'Spirokraken', 'Agua'),
-	(10, 'Parasiphon', 'Planta'),
-	(11, 'Brontopress', 'Planta'),
-	(12, 'Estegostrius', 'Planta'),
-	(13, 'Saberbeast', 'Tierra'),
-	(14, 'Mamuthus', 'Tierra'),
-	(15, 'Arctodus', 'Tierra');
+INSERT INTO dinos (id_dino, dino, tipo, tipo_secundario) VALUES
+	(1, 'T-Rey', 'Fuego', NULL),
+	(2, 'Trice', 'Planta', NULL),
+	(3, 'Mozza', 'Agua', NULL),
+	(4, 'Veloraz', 'Fuego', NULL),
+	(5, 'Carnivex', 'Fuego', NULL),
+	(6, 'Dracobeast', 'Fuego', NULL),
+	(7, 'Ictiorey', 'Agua', NULL),
+	(8, 'Dunkletipus', 'Agua', NULL),
+	(9, 'Spirokraken', 'Agua', NULL),
+	(10, 'Parasiphon', 'Planta', NULL),
+	(11, 'Brontopress', 'Planta', NULL),
+	(12, 'Estegostrius', 'Planta', NULL),
+	(13, 'Saberbeast', 'Tierra', NULL),
+	(14, 'Mamuthus', 'Tierra', NULL),
+	(15, 'Arctodus', 'Tierra', NULL),
+	(16, 'T-Doom', 'Fuego', 'Hierro'),
+	(17, 'Uthabite', 'Fuego', 'Eléctrico'),
+	(18, 'Carnopress', 'Fuego', 'Tierra'),
+	(19, 'Pyrobeast', 'Fuego', 'Dragón'),
+	(20, 'Deprax', 'Agua', 'Lucha'),
+	(21, 'Shastatitan', 'Agua', 'Hielo'),
+	(22, 'Xiphaudax', 'Agua', 'Hierro'),
+	(23, 'Gigactopus', 'Agua', 'Eléctrico'),
+	(24, 'Styleaf', 'Planta', 'Lucha'),
+	(25, 'Lambeaurorus', 'Planta', 'Hielo'),
+	(26, 'Diploquake', 'Planta', 'Tierra'),
+	(27, 'Mirambique', 'Planta', 'Eléctrico'),
+	(28, 'Meganflow', 'Tierra', 'Fuego'),
+	(29, 'Tundruthus', 'Tierra', 'Hielo'),
+	(30, 'Angusurus', 'Tierra', 'Lucha'),
+	(31, 'Pterocatcher', 'Volador', NULL),
+	(32, 'Quetzalodon', 'Volador', 'Agua'),
+	(33, 'Phorusrhacos', 'Volador', 'Lucha'),
+	(34, 'Titanis', 'Volador', 'Tierra'),
+	(35, 'Hieratorei', 'Volador', NULL),
+	(36, 'Argelenken', 'Volador', 'Hierro'),
+	(37, 'Voltardilla', 'Eléctrico', NULL),
+	(38, 'Fulgopetauro', 'Eléctrico', 'Volador'),
+	(39, 'Criolophus', 'Hielo', NULL),
+	(40, 'Glacitaurus', 'Hielo', 'Lucha'),
+	(41, 'Pachydomo', 'Lucha', NULL),
+	(42, 'Stygiferro', 'Lucha', 'Hierro'),
+	(43, 'Minmetal', 'Hierro', NULL),
+	(44, 'Ankylomaza', 'Hierro', 'Tierra'),
+	(45, 'Elasmodraco', 'Dragón', 'Agua'),
+	(46, 'Truenolobo', 'Eléctrico', 'Lucha'),
+	(47, 'Aenoborus', 'Eléctrico', 'Hielo'),
+	(48, 'Manglespino', 'Planta', 'Agua'),
+	(49, 'Deltaspino', 'Agua', 'Tierra'),
+	(50, 'Ferroboa', 'Planta', 'Hierro'),
+	(51, 'Tormentoboa', 'Eléctrico', 'Hierro'),
+	(52, 'Yutyrano', 'Dragón', 'Hielo'),
+	(53, 'Lavasuchus', 'Fuego', 'Tierra'),
+	(54, 'Silvatherium', 'Planta', NULL),
+	(55, 'Gigantopitlán', 'Lucha', NULL);
 
 -- Los dinos que lleva cada jugador, en orden (hasta 5).
 CREATE TABLE equipo (

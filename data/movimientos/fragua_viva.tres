@@ -8,6 +8,7 @@ id = &"fragua_viva"
 nombre = "Fragua viva"
 tipo = "Fuego"
 categoria = "Dano"
+emblema = true
 potencia = 90
 pa_max = 3
 precision = 75

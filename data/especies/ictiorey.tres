@@ -26,3 +26,30 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_c0ke6")]([ExtResource("2_4tgdh"), ExtResource("3_hch75"), ExtResource("4_450i1"), ExtResource("5_v13ur")])
 color_principal = Color(0.18039216, 0.54509807, 0.47843137, 1)
 sprite_frente = ExtResource("sprite_ictiorey")
+evoluciona_a = &"shastatitan"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"coletazo_marino",
+"nivel": 5
+}, {
+"movimiento": &"chapoteo",
+"nivel": 5
+}, {
+"movimiento": &"coletazo",
+"nivel": 6
+}, {
+"movimiento": &"agua_control",
+"nivel": 9
+}, {
+"movimiento": &"pulsochorro",
+"nivel": 11
+}, {
+"movimiento": &"aliento_gelido",
+"nivel": 13
+}, {
+"movimiento": &"tsunami",
+"nivel": 16
+}, {
+"movimiento": &"mordisco",
+"nivel": 17
+}])

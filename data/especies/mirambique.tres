@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_kb7hs"]
+[ext_resource type="Resource" path="res://data/movimientos/carga_aleta.tres" id="2_05hsh"]
+[ext_resource type="Resource" path="res://data/movimientos/puas_vitales.tres" id="3_fv4mo"]
+[ext_resource type="Resource" path="res://data/movimientos/escudo_hoja.tres" id="4_6gick"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_jr6gw"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_8yd1k"]
+
+[resource]
+script = ExtResource("6_8yd1k")
+id = &"mirambique"
+numero = 27
+nombre = "Mirambique"
+tipo = "Planta"
+tipo_secundario = "Eléctrico"
+total_stats = 540
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "alta",
+"defe": "alta",
+"ps": "normal",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_kb7hs")]([ExtResource("2_05hsh"), ExtResource("3_fv4mo"), ExtResource("4_6gick"), ExtResource("5_jr6gw")])
+color_principal = Color(0.6901961, 0.53333336, 0.3137255, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"escudo_hoja",
+"nivel": 20
+}, {
+"movimiento": &"plancha_terrestre",
+"nivel": 21
+}, {
+"movimiento": &"salto_agil",
+"nivel": 23
+}, {
+"movimiento": &"ecorracido",
+"nivel": 24
+}, {
+"movimiento": &"carga_aleta",
+"nivel": 25
+}, {
+"movimiento": &"grito_de_la_montana",
+"nivel": 27
+}, {
+"movimiento": &"puas_vitales",
+"nivel": 28
+}, {
+"movimiento": &"cola_ferroza",
+"nivel": 30
+}])
