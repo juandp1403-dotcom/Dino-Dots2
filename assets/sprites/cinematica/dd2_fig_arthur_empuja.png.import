@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pupoxbhrn81m"
-path="res://.godot/imported/dd2_refugio.png-e34cc9e17d2b9006488bbe22458e7b05.ctex"
+uid="uid://dngrt3jhrkwuc"
+path="res://.godot/imported/dd2_fig_arthur_empuja.png-d712ec4b79dd037802fdfcd4622818b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/cinematica/dd2_refugio.png"
-dest_files=["res://.godot/imported/dd2_refugio.png-e34cc9e17d2b9006488bbe22458e7b05.ctex"]
+source_file="res://assets/sprites/cinematica/dd2_fig_arthur_empuja.png"
+dest_files=["res://.godot/imported/dd2_fig_arthur_empuja.png-d712ec4b79dd037802fdfcd4622818b6.ctex"]
 
 [params]
 

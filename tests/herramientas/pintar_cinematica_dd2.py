@@ -1,12 +1,11 @@
-"""Pinta las piezas que se mueven en la cinemática inicial de Dino-dots 2 (`cinematica.md`): el refugio, los troncos,
-la piedra, los peces, la hoguera y el brillo del cráter de Tova, y reduce la gente de Dino-dots 2 de la escena 5.
-Los paisajes ya no se pintan aquí: salen de las imágenes del autor con `fondos_intro.py`.
+"""Pinta el brillo del cráter de Tova y reduce la gente de Dino-dots 2 de la escena 5 de la cinemática inicial.
+Los paisajes salen de las imágenes del autor con `fondos_intro.py`, y los objetos, los personajes de Dino-dots 1 y la
+interfaz, de sus hojas con `recortar_hojas_intro.py`.
 
 Uso (desde la raíz del proyecto):  python tests/herramientas/pintar_cinematica_dd2.py
-Salida en assets/sprites/cinematica/: dd2_<pieza>.png y dd2_gente_<nombre>.png
+Salida en assets/sprites/cinematica/: dd2_brillo_tova.png y dd2_gente_<nombre>.png
 """
 import math
-import random
 import sys
 from pathlib import Path
 import numpy as np
@@ -86,109 +85,6 @@ class Lienzo:
 		return img
 
 
-def roca(l: Lienzo, cx: int, base: int, ancho: int, alto: int, colores: list, rng: random.Random, grietas: int = 2) -> None:
-	"""Una roca con volumen: la silueta en el tono oscuro, encima los tonos más claros corridos hacia la luz,
-	contorno del tono más hondo y un brillo de 1 px arriba a la izquierda."""
-	puntos = []
-	for i in range(14):
-		ang = math.pi + i / 13 * math.pi
-		r = 1 + rng.uniform(-0.12, 0.1)
-		puntos.append((cx + math.cos(ang) * ancho / 2 * r, base + math.sin(ang) * alto * r))
-	dentro = np.zeros((l.h, l.w), bool)
-	from PIL import ImageDraw
-	mascara = Image.new("L", (l.w, l.h), 0)
-	ImageDraw.Draw(mascara).polygon(puntos + [(cx + ancho / 2, base), (cx - ancho / 2, base)], fill=1)
-	dentro = np.array(mascara).astype(bool)
-	ys, xs = np.nonzero(dentro)
-	if len(xs) == 0:
-		return
-	for x, y in zip(xs, ys):
-		# Distancia al centro de la luz (arriba a la izquierda): lo cercano, claro.
-		dx, dy = (x - (cx - ancho * 0.22)) / (ancho * 0.6), (y - (base - alto * 0.78)) / (alto * 0.9)
-		t = 1 - min(1, math.hypot(dx, dy))
-		k = 1 + round(t * (len(colores) - 2.2))
-		l.px(x, y, colores[max(1, min(len(colores) - 2, k))])
-	for _ in range(grietas):   # grietas que bajan
-		x, y = cx + rng.randint(-ancho // 4, ancho // 4), base - alto + rng.randint(2, max(3, alto // 2))
-		for _k in range(rng.randint(3, max(4, alto // 2))):
-			if dentro[min(l.h - 1, y), min(l.w - 1, x)]:
-				l.px(x, y, colores[0])
-			x += rng.choice([-1, 0, 1])
-			y += 1
-	for x, y in zip(xs, ys):   # contorno de 1 px, más claro en el lado de la luz
-		borde = not all(0 <= x + a < l.w and 0 <= y + b < l.h and dentro[y + b, x + a] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-		if borde:
-			luz = (x < cx and y < base - alto * 0.4)
-			l.px(x, y, colores[2] if luz else colores[0])
-	l.px(round(cx - ancho * 0.22), round(base - alto * 0.72), colores[-1])
-	l.px(round(cx - ancho * 0.22) + 1, round(base - alto * 0.72), colores[-1])
-
-
-
-
-def refugio() -> Lienzo:
-	"""El refugio de piedra y troncos, completo. En el juego se descubre de abajo arriba (crece fila a fila)."""
-	rng = random.Random(7)
-	l = Lienzo(72, 52)
-	for fila in range(5):   # cinco filas de piedras, cada una medio corrida
-		y = 51 - fila * 7
-		x = -3 if fila % 2 else 1
-		while x < 64:
-			w = rng.randint(8, 12)
-			ancho_fila = 64 - fila * 3
-			if 4 + fila * 1.5 <= x + w / 2 <= ancho_fila + 4 - fila * 1.5:
-				roca(l, x + w // 2 + 4, y, w, 6, PIEDRA, rng, grietas=0)
-			x += w
-	for k in range(9):   # el tejado: troncos apoyados, en abanico
-		x0 = 10 + k * 6
-		for y in range(0, 18):
-			x = round(x0 + (y - 9) * (k - 4) * 0.12)
-			l.px(x, y, MADERA[3] if y % 5 else MADERA[1])
-			l.px(x + 1, y, MADERA[2])
-	for y in range(30, 52):   # la entrada, oscura
-		for x in range(30, 42):
-			if (x - 36) ** 2 / 36 + (y - 52) ** 2 / 400 < 1:
-				l.px(x, y, ROCA_NEGRA[1])
-	return l
-
-
-def troncos() -> Lienzo:
-	l = Lienzo(30, 10)
-	for k, y in enumerate((6, 3, 0)):
-		for x in range(1 + k, 29 - k):
-			for j in range(4):
-				l.px(x, y + j, MADERA[[1, 3, 2, 1][j]])
-		l.px(1 + k, y + 1, MADERA[4]); l.px(1 + k, y + 2, HUESO[1])
-	for x in (8, 20):   # cuerda que los ata
-		for y in range(10):
-			l.px(x, y, rampa("#c9a96b")[0] if y % 2 else rampa("#7d6238")[0])
-	return l
-
-
-def piedra_grande() -> Lienzo:
-	l = Lienzo(16, 12)
-	roca(l, 8, 11, 14, 10, PIEDRA, random.Random(3), grietas=1)
-	return l
-
-
-def pez() -> Lienzo:
-	l = Lienzo(9, 5)
-	for x, y, c in [(1, 2, 2), (2, 1, 3), (3, 1, 3), (4, 1, 3), (5, 1, 2), (2, 2, 4), (3, 2, 4), (4, 2, 3), (5, 2, 3), (6, 2, 2),
-					(2, 3, 1), (3, 3, 2), (4, 3, 2), (5, 3, 1), (7, 1, 1), (7, 3, 1), (8, 0, 1), (8, 4, 1), (0, 2, 0)]:
-		l.px(x, y, AGUA_HUMO[c])
-	l.px(2, 2, (0x14, 0x18, 0x20))
-	return l
-
-
-def hoguera() -> Lienzo:
-	l = Lienzo(18, 8)
-	for k in range(5):
-		roca(l, 2 + k * 3 + (1 if k == 2 else 0), 8, 5, 4 if k in (0, 4) else 3, PIEDRA, random.Random(k), grietas=0)
-	for x in range(5, 13):
-		l.px(x, 4 + (x % 2), MADERA[2])
-	return l
-
-
 def tova_crater_brillo() -> Lienzo:
 	"""El resplandor de la erupción en el cráter de Tova: se enciende encima de la capa."""
 	l = Lienzo(60, 14)
@@ -221,8 +117,7 @@ def gente_dd2() -> dict:
 
 def main() -> None:
 	SALIDA.mkdir(parents=True, exist_ok=True)
-	piezas = {"refugio": refugio(), "troncos": troncos(), "piedra": piedra_grande(), "pez": pez(),
-			  "hoguera": hoguera(), "brillo_tova": tova_crater_brillo()}
+	piezas = {"brillo_tova": tova_crater_brillo()}
 	for nombre, l in piezas.items():
 		l.guardar(nombre)
 	for nombre, img in gente_dd2().items():

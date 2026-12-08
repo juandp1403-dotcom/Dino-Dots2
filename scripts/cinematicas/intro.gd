@@ -31,11 +31,10 @@ const LETRAS_POR_SEGUNDO: float = 30.0
 const SEGUNDOS_LECTURA: float = 1.8
 const SEGUNDOS_FUNDIDO: float = 0.6
 const SEGUNDOS_MANTENER: float = 0.7
-## La barra de pergamino de los subtítulos (interfaz.md: pergamino con el borde gastado).
-const BARRA: Rect2 = Rect2(6, 133, 228, 25)
-const PERGAMINO: Color = Color("#efe2c2")
-const PERGAMINO_SOMBRA: Color = Color("#cdb98f")
-const MADERA: Color = Color("#5e3a1f")
+## La barra de los subtítulos: pergamino en un marco de madera con cuerdas y huesos (`ui/barra_cinematica.png`,
+## recortada de la hoja de interfaz del autor con `recortar_hojas_intro.py`).
+const BARRA: Rect2 = Rect2(2, 122, 236, 38)
+const MARCO_BARRA: Texture2D = preload("res://assets/sprites/ui/barra_cinematica.png")
 const TEXTO: Color = Color("#3a2414")
 
 ## Escena que se está mostrando (0 a 5).
@@ -61,8 +60,8 @@ func _ready() -> void:
 	_barra = Control.new()
 	_barra.draw.connect(_dibujar_barra)
 	_texto = Label.new()
-	_texto.position = BARRA.position + Vector2(5, 1)
-	_texto.size = BARRA.size - Vector2(10, 2)
+	_texto.position = BARRA.position + Vector2(12, 8)
+	_texto.size = BARRA.size - Vector2(24, 15)
 	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -198,9 +197,5 @@ func _esperar_parte(hasta: float) -> void:
 
 
 func _dibujar_barra() -> void:
-	_barra.draw_rect(BARRA.grow(1), MADERA)
-	_barra.draw_rect(BARRA, PERGAMINO_SOMBRA)
-	_barra.draw_rect(BARRA.grow(-1), PERGAMINO)
-	for x: int in range(int(BARRA.position.x) + 3, int(BARRA.end.x) - 3, 7):   # borde gastado
-		_barra.draw_rect(Rect2(x, BARRA.end.y - 1, 2, 1), PERGAMINO)
-		_barra.draw_rect(Rect2(x + 4, BARRA.position.y, 1, 1), PERGAMINO_SOMBRA)
+	_barra.draw_texture(MARCO_BARRA, BARRA.position)
+

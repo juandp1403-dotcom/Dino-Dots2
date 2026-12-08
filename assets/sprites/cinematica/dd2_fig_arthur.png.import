@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo2f5exi1p46f"
-path="res://.godot/imported/dd2_hoguera.png-1cdb2a0254231a1716551b8449e8a465.ctex"
+uid="uid://cxelgm5tee30d"
+path="res://.godot/imported/dd2_fig_arthur.png-c39a8dab84b6165ff3d9d3e0740592da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/cinematica/dd2_hoguera.png"
-dest_files=["res://.godot/imported/dd2_hoguera.png-1cdb2a0254231a1716551b8449e8a465.ctex"]
+source_file="res://assets/sprites/cinematica/dd2_fig_arthur.png"
+dest_files=["res://.godot/imported/dd2_fig_arthur.png-c39a8dab84b6165ff3d9d3e0740592da.ctex"]
 
 [params]
 

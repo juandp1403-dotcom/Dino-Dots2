@@ -1,18 +1,20 @@
 extends Control
-## Elegir personaje (GDD 3 y 4.1): Hombre o Mujer, y su nombre. Después empieza el Nivel 0.
+## Elegir personaje (GDD 3 y 4.1): el chico o la chica de Dino-dots 2 (personajes.md, «Jugador»), y su nombre.
+## Después empieza el Nivel 0.
 
 const ESCENA_TITULO: String = "res://scenes/ui/titulo.tscn"
 const ESCENA_NIVEL_0: String = "res://scenes/niveles/nivel_0_prado.tscn"
 const FONDO: Texture2D = preload("res://assets/sprites/ui/personaje_fondo.png")
 const RETRATOS: Array[Texture2D] = [
-	preload("res://assets/sprites/personajes/retratos/hombre.png"),
-	preload("res://assets/sprites/personajes/retratos/mujer.png"),
+	preload("res://assets/sprites/personajes/retratos/jugador.png"),
+	preload("res://assets/sprites/personajes/retratos/jugadora.png"),
 ]
+## Para el teclado del nombre (hoja de 3×4; la figura de frente, hasta que estén las hojas de caminar).
 const SPRITES: Array[Texture2D] = [
-	preload("res://assets/sprites/personajes/hombre.png"),
-	preload("res://assets/sprites/personajes/mujer.png"),
+	preload("res://assets/sprites/personajes/retratos/jugador_mini.png"),
+	preload("res://assets/sprites/personajes/retratos/jugadora_mini.png"),
 ]
-const OPCIONES: PackedStringArray = ["HOMBRE", "MUJER"]
+const OPCIONES: PackedStringArray = ["CHICO", "CHICA"]
 const CENTROS: Array[float] = [72.0, 168.0]
 const Y_RETRATO: float = 33.0
 const COLOR_APAGADO: Color = Color(0.5, 0.5, 0.56)
@@ -34,7 +36,7 @@ func _ready() -> void:
 	for i: int in RETRATOS.size():
 		var retrato: TextureRect = TextureRect.new()
 		retrato.texture = RETRATOS[i]
-		retrato.position = Vector2(CENTROS[i] - RETRATOS[i].get_width() / 2, Y_RETRATO + 64.0 - RETRATOS[i].get_height())
+		retrato.position = Vector2(CENTROS[i] - RETRATOS[i].get_width() / 2, Y_RETRATO + 72.0 - RETRATOS[i].get_height())
 		add_child(retrato)
 		_retratos.append(retrato)
 	_flecha = Label.new()
