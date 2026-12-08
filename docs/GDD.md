@@ -6,7 +6,11 @@
 > - `historia.md`: la historia y los diálogos.
 > - `personajes.md`: el diseño de los personajes.
 > - `DiseñoDinos.md`: el diseño de los dinos (parte de los de Dino-dots 1).
-> - `Diseñoataques.md`: los ataques, los tipos y los estados (parte de los de Dino-dots 1).
+> - `Diseñoataques.md`: los ataques y los estados (parte de los de Dino-dots 1).
+> - `tipos.md`: los 11 tipos, la tabla de efectividad y los tipos combinados.
+> - `objetos.md`: los objetos, en cuatro secciones (Curas, Objetos, Movimientos y Redes).
+> - `aprendizaje.md`: qué ataques aprende cada dino al subir de nivel (los suyos y 4 extra).
+> - `mundo.md`: el mapa, los pueblos, las tribus, los líderes, las habilidades de viaje y en qué etapa sale cada dino.
 >
 > Juego anterior: `C:\Users\ASUS\Documents\Juego Dino-dots` (código, `docs/GDD.md`, `docs/HISTORIA.md`, `docs/DISENOS.md`). Versión Android: `C:\Users\ASUS\Documents\Dino-APK`.
 > Método: el mismo de Dino-dots 1 (GDD + corte vertical + micro-hitos, un commit por hito).
@@ -74,7 +78,7 @@ En la historia original, el jugador **pierde contra Sekita en la cima del volcá
 ### 2.3 Lo que queda de Dino-dots 1 🔴
 Pasaron miles de años: los personajes de la primera parte ya no viven. Falta que el autor defina:
 - 🔴 ¿Qué fue de **Sekita**, de **Arctodus** y de **SaberBeast y Mamuthus** después de la explosión? 🟡 Propuesta: nadie lo sabe con certeza; en el mundo nuevo son **leyendas** que cada tribu cuenta a su manera.
-- 🔴 ¿Siguen existiendo los 15 dinos de Dino-dots 1? 🟡 Propuesta: son los **ancestros** de los dinos nuevos (sección 8.2).
+- ✅ Los 15 dinos de Dino-dots 1 **siguen existiendo** como especies, con evoluciones nuevas y repartidos por el mapa (`DiseñoDinos.md`, `mundo.md`).
 - 🟡 Los lugares de la primera parte pueden aparecer **enterrados en ceniza o roca volcánica**, como ruinas o fósiles reconocibles: el esqueleto del prado, la boca del volcán, el trono de Sekita.
 
 ---
@@ -89,8 +93,8 @@ Está escrita por el autor en `historia.md`. Se explica en la **primera cinemát
 🟡 Pantallas propuestas (en `historia.md`): Sekita y el mundo volcánico → humanos y dinos en refugios → Arctodus frente a Sekita → la erupción de Tova → el invierno volcánico (pasan miles de años) → un neandertal y un dino nuevo se asoman al mundo nuevo.
 🟡 Se hace con las piezas animadas de Dino-dots 1 (`EscenaIntro`, `EscenaViva`, `DinoVivo` y `CaidaMundo`), no con video. La erupción y la ceniza, con partículas 2D.
 
-### 3.3 El protagonista 🔴
-Un ***Homo sapiens* neandertal** del mundo nuevo. 🟡 Como en Dino-dots 1, se elige Hombre o Mujer y se escribe un nombre de hasta 8 letras. Su diseño va en `personajes.md`.
+### 3.3 El protagonista ✅
+Un chico de **15–16 años**, algo más avanzado que un neandertal pero sin ser un humano actual: todavía se ve primitivo (el autor). Vive en una cueva del **Pueblo Velecium** con su madre. 🟡 Se elige chico o chica, y el rival es el personaje que no se eligió ✅. Nombre de hasta 8 letras. Diseño en `personajes.md`. El capítulo 1 está escrito en `historia.md`.
 
 ### 3.4 La aventura 🔴
 La escribe el autor en `historia.md`. Ideas 🟡 que salen de la premisa, por si sirven:
@@ -121,10 +125,48 @@ Flechas/WASD para moverse; Z/Espacio/Enter para aceptar; X/Retroceso para volver
 ### 6.1 Experiencia y niveles
 En Dino-dots 1 todos los dinos estaban a nivel 5 y la experiencia quedó fuera de alcance. Aquí entra, porque sin ella no hay evolución.
 
-- Los dinos empiezan en **nivel 5** y llegan como máximo a **nivel 30** 🟡.
-- Ganan experiencia **al vencer** a un dino rival. Solo la gana el dino que luchó 🟡 (sin repartir, para que sea simple).
-- Las estadísticas crecen con el nivel respetando el **total y el perfil** de la especie (el generador de Dino-dots 1 se reutiliza: se genera el reparto una vez por partida y se escala con el nivel).
-- 🟡 Fórmula de partida: `stat_en_nivel = round(stat_base × (1 + (nivel − 5) × 0.04))`. Los PS máximos siguen siendo `PS + 30`.
+**Lo que definió el autor** ✅
+- Los niveles van del **5 al 30**. Ningún dino aparece por debajo del 5, y los **legendarios salen a nivel 30**.
+- **El total de cada dino** (300, 460, 600…) **es su máximo**: lo que tiene a nivel 30. Las estadísticas suben con el nivel hasta llegar a ese total.
+- Subir de nivel no debe sentirse ni muy fácil ni muy tedioso.
+
+**Estadísticas según el nivel** 🟡
+- El reparto de cada especie se genera una vez por partida, igual que en Dino-dots 1 (alta, normal y baja, con azar). Ese reparto es el de **nivel 30**.
+- En cualquier otro nivel, cada estadística es una parte de ese máximo:
+
+  `factor(nivel) = (nivel + 20) / 50` → **50 % a nivel 5**, 70 % a nivel 15 y **100 % a nivel 30** (sube un 2 % por nivel).
+  `estadística(nivel) = round(estadística_máxima × factor(nivel))`
+  `PS máximos(nivel) = round((PS_máximo + 30) × factor(nivel))`
+
+  Ejemplo: un dino con PS 50 tiene 40 PS máximos a nivel 5 y 80 a nivel 30.
+- **Daño:** se usa la fórmula de Dino-dots 1 multiplicada por el factor del nivel del atacante.
+
+  `daño = Potencia × (A / D) × 0.4 × factor(nivel del atacante) × efectividad × azar(0.85–1.00)`
+
+  Así, entre dos dinos del mismo nivel un combate dura lo mismo a nivel 5 que a nivel 30: de 4 a 7 turnos, como en Dino-dots 1. Un dino de más nivel pega más y aguanta más: 5 niveles de diferencia dan cerca de un **40 % de ventaja**.
+- **Al evolucionar**, el dino mantiene su nivel y pasa a usar el total de su nueva especie. T-Rey a nivel 16 tiene 216 de total (72 % de 300); al convertirse en T-Doom pasa a 331 (72 % de 460). Es un salto que se nota.
+- Los valores fijos (Poción 20, quemadura 3, veneno de 2 a 12) pesan más al principio, cuando los dinos tienen menos PS. Es lo esperado, como en Rojo Fuego.
+
+**Experiencia** 🟡
+- Para pasar del nivel *n* al siguiente hacen falta **`3 × n²`** puntos: 75 en el nivel 5, 300 en el 10, 1200 en el 20 y 2523 en el 29. (Antes era `2 × n²`; se subió al añadir más entrenadores y el equipo de 6, para que el jugador no se pase de nivel.)
+- Al vencer a un dino rival se ganan **`total de su especie / 10 × su nivel / 5`** puntos. Ejemplo: un Criolophus (320) de nivel 6 da 38.
+  - **×1.5** si es de un entrenador o de un líder.
+  - **×0.5** si el dino ganador le saca 5 niveles o más, para que no rinda farmear dinos débiles.
+- **Reparto:** el dino que luchó se lleva el **100 %** y los demás del equipo que no estén debilitados se llevan el **50 %**. Así el equipo no se queda atrás y no hay que entrenar a cada uno por separado.
+- **Ritmo resultante** (calculado contra dinos salvajes del mismo nivel):
+
+  | Nivel | Combates para subir uno |
+  |---|---|
+  | 5–8 | 2.5–4 |
+  | 11–17 | 5–7 |
+  | 20–29 | 7–9 |
+
+  En total, unos **150 combates salvajes** llevan a un dino del 5 al 30. Los entrenadores (×1.5) y el reparto al equipo lo acortan mucho.
+- **Comprobado con una simulación** de la partida, con los ~70 entrenadores, los líderes de `mundo.md` y unos pocos salvajes por zona:
+  - Si el jugador usa más a un dino (el 40 % de los combates), ese dino llega a cada líder **con el nivel de su as**.
+  - Si reparte los combates entre los 6, el equipo llega **uno o dos niveles por debajo**.
+
+  Así no hace falta farmear, pero tampoco se arrasa. Con `2 × n²` el dino principal iba 3–6 niveles por encima de los líderes del segundo y tercer nudo.
 
 ### 6.2 Evolución
 ✅ En la historia, humanos y dinos **evolucionaron juntos**. 🟡 En el juego, eso se ve en que los dinos del jugador evolucionan:
@@ -133,21 +175,47 @@ En Dino-dots 1 todos los dinos estaban a nivel 5 y la experiencia quedó fuera d
 - 🔴 ¿El jugador puede cancelarla, como en Rojo Fuego?
 - Al evolucionar, el dino **conserva** su nivel y sus PS y PA en proporción; cambia de sprite, de estadísticas y de ataques.
 
-### 6.3 Objetos 🔴
-| Objeto | Qué hace |
-|---|---|
-| Poción / Superpoción / Hierba Med. | Igual que en Dino-dots 1 ✅ |
-| **Ámbar** 🟡 | Evoluciona a un dino que ya tiene el nivel, si el jugador había cancelado la evolución |
-| 🟡 Objetos del mundo nuevo (ceniza, obsidiana, hielo) | Por definir |
+### 6.3 Objetos ✅
+Están en `objetos.md`, en cuatro secciones ✅: **Curas** (Poción, Superpoción), **Objetos** (Ámbar 🟡), **Movimientos** (Hierba Med.) y **Redes**.
+
+### 6.3.1 Captura con redes 🔴
+Que haya **redes** ✅ significa que en Dino-dots 2 **se pueden atrapar dinos**, algo que Dino-dots 1 no tenía. ✅ Cada red es mejor que la anterior: Red, Red de cuero, Red de hueso y **Red metálica, que asegura la captura** ✅. 🟡 Probabilidad: `dificultad de la especie × red × vida × estado` (`objetos.md`, sección Redes). Los que no caben en el equipo van al corral de Rufina 🟡. Se usan con los **dinos salvajes** (6.3.2) y un lugar donde guardar los dinos que no caben en el equipo de 6 ✅.
+
+### 6.3.2 Dinos salvajes ✅/🟡
+✅ **Hay combates contra dinos salvajes** (el autor, 2026-12-07). Son los dinos que se pueden atrapar con las redes.
+- ✅ Aparecen en la **hierba alta**, como en Pokémon, en parches que no cubren todo el mapa. 🟡 Un 10 % por paso. Cada zona tiene su versión de hierba alta (nevada, helechos, juncos, matorral, ceniza, escarcha en cuevas) y en el agua profunda salen al ir montado (`mundo.md`, sección 3).
+- 🟡 Cada zona tiene su lista de dinos y un rango de niveles.
+- 🟡 Un salvaje lucha con **un solo dino** y la IA `azar` de Dino-dots 1.
+- 🟡 Al ganar se gana **experiencia**, pero no monedas (las monedas siguen saliendo de los entrenadores).
+- ✅ **HUIR vuelve, solo en los combates salvajes** (el autor, 2026-12-07). Contra entrenadores sigue sin existir. Las acciones son **LUCHAR / DINOS / MOCHILA / HUIR** con salvajes y **LUCHAR / DINOS / MOCHILA** con entrenadores.
+- ✅ **Huir funciona siempre**, sin importar la Velocidad (el autor, 2026-12-07). El combate termina al instante, sin ganar ni perder nada.
+- 🟡 Perder contra un salvaje cuenta como cualquier derrota (−15 monedas, equipo curado en la última curación).
+
+### 6.3.3 Dinorecorder ✅
+La libreta que da el profesor Farmsworth: es la enciclopedia de dinos del juego.
+- ✅ Cada dino que el jugador **ve** se anota en una hoja, como si lo hubiera **dibujado él mismo**: a lápiz, **sin color**, en papel, con la entrada del dino y sus datos.
+- ✅ Para tener **todos los datos** hay que **capturarlo**.
+- 🟡 Visto: el boceto, el nombre y el tipo. Capturado: además, el peso, el tamaño, la zona donde vive, los ataques que aprende (`aprendizaje.md`) y un texto corto.
+- 🟡 Arte: cada sprite de dino pasado a línea de lápiz sobre fondo de papel (se puede generar desde el sprite).
+
+### 6.3.4 Ataques por nivel ✅
+Cada dino aprende sus ataques y 4 extra de otros dinos al subir de nivel (`aprendizaje.md`). Los extra nunca son emblema ni de los más fuertes: son un plus.
 
 ### 6.4 Lo que se hereda sin cambios ✅
-Tabla de tipos y estadísticas por tipo, fórmula de daño, golpe crítico (7.8 %, ×1.5), etapas, estados (quemadura, retroceso, recarga, no consecutivo, aturdir), PA, IA del rival, equipo de hasta **5 dinos**, acciones **LUCHAR / DINOS / MOCHILA** (sin Huir), −15 monedas al perder, curación, guardado en `user://save.json`, pantalla de combate estilo GBA, animación y sonido propios de cada ataque.
+Tabla de tipos y estadísticas por tipo, fórmula de daño, golpe crítico (7.8 %, ×1.5), etapas, estados (quemadura, parálisis, retroceso, recarga, no consecutivo, aturdir; nuevos: congelado y envenenado, ver `Diseñoataques.md`), PA, IA del rival, ~~equipo de hasta 5 dinos~~ → ✅ **el equipo pasa a ser de 6 dinos** (el autor, 2026-12-07), acciones **LUCHAR / DINOS / MOCHILA** (HUIR solo con salvajes, 6.3.2), −15 monedas al perder, curación, guardado en `user://save.json`, pantalla de combate estilo GBA, animación y sonido propios de cada ataque.
 
-🔴 **¿Tipos nuevos?** Dino-dots 1 tiene Fuego, Agua, Planta y Tierra (más Normal para ataques). Un mundo que pasó por la lava y un invierno volcánico da para tipos como **Hielo** o **Ceniza** 🟡; si el autor los añade, se amplía la tabla de `Diseñoataques.md` y la de la sección 9.
+✅ **Tipos nuevos y combinados:** ver la sección 9 y `tipos.md`. La tabla de tipos de Dino-dots 1 **no** se hereda.
 
 ---
 
 ## 7. Niveles 🔴
+✅ **Lo nuevo del autor** (detalle en `mundo.md`):
+- Cinco etapas: tundras heladas, bosque y ladera, tribus entre ríos, desiertos y volcanes.
+- Cerca de 10 pueblos, a los que se llega por tierra, por agua y, con el vuelo, a todos.
+- Habilidades para montar un dino acuático y para volar.
+
+🔴 **Esto choca con la regla de Dino-dots 1** de una pantalla por nivel, siempre hacia el norte: ahora el mapa se conecta en varias direcciones, hay zonas de agua y viaje rápido. Hay que decidir cómo se construye el mapa (12.2).
+
 Dependen de la historia. Reglas heredadas de Dino-dots 1 🟡: **una pantalla fija de 15×10 casillas por nivel**, las salidas que hacen avanzar la historia **siempre al norte**, y una salida al sur para volver al nivel anterior.
 
 🟡 Paisajes que salen de la premisa:
@@ -159,8 +227,8 @@ Dependen de la historia. Reglas heredadas de Dino-dots 1 🟡: **una pantalla fi
 
 🟡 La paleta ocre y tierra de Dino-dots 1 se amplía con grises de ceniza, azules fríos del invierno y el verde del mundo que renace.
 
-### 7.1 Equipos de los rivales 🔴
-Cuando estén la historia y los dinos. 🟡 Los niveles de los rivales suben con el avance (de nivel 5 al principio hasta unos 25 al final).
+### 7.1 Equipos de los rivales 🟡
+En `mundo.md`: los equipos de los 8 líderes (de 2 a 6 dinos), unos 70 entrenadores repartidos por rutas y pueblos, un rival que aparece 6 veces y los guardianes de la Pirámide.
 
 ### 7.2 Finales y postgame 🔴
 🟡 Como en Dino-dots 1: dos finales según el combate final, y un postgame al pulsar Continuar.
@@ -195,8 +263,8 @@ Las estadísticas son las mismas 6 de Dino-dots 1: **PS, Ataque, Defensa, Ataque
 
 **Efectos que ya existen en el motor** (un ataque nuevo que use solo estos no necesita lógica nueva, solo su animación y su sonido): subir o bajar una estadística 1 punto, quemar, retroceder, aturdir, robar vida (%), varios golpes (de X a Y), descansar un turno después, no se puede usar seguido, se hace daño si falla, curar, prioridad (actúa primero), bloquear al rival un turno.
 
-### 8.2 Los dinos de Dino-dots 1 🔴
-Sus diseños están en `DiseñoDinos.md` como base. Pasaron miles de años, así que falta decidir si siguen existiendo:
+### 8.2 Los dinos de Dino-dots 1 ✅
+✅ **Siguen existiendo** como especies, cada uno con su evolución nueva (`DiseñoDinos.md`), y salen por el mapa (`mundo.md`). SaberBeast, Mamuthus y Arctodus dejan de ser legendarios.
 
 | Tipo | Dinos de Dino-dots 1 |
 |---|---|
@@ -205,7 +273,7 @@ Sus diseños están en `DiseñoDinos.md` como base. Pasaron miles de años, así
 | Planta | Trice, Parasiphon, Brontopress, Estegostrius |
 | Tierra | SaberBeast, Mamuthus, Arctodus |
 
-🟡 Propuesta: son los **ancestros** de los dinos nuevos. Cada dino nuevo puede descender de uno de ellos (por ejemplo, un descendiente de Mozza adaptado al hielo), y así el jugador reconoce a los de la primera parte.
+~~🟡 Propuesta: que fueran los ancestros de los dinos nuevos.~~ Descartada: el autor les dio evoluciones directas.
 
 ### 8.3 Dinos nuevos 🔴
 | # | Hueco (propuesta) | Diseño |
@@ -218,15 +286,30 @@ Sus diseños están en `DiseñoDinos.md` como base. Pasaron miles de años, así
 Los huecos son una propuesta: el autor manda.
 
 ### 8.4 Arte de los dinos ✅ (como en Dino-dots 1)
-- Sprites de combate de frente, entre **52 y 92 px**, apoyados abajo (`SpriteDino`). Si no hay sprite de espalda, se usa el de frente reflejado.
-- El autor entrega pixel art (aunque esté ampliado): `importar_arte_gemini.py` encuentra la cuadrícula y usa los píxeles originales.
+- Sprites de combate de frente, mirando a la izquierda y apoyados abajo (`SpriteDino`). El dino del jugador es el de frente reflejado.
+- ✅ **Reglas del autor para Dino-dots 2:**
+  1. Que se parezcan lo más posible a las referencias, en el estilo del juego.
+  2. **Las preevoluciones miden un 25 % menos que su evolución final.**
+  3. Se mantienen los diseños de las imágenes de Gemini.
+- **Los 55 sprites ya están hechos** en `arte/dinos/`, con la hoja de revisión `arte/dinos_vista.png`.
+  - Las hojas de referencia del autor tienen varios dinos cada una y no son pixel art en cuadrícula: son imágenes de 672×378 ampliadas ×4.
+  - `herramientas/recortar_referencias.py` recorta cada dino y le quita el fondo.
+  - `herramientas/sprites_dinos.py` lo reduce con el mismo método de Dino-dots 1 (`referencias.reducida`: colores reales, sin difuminar), le pone un contorno oscuro de un píxel y lo deja mirando a la izquierda.
+- **Tamaños** (medidos como la raíz del área visible):
+  - Evoluciones finales: hasta 66, dentro de una caja de 112×96 px.
+  - Preevoluciones: el 75 % de su final.
+  - Elasmodraco: 62.
+  - Legendarios: 72–74, dentro de una caja de 124×104 px.
+  - Para cumplir la regla 2 sin pasarse de la pantalla, se redujeron 10 sprites de Dino-dots 1: Veloraz, Dracobeast, Ictiorey, Spirokraken, Trice, Brontopress, Estegostrius, SaberBeast, Mamuthus y Arctodus. T-Rey, Carnivex, Mozza, Dunkletipus y Parasiphon quedan igual.
 - Cada especie necesita su **grito** (`assets/audio/gritos/<id>.wav`, sintetizado con `generar_sonidos.py`).
 - Cada ataque nuevo necesita su **animación** (`AnimacionAtaque._<id>`) y su **sonido** (`efectos/ataque_<id>.wav`).
 
 ---
 
-## 9. Tipos ✅ (heredados)
-Ver `Diseñoataques.md` y Dino-dots 1, sección 9. Fuego ×1.5 contra Planta y ×0.75 contra Agua; Agua ×1.5 contra Fuego y ×0.75 contra Planta; Planta ×1.5 contra Agua y ×0.75 contra Fuego; Tierra ×1.25 contra Tierra. 🔴 Cambia si el autor añade tipos (6.4).
+## 9. Tipos ✅
+Definidos en `tipos.md`. Hay **11 tipos**: Normal, Fuego, Agua, Planta y Tierra (de Dino-dots 1), más Hielo, Eléctrico, Volador, Lucha, Hierro y Dragón ✅. Los dinos pueden tener **dos tipos** ✅. Las interacciones se copian de Pokémon ✅: ×2 / ×½ / ×0, y con dos tipos se multiplican los valores. **Tierra cambia** y pasa a funcionar como la Tierra de Pokémon ✅.
+
+🟡 En el código, `TablaTipos.efectividad()` recibe el tipo del ataque y la **lista** de tipos del dino, y `DinoEspecie` pasa de `tipo` a `tipos: Array[StringName]` (uno o dos).
 
 ## 10. Combate ✅ (heredado) + 🟡 lo nuevo
 Igual que Dino-dots 1, más:
@@ -235,7 +318,15 @@ Igual que Dino-dots 1, más:
 - Evolución al terminar el combate (6.2).
 
 ## 11. Economía 🟡
-Heredada (monedas por vencer líderes, −15 al perder, tienda y curación). Se añade el **Ámbar** (6.3). 🔴 ¿Hay combates salvajes para ganar experiencia y monedas? Sin ellos, la experiencia solo sale de la historia y los niveles deben calcularse para que alcance.
+Heredada: −15 al perder; la curación es gratis (Rufina). Hay **combates salvajes** ✅ (6.3.2): dan experiencia, y los entrenadores son los que dan monedas 🟡.
+- ✅ Todos los objetos tienen un valor; la tienda es la de Harry (`objetos.md`).
+- ✅ Hay 4 curas: Poción (20 PS), Superpoción (40), Poción grande (80 🟡) y Megapoción (todo 🟡).
+- 🟡 **Monedas:**
+  - Entrenador: 10 × el nivel de su as.
+  - Jefe de banda: 20 × su nivel.
+  - Líder: 40 × su nivel.
+  - En total, unas 20 000 en todo el juego.
+- 🟡 **Precios**, de 40 (Red, Musgo fresco) a 3000 (Red metálica).
 
 ---
 
@@ -260,7 +351,6 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 ---
 
 ## 13. Fuera de alcance en esta versión
-- Captura de dinos (los dinos se consiguen con la historia, como en Dino-dots 1) 🟡.
 - Multijugador, mundo abierto, mapas aleatorios, diálogos con ramas.
 - Importar la partida de Dino-dots 1.
 
@@ -270,7 +360,7 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 
 | Hito | Qué se construye | Criterio de aceptación |
 |---|---|---|
-| **0 · Proyecto** | Copia del proyecto de Dino-dots 1, renombrado; Android integrado; `PROJECT_CONTEXT.md` nuevo; todas las pruebas heredadas pasan | F5 abre el título de Dino-dots 2 y `bash tests/ejecutar_pruebas.sh` pasa |
+| **0 · Proyecto** ✅ | Copia del proyecto de Dino-dots 1, renombrado; Android integrado; `PROJECT_CONTEXT.md` nuevo; todas las pruebas heredadas pasan | F5 abre el título de Dino-dots 2 y `bash tests/ejecutar_pruebas.sh` pasa |
 | **1 · Experiencia y niveles** | `experiencia`, `nivel`, fórmula de 6.1, barra de experiencia, mensajes | Prueba: un dino sube de nivel tras ganar y sus stats respetan el perfil |
 | **2 · Evolución** | `evoluciona_a`, animación de evolución, Ámbar | Prueba: un dino evoluciona al nivel indicado y conserva PS y PA en proporción |
 | **3 · Dinos nuevos (datos)** | Las especies y ataques del autor en `.tres` | `prueba_catalogo.gd` comprueba todos contra `DiseñoDinos.md` y `Diseñoataques.md` |
@@ -291,16 +381,23 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 - [x] ~~¿El canon es RUINA o solo el final malo?~~ **Solo el final malo**; el postgame no ocurrió (2.1). Autor, 2026-12-07.
 - [x] ~~¿Cuánto tiempo pasó?~~ **Miles de años** (2.2). Autor, 2026-12-07.
 - [ ] ¿Qué fue de Sekita, Arctodus, SaberBeast y Mamuthus tras la explosión? (2.3)
-- [ ] ¿Siguen existiendo los dinos de Dino-dots 1? (2.3 y 8.2)
+- [x] ~~¿Siguen existiendo los dinos de Dino-dots 1?~~ **Sí**, como especies con evoluciones (`DiseñoDinos.md`, `mundo.md`).
 - [ ] El protagonista: su diseño y su origen (3.3, `personajes.md`).
 - [ ] La aventura completa con diálogos (`historia.md`).
 - [ ] Finales y postgame (7.2).
 
 **Dinos y combate:**
 - [ ] Diseños de los dinos nuevos (`DiseñoDinos.md`) y sus ataques (`Diseñoataques.md`).
-- [ ] ¿Hay tipos nuevos, como Hielo o Ceniza? (6.4)
+- [x] ~~¿Hay tipos nuevos?~~ Sí: Hielo, Eléctrico, Volador, Lucha, Hierro y Dragón, con tipos combinados (`tipos.md`). Autor, 2026-12-07.
+- [x] ~~Escala de efectividad~~ **×2 y ×½** (y ×0), como en Pokémon. Autor, 2026-12-07.
+- [x] ~~¿Bonificación por mismo tipo?~~ **No** hay bonificación. Autor, 2026-12-07.
+- [x] ~~¿Hay dinos de tipo Normal?~~ **No**: Normal solo existe para los ataques. Autor, 2026-12-07.
+- [ ] Las demás pendientes de `tipos.md` (estadísticas de los tipos nuevos, segundo tipo de los de Tierra).
 - [ ] ¿Se puede cancelar una evolución? (6.2)
-- [ ] ¿Hay combates salvajes? (11)
+- [x] ~~¿Hay combates salvajes?~~ **Sí** (6.3.2). Autor, 2026-12-07.
+- [x] ~~¿Vuelve HUIR?~~ **Sí, solo en los combates salvajes** (6.3.2). Autor, 2026-12-07.
+- [x] ~~¿Huir puede fallar?~~ **No, funciona siempre** (6.3.2). Autor, 2026-12-07.
+- [ ] Cómo funciona la captura con redes (6.3.1 y `objetos.md`).
 - [ ] Nivel máximo y niveles de los rivales (6.1 y 7.1).
 
 **Técnico:**
@@ -309,7 +406,11 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 ### 15.1 Decisiones tomadas durante la implementación
 | Hito | Decisión |
 |---|---|
-| — | (vacío) |
+| 0 | Android va en el mismo proyecto: el autoload `Movil` solo se activa con la característica `mobile`, así que PC y web no cambian. La escena principal en móvil se elige con `run/main_scene.mobile`. 🟡 |
+| 0 | Paquete Android nuevo, `com.juanes.dinodots2`: Dino-dots 2 se instala aparte de Dino-dots 1. La llave de firma sigue pendiente (12.3). 🟡 |
+| 0 | El contenido de Dino-dots 1 (niveles, cinemáticas, finales, especies y movimientos) se queda con sus pruebas hasta que lo reemplace el hito que toque. 🟡 |
+| 0 | `arte/` y `herramientas/` llevan `.gdignore`: son material de trabajo y Godot no los importa. 🟡 |
+| 0 | Título: logo "DINO-DOTS 2" y subtítulo "La evolución inminente". 🟡 |
 
 ---
 
@@ -320,3 +421,18 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 | 2026-12-07 | El autor fija el canon: **solo el final malo**, sin el postgame. |
 | 2026-12-07 | `DiseñoDinos.md` y `Diseñoataques.md` creados con la base de `Diseños Juego Dino.docx`. |
 | 2026-12-07 | **Premisa del autor** (`historia.md`): miles de años después, época volcánica, refugios, Arctodus contra Sekita, erupción de Tova, invierno volcánico, evolución conjunta de humanos y dinos, *Homo sapiens* neandertales y dinos nuevos. Se reescriben las secciones 1 a 4, 6.2, 7 y 8, y se quitan las propuestas anteriores que ya no encajaban (salto de 10 años, resistencia contra Sekita, evolución forzada, laboratorio, personajes de Dino-dots 1 vivos). Se crea `personajes.md`. |
+| 2026-12-07 | `tipos.md`: 11 tipos, tabla de efectividad copiada de Pokémon (×2/×½/×0), tipos combinados y nuevo tipo Tierra, a pedido del autor. Cambian las secciones 6.4 y 9. |
+| 2026-12-07 | El autor confirma la escala **×2 / ×½**, sin bonificación por mismo tipo. |
+| 2026-12-07 | `objetos.md` con las secciones Curas, Objetos, Movimientos y Redes, a pedido del autor. Las redes traen la **captura**: sale de "fuera de alcance" (13) y queda pendiente (6.3.1). |
+| 2026-12-07 | El autor confirma que **hay dinos salvajes**: nueva sección 6.3.2 y cambia la 11. |
+| 2026-12-07 | **HUIR vuelve solo en los combates salvajes** y funciona siempre, a pedido del autor (6.3.2 y 6.4). |
+| 2026-12-07 | `Diseñoataques.md` reorganizado **por tipos** (con reglas generales, una tabla por tipo y secciones vacías para los tipos nuevos). Normal queda solo como tipo de ataque, a pedido del autor. |
+| 2026-12-07 | `mundo.md`: los dinos repartidos por etapas (inicio y nudos 1–4), 10 pueblos, 8 líderes de tribu, habilidades de viaje (montar un dino acuático y volar) y el lugar de los 4 legendarios. La ruta del viaje se anota en `historia.md`. |
+| 2026-12-07 | El autor confirma que **SaberBeast, Mamuthus y Arctodus son dinos normales** en Dino-dots 2: tienen evoluciones y dejan de ser legendarios (`mundo.md`). |
+| 2026-12-07 | Revisión de balance a pedido del autor. **Niveles:** el total de cada dino es su máximo (nivel 30); las estadísticas escalan con `(nivel + 20) / 50`. **Experiencia:** curva `2 × n²`, reparto 100 % / 50 % (6.1). Mínimo nivel 5 y legendarios a nivel 30. **Estados nuevos:** congelado y envenenado. **Ataques:** valores para todos, más un ataque emblema por dino y uno por tipo para los legendarios. **Hielo** pega con (Atq + AtqE) / 2. **DiseñoDinos:** Ferroboa y Tormentoboa con ataques de Hierro, Minmetal con Contraplaca, Spirokraken evoluciona al 20, y ortografía corregida. |
+| 2026-12-07 | El autor fija el **equipo en 6 dinos** y que los **legendarios salgan después del 6.º líder**, y pide más entrenadores. `mundo.md` se rehace: rutas con los dinos de cada una (todos desde el nivel 5), regalos de los iniciales, santuarios que se abren tras el 6.º líder, ~70 entrenadores por clases, rival con 6 apariciones y líderes de 2 a 6 dinos. La experiencia pasa a `3 × n²`, comprobada con una simulación (6.1). |
+| 2026-12-07 | `aprendizaje.md`: ataques por nivel de cada dino (los suyos y 4 extra, sin emblemas ni ataques fuertes). Aenoborus recibe su emblema (Colmillo de escarcha). **Capítulo 1 del autor** en `historia.md`: Pueblo Velecium, el tipo raro, el profesor Farmsworth, la Dinorecorder (6.3.3), los iniciales en redes y el rival (el personaje no elegido, con el inicial débil al del jugador). Personajes en `personajes.md` y diseño jugable de la tundra en `mundo.md` (sección 8). |
+| 2026-12-07 | **Sprites de los 40 dinos nuevos** (más los 15 de Dino-dots 1 ajustados) desde las hojas del autor, con sus reglas: parecidos a la referencia, preevoluciones un 25 % más pequeñas y los diseños de Gemini (8.4). Las 9 hojas se renombraron con los nombres de sus dinos. |
+| 2026-12-07 | **Tundra completa**, a pedido del autor: 4 mapas (Velecium, Campamento del Deshielo, Barranco Humeante y Colmillo Blanco) y la cueva helada de 3 mapas tras el líder, con objetos en forma de cráneo. Rufina (curandera, tienda roja y blanca) y Harry (hechicero, tienda verde y blanca, vende según el nivel) en cada pueblo. Una banda por pueblo que no es mala sino torpe, cada una tras el recurso que falta en su zona. 4 sabios de los legendarios con sus leyendas. NPC con ropa por zona. Personajes por zona en `personajes.md`, historia en `historia.md`, mapas en `mundo.md` (secciones 8–12) y curas de estado y redes en `objetos.md`. |
+| 2026-12-07 | **Objetos con valor**, a pedido del autor: cuatro curas (Poción 20, Superpoción 40, Poción grande 80 y Megapoción a tope), curas de estado, Raíz vigorosa, cuatro redes cada vez mejores con la **Red metálica**, que asegura la captura, fórmula de captura, corral y monedas por combate (`objetos.md`, 6.3.1 y 11). **Los salvajes salen en la hierba alta**, en parches, con su versión en cada zona (`mundo.md`, sección 3, y la tundra mapa por mapa). |
+| 2026-12-07 | **Hito 0 · Proyecto** ✅: copia de Dino-dots 1 renombrada, Android integrado (autoload `Movil`, solo en móvil), presets de Windows, web y Android, `PROJECT_CONTEXT.md` nuevo y título "DINO-DOTS 2". Pasan las 17 pruebas heredadas. |

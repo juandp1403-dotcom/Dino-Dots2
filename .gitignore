@@ -1,0 +1,28 @@
+# Godot 4
+.godot/
+.import/
+*.translation
+export.cfg
+export_credentials.cfg
+
+# Exportaciones
+build/
+exports/
+*.exe
+*.pck
+*.zip
+*.apk
+*.apk.idsig
+*.keystore
+# La versión web sí se sube: es la que despliega Coolify
+!despliegue/web/index.pck
+
+# Recortes de las imágenes del autor (Gemini): como en Dino-dots 1, los originales no van al repositorio
+arte/referencias/
+__pycache__/
+
+# Archivos temporales de Word / sistema
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
