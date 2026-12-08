@@ -39,7 +39,7 @@ Recuperan PS de un dino. ✅ Hay cuatro, de menor a mayor: **Poción, Superpoci�
 | **Poción** ✅ | Cura **20 PS** ✅ | **50** ✅ | Harry; 3 de regalo del profesor Farmsworth ✅; cráneos del suelo | El principio | Sí |
 | **Superpoción** ✅ | Cura **40 PS** ✅ | **150** 🟡 | Harry; premio de líderes; cráneos | 3.er líder | Sí |
 | **Poción grande** ✅ | Cura **80 PS** 🟡 | **400** 🟡 | Harry; cráneos | 5.º líder | Sí |
-| **Megapoción** ✅ | Cura **todos los PS** 🟡 | **900** 🟡 | Harry; cráneos escondidos | 7.º líder | Sí |
+| **Megapoción** ✅ | Cura **todos los PS** 🟡 | **900** 🟡 | Harry; cráneos escondidos; ✅ regalo de la Aguadora de Oasis Hueso | 7.º líder | Sí |
 
 > En Dino-dots 1 la Superpoción no se vendía: era el premio de Steller. 🟡 En Dino-dots 2 se vende desde el 3.er líder, porque ya no es la cura más fuerte.
 
@@ -78,8 +78,8 @@ Objetos que afectan a los ataques (PA).
 |---|---|---|---|---|---|
 | **Red** 🟡 | ×1 | **40** | Harry; 5 de regalo del tipo raro; cráneos | El principio | Fibra trenzada, color paja |
 | **Red de cuero** 🟡 | ×1.5 | **120** | Harry; cráneos | 3.er líder | Tiras de cuero marrón con nudos gruesos |
-| **Red de hueso** 🟡 | ×2 | **300** | Harry; cráneos | 6.º líder | Cuerdas con cuentas y anillas de hueso blanco que la hacen pesar |
-| **Red metálica** ✅ | **Siempre atrapa** ✅ | **3000** 🟡 | 🟡 Premio del **7.º líder** (la Forja, la única tribu que trabaja el metal); después, Harry la vende | 7.º líder | Malla de hierro forjado que brilla |
+| **Red de hueso** 🟡 | ×2 | **300** | Harry; cráneos; ✅ regalo de la Cazadora de huesos (Cañón de los Huesos) | 6.º líder | Cuerdas con cuentas y anillas de hueso blanco que la hacen pesar |
+| **Red metálica** ✅ | **Siempre atrapa** ✅ | **3000** 🟡 | 🟡 Premio del **7.º líder**, Óxido (la Forja, la única tribu que trabaja el metal); después, Harry la vende | 7.º líder | Malla de hierro forjado que brilla |
 
 ### Cómo funciona la captura 🟡
 - ✅ Se usa **solo contra dinos salvajes** 🟡, nunca contra los de un entrenador ("¡Ese dino ya tiene dueño!").
@@ -121,6 +121,7 @@ Objetos con otros usos: evolución y objetos clave de la historia.
 | Objeto | Qué hace | Precio | Dónde se consigue | En combate |
 |---|---|---|---|---|
 | **Dinorecorder** ✅ | Libreta donde se anotan los dinos vistos (boceto a lápiz) y capturados (todos los datos). GDD 6.3.3 | Objeto clave | Te la da el profesor Farmsworth en el capítulo 1 | No |
+| **Mapa** ✅ | Muestra el mundo y en qué parte está el jugador. ✅ Se ve como un **mapa viejo, sin colores**, dibujado sobre un **pergamino desgastado**, pero con toda la información (GDD 6.3.6) | Objeto clave | ✅ Te lo da tu madre la primera vez que vuelves a casa con tu dino | No |
 | **Leña de la tribu** 🟡 | Objeto clave: la leña que los Tizones quitaron a la tundra. Se entrega en Colmillo Blanco | Objeto clave | Al vencer a Brasa, en el Barranco Humeante | No |
 | **Trofeos de tribu** 🟡 | Uno por líder, como las medallas (Colmillo de hielo, líder 1…). Se ven en la Dinorecorder | Objeto clave | Al vencer a cada líder | No |
 | **Ámbar** 🟡 | Hace evolucionar a un dino que ya tiene el nivel, si el jugador había cancelado su evolución (GDD 6.2) | **500** | Harry (desde el 2.º líder); cráneos | No |

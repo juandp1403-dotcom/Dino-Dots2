@@ -195,7 +195,7 @@ Dinos que usa: Mamuthus 7, Criolophus 9 (mundo.md, 4.1)
 ```
 
 ### Banda de la tundra: los Tizones 🟡
-Buscan **leña**, lo que más falta en la tundra (mundo.md, sección 12).
+Buscan **leña**, lo que más falta en la tundra (mundo.md, sección 13).
 ```
 Nombre: Brasa (jefe) 🟡
 Papel en la historia: jefe de la banda de la tundra

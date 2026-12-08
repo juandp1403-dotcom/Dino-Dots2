@@ -111,7 +111,16 @@ Salen del laboratorio. El rival dice:
 Al salir de la tienda, el pueblo está más frío de lo normal. Es el hilo que lleva al jugador por toda la tundra.
 
 > **Vecina tejedora:** Se llevaron la leña otra vez. Esta noche toca frío.
-> **Madre** *(si el jugador entra en la cueva)*: Los Tizones… Ten cuidado ahí fuera. Y vuelve antes de que se apague el fuego.
+**La primera vez que el jugador vuelve a casa con su dino** ✅, la madre lo deja descansar (cura al equipo) y le dice:
+
+> **Madre:** Vaya, sí que estás entusiasmado.
+> **Madre:** Toma, mi campeón. *(O "mi campeona", si el jugador es chica.)*
+> *(Le da al jugador el **Mapa** ✅.)*
+> **Madre:** Con esto sabrás en qué parte del mundo estás. Cuídalo.
+
+Las siguientes veces 🟡:
+
+> **Madre:** Los Tizones… Ten cuidado ahí fuera. Y vuelve antes de que se apague el fuego.
 > *(La madre cura al equipo.)*
 
 Al salir hacia el mapa 2, el **tipo raro** espera en el camino:
@@ -525,9 +534,9 @@ En ese momento **el suelo tiembla**. A lo lejos, el volcán **Tova** echa humo.
 
 > **Abuela Arena:** Tova despierta… Las cuatro bestias antiguas también. Lo cuentan los sabios: búscalos.
 
-> **Ocre:** Para llegar a donde viven, tendrás que volar. Mi tribu cruza el desierto por el aire: te enseñamos.
+> **Abuela Arena:** A unas se llega por agua. A otra, subiendo al volcán. Y a la más alta… solo volando.
 
-*(Se abren los santuarios de los legendarios. La tribu de la Arena enseña a **volar en un dino** 🟡.)*
+*(Se abren los santuarios de los legendarios. A volar se aprende más adelante, en los volcanes ✅.)*
 
 ### Escena 5 · El Cañón de los Huesos (mapa 3)
 Un cañón estrecho de roca roja, lleno de huesos de dinos antiguos. Al fondo, la guarida de los Buitres: **jaulas de ramas llenas de dinos robados**.
@@ -582,6 +591,131 @@ La tribu de la Forja también le entrega al jugador **el último de los iniciale
 Más allá de la Forja, el cielo se vuelve gris de ceniza. Al fondo, **Tova**.
 
 Fin del capítulo 4. Sigue el **cuarto nudo**: los volcanes.
+
+---
+
+## Capítulo 5: Los volcanes ✅/🟡
+
+> ✅ Lo pidió el autor:
+> - **La gente es normal, pero muy preocupada por su aspecto.** Abusan de las **aguas termales**, que dicen que rejuvenecen.
+> - **La ropa es fresca y enseña un poco**, para que todos luzcan lo que tienen.
+> - **5 mapas.** En el **3** se consigue la habilidad de **volar**.
+> - Para volar o montar en un dino acuático **solo hace falta tener un dino Volador o uno de Agua**.
+> - Hay **un entrenador que cambia uno de tus dinos por uno de Tierra al azar**, que depende del dino que ofreces. Los legendarios no cuentan. Pregunta si de verdad quieres cambiar.
+> - **Hay menos tiendas cerradas y más hamacas**, por el calor.
+>
+> 🟡 La historia y la banda son una propuesta. Los diálogos, cortos.
+
+**El hilo** 🟡: **los Vapores**, una banda obsesionada con la juventud, se adueñan de las **aguas termales** para bañarse solos todo el día y "no envejecer nunca".
+- Sin termas, el pueblo entero se siente feo y viejo.
+- La líder **Lumbre** se niega a luchar "sin su baño".
+- El jugador libera las termas.
+- Por el camino aprende a volar.
+- Llega a Ciudad Ceniza, vence a Lumbre y sube hacia el cráter de Tova.
+
+### Escena 1 · Los Campos de Ceniza (mapa 1)
+A la salida de la Forja, la tierra se vuelve gris. Llueve ceniza fina, hay fumarolas por todas partes y hace un calor que pega.
+
+Los entrenadores van con poca ropa y la piel brillante de aceite.
+
+> **Bañista:** ¡Uf, qué calor! ¿Vienes a las termas? Yo voy tres veces al día. ¿A que no me echas más de veinte años?
+> **Excursionista:** Dicen que las termas te quitan diez años. Yo llevo dos semanas y ya parezco un niño. …¿No?
+
+### Escena 2 · Las Termas del Vapor (mapa 2)
+Un pueblo-balneario de pozas humeantes escalonadas en la ladera. Casi no hay tiendas cerradas: todo son **toldos** y **hamacas** entre las pozas.
+- **Rufina** cura bajo un toldo rojo y blanco.
+- **Harry** vende bajo uno verde y blanco, abanicándose.
+
+> **Rufina:** Uf, criatura, aquí ni la hoguera hace falta. Ven, que te curo a la sombra.
+> **Harry:** Pociones, redes… y crema para el sol. No, eso no lo vendo. Todavía.
+
+**Las pozas están cerradas.** Los **Vapores** han tapado las fuentes con piedras y toallas, y solo la **Gran Terma**, la de arriba, echa vapor: es la suya.
+
+> **Vecino arrugado:** Tres días sin baño. Mírame. ¡Parezco una pasa!
+> **Señora del espejo:** *(Se mira en un espejo de obsidiana.)* Esa arruga no estaba ayer. Es culpa de los Vapores.
+
+Tomando el sol en una hamaca está **Lumbre**, la líder del Fuego:
+
+> **Lumbre:** ¿Luchar? ¿Sin mi baño de la mañana? Ni hablar. No estoy presentable.
+> **Lumbre:** Si me devuelves mis termas… te espero en Ciudad Ceniza.
+
+En una poza de barro caliente, junto al camino, está **Greda**, la que cambia dinos por dinos de Tierra (ver `mundo.md`, 12.1):
+
+> **Greda:** Barro, ¿eh? Rejuvenece. Y los dinos de Tierra son los que más lo disfrutan.
+> **Greda:** Dame uno de los tuyos y te doy uno de Tierra. Cuál… eso lo decide el barro.
+
+### Escena 3 · La Gran Terma
+Para subir a la Gran Terma hay que vencer a los Vapores, que se relajan en el agua con rodajas de pepino… de cactus en los ojos:
+
+> **Toalla:** ¡Eh! ¡Ni se te ocurra salpicar! Llevo cuatro horas en remojo.
+> *(Combate.)*
+> **Rodaja:** ¿Tú sabes lo que cuesta estar así de guapo? ¡Pues esto!
+> *(Combate.)*
+> **Bruma:** Esta agua es nuestra. Si la comparten… se gasta. Y nosotros envejecemos.
+> *(Combate.)*
+> **Bruma:** …Llevamos años bañándonos aquí. Y seguimos cumpliendo años.
+> **Bruma:** ¿Y si las termas no rejuvenecen? ¿Y si solo… sientan bien?
+> **Bruma:** Entonces mejor bañarse todos juntos. Por lo menos nos reímos.
+
+Los Vapores quitan las piedras y las toallas. Las pozas vuelven a echar vapor y el pueblo entero corre a bañarse.
+
+> **Vecino arrugado:** ¡Ahhh! …¿Ves? Ya me quité diez años.
+> **Lumbre:** Mi baño. Por fin. Ve a Ciudad Ceniza: allí te espero, radiante.
+
+🟡 A partir de aquí, **bañarse en las termas cura al equipo** (PS, PA y estados) gratis. Es la curación propia de esta zona, además de Rufina.
+
+### Escena 4 · El Risco de las Fumarolas (mapa 3) ✅
+Un camino que sube entre columnas de vapor. Las fumarolas lanzan corrientes de aire caliente hacia arriba, y los dinos voladores juegan en ellas.
+
+Arriba de todo, junto a la fumarola más grande, está **Céfira**, la domadora del viento:
+
+> **Céfira:** ¿Ves cómo suben? El aire caliente los lleva. Solo hay que dejarse llevar.
+> **Céfira:** ¿Tienes un dino que vuele? Pues ya está. Súbete y no mires abajo. O sí, que es bonito.
+
+*(El jugador aprende a **volar en un dino** ✅. Solo hace falta tener un dino **Volador** en el equipo ✅.)*
+
+> **Céfira:** Desde arriba se ve todo: el mar de ceniza, Tova… y, muy lejos, la montaña helada.
+
+*(Con el vuelo se puede viajar a cualquier pueblo visitado y llegar a la cima helada y al Lago de la Cumbre.)*
+
+### Escena 5 · Ciudad Ceniza (mapa 4)
+La ciudad más grande del viaje:
+- Casas de piedra volcánica con terrazas.
+- Hamacas en cada azotea y pozas termales en las plazas.
+- Al fondo, enorme y humeando, **Tova**.
+
+> **Joven presumido:** ¿Te gusta mi pintura? Es ceniza con aceite. Lo último.
+> **Abuelo en la hamaca:** Yo no me baño. Por eso tengo esta cara de sabio.
+
+A la entrada del templo de Lumbre espera el **rival** (5.ª batalla):
+
+> **Rival:** ¡Ey, ey, ey! Qué calor, ¿no? Me he bañado cinco veces. ¿Me ves más fuerte?
+> *(Combate.)*
+> **Rival:** Bueeeeeno. Esa Lumbre es dura. ¡Suerte!
+
+### Escena 6 · Lumbre, la líder 8 (Fuego)
+El templo de Lumbre es una terraza abierta sobre un río de lava.
+
+> **Lumbre:** Recién bañada y lista. ¿Qué te parece? Cincuenta años, y ni una arruga.
+> **Lumbre:** Bueno… alguna. Pero con gracia.
+
+Antes de Lumbre luchan **2 guerreros de la tribu**. Después, el combate, el más difícil hasta ahora.
+
+> **Lumbre** *(al perder)*: Me has hecho sudar. Y eso, en mí, es mucho decir.
+> **Lumbre:** Te ganaste esto. Y te lo digo radiante.
+> *(Le da al jugador la **Brasa eterna**, el trofeo de la tribu 🟡, el último.)*
+> **Lumbre:** Tova se está despertando. Si vas a subir… sube con todo.
+
+### Escena 7 · La Subida a Tova (mapa 5)
+El último camino:
+- Sube entre ríos de lava y rocas negras.
+- El cielo está rojo.
+- En el último refugio antes del cráter vive **Ceniza Vieja**, la sabia de Tova (leyenda de Lavasuchus, al final de este archivo).
+- Arriba, en el cráter, **Lavasuchus** (nivel 30).
+
+🔴 **El final del juego** (qué pasa en la cima, el combate final y los finales) lo escribe el autor.
+
+Fin del capítulo 5.
 
 ---
 

@@ -110,11 +110,15 @@
 | **Mapa 3 · Río Grande** (en dino acuático) | 17–20 | Agua profunda: Ictiorey (común), Dunkletipus (común), **Spirokraken** (raro), Shastatitan (raro, 18+). Juncos de las islas: Manglespino, Diploquake (raro, 17+), Stygiferro (raro, 17+) |
 | **Mapa 4 · Pantano Relámpago** (manglar, en dino acuático) | 18–21 | Manglespino, Ferroboa, Voltardilla; Lambeaurorus (raro, 18+) y Glacitaurus (raro, 18+) |
 
-### 3.4 Tercer nudo: desiertos
-| Zona | Conecta | Niveles | Dinos |
-|---|---|---|---|
-| **Ruta 6 · Dunas Blancas** | Pantano / Tres Ríos → Oasis Hueso | 20–23 | Phorusrhacos (común), Carnivex (común), Minmetal (poco común), **Hieratorei** (raro), Titanis (raro) |
-| **Ruta 7 · Cañón de los Huesos** | Oasis Hueso → Forja de Obsidiana | 23–26 | Carnivex, Hieratorei (poco común), Titanis, Meganflow, Ankylomaza (raro) |
+### 3.4 Tercer nudo: el desierto ✅/🟡
+🟡 El desierto tiene **4 mapas**: 2 pueblos (Oasis Hueso y la Forja) y 2 de paso. El detalle está en la sección 11. La hierba alta es **matorral seco**.
+
+| Zona | Niveles | Dinos |
+|---|---|---|
+| **Mapa 1 · Dunas Blancas** | 20–23 | Phorusrhacos (común), Carnivex (común), Minmetal (poco común), **Hieratorei** (raro), Titanis (raro) |
+| **Mapa 2 · Oasis Hueso** (afueras) | 21–23 | Phorusrhacos (común), Minmetal (común), Carnivex (poco común) |
+| **Mapa 3 · Cañón de los Huesos** | 23–26 | Carnivex (común), Titanis (común), Hieratorei (poco común), Meganflow (raro), Ankylomaza (raro) |
+| **Mapa 4 · Forja de Obsidiana** (afueras) | 24–26 | Minmetal, Carnivex; Ankylomaza (raro) |
 
 ### 3.5 Cuarto nudo: volcanes
 | Zona | Conecta | Niveles | Dinos |
@@ -127,7 +131,7 @@
   - En **Puerto Junco**, el anciano barquero regala una cría de uno de los otros dos iniciales (el jugador elige).
   - En la **Forja de Obsidiana**, la tribu regala el último.
   - Así se pueden tener los tres sin que sean comunes.
-- **Elasmodraco** (500, no evoluciona): muy raro, en el **Lago de la Cumbre**, al pie de la montaña helada, a nivel 26–28. Se llega volando, así que es **después del 6.º líder**. En el lago también salen Shastatitan y Quetzalodon.
+- **Elasmodraco** (500, no evoluciona): muy raro, en el **Lago de la Cumbre**, al pie de la montaña helada, a nivel 26–28. Se llega volando, así que es **después de aprender a volar** (volcanes, mapa 3). En el lago también salen Shastatitan y Quetzalodon.
 - **Gigactopus, Xiphaudax, Carnopress, Pyrobeast y las evoluciones de los iniciales** no salen salvajes antes del cuarto nudo: se consiguen **evolucionando**. Aenoborus, Tundruthus y Mirambique solo salen salvajes en los santuarios, tras el 6.º líder.
 
 ### 3.7 Todos los dinos y dónde se consiguen
@@ -144,16 +148,16 @@
 | Veloraz | Salvaje | Aldea Raíz |
 | SaberBeast | Salvaje | Aldea Raíz, Refugio del Risco, Bosque Hondo |
 | Brontopress | Salvaje | Refugio del Risco, Bosque Hondo |
-| Minmetal | Salvaje | Paso del Glaciar (raro), Refugio del Risco, Ruta 6 |
+| Minmetal | Salvaje | Paso del Glaciar (raro), Refugio del Risco, Dunas Blancas, Oasis Hueso, Forja |
 | Dunkletipus | Salvaje | Puerto Junco, Río Grande |
 | Manglespino | Salvaje | Puerto Junco, Aldea Tres Ríos, Río Grande, Pantano Relámpago |
 | Ferroboa | Salvaje | Puerto Junco, Aldea Tres Ríos, Pantano Relámpago |
 | Estegostrius | Salvaje | Puerto Junco, Aldea Tres Ríos |
 | Ictiorey | Salvaje (en el agua) | Río Grande |
 | Spirokraken | Salvaje (raro, en el agua) | Río Grande |
-| Phorusrhacos | Salvaje | Ruta 6 |
-| Carnivex | Salvaje | Ruta 6, Ruta 7 |
-| Hieratorei | Salvaje (raro) | Ruta 6, Ruta 7 |
+| Phorusrhacos | Salvaje | Dunas Blancas, Oasis Hueso |
+| Carnivex | Salvaje | Dunas Blancas, Cañón de los Huesos, Forja |
+| Hieratorei | Salvaje (raro) | Dunas Blancas, Cañón de los Huesos |
 | Dracobeast | Salvaje | Ruta 8, Subida a Tova |
 | Arctodus | Salvaje | Ruta 8, Subida a Tova |
 | Elasmodraco | Salvaje (muy raro) | Lago de la Cumbre, tras el 6.º líder |
@@ -175,8 +179,8 @@ Son **10 pueblos**: 8 con un líder de tribu y 2 sin líder (el pueblo inicial y
 | 5 | **Puerto Junco** | Donde nacen los ríos | Tierra | Pescadores y barqueros | — (regalo de inicial, Don Cambalache y el rival) |
 | 6 | **Aldea Tres Ríos** | Ríos | Tierra | Tribu del Río (Agua) | **Líder 4: Agua** |
 | 7 | **Pantano Relámpago** | Manglares | **Solo por agua** | Tribu de la Tormenta (Eléctrico) | **Líder 5: Eléctrico** |
-| 8 | **Oasis Hueso** | Desierto | Tierra | Tribu de la Arena (Tierra) | **Líder 6: Tierra** |
-| 9 | **Forja de Obsidiana** | Desierto, entrada a los volcanes | Tierra | Tribu de la Forja (Hierro) | **Líder 7: Hierro** |
+| 8 | **Oasis Hueso** | Desierto | Tierra | Tribu de la Arena (Tierra) | **Líder 6: Tierra** (Ocre, melliza de Óxido) |
+| 9 | **Forja de Obsidiana** | Desierto, entrada a los volcanes | Tierra | Tribu de la Forja (Hierro) | **Líder 7: Hierro** (Óxido, mellizo de Ocre) |
 | 10 | **Ciudad Ceniza** | Al pie de Tova | Tierra | Tribu de la Lava (Fuego, Tierra) | **Líder 8: Fuego** |
 
 **Lucha** y **Dragón** no tienen líder:
@@ -222,8 +226,8 @@ Cada inicial queda con 2 o 3 líderes fáciles y 2 o 3 difíciles. Siempre hay u
 
 🟡 **Cómo se abre:**
 - Al caer el líder 6 (Oasis Hueso), **Tova tiembla**.
-- La anciana de la tribu de la Arena cuenta la leyenda de las **cuatro bestias antiguas** que despertaron con el temblor.
-- Ese mismo día el jugador aprende a **volar**.
+- La **Abuela Arena** avisa de que despertaron las **cuatro bestias antiguas** y manda al jugador a buscar a los sabios.
+- ✅ A **volar** se aprende más tarde, en el **mapa 3 de los volcanes** (capítulo 5). Hasta entonces se puede ir al Bosque encantado y a la Pirámide (por agua). La cima helada y el Lago de la Cumbre esperan al vuelo, y el cráter de Tova al final de los volcanes.
 - Desde ese momento se abren los cuatro santuarios:
 
 | Legendario | Santuario | Cómo se llega | Qué hay antes |
@@ -281,7 +285,7 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
 | 1 | Tienda del profesor Farmsworth, recién elegidos los iniciales ✅ | 1 | 5 |
 | 2 | Salida del Paso del Glaciar, justo después del líder 1 ✅ | 2 | 10 |
 | 3 | Puerto Junco | 3 | 16 |
-| 4 | Ruta 6, antes de Oasis Hueso | 4 | 23 |
+| 4 | Dunas Blancas, antes de Oasis Hueso | 4 | 23 |
 | 5 | Ciudad Ceniza, antes del líder 8 | 5 | 28 |
 | 6 | Antes del final | 6 | 30 |
 
@@ -293,7 +297,7 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
 
 ### 7.1 Recorrido
 ```
-                [Cima helada ★ Yutyrano]  (volando, tras el líder 6)
+                [Cima helada ★ Yutyrano]  (volando: el vuelo se aprende en los volcanes)
                         |
                  [Lago de la Cumbre: Elasmodraco]
                         |
@@ -313,9 +317,9 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
                            7 Pantano Relámpago (solo por agua)
                                  |
                 ~~~ [Gran Lago: Pirámide azteca ★ Gigantopitlán] ~~~
-                                 | Ruta 6
-  DESIERTO                 8 Oasis Hueso  (volar; despiertan los legendarios)
-                                 | Ruta 7
+                                 | Dunas Blancas
+  DESIERTO                 8 Oasis Hueso  (despiertan los legendarios)
+                                 | Cañón de los Huesos (guarida de los Buitres)
                            9 Forja de Obsidiana
                                  | Ruta 8
   VOLCANES                 10 Ciudad Ceniza
@@ -326,8 +330,8 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
 ### 7.2 Habilidades de viaje (como llaves que abren el mapa)
 | Habilidad | Cuándo se consigue 🟡 | Qué abre |
 |---|---|---|
-| **Montar un dino acuático** | Lo enseña **Caudal** al vencerlo (líder 4, Aldea Tres Ríos). Pide un dino de Agua en el equipo | El Río Grande y el Pantano Relámpago (líder 5); el Gran Lago con la Pirámide; el río que lleva al Bosque encantado |
-| **Volar en un dino** | En **Oasis Hueso**, al ganarle al líder 6. Pide un dino Volador en el equipo | **Viajar a cualquier pueblo ya visitado**; la **cima helada** y el Lago de la Cumbre |
+| **Montar un dino acuático** | Lo enseña **Caudal** al vencerlo (líder 4, Aldea Tres Ríos). ✅ Solo pide **un dino de Agua en el equipo** | El Río Grande y el Pantano Relámpago (líder 5); el Gran Lago con la Pirámide; el río que lleva al Bosque encantado |
+| **Volar en un dino** | ✅ En el **mapa 3 de los volcanes** (Risco de las Fumarolas). ✅ Solo pide **un dino Volador en el equipo** | **Viajar a cualquier pueblo ya visitado**; la **cima helada** y el Lago de la Cumbre |
 
 🟡 Con una tercera habilidad opcional, **romper rocas** con un dino fuerte, se podrían cerrar cuevas y atajos hasta tarde. Solo si el autor la quiere.
 
@@ -509,7 +513,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 | Minmetal (Hierro) | Veloraz (Fuego) | Fuego ×2 a Hierro |
 
 - Si se le ofrece algo que no acepta: "Ese es demasiado fuerte para mi balsa."
-- 🟡 Más adelante aparece también en el puerto de la Forja, para quien quiera seguir cambiando.
+- 🟡 Más adelante aparece también en la Forja de Obsidiana, para quien quiera seguir cambiando.
 
 ### 10.2 Ritmo y balance del capítulo
 - **Llegada:** el jugador entra a Puerto Junco al nivel 15–16.
@@ -523,7 +527,49 @@ Los diálogos son cortos, de una a tres frases por personaje.
 
 ---
 
-## 11. Rufina y Harry: los servicios de cada pueblo ✅/🟡
+## 11. Capítulo 4: El desierto ✅/🟡
+
+✅ La historia está en `historia.md` y los personajes en `personajes.md`. Aquí va cómo se juega cada mapa.
+
+✅ **La gente es ruda y desconfiada.** La banda, **los Buitres**, roba el agua y también **los dinos de la gente**. **El líder son dos: los mellizos** Ocre (líder 6, Tierra) y Óxido (líder 7, Hierro) 🟡.
+
+🟡 **4 mapas**, como la tundra y los ríos: 2 pueblos y 2 mapas de paso.
+
+**El hilo** 🟡:
+- Los mellizos no se hablan. Ocre guarda el agua del oasis y Óxido el fuego de la forja.
+- Los Buitres aprovechan la pelea para cerrar el oasis y llevarse los dinos (también los que encienden los hornos).
+- El jugador abre la presa (antes de Ocre) y libera a los dinos en la guarida (antes de Óxido).
+- Los mellizos se reconcilian: la forja necesita agua, y el oasis, herramientas.
+
+| Mapa | Qué es | Qué pasa | Entrenadores | Salvajes (matorral seco) |
+|---|---|---|---|---|
+| **1 · Dunas Blancas** | Desierto de dunas con viento constante; **no es un pueblo** | Gente desconfiada; una mujer a la que le robaron su dino. **Rival** (4.ª batalla) | 3: Nómada (Phorusrhacos 20, Phorusrhacos 21), Nómada (Carnivex 21), Cazador (Minmetal 21, Hieratorei 22). **Rival** (4 dinos, as 23) | 3 parches de matorral entre las dunas; Hieratorei y Titanis, raros, en el más escondido |
+| **2 · Oasis Hueso** | Pueblo de tiendas color arena alrededor del oasis, bajo las costillas de un esqueleto gigante | **Rufina** (tienda de lona blanca con flecos rojos) y **Harry** (lona blanca con toldo verde). La **Abuela Arena** cuenta Dino-dots 1 ✅. Los Buitres cierran el oasis río arriba. Al abrir la presa, la **Aguadora** da una **Megapoción** ✅ y Ocre acepta el combate. Tras Ocre: Tova tiembla y se abren los santuarios | En la presa: **Buitres** Polvo y Grava. 2 guerreros de la Arena y **Ocre** | 2 parches en las afueras, junto a la presa |
+| **3 · Cañón de los Huesos** | Cañón de roca roja lleno de huesos antiguos; **no es un pueblo** | La **Cazadora de huesos** pide que le devuelvan su Hieratorei. Al fondo, la guarida con las **jaulas de dinos robados**. Al vencer a los Buitres, los dinos vuelven a sus dueños y la Cazadora da una **Red de hueso** ✅ | 2 de paso (Cazador de huesos: Titanis 23; Nómada: Carnivex 23, Minmetal 23). **Buitres** Salitre, Cardo y **Espina** | 2 parches entre los huesos; Meganflow y Ankylomaza, raros |
+| **4 · Forja de Obsidiana** | Pueblo excavado en roca negra, con hornos enormes | Rufina y Harry (versión forja). Los hornos vuelven a arder con los dinos liberados. Combate con **Óxido**. Llegada de **Ocre** y reconciliación. Óxido da la **Red metálica**. La tribu regala el **último inicial**. **Don Cambalache** también está aquí | 1 de paso (Aprendiz de la forja: Minmetal 24, Stygiferro 25). 2 guerreros de la Forja y **Óxido** | 1 parche en las afueras, hacia los volcanes |
+
+### 11.1 Los regalos del desierto ✅
+| Regalo | Quién lo da | Cuándo |
+|---|---|---|
+| **Megapoción** ✅ | La Aguadora (Oasis Hueso) | Al abrir la presa y devolver el agua al oasis |
+| **Red de hueso** ✅ | La Cazadora de huesos (Cañón de los Huesos) | Al liberar a su Hieratorei de las jaulas de los Buitres |
+| **Red metálica** 🟡 | Óxido | Al vencerlo (es el premio del líder 7, `objetos.md`) |
+| El último inicial 🟡 | La tribu de la Forja | Al vencer a Óxido (`mundo.md`, 3.6) |
+
+### 11.2 Ritmo y balance del capítulo
+- **Llegada:** el jugador entra a las dunas al nivel 21–22.
+- **Rival:** su as es de nivel 23.
+- **Hasta Ocre** (as 24): dunas, los Buitres de la presa y 2 guerreros. Llega al **23–24**.
+- **Hasta Óxido** (as 27): cañón, los Buitres de la guarida y 2 guerreros. Llega al **26–27**.
+- **Ayudas contra cada mellizo:**
+  - Contra Ocre (Tierra), las ayudas vienen de antes: los Planta y los Agua de los ríos, y Mozza o Trice para quien los tenga.
+  - Contra Óxido (Hierro), **Carnivex** (Fuego) sale en las dunas y en el cañón.
+- **Después de Ocre** se abren los santuarios de los legendarios (sección 5). A volar se aprende en los volcanes.
+- **Trofeos:** Sol de arena (Ocre) y Martillo de obsidiana (Óxido) 🟡.
+
+---
+
+## 12. Rufina y Harry: los servicios de cada pueblo ✅/🟡
 
 ✅ En **cada pueblo** hay dos tiendas de campaña. Su tienda y su ropa se adaptan al lugar ✅ (diseños por zona en `personajes.md`).
 
@@ -533,13 +579,15 @@ Los diálogos son cortos, de una a tres frases por personaje.
 | **Qué hace** | Cura al equipo gratis (PS, PA y estados) | Vende objetos **según el nivel de los rivales de la zona** ✅ (`objetos.md`) |
 | **Su tienda en cada zona** 🟡 | Tundra: pieles blancas con franjas rojas. Bosque: lona de fibra con hojas rojas. Ríos: juncos blancos y telas rojas. Desierto: lona blanca con flecos rojos. Volcanes: pieles negras con pintura roja y blanca | Tundra: pieles blancas con musgo verde. Bosque: hojas verdes sobre fibra blanca. Ríos: hojas enceradas verdes y conchas blancas. Desierto: lona blanca con toldo verde. Volcanes: cuero verde oscuro con huesos blancos |
 
-🟡 En los pueblos de los santuarios de los legendarios no hay tiendas: el jugador ya puede volar a cualquier pueblo.
+🟡 En los santuarios de los legendarios no hay tiendas.
 
 ---
 
-## 12. Las bandas: una por pueblo, antes del líder ✅/🟡
+## 13. Las bandas: una por pueblo, antes del líder ✅/🟡
 
-✅ En cada pueblo con líder hay una **banda** que hay que vencer antes del líder. 🟡 En las zonas con dos líderes hay una sola banda que se enfrenta dos veces: en el bosque, partida en dos mitades; en los ríos, los Estruendo, una vez antes de cada líder. Cada una busca el **recurso que más falta en su zona**.
+✅ En cada pueblo con líder hay una **banda** que hay que vencer antes del líder. 🟡 En las zonas con dos líderes hay una sola banda que se enfrenta dos veces: en el bosque, partida en dos mitades; en los ríos, los Estruendo; en el desierto, los Buitres. Siempre una vez antes de cada líder.
+
+✅ **Las bandas no son malvadas**, salvo que los Buitres están acostumbrados a lo peor y van más lejos: también roban dinos. Cada una busca el **recurso que más falta en su zona**.
 
 ✅ **No son malos.** Son personas que no saben hacer las cosas bien: el mundo vivió en el caos y la gente no aprendió a convivir. Todas siguen el mismo esquema:
 1. Acaparan el recurso, y eso hace daño a todos (también a ellos).
@@ -551,8 +599,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 | Colmillo Blanco (1, Hielo) | **Los Tizones** (jefe Brasa) | Leña | Acaparan la leña de toda la tundra en una hoguera que nadie usa | Devuelven la leña y la hoguera de la tribu vuelve a arder |
 | Aldea Raíz (2, Planta) y Refugio del Risco (3, Volador) | **Los Semilleros** ✅/🟡, partidos en dos: **las Raíces** (jefa Bellota, abajo) y **las Terrazas** (jefe Terrón, arriba) | Cultivo: la **Semilla Madre** | ✅ Se pelean entre ellos por cultivar y luchan contra quien amenace su tesoro. Cada mitad quiere la Semilla en su sitio; las Terrazas llenan de huertos los nidos de la tribu del Cielo | Plantan la Semilla **juntos**, donde el bosque se junta con la ladera |
 | Aldea Tres Ríos (4, Agua) y Pantano Relámpago (5, Eléctrico) | **Los Estruendo** ✅/🟡 (jefe Bombo): banda de tambores ruidosa, escandalosa y con ganas de destacar ✅. Se les vence dos veces | Peces y luz (hongos luminosos) | Cierran el río con redes para su Gran Fiesta (el ruido espanta al resto de los peces). Después arrancan los hongos del pantano para iluminar su escenario y lo dejan a oscuras | Quitan las redes; replantan los hongos por los caminos y tocan para todo el pantano |
-| Oasis Hueso (6, Tierra) | **Los Cántaros** (jefa Seca) | Agua | Cierran el oasis con rocas para llenar sus cántaros y se está secando | Quitan las rocas y el agua vuelve a correr |
-| Forja de Obsidiana (7, Hierro) | **Los Yunques** (jefe Martillo) | Mineral | Excavan bajo la forja y los túneles se derrumban | Apuntalan los túneles y trabajan con la tribu |
+| Oasis Hueso (6, Tierra) y Forja de Obsidiana (7, Hierro) | **Los Buitres** ✅/🟡 (jefa Espina): acostumbrados a lo peor ✅ | Agua, y los **dinos de la gente** ✅ | Cierran el oasis con una presa y roban los dinos de quien se queja (también los que encienden los hornos de la Forja), para que nadie pueda defenderse ✅ | Abren la presa; liberan a los dinos de las jaulas del Cañón de los Huesos |
 | Ciudad Ceniza (8, Fuego) | **Los Vapores** (jefa Bruma) | Aguas termales | Tapan las fuentes para bañarse solos y las de la ciudad se secan | Abren las fuentes para todos |
 
 - **Cada banda** tiene un jefe y 2 miembros. Los niveles van 1–2 por debajo del líder. Diseños y equipos en `personajes.md`.
@@ -560,7 +607,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 
 ---
 
-## 13. Los sabios de los legendarios ✅/🟡
+## 14. Los sabios de los legendarios ✅/🟡
 
 ✅ Cerca de cada legendario hay un **sabio**, distinto en cada lugar, que cuenta su leyenda. Diseños en `personajes.md` y leyendas en `historia.md`.
 
@@ -573,13 +620,13 @@ Los diálogos son cortos, de una a tres frases por personaje.
 
 ---
 
-## 14. NPC por zona ✅/🟡
+## 15. NPC por zona ✅/🟡
 
 ✅ Cada zona tiene **varios NPC** con la **ropa del lugar**. La tabla de ropa por zona y los NPC de la tundra están en `personajes.md`.
 
 🟡 Mínimo **4 NPC por pueblo**, y **1 o 2 en cada mapa que no es pueblo**. Cada uno dice una o dos frases, y al menos uno da una pista útil (un tipo débil, dónde sale un dino, adónde fue la banda).
 
-## 15. Pendiente 🔴
+## 16. Pendiente 🔴
 - [ ] Confirmar las rutas y dónde sale cada dino (sección 3).
 - [ ] Nombres de los pueblos, las rutas y los líderes (personajes en `personajes.md`).
 - [ ] El rival: nombre y aspecto (su papel ya está en `historia.md`).
