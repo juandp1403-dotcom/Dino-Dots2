@@ -161,7 +161,7 @@ script = ExtResource("4_caja")
 
 [node name="PanelAcciones" type="Panel" parent="."]
 visible = false
-offset_left = 124.0
+offset_left = 116.0
 offset_top = 112.0
 offset_right = 240.0
 offset_bottom = 160.0
@@ -170,15 +170,16 @@ mouse_filter = 2
 [node name="Menu" type="Control" parent="PanelAcciones"]
 anchors_preset = 0
 offset_left = 8.0
-offset_top = 9.0
-offset_right = 108.0
+offset_top = 7.0
+offset_right = 116.0
 offset_bottom = 41.0
 mouse_filter = 2
 script = ExtResource("5_menu")
 columnas = 2
-ancho_columna = 54.0
-alto_fila = 16.0
+ancho_columna = 58.0
+alto_fila = 18.0
 permite_cancelar = false
+variacion_texto = &"TextoTabla"
 
 [node name="PanelMovimientos" type="Panel" parent="."]
 visible = false

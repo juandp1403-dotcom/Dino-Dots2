@@ -21,7 +21,7 @@ var columna: int = 1
 var fila: int = 3
 var _activo: bool = false
 var _cuadro_activacion: int = -1
-var _cursor: Label
+var _cursor: TextureRect
 var _letras: Array[Label] = []
 var _personaje: Sprite2D
 var _tiempo: float = 0.0
@@ -39,7 +39,8 @@ func _ready() -> void:
 			_etiqueta(FILAS[y][x], _posicion(x, y))
 	_etiqueta(BORRAR, _posicion(0, FILAS.size()))
 	_etiqueta(LISTO, _posicion(1, FILAS.size()))
-	_cursor = _etiqueta(MenuOpciones.CURSOR, Vector2.ZERO)
+	_cursor = MenuOpciones.crear_cursor()
+	add_child(_cursor)
 	_personaje = Sprite2D.new()
 	_personaje.hframes = 3
 	_personaje.vframes = 4
@@ -132,7 +133,7 @@ func _terminar(resultado: String) -> void:
 func _actualizar() -> void:
 	for i: int in _letras.size():
 		_letras[i].text = nombre[i] if i < nombre.length() else "_"
-	_cursor.position = _posicion(columna, fila) - Vector2(MenuOpciones.ANCHO_CURSOR, 0)
+	_cursor.position = _posicion(columna, fila) - Vector2(MenuOpciones.ANCHO_CURSOR, 0) + MenuOpciones.DESPLAZAMIENTO_CURSOR
 
 
 func _columnas(p_fila: int) -> int:

@@ -33,7 +33,7 @@ const CENTRO_PLATAFORMA_RIVAL: Vector2 = Vector2(186, 72)
 const RADIOS_PLATAFORMA_RIVAL: Vector2 = Vector2(46, 10)
 const CENTRO_PLATAFORMA_JUGADOR: Vector2 = Vector2(58, 109)
 const RADIOS_PLATAFORMA_JUGADOR: Vector2 = Vector2(52, 11)
-const ANCHO_TEXTO_CON_MENU: float = 112.0
+const ANCHO_TEXTO_CON_MENU: float = 104.0
 const PARPADEOS_GOLPE: int = 3
 const SEGUNDOS_PARPADEO: float = 0.07
 const DISTANCIA_EMBESTIDA: float = 6.0
@@ -57,6 +57,9 @@ const TEXTO_ESTADO: Dictionary[String, String] = {
 const COLOR_ESTADO: Dictionary[String, Color] = {
 	"quemado": Color("#C83C28"), "paralizado": Color("#C89B10"), "congelado": Color("#3C8CB4"), "envenenado": Color("#8A3CA0"),
 }
+const POSICION_TABLON: Vector2 = Vector2(-4, -1)
+const TAMANO_TABLON: Vector2 = Vector2(56, 15)
+const COLOR_TABLON_ELEGIDO: Color = Color(1.25, 1.2, 1.1)
 const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(9, 37)
 const Y_RETRATO: float = 4.0
 const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(129, 94)
@@ -131,6 +134,7 @@ var _textura_fondo: Texture2D
 func _ready() -> void:
 	fondo.draw.connect(_dibujar_fondo)
 	menu_acciones.configurar(ACCIONES, 2)
+	_poner_tablones()
 	menu_movimientos.seleccion_cambiada.connect(_actualizar_info_movimiento)
 	menu_mochila.seleccion_cambiada.connect(_actualizar_descripcion_mochila)
 	barra_jugador.valor_mostrado.connect(_al_cambiar_ps_jugador)
@@ -272,6 +276,26 @@ func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	nivel_rival.text = texto_nivel(dino.nivel)
 	barra_rival.fijar(dino.ps_actual, dino.ps_max())
 	_mostrar_estado(quemado_rival, dino.estado)
+
+
+## Cada acción sobre su tablón de madera (interfaz.md 3); el elegido se aclara.
+func _poner_tablones() -> void:
+	var tablones: Array[Panel] = []
+	for i: int in ACCIONES.size():
+		var tablon: Panel = Panel.new()
+		tablon.theme_type_variation = &"Tablon"
+		tablon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tablon.position = menu_acciones.position + Vector2((i % 2) * menu_acciones.ancho_columna,
+				(i / 2) * menu_acciones.alto_fila) + POSICION_TABLON
+		tablon.size = TAMANO_TABLON
+		panel_acciones.add_child(tablon)
+		panel_acciones.move_child(tablon, menu_acciones.get_index())
+		tablones.append(tablon)
+	var aclarar: Callable = func(elegido: int) -> void:
+		for i: int in tablones.size():
+			tablones[i].modulate = COLOR_TABLON_ELEGIDO if i == elegido else Color.WHITE
+	menu_acciones.seleccion_cambiada.connect(aclarar)
+	aclarar.call(menu_acciones.indice)
 
 
 ## La etiqueta QUE / PAR / CON / ENV del recuadro, o nada si no tiene estado.

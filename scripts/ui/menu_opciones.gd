@@ -1,6 +1,6 @@
 class_name MenuOpciones
 extends Control
-## Menú de opciones en cuadrícula con cursor ▶ (acciones de combate, tienda, Sí/No…).
+## Menú de opciones en cuadrícula con cursor de hueso (interfaz.md: cursores de hueso) (acciones de combate, tienda, Sí/No…).
 ## Uso:  menu.configurar(["LUCHAR", "MOCHILA", "HUIR"], 2)
 ##       var i: int = await menu.elegir()   # -1 si se cancela
 
@@ -8,8 +8,10 @@ signal elegido(indice: int)
 signal cancelado
 signal seleccion_cambiada(indice: int)
 
-const CURSOR: String = "▶"
-const ANCHO_CURSOR: float = 7.0
+const TEXTURA_CURSOR: Texture2D = preload("res://assets/sprites/ui/cursor_menu.png")
+const ANCHO_CURSOR: float = 9.0
+## El hueso (8×6) sobresale 2 px a la izquierda y queda centrado en la letra.
+const DESPLAZAMIENTO_CURSOR: Vector2 = Vector2(-2, 3)
 const SIN_RESULTADO: int = -2
 const COLOR_DESHABILITADO: Color = Color(1, 1, 1, 0.45)
 
@@ -17,21 +19,22 @@ const COLOR_DESHABILITADO: Color = Color(1, 1, 1, 0.45)
 @export var ancho_columna: float = 60.0
 @export var alto_fila: float = 13.0
 @export var permite_cancelar: bool = true
+## Variación de tema de las etiquetas (p. ej. TextoTabla, letra clara sobre madera).
+@export var variacion_texto: StringName = &""
 
 var indice: int = 0
 var activo: bool = false
 var _opciones: PackedStringArray = []
 var _habilitadas: Array[bool] = []
 var _etiquetas: Array[Label] = []
-var _cursor: Label
+var _cursor: TextureRect
 var _resultado: int = SIN_RESULTADO
 ## Cuadro en que se activó: la pulsación que cerró el texto anterior no debe elegir nada.
 var _cuadro_activacion: int = -1
 
 
 func _ready() -> void:
-	_cursor = Label.new()
-	_cursor.text = CURSOR
+	_cursor = crear_cursor()
 	add_child(_cursor)
 	_cursor.visible = false
 
@@ -49,6 +52,7 @@ func configurar(opciones: PackedStringArray, p_columnas: int = -1, habilitadas: 
 	for i: int in _opciones.size():
 		var etiqueta: Label = Label.new()
 		etiqueta.text = _opciones[i]
+		etiqueta.theme_type_variation = variacion_texto
 		etiqueta.position = _posicion(i) + Vector2(ANCHO_CURSOR, 0)
 		if i < _habilitadas.size() and not _habilitadas[i]:
 			etiqueta.modulate = COLOR_DESHABILITADO
@@ -92,6 +96,7 @@ func cancelar() -> void:
 
 
 func _process(_delta: float) -> void:
+	_process_cursor()
 	if not activo or _opciones.is_empty() or Engine.get_process_frames() == _cuadro_activacion:
 		return
 	var nuevo: int = indice
@@ -125,10 +130,25 @@ func _process(_delta: float) -> void:
 		seleccion_cambiada.emit(indice)
 
 
+## El cursor de hueso, para quien dibuja su propia cuadrícula (teclado de nombre).
+static func crear_cursor() -> TextureRect:
+	var cursor: TextureRect = TextureRect.new()
+	cursor.texture = TEXTURA_CURSOR
+	cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return cursor
+
+
+## Mueve el cursor un píxel adelante y atrás, como si señalara.
+func _process_cursor() -> void:
+	if _cursor != null and _cursor.visible:
+		var paso: float = 1.0 if (Time.get_ticks_msec() / 400) % 2 == 0 else 0.0
+		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR + Vector2(paso if activo else 0.0, 0)
+
+
 func _posicion(i: int) -> Vector2:
 	return Vector2((i % columnas) * ancho_columna, (i / columnas) * alto_fila)
 
 
 func _actualizar_cursor() -> void:
 	if _cursor != null:
-		_cursor.position = _posicion(indice)
+		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR
