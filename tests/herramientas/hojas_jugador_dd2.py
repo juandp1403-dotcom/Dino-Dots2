@@ -8,6 +8,10 @@ del autor en `arte/jugador/` (fondo magenta).
   24×32 como las de Dino-dots 1. Cada cuadro se reduce por mayoría de color (nítido) con contorno de 1 px; en cada
   fila los cuadros conservan su posición relativa (los pies no bailan).
 - `fondo_elegir.jpg` → `assets/sprites/ui/personaje_fondo_dd2.png` (240×112).
+
+Personajes de la tundra (hojas de Gemini en la carpeta de imágenes del autor, mismo formato):
+    python tests/herramientas/hojas_jugador_dd2.py --tundra [--vista carpeta]
+Gemini llena cada celda igual sea niño o adulto: la estatura de cada uno en el mapa está en `TUNDRA`.
 """
 
 import sys
@@ -50,12 +54,46 @@ def celdas(ruta: Path) -> tuple[np.ndarray, list[list[tuple]]]:
     return rgba, cajas
 
 
-def hoja(ruta: Path) -> Image.Image:
+CARPETA_TUNDRA = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj tundra" / "caminar"
+## Alto en el mapa (px) de la figura de frente quieta, con lo que lleve encima de la cabeza (lanza, cayado, corona).
+TUNDRA: dict[str, int] = {
+    "rival_chico": 30, "madre": 30, "farmsworth": 26, "tipo_raro": 30, "rufina_tundra": 27, "harry_tundra": 31,
+    "nevra": 31, "nina_del_hielo": 23, "brasa": 31, "chispa": 24, "hollin": 26, "pastor_de_mamuts": 31,
+    "viejo_pescador": 28, "guardian_del_glaciar": 31, "cazadora_de_paso": 30, "vecino_de_la_salida": 31,
+    "vecina_tejedora": 27, "nino_con_mocos": 22,
+}
+
+
+## Personajes cuyo rojo es fino y se pierde al reducir (las franjas del abrigo de Rufina): se refuerza.
+REFORZAR_ROJO = {"rufina_tundra"}
+PARTE_ROJA = 0.16
+
+
+def reforzar_rojo(trozo: np.ndarray, figura: np.ndarray) -> np.ndarray:
+    """Cada píxel cuya zona tiene al menos PARTE_ROJA de rojo se vuelve rojo (el rojo medio de esa zona)."""
+    rgb = trozo[..., :3].astype(int)
+    rojo = (rgb[..., 0] > 120) & (rgb[..., 0] - rgb[..., 1] > 70) & (rgb[..., 0] - rgb[..., 2] > 60) & (trozo[..., 3] > 0)
+    alto, ancho = figura.shape[:2]
+    fy, fx = trozo.shape[0] / alto, trozo.shape[1] / ancho
+    salida = figura.copy()
+    for j in range(alto):
+        for i in range(ancho):
+            if figura[j, i, 3] == 0:
+                continue
+            zona = rojo[int(j * fy):max(int(j * fy) + 1, int((j + 1) * fy)), int(i * fx):max(int(i * fx) + 1, int((i + 1) * fx))]
+            if zona.mean() >= PARTE_ROJA:
+                ys, xs = np.nonzero(zona)
+                salida[j, i, :3] = rgb[int(j * fy) + ys, int(i * fx) + xs].mean(axis=0)
+    return salida
+
+
+def hoja(ruta: Path, alto_figura: int = ALTO_FIGURA, rojo: bool = False) -> Image.Image:
     rgba, cajas = celdas(ruta)
     alto_hoja, ancho_hoja = rgba.shape[:2]
-    # Un solo factor para toda la hoja: la figura de frente, quieta, mide ALTO_FIGURA.
+    # Un solo factor para toda la hoja: la figura de frente, quieta, mide `alto_figura`, y ninguna pasa del cuadro.
     frente = cajas[0][0]
-    factor = (frente[1] - frente[0]) / ALTO_FIGURA
+    ancho_max = max(c[3] - c[2] for fila in cajas for c in fila)
+    factor = max((frente[1] - frente[0]) / alto_figura, ancho_max / CUADRO[0])
     salida = Image.new("RGBA", (CUADRO[0] * 3, CUADRO[1] * 4))
     for fila in range(4):
         quieto = cajas[fila][0]
@@ -66,7 +104,12 @@ def hoja(ruta: Path) -> Image.Image:
             y0, y1, x0, x1 = cajas[fila][columna]
             trozo = rgba[y0:y1, x0:x1]
             alto = max(1, round((y1 - y0) / factor))
-            figura = Image.fromarray(contorno(a_mayoria(trozo, alto)))
+            reducida = a_mayoria(trozo, alto)
+            if rojo:
+                filas = np.nonzero(trozo[..., 3].any(1))[0]
+                columnas = np.nonzero(trozo[..., 3].any(0))[0]
+                reducida = reforzar_rojo(trozo[filas[0]:filas[-1] + 1, columnas[0]:columnas[-1] + 1], reducida)
+            figura = Image.fromarray(contorno(reducida))
             # Posición relativa a la figura quieta de su fila (desplazada a su celda en la hoja del autor).
             centro = (x0 + x1) / 2 - columna * celda_x
             x = round(CUADRO[0] / 2 + (centro - centro_quieto) / factor - figura.width / 2)
@@ -77,11 +120,30 @@ def hoja(ruta: Path) -> Image.Image:
     return salida
 
 
+def tundra(vista: Path | None) -> None:
+    hechas = []
+    for nombre, alto in TUNDRA.items():
+        imagen = hoja(CARPETA_TUNDRA / f"{nombre}_caminar.png", alto, nombre in REFORZAR_ROJO)
+        imagen.save(PERSONAJES / f"{nombre}.png")
+        hechas.append((nombre, imagen))
+    if vista:
+        por_fila = 6
+        filas = (len(hechas) + por_fila - 1) // por_fila
+        mosaico = Image.new("RGBA", (por_fila * 78, filas * 134), (40, 52, 80, 255))
+        for i, (_, imagen) in enumerate(hechas):
+            mosaico.alpha_composite(imagen, ((i % por_fila) * 78 + 3, (i // por_fila) * 134 + 3))
+        mosaico.resize((mosaico.width * 3, mosaico.height * 3), Image.Resampling.NEAREST).save(vista / "hojas_tundra_x3.png")
+    print("Listo:", ", ".join(n for n, _ in hechas))
+
+
 def main() -> None:
     vista = None
     if "--vista" in sys.argv:
         vista = Path(sys.argv[sys.argv.index("--vista") + 1])
         vista.mkdir(parents=True, exist_ok=True)
+    if "--tundra" in sys.argv:
+        tundra(vista)
+        return
     for nombre in ("jugador", "jugadora"):
         imagen = hoja(FUENTE / f"{nombre}_caminar.jpg")
         imagen.save(PERSONAJES / f"{nombre}.png")
