@@ -572,8 +572,67 @@ def tambor_lejano():
 	return x
 
 
+# --- Ambiente de las zonas de Dino-dots 2 (la tundra usa viento_helado y los volcanes viento_caliente)
+
+def bosque():
+	"""Hojas que se mueven, pájaros a lo lejos y un pájaro carpintero."""
+	s = 12.6
+	x = pajaros() * 0.8
+	x += banda(ruido(int(s * SRX), 14000), 2500, 6000) * 0.05 * vaiven(s, 0.1, 1.5) ** 2
+	for d in (2.3, 8.1):
+		for i in range(azar.integers(5, 9)):
+			golpe = chip.palos() * 0.35 * (1 - i * 0.06)
+			j = int((d + i * 0.07) * SRX)
+			x[j:j + len(golpe)] += golpe
+	return x
+
+
+def rio():
+	"""Agua que corre, burbujas y ranas que croan."""
+	s = 10.6
+	n = int(s * SRX)
+	x = banda(ruido(n, 14000), 300, 1400) * 0.5 * vaiven(s, 0.6, 6) + banda(ruido(n, 14000), 1800, 4200) * 0.12 * vaiven(s, 0.3, 9)
+	x += np.resize(burbujas(s - 0.2, 30, 300, 900), n) * 0.25
+	for d in (1.4, 1.75, 5.9, 6.2, 6.5, 9.1):
+		t = tiempo(0.16)
+		croar = banda(pulso(fase(curva([140, 110], len(t)), len(t)), 0.3), 300, 900) * escalones(np.sin(np.pi * t / 0.16) * (np.sin(2 * np.pi * 38 * t) > -0.2))
+		j = int(d * SRX)
+		x[j:j + len(croar)] += croar * 0.5
+	return x
+
+
+def desierto():
+	"""Viento seco que arrastra arena y cigarras que chirrían a ratos."""
+	s = 10.6
+	n = int(s * SRX)
+	t = tiempo(s)
+	fuerza = vaiven(s, 0.2, 0.8)
+	x = banda(ruido(n, 12000), 400, 1100) * 0.7 * fuerza + agudo(ruido(n, 16000), 5000) * 0.08 * fuerza ** 2
+	cigarra = pulso(fase(4600, n), 0.5) * (np.sin(2 * np.pi * 45 * t) > 0) * ((t % 5.3) > 2.6) * np.clip(np.sin(np.pi * ((t % 5.3) - 2.6) / 2.7), 0, 1)
+	return x + grave(cigarra, 6500) * 0.12
+
+
+def cueva_cristal():
+	"""Pueblo Espejismo: gotas que caen en charcos, un zumbido hondo y los cristales que tintinean."""
+	s = 9.6
+	n = int(s * SRX)
+	x = fondo(s, 600, 140) * 0.8 * vaiven(s, 0.6, 0.5)
+	for d in np.sort(azar.uniform(0, s - 0.6, 11)):
+		f = azar.uniform(900, 1700)
+		t = tiempo(0.3)
+		gota = np.sin(2 * np.pi * fase(curva([f, f * 1.6], len(t)), len(t))) * escalones(np.exp(-t * 18))
+		j = int(d * SRX)
+		x[j:j + len(gota)] += gota * azar.uniform(0.2, 0.45)
+	for d in (3.1, 7.4):
+		brillo = tintineo(0.8, 5, 4200)
+		j = int(d * SRX)
+		x[j:j + len(brillo)] += brillo * 0.12
+	return x
+
+
 BUCLES = {"lava": lava, "fuego": fuego, "pajaros": pajaros, "grillos": grillos, "viento": viento, "temblor": temblor,
-		  "viento_helado": viento_helado, "viento_caliente": viento_caliente, "tambor_lejano": tambor_lejano}
+		  "viento_helado": viento_helado, "viento_caliente": viento_caliente, "tambor_lejano": tambor_lejano,
+		  "bosque": bosque, "rio": rio, "desierto": desierto, "cueva_cristal": cueva_cristal}
 # Sueltos, para las cinemáticas.
 SUELTOS = {
 	"salpicar": lambda: juntar((0, soplo(1.0, 250, 1500, [(0, 0), (0.1, 1), (0.4, 0.5), (1, 0)], 7000), 1), (0, tambor(170, 45, 0.5, 0.8), 1.1), (0.25, burbujas(0.9, 12, 120, 380), 0.6)),

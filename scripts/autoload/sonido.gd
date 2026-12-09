@@ -2,6 +2,7 @@ extends Node
 ## Autoload Sonido: música, gritos de los dinos, efectos y ruidos de ambiente (GDD 15.1).
 ## Los volúmenes están en los canales de default_bus_layout.tres (Ambiente, al 75 %).
 ##   Sonido.escena("nivel_0_prado")   # su música y su ambiente
+##   Sonido.zona("tundra")            # música, ambiente y combate de una zona de Dino-dots 2
 ##   Sonido.musica(&"combate")        # cambia de canción; si ya suena, sigue (&"" = silencio)
 ##   Sonido.ambiente(&"lava")         # igual, con el ruido de fondo
 ##   Sonido.grito(&"t_rey")           # espera su turno: los gritos nunca se mezclan
@@ -29,7 +30,20 @@ const ESCENAS: Dictionary[String, Array] = {
 	"nivel_5_postgame": [&"volcan", &"lava"],
 }
 
+## [música del mapa, ambiente, música de combate] de cada zona de Dino-dots 2 (mundo.md), con instrumentos de época.
+const ZONAS: Dictionary[String, Array] = {
+	"tundra": [&"tundra", &"viento_helado", &"combate_tundra"],
+	"bosque": [&"bosque", &"bosque", &"combate_bosque"],
+	"rios": [&"rios", &"rio", &"combate_rios"],
+	"desierto": [&"desierto", &"desierto", &"combate_desierto"],
+	"volcanes": [&"volcanes", &"viento_caliente", &"combate_volcanes"],
+	"espejismo": [&"espejismo", &"cueva_cristal", &"combate_espejismo"],
+}
+const MUSICA_COMBATE: StringName = &"combate"
+
 var musica_actual: StringName = &""
+## La zona donde está el jugador ("" fuera de las zonas de Dino-dots 2): elige la canción de los combates.
+var zona_actual: String = ""
 var ambiente_actual: StringName = &""
 
 var _musica: AudioStreamPlayer
@@ -78,9 +92,22 @@ func cerrar_juego() -> void:
 
 
 func escena(nombre: String) -> void:
+	zona_actual = ""
 	var sonidos: Array = ESCENAS.get(nombre, [&"", &""])
 	musica(sonidos[0])
 	ambiente(sonidos[1])
+
+
+func zona(nombre: String) -> void:
+	zona_actual = nombre if ZONAS.has(nombre) else ""
+	if zona_actual != "":
+		musica(ZONAS[zona_actual][0])
+		ambiente(ZONAS[zona_actual][1])
+
+
+## La canción de combate de la zona actual, o la de siempre fuera de las zonas.
+func musica_de_combate() -> StringName:
+	return ZONAS[zona_actual][2] if ZONAS.has(zona_actual) else MUSICA_COMBATE
 
 
 func musica(nombre: StringName) -> void:

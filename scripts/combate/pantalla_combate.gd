@@ -20,6 +20,7 @@ extends CanvasLayer
 ##   "textos_derrota": Array    lo que dice el entrenador si el jugador pierde
 ##   "monedas_derrota": int     monedas que se pierden al perder (GDD 11.3)
 ##   "escenario": String        fondo del combate (si no es el de la escena actual)
+##   "musica": StringName       canción del combate (si no es la de la zona, Sonido.musica_de_combate())
 ##   "retrato_entrenador": Texture2D  el entrenador aparece con él cuando habla entre dinos
 ##                                    y al perder (como en Rojo Fuego)
 
@@ -166,7 +167,7 @@ func combatir(equipo: Array[DinoInstancia], rivales: Array[DinoInstancia], opcio
 		opciones["forcejeo"] = Catalogo.movimiento_forcejeo()
 	var musica_anterior: StringName = Sonido.musica_actual
 	var ambiente_anterior: StringName = Sonido.ambiente_actual
-	Sonido.musica(&"combate")
+	Sonido.musica(_opciones.get("musica", Sonido.musica_de_combate()))
 	Sonido.ambiente(&"")   # sin pájaros ni viento
 	motor = MotorCombate.new(equipo, rivales, opciones, rng)
 	_conectar_motor()

@@ -119,7 +119,33 @@ def cuerda(f: float, seg: float) -> np.ndarray:
 	return (0.85 * triangulo(p) + 0.4 * pulso(p, 0.25) * np.exp(-t * 9)) * escalones(np.exp(-t * 4.5) * np.clip((t[-1] - t) / 0.03, 0, 1))
 
 
+def litofono(f: float, seg: float) -> np.ndarray:
+	"""Piedras que cantan (Pueblo Espejismo): golpe brillante, armónicos que no casan y una cola larga."""
+	t = tiempo(1.3)
+	n = len(t)
+	return (triangulo(fase(f, n) + 0.25) * escalones(np.exp(-t * 3.2))
+			+ 0.45 * np.sin(2 * np.pi * fase(f * 2.76, n)) * escalones(np.exp(-t * 8))
+			+ 0.25 * np.sin(2 * np.pi * fase(f * 5.4, n)) * escalones(np.exp(-t * 18))
+			+ 0.15 * ruido(n, 12000) * np.exp(-t * 300))
+
+
+def arco(f: float, seg: float) -> np.ndarray:
+	"""Arco de boca (desierto): una cuerda pulsada cuya boca abre y cierra el timbre."""
+	t = tiempo(min(seg + 0.05, 0.9))
+	p = fase(f, len(t))
+	x = pulso(p, 0.18)
+	boca = 0.5 + 0.5 * np.sin(2 * np.pi * 2.6 * t)
+	return (banda(x, 300, 800) * (1 - boca) + banda(x, 900, 2000) * boca + 0.5 * triangulo(p + 0.25)) 		* escalones(np.exp(-t * 3.5) * np.clip((t[-1] - t) / 0.03, 0, 1))
+
+
 # ------------------------------------------------------------------ tambores
+
+def tambor_agua() -> np.ndarray:
+	"""Calabaza boca abajo en un cuenco de agua (los ríos): el tono sube después del golpe."""
+	t = tiempo(0.34)
+	p = fase(105 * (1 + 0.55 * (1 - np.exp(-t * 14))), len(t)) + 0.25
+	return triangulo(p) * escalones(np.exp(-t * 9)) + 0.2 * grave(ruido(len(t), 5000), 1500) * np.exp(-t * 80)
+
 
 def tambor(f0: float, f1: float, seg: float, golpe: float = 0.35) -> np.ndarray:
 	t = tiempo(seg)
@@ -156,7 +182,7 @@ TAMBORES = {
 	"grave": lambda: tambor(190, 82, 0.32),
 	"medio": lambda: tambor(270, 128, 0.24),
 	"agudo": lambda: tambor(390, 196, 0.17),
-	"palos": palos, "palmas": palmas, "sonajero": sonajero, "uh": grito_tribu,
+	"palos": palos, "palmas": palmas, "sonajero": sonajero, "uh": grito_tribu, "agua": tambor_agua,
 }
 
 

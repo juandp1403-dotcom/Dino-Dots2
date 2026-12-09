@@ -72,10 +72,10 @@ func _prueba_archivos() -> void:
 		var cuadros: int = guion.get_script_constant_map()["CUADROS"].get(pieza_id, 1)
 		comprobar(textura != null and textura.get_width() % cuadros == 0, "La pieza %s existe y tiene %d cuadros" % [pieza_id, cuadros])
 	comprobar(piezas.size() > 80, "Se revisaron las piezas de las animaciones (%d)" % piezas.size())
-	for sonidos: Array in _sonido.ESCENAS.values() + load("res://scripts/cinematicas/final.gd").SONIDOS.values():
-		for i: int in 2:
+	for sonidos: Array in _sonido.ESCENAS.values() + load("res://scripts/cinematicas/final.gd").SONIDOS.values() + _sonido.ZONAS.values():
+		for i: int in sonidos.size():
 			if sonidos[i] != &"":
-				var carpeta: String = ["musica", "ambiente"][i]
+				var carpeta: String = ["musica", "ambiente", "musica"][i]
 				var audio: AudioStreamWAV = load("res://assets/audio/%s/%s.wav" % [carpeta, sonidos[i]])
 				comprobar(audio != null and audio.loop_mode == AudioStreamWAV.LOOP_FORWARD, "%s se repite" % sonidos[i])
 	comprobar(absf(db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Ambiente"))) - VOLUMEN_AMBIENTE) < 0.01, "El ambiente suena al 75 %")
@@ -117,6 +117,18 @@ func _prueba_musica() -> void:
 	_sonido.escena("")
 	await _hasta(func() -> bool: return not _sonido._musica.playing)
 	comprobar(not _sonido._ambiente.playing, "Se puede dejar todo en silencio")
+	# Cada zona de Dino-dots 2 tiene su canción, su ambiente y su combate; fuera de ellas, el combate de siempre.
+	comprobar(_sonido.ZONAS.size() == 6, "Hay música para las 6 zonas")
+	_sonido.zona("rios")
+	comprobar(_sonido.musica_actual == &"rios" and _sonido.ambiente_actual == &"rio", "Los ríos tienen su canción y el agua")
+	comprobar(_sonido.musica_de_combate() == &"combate_rios", "Los combates de los ríos tienen su canción")
+	var canciones: Dictionary[StringName, bool] = {}
+	for sonidos: Array in _sonido.ZONAS.values():
+		canciones[sonidos[0]] = true
+		canciones[sonidos[2]] = true
+	comprobar(canciones.size() == 12, "Ninguna zona repite canción")
+	_sonido.escena("")
+	comprobar(_sonido.musica_de_combate() == &"combate", "Fuera de las zonas suena el combate de siempre")
 
 
 func _prueba_hoja() -> void:
