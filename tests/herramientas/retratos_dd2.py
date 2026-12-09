@@ -8,6 +8,9 @@ después se llevan al tamaño de la pantalla por mayoría de color (no promedian
 de 1 px en todo el borde, como pide la guía de pixel art.
 
 Salida en assets/sprites/personajes/retratos/jugador.png y jugadora.png (88 px de alto).
+
+También hace los retratos de combate de los personajes de la tundra que tienen referencia (`NPC_TUNDRA`):
+    python tests/herramientas/retratos_dd2.py --tundra [--vista carpeta]
 """
 
 import sys
@@ -81,7 +84,44 @@ def contorno(pix: np.ndarray) -> np.ndarray:
     return salida
 
 
+## Retratos de combate de la tundra: nombre de la referencia → alto en px (los hermanos menores de Brasa son bajos).
+NPC_TUNDRA = {"rival_chico": 88, "nevra": 88, "brasa": 88, "chispa": 72, "hollin": 72, "pastor_de_mamuts": 88,
+              "cazadora_de_paso": 88, "guardian_del_glaciar": 88}
+
+
+COLORES_RETRATO = 64
+
+
+def paleta_corta(pix: np.ndarray, colores: int = COLORES_RETRATO) -> np.ndarray:
+    """Pocos colores, sin tramado: pixel art limpio. La transparencia no cambia."""
+    rgb = Image.fromarray(pix[..., :3]).quantize(colores, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    salida = pix.copy()
+    salida[..., :3] = np.asarray(rgb)
+    return salida
+
+
+def tundra(vista: Path | None) -> None:
+    hechos = []
+    for nombre, alto in NPC_TUNDRA.items():
+        retrato = contorno(paleta_corta(a_mayoria(nativa_rgba(FUENTE / f"{nombre}.png"), alto)))
+        Image.fromarray(retrato).save(SALIDA / f"{nombre}.png")
+        print(nombre, retrato.shape[1], "×", retrato.shape[0], "colores", len(np.unique(retrato[retrato[..., 3] > 0][:, :3], axis=0)))
+        hechos.append(Image.fromarray(retrato))
+    if vista:
+        ancho = sum(h.width + 6 for h in hechos)
+        hoja = Image.new("RGBA", (ancho, 92), (30, 40, 70, 255))
+        x = 0
+        for h in hechos:
+            hoja.alpha_composite(h, (x, 92 - h.height))
+            x += h.width + 6
+        hoja.resize((hoja.width * 3, hoja.height * 3), Image.Resampling.NEAREST).save(vista / "retratos_tundra_x3.png")
+
+
 def main() -> None:
+    if "--tundra" in sys.argv:
+        vista = Path(sys.argv[sys.argv.index("--vista") + 1]) if "--vista" in sys.argv else None
+        tundra(vista)
+        return
     for nombre in ("jugador", "jugadora"):
         retrato = contorno(a_mayoria(nativa_rgba(FUENTE / f"{nombre}.png"), ALTO))
         Image.fromarray(retrato).save(SALIDA / f"{nombre}.png")
