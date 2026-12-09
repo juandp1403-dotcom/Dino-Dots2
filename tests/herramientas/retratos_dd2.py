@@ -100,10 +100,27 @@ def paleta_corta(pix: np.ndarray, colores: int = COLORES_RETRATO) -> np.ndarray:
     return salida
 
 
+## Personajes nuevos de la tundra: diseños de Gemini aprobados por el autor, con fondo magenta.
+DISENOS = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj tundra" / "caminar"
+NUEVOS_TUNDRA = {"rival_chica": 88, "cazador": 88, "pescadora_del_hielo": 88, "guerrero_del_hielo": 88,
+                 "guerrera_del_hielo": 88, "explorador": 88}
+
+
+def sin_magenta(ruta: Path) -> np.ndarray:
+    """El diseño con el fondo magenta transparente (sin las manchitas sueltas del borde)."""
+    from scipy import ndimage
+    pix = np.asarray(Image.open(ruta).convert("RGB")).astype(int)
+    r, g, b = pix[..., 0], pix[..., 1], pix[..., 2]
+    figura = ndimage.binary_opening(~((r - g > 100) & (b - g > 100)), iterations=2)
+    return np.dstack([pix, np.where(figura, 255, 0)]).astype(np.uint8)
+
+
 def tundra(vista: Path | None) -> None:
     hechos = []
-    for nombre, alto in NPC_TUNDRA.items():
-        retrato = contorno(paleta_corta(a_mayoria(nativa_rgba(FUENTE / f"{nombre}.png"), alto)))
+    fuentes = [(n, a, lambda n: nativa_rgba(FUENTE / f"{n}.png")) for n, a in NPC_TUNDRA.items()]
+    fuentes += [(n, a, lambda n: sin_magenta(DISENOS / f"{n}.png")) for n, a in NUEVOS_TUNDRA.items()]
+    for nombre, alto, leer in fuentes:
+        retrato = contorno(paleta_corta(a_mayoria(leer(nombre), alto)))
         Image.fromarray(retrato).save(SALIDA / f"{nombre}.png")
         print(nombre, retrato.shape[1], "×", retrato.shape[0], "colores", len(np.unique(retrato[retrato[..., 3] > 0][:, :3], axis=0)))
         hechos.append(Image.fromarray(retrato))
