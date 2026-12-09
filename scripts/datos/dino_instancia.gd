@@ -29,6 +29,8 @@ var experiencia: int = 0
 ## de su evolución; se borra al evolucionar o si el jugador la cancela (vuelve a marcarse en la
 ## siguiente subida).
 var evolucion_pendiente: bool = false
+## Mote que le puso el jugador al atraparlo (objetos.md, Redes). Vacío = el nombre de la especie.
+var mote: String = ""
 
 
 ## Sin `p_nivel`, el dino queda a nivel 30: sus stats son exactamente `p_stats`.
@@ -52,11 +54,11 @@ static func cargar_movimiento(id: StringName) -> Movimiento:
 
 
 func nombre() -> String:
-	return especie.nombre
+	return especie.nombre if mote.is_empty() else mote
 
 
 func nombre_mayusculas() -> String:
-	return especie.nombre.to_upper()
+	return nombre().to_upper()
 
 
 ## Tipo principal.
@@ -222,6 +224,7 @@ func a_diccionario() -> Dictionary:
 		"nivel": nivel,
 		"experiencia": experiencia,
 		"evolucion_pendiente": evolucion_pendiente,
+		"mote": mote,
 	}
 
 
@@ -241,6 +244,7 @@ static func desde_diccionario(datos: Dictionary, p_especie: DinoEspecie) -> Dino
 	dino.experiencia = clampi(int(datos.get("experiencia", 0)), 0, maxi(0, dino.exp_para_subir() - 1))
 	dino.evolucion_pendiente = bool(datos.get("evolucion_pendiente", false)) and dino.puede_evolucionar()
 	dino.ps_actual = clampi(int(datos.get("ps_actual", dino.ps_max())), 0, dino.ps_max())
+	dino.mote = String(datos.get("mote", ""))
 	var leido: String = String(datos.get("estado", ""))
 	dino.estado = leido if leido in [ESTADO_PARALIZADO, ESTADO_ENVENENADO] else ""
 	# Partidas anteriores al Hito 3b: sabe los 4 ataques de su especie.

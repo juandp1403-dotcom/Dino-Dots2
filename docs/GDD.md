@@ -10,6 +10,9 @@
 > - `tipos.md`: los 11 tipos, la tabla de efectividad y los tipos combinados.
 > - `objetos.md`: los objetos, en cuatro secciones (Curas, Objetos, Movimientos y Redes).
 > - `aprendizaje.md`: qué ataques aprende cada dino al subir de nivel (los suyos y 4 extra).
+> - `docs/guia_pixel_art.md`: cómo debe ser el pixel art (para la sesión de código y cualquier arte nuevo).
+> - `cinematica.md`: el guion animado de la cinemática inicial, escena por escena.
+> - `interfaz.md`: el estilo de los menús, el combate, la mochila, la Dinorecorder y la pantalla de título animada.
 > - `mundo.md`: el mapa, los pueblos, las tribus, los líderes, las habilidades de viaje y en qué etapa sale cada dino.
 >
 > Juego anterior: `C:\Users\ASUS\Documents\Juego Dino-dots` (código, `docs/GDD.md`, `docs/HISTORIA.md`, `docs/DISENOS.md`). Versión Android: `C:\Users\ASUS\Documents\Dino-APK`.
@@ -216,8 +219,16 @@ Cada dino aprende sus ataques y 4 extra de otros dinos al subir de nivel (`apren
   - Los caminos y ríos que los unen.
   - Una marca (una cruz o una huella de dino) donde está el jugador.
 - 🟡 Al mover el cursor sobre un sitio sale su nombre. Lo que todavía no se ha visitado se ve, pero más borroso, como tinta gastada.
-- 🟡 Con el vuelo (se aprende en el mapa 3 de los volcanes), este mismo mapa sirve para elegir a qué pueblo volar.
+- 🟡 Con el vuelo (se aprende tras la líder 6), este mismo mapa sirve para elegir a qué pueblo volar.
 - 🟡 **Arte:** el mismo estilo de "dibujado a mano" que la Dinorecorder, en tonos sepia sobre papel viejo.
+
+### 6.3.7 Cambio por un dino de Tierra (Greda) ✅/🟡
+✅ Una entrenadora de los volcanes cambia uno de tus dinos por **uno de Tierra al azar**, que depende del dino que ofreces. Los legendarios no cuentan, y pregunta si de verdad quieres cambiar (el autor).
+- 🟡 Sí acepta evoluciones. Da uno del mismo nivel y de fuerza parecida: forma base por forma base y evolución por evolución. Tabla en `mundo.md`, 12.1.
+
+### 6.3.8 Habilidades de viaje ✅
+- ✅ **Montar un dino acuático** (lo enseña Caudal, líder 4) y **volar** (lo enseña la tribu de la Arena al vencer a la líder 6, Ocre ✅).
+- ✅ Para usarlas **solo hace falta un dino de Agua o uno Volador en el equipo**.
 
 ### 6.4 Lo que se hereda sin cambios ✅
 Tabla de tipos y estadísticas por tipo, fórmula de daño, golpe crítico (7.8 %, ×1.5), etapas, estados (quemadura, parálisis, retroceso, recarga, no consecutivo, aturdir; nuevos: congelado y envenenado, ver `Diseñoataques.md`), PA, IA del rival, ~~equipo de hasta 5 dinos~~ → ✅ **el equipo pasa a ser de 6 dinos** (el autor, 2026-12-07), acciones **LUCHAR / DINOS / MOCHILA** (HUIR solo con salvajes, 6.3.2), −15 monedas al perder, curación, guardado en `user://save.json`, pantalla de combate estilo GBA, animación y sonido propios de cada ataque.
@@ -248,8 +259,16 @@ Dependen de la historia. Reglas heredadas de Dino-dots 1 🟡: **una pantalla fi
 ### 7.1 Equipos de los rivales 🟡
 En `mundo.md`: los equipos de los 8 líderes (de 2 a 6 dinos), unos 70 entrenadores repartidos por rutas y pueblos, un rival que aparece 6 veces y los guardianes de la Pirámide.
 
-### 7.2 Finales y postgame 🔴
-🟡 Como en Dino-dots 1: dos finales según el combate final, y un postgame al pulsar Continuar.
+### 7.2 Finales y postgame ✅
+✅ Lo escribió el autor (detalle en `historia.md`, capítulo 6, y `mundo.md`, sección 13):
+- Tras vencer a Lumbre se abre **Pueblo Espejismo**, una cueva de rocas brillantes con ancianos sabios adornados con gemas. Todos repiten la frase del espejismo: «Este mundo y sus dinos caerán en caos…».
+- En la cima de las gemas se forma el **espejismo de Sekita**. Con ayuda de sus dinos guardó parte de su energía para ver el mundo nuevo y para una última batalla. Cuenta el pasado: cómo lo logró todo, la derrota del protagonista de Dino-dots 1 y el caos.
+- **Combate final:** el inicial fuerte contra el del jugador, Mamuthus y SaberBeast, y otros 3 dinos de Dino-dots 1, **todos en su última evolución** (🟡 a nivel 30).
+- **Dos finales:**
+  - **Al perder,** el protagonista vuelve volando a casa y la pantalla final es con su madre en la tundra.
+  - **Al ganar,** Sekita se desvanece y la pantalla final es con su madre en la cima de las gemas, junto a una piedra que parece un rubí.
+  - El texto final: "Gracias por jugar esta aventura / Ahora evoluciona y cubre tus debilidades / Como hicieron los dinos con el tiempo."
+- **Postgame:** si se perdió, se puede volver a retar a Sekita para ver el final de ganar. Una vez vencido, todos los líderes aceptan revancha con su equipo en la última evolución y a nivel 30.
 
 ---
 
@@ -501,9 +520,18 @@ El autor aprobó las decisiones de los hitos 0 y 1 ("me gustan tus recomendacion
 | 2026-12-07 | **Capítulo 4: el desierto**, a pedido del autor: gente ruda y desconfiada; **los Buitres**, acostumbrados a lo peor, roban el agua y los dinos de la gente (sustituyen a los Cántaros y los Yunques). El líder son **dos mellizos**: Ocre (líder 6, Tierra) y Óxido (líder 7, Hierro), que se reconcilian. Regalos: Megapoción (Aguadora) y Red de hueso (Cazadora de huesos). La **Abuela Arena** cuenta cómo el protagonista de Dino-dots 1 cayó ante Sekita. 4 mapas: Dunas Blancas, Oasis Hueso, Cañón de los Huesos y Forja de Obsidiana. |
 | 2026-12-07 | **El Mapa**, a pedido del autor: la madre se lo da al jugador al volver a casa con su primer dino. Es un pergamino viejo y desgastado, sin colores, con toda la información (6.3.6, `historia.md` y `objetos.md`). |
 | 2026-12-07 | **Hito 2 · Evolución** ✅: `evoluciona_a` y `nivel_evolucion` en las especies, evolución pendiente al subir de nivel, pantalla de evolución que se puede cancelar, Ámbar, PS y PA en proporción. El autor aprueba las decisiones 🟡 de los hitos 0 y 1 y que la evolución se pueda cancelar. Prueba nueva `prueba_evolucion.gd`. |
+| 2026-12-07 | **Capítulo 5: los volcanes**, a pedido del autor: 5 mapas (Campos de Ceniza, Termas del Vapor, Risco de las Fumarolas, Ciudad Ceniza con la líder 8 Lumbre, y la Subida a Tova). Gente presumida que abusa de las termas, con ropa fresca; menos tiendas cerradas y más hamacas. **El vuelo pasa al mapa 3 de los volcanes** (Céfira); antes estaba tras el 6.º líder. Para volar o montar un dino acuático basta con tener un dino Volador o de Agua (6.3.8). **Greda** cambia dinos por dinos de Tierra al azar (6.3.7). Los Vapores tapan las termas; al abrirlas, curan al equipo. Termas del Vapor es un pueblo nuevo (11 en total). |
+| 2026-12-07 | El autor **devuelve el vuelo a después de la líder 6** (Ocre; lo enseña la tribu de la Arena). Céfira, en los volcanes, pasa a ser una entrenadora opcional que regala una Raíz vigorosa. |
+| 2026-12-08 | **El final**, del autor: Pueblo Espejismo, el espejismo de Sekita y su equipo, los dos finales con sus pantallas en pixel art y el postgame (revancha con Sekita y con los 8 líderes a nivel 30, en su última evolución). Se completó lo que faltaba: el rival en la entrada de Espejismo, las frases de Sekita sobre el pasado, la madre en las dos cinemáticas y el texto del final al perder. Historia en `historia.md` (capítulo 6), mapas y equipos en `mundo.md` (sección 13) y personajes en `personajes.md`. Pueblo Espejismo es el pueblo 12. |
 | 2026-12-08 | **Hito 3 · Dinos nuevos (datos)** ✅: las 55 especies (40 nuevas, 4 legendarios) y 119 ataques en `.tres`, generados desde `DiseñoDinos.md`, `Diseñoataques.md` y `aprendizaje.md`. Tipos combinados, tabla de 11 tipos con ×0, estadísticas por tipo, inmunidades, evoluciones (25) y aprendizaje por nivel en los datos. `prueba_catalogo.gd` compara todo con los documentos (5050 comprobaciones). Los efectos nuevos en combate pasan al hito 3b. |
 | 2026-12-08 | **Hito 3b · Combate con los efectos nuevos** ✅: parálisis, congelado y envenenado (uno a la vez, con sus inmunidades), aturdir, atrapado, carga y sumergido, crítico alto, ignora la Defensa, prioridad / siempre último, potencias condicionales, Contraplaca, Ataque en manada, Ira del Rey y Serenata. Cada dino aprende sus ataques al subir de nivel y al evolucionar (olvida uno si ya sabe 4). Equipo de 6. Pruebas nuevas: `prueba_efectos.gd` y `prueba_aprendizaje.gd`. |
+| 2026-12-08 | **Arte de los personajes**: las 23 hojas del autor (90 personajes, por zona) se renombraron con quién sale en cada una y se recortaron uno a uno en `arte/referencias/personajes/<zona>/` con `herramientas/recortar_personajes.py` (revisión: `arte/personajes_vista.png`). `prompts_personajes.md` tiene los prompts para Gemini de los que faltan (Rufina y Harry en las otras zonas, dos sabios, Pandero, jugadora y rival en Espejismo, correcciones, guerreros de tribu y entrenadores), con sus diseños en `personajes.md`. |
+| 2026-12-08 | `interfaz.md`, a partir de las imágenes de inspiración del autor: **Estilo de época:** madera, huesos en X, cuerdas, pergamino, mimbre y cursor de hueso. **Pantalla de título animada:** el chico y la chica de espaldas sobre el risco, con capas en movimiento, Tova humeando, nieve y dinos voladores que cruzan el cielo por turnos. **Pantallas:** combate, equipo, mochila (pestañas adaptadas a `objetos.md`, iconos sin vidrio) y Dinorecorder (boceto a lápiz si solo se vio; color y notas de campo si se capturó). |
 | 2026-12-08 | **Hito 4 · Arte y sonido de los dinos nuevos** ✅: los 55 sprites en el juego, 40 gritos nuevos, la animación y el sonido de los 79 ataques nuevos y las piezas de golpe de los 6 tipos nuevos. `prueba_sonido.gd` ahora exige grito, sonido y animación de todo y revisa que existan las piezas (456 comprobaciones). `captura_ataques.gd` también recorre los ataques que se aprenden por nivel. |
+| 2026-12-08 | **Animación al cambiar una estadística**, a pedido del autor: el dino que **recibe** el cambio se anima (flechas doradas que suben si sube y azules que caen si baja, sea cual sea la estadística; también para dos o más puntos y para el tope de ±6). Detalle en `interfaz.md` 3.1 y en `Diseñoataques.md`. **Maqueta animada de la pantalla de título** en `arte/maqueta_titulo/`. |
+| 2026-12-08 | **Menú del título** rehecho como el de Dino-dots 1 (lista en un marco, barra con la descripción, teclas Z/X/Flechas/Esc y la última partida en «Continuar»), con estilo de época, en la maqueta. **`docs/guia_pixel_art.md`**, a pedido del autor: reglas de pixel art (contorno de color, luz y sombras con cambio de tono, detalle de personajes, dinos y mapa), paletas vibrantes por zona, mapas vivos con animaciones ambientales, uso de las referencias y lista de comprobación, con un prompt para la sesión de código. |
+| 2026-12-08 | **Cinemática inicial** diseñada en `cinematica.md`, a pedido del autor (viva y detallada, como la de Dino-dots 1 y mejor). Son 6 escenas de unos 90 s en total: la caída, los refugios, Arctodus contra Sekita, la erupción de Tova, el invierno y la evolución, y el mundo nuevo, que termina sin corte en la pantalla de título. Tienen capas en paralaje, dinos vivos, acciones y efectos. |
+| 2026-12-08 | A pedido del autor: **los jefes de banda hablan antes de sacar su último dino**, como Kelvin en Dino-dots 1 (frases de los 7, y de Sekita, en `historia.md` y `cinematica.md` 5.2). **Cinemáticas durante el juego** para cada cambio del mundo (la losa del Paso del Glaciar, la presa cuyas rocas ruedan, la Semilla que brota, el pantano que se ilumina, los hornos…), la aparición de cada legendario, la subida a la cima de Espejismo y **la llegada del personaje** antes de Sekita (`cinematica.md`, sección 5). |
 | 2026-12-08 | **Iniciales con un ataque de su tipo** (autor): el T-Rey aprende Bola de fuego al nivel 5 y Mozza, Agua control. Ganan el tutorial a PS completos; el rival del tutorial ya no tiene la mitad de PS (15.1). |
 | 2026-12-08 | **Hito 5 · Cinemática inicial** ✅: las 6 escenas de `cinematica.md` con paralaje, cámara, dinos vivos y efectos, subtítulos en pergamino, música y ambiente nuevos; termina en el **título animado** de la maqueta (`EscenaTitulo`), con el menú tras PULSA ACEPTAR. `prueba_inicio.gd` revisa cada escena, el salto y la llegada al título. |
 | 2026-12-08 | **HUD del combate y música por zona** (autor): cajas de estado en tablas de madera con placas PS y EXP, estados en placas de color y los puntos del equipo dentro de la caja; acciones sobre tablones y cursor de hueso en todos los menús (`interfaz.md` 3). Canción de mapa, ambiente y canción de combate para cada zona (tundra, bosque, ríos, desierto, volcanes y Espejismo) con instrumentos de época nuevos: piedras que cantan, arco de boca y tambor de agua (`Sonido.ZONAS`). El cráneo del rival capturado espera a la Dinorecorder. |

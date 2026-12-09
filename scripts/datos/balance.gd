@@ -68,6 +68,28 @@ const MONEDAS_DERROTA: int = 15
 const MONEDAS_LIDER: int = 100
 const PRECIO_POCION: int = 50
 const PRECIO_HIERBA: int = 75
+## Redes (objetos.md, Redes).
+const PRECIO_RED: int = 40
+const PRECIO_RED_CUERO: int = 120
+const PRECIO_RED_HUESO: int = 300
+const PRECIO_RED_METALICA: int = 3000
+## Redes que regala el tipo raro en el Campamento del Deshielo (mundo.md 8).
+const REDES_DE_REGALO: int = 5
+
+# --- Captura y salvajes (objetos.md, Redes; mundo.md 3) ---
+## atrapar = dificultad de la especie × red × vida × estado (máximo 1).
+const DIFICULTAD_BASE: float = 0.60        # formas base de 280–330
+const DIFICULTAD_BASE_FUERTE: float = 0.45 # formas base de 360–400
+const DIFICULTAD_EVOLUCION: float = 0.25   # evoluciones (460–540)
+const DIFICULTAD_MUY_RARO: float = 0.12    # Elasmodraco
+const DIFICULTAD_LEGENDARIO: float = 0.05
+const TOTAL_BASE_FUERTE: int = 350
+const TOTAL_EVOLUCION: int = 460
+const ESPECIES_MUY_RARAS: Array[StringName] = [&"elasmodraco"]
+const CAPTURA_PARALIZADO_CONGELADO: float = 1.5
+const CAPTURA_QUEMADO_ENVENENADO: float = 1.2
+## Por cada paso en hierba alta, % de que salga un dino salvaje.
+const PROB_ENCUENTRO: int = 10
 const POCIONES_INICIALES: int = 5
 const CURA_POCION: int = 20
 const CURA_SUPERPOCION: int = 40

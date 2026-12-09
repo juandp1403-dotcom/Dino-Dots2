@@ -6,9 +6,10 @@ signal mochila_cambiada()
 
 const RUTA_GUARDADO_POR_DEFECTO: String = "user://save.json"
 ## Versión 3 (Dino-dots 2, GDD 12.2): cada dino guarda su nivel y su experiencia.
-const VERSION_GUARDADO: int = 3
+## Versión 4 (Hito 6): el corral de Rufina, la Dinorecorder (vistos y capturados) y los motes.
+const VERSION_GUARDADO: int = 4
 ## Guardados anteriores que todavía se pueden leer (sus dinos quedan a nivel 5).
-const VERSIONES_COMPATIBLES: Array[int] = [1, 3]
+const VERSIONES_COMPATIBLES: Array[int] = [1, 3, 4]
 ## En el navegador, la partida también se guarda en la base de datos (despliegue/servidor.mjs).
 const RUTA_SERVIDOR: String = "/api/partida"
 const ESPERA_SERVIDOR: float = 10.0
@@ -89,6 +90,12 @@ var nombre_jugador: String = ""
 var monedas: int = 0
 var mochila: Dictionary[StringName, int] = {}
 var equipo: Array[DinoInstancia] = []
+## Corral de Rufina (objetos.md, Redes): los dinos que no caben en el equipo.
+var corral: Array[DinoInstancia] = []
+## Dinorecorder (GDD 6.3.3): especies vistas (boceto) y capturadas (todos los datos), en el orden
+## en que se anotaron.
+var dinos_vistos: Array[StringName] = []
+var dinos_capturados: Array[StringName] = []
 ## {id_especie (String): {stat: valor}}, generado al empezar la partida.
 var stats_especies: Dictionary = {}
 var equipo_steller: Array[StringName] = []
@@ -147,6 +154,9 @@ func reiniciar() -> void:
 	monedas = 0
 	mochila = {}
 	equipo = []
+	corral = []
+	dinos_vistos = []
+	dinos_capturados = []
 	stats_especies = {}
 	equipo_steller = []
 	equipo_rosendo = []
@@ -219,6 +229,7 @@ func evolucionar(dino: DinoInstancia) -> bool:
 	for stat: String in DinoEspecie.STATS:
 		stats[stat] = int(stats_especies[clave][stat])
 	dino.evolucionar(nueva, stats)
+	anotar_capturado(nueva.id)
 	return true
 
 
@@ -226,6 +237,7 @@ func dar_dino_inicial(id_especie: StringName) -> void:
 	var dino: DinoInstancia = crear_dino(id_especie)
 	if dino != null:
 		equipo = [dino]
+		anotar_capturado(id_especie)
 
 
 func dino_principal() -> DinoInstancia:
@@ -241,6 +253,56 @@ func agregar_dino(id_especie: StringName) -> bool:
 	if dino == null:
 		return false
 	equipo.append(dino)
+	anotar_capturado(id_especie)
+	return true
+
+
+# --- Dinorecorder y corral (Hito 6) ---
+
+## Anota un dino visto (en combate): la Dinorecorder dibuja su boceto.
+func anotar_visto(id_especie: StringName) -> void:
+	if id_especie not in dinos_vistos:
+		dinos_vistos.append(id_especie)
+
+
+## Anota un dino que el jugador tiene (atrapado, inicial, regalo o evolución): todos sus datos.
+func anotar_capturado(id_especie: StringName) -> void:
+	anotar_visto(id_especie)
+	if id_especie not in dinos_capturados:
+		dinos_capturados.append(id_especie)
+
+
+func dino_visto(id_especie: StringName) -> bool:
+	return id_especie in dinos_vistos
+
+
+func dino_capturado(id_especie: StringName) -> bool:
+	return id_especie in dinos_capturados
+
+
+## Guarda un dino atrapado: al equipo si cabe; si no, al corral de Rufina. Devuelve true si fue al equipo.
+func guardar_capturado(dino: DinoInstancia) -> bool:
+	anotar_capturado(dino.especie.id)
+	if equipo_lleno():
+		corral.append(dino)
+		return false
+	equipo.append(dino)
+	return true
+
+
+## En la tienda de Rufina: el dino `indice` del equipo pasa al corral (siempre queda uno en el equipo).
+func dejar_en_corral(indice: int) -> bool:
+	if indice < 0 or indice >= equipo.size() or equipo.size() <= 1:
+		return false
+	corral.append(equipo.pop_at(indice))
+	return true
+
+
+## En la tienda de Rufina: el dino `indice` del corral pasa al equipo, si cabe.
+func sacar_del_corral(indice: int) -> bool:
+	if indice < 0 or indice >= corral.size() or equipo_lleno():
+		return false
+	equipo.append(corral.pop_at(indice))
 	return true
 
 
@@ -464,6 +526,9 @@ func a_diccionario() -> Dictionary:
 	var equipo_datos: Array = []
 	for dino: DinoInstancia in equipo:
 		equipo_datos.append(dino.a_diccionario())
+	var corral_datos: Array = []
+	for dino: DinoInstancia in corral:
+		corral_datos.append(dino.a_diccionario())
 	var mochila_datos: Dictionary = {}
 	for id: StringName in mochila:
 		mochila_datos[String(id)] = mochila[id]
@@ -478,6 +543,9 @@ func a_diccionario() -> Dictionary:
 		"monedas": monedas,
 		"mochila": mochila_datos,
 		"equipo": equipo_datos,
+		"corral": corral_datos,
+		"dinos_vistos": dinos_vistos.map(func(id: StringName) -> String: return String(id)),
+		"dinos_capturados": dinos_capturados.map(func(id: StringName) -> String: return String(id)),
 		"stats_especies": stats_especies.duplicate(true),
 		"equipo_steller": equipo_steller.map(func(id: StringName) -> String: return String(id)),
 		"equipo_rosendo": equipo_rosendo.map(func(id: StringName) -> String: return String(id)),
@@ -620,7 +688,11 @@ func desde_diccionario(datos: Dictionary) -> bool:
 		if not stats_leidas.has(String(id)):
 			stats_leidas[String(id)] = GeneradorStats.generar(Catalogo.obtener_especie(id), _rng_nuevo())
 	var equipo_leido: Array[DinoInstancia] = []
-	for datos_dino: Dictionary in datos.get("equipo", []):
+	var corral_leido: Array[DinoInstancia] = []
+	var en_equipo: int = datos.get("equipo", []).size()
+	var todos: Array = datos.get("equipo", []) + datos.get("corral", [])
+	for i: int in todos.size():
+		var datos_dino: Dictionary = todos[i]
 		var id_especie: StringName = StringName(datos_dino.get("especie", ""))
 		if not Catalogo.existe_especie(id_especie):
 			push_warning("EstadoJuego: especie desconocida en el guardado")
@@ -629,8 +701,11 @@ func desde_diccionario(datos: Dictionary) -> bool:
 		if dino == null:
 			push_warning("EstadoJuego: dino dañado en el guardado")
 			return false
-		if equipo_leido.size() < Balance.MAX_EQUIPO:
+		# Los que no caben en el equipo pasan al corral.
+		if i < en_equipo and equipo_leido.size() < Balance.MAX_EQUIPO:
 			equipo_leido.append(dino)
+		else:
+			corral_leido.append(dino)
 
 	reiniciar()
 	id_partida = datos.get("id_partida", "")
@@ -642,7 +717,17 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	for id: String in datos.get("mochila", {}):
 		mochila[StringName(id)] = int(datos["mochila"][id])
 	equipo = equipo_leido
+	corral = corral_leido
 	stats_especies = stats_leidas
+	for id: String in datos.get("dinos_vistos", []):
+		if Catalogo.existe_especie(StringName(id)):
+			anotar_visto(StringName(id))
+	for id: String in datos.get("dinos_capturados", []):
+		if Catalogo.existe_especie(StringName(id)):
+			anotar_capturado(StringName(id))
+	# Partidas anteriores a la Dinorecorder: lo que ya tenía cuenta como capturado.
+	for dino: DinoInstancia in equipo + corral:
+		anotar_capturado(dino.especie.id)
 	for id: String in datos.get("equipo_steller", []):
 		equipo_steller.append(StringName(id))
 	for id: String in datos.get("equipo_rosendo", []):

@@ -16,14 +16,13 @@ Después del **invierno volcánico**, provocado por la ceniza que se extendía p
 
 La premisa se explicará en la **primera cinemática**, con imágenes y subtítulos en pantalla, como en Dino-dots 1.
 
-> Propuesta de pantallas para la cinemática (el autor la cambia o la reemplaza):
->
-> 1. Sekita en la cima con las dos bestias; el mundo se oscurece y se llena de volcanes.
-> 2. Humanos y dinos juntos, construyendo refugios entre la lava.
-> 3. Arctodus, solo, frente a Sekita.
-> 4. La explosión de la batalla y la erupción de Tova, el Supervolcán: terror, caos y lava.
-> 5. El invierno volcánico: ceniza en el cielo, nieve gris, humanos y dinos que resisten juntos (pasan miles de años).
-> 6. La ceniza se despeja: un *Homo sapiens* neandertal y un dino nuevo se asoman a un mundo nuevo.
+✅ La cinemática es **viva y detallada**, como la de Dino-dots 1 y mejor (el autor). El guion completo, escena por escena, está en `cinematica.md`:
+1. La caída.
+2. Los refugios.
+3. Arctodus contra Sekita.
+4. Tova.
+5. El invierno volcánico.
+6. El mundo nuevo, que termina en la pantalla de título.
 
 ## El viaje (notas del autor) ✅
 
@@ -147,7 +146,10 @@ Un barranco con una columna de humo negro. Es la guarida de **los Tizones**, que
 > **Hollín:** …sí.
 > *(Combate.)*
 > **Brasa:** ¡Si tenemos todo el fuego, nadie nos dejará fuera!
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Brasa entra en la pantalla de combate y habla:)*
+> **Brasa:** ¡¿Qué?! ¡Mi hoguera no se apaga así como así!
+> **Brasa:** ¡Criolophus! …Ya sé que eres de hielo. ¡Pero lucha igual!
+> *(Brasa sale y entra Criolophus. Sigue el combate.)*
 > **Brasa:** …¿Compartir? Nadie nos enseñó eso.
 > **Brasa:** Tomad. Llevadla al campamento. *(Le da al jugador la **Leña de la tribu**, un objeto clave.)*
 
@@ -234,7 +236,10 @@ El camino al gran árbol del líder pasa por el **huerto de las Raíces**. Al ac
 Su jefa, **Bellota**, sale de entre las tomateras:
 
 > **Bellota:** ¿Otro que viene por la Semilla? ¡Pues tendrás que pasar por encima de mí!
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Bellota entra en la pantalla de combate y habla:)*
+> **Bellota:** ¡Ni se te ocurra pisar mi huerto!
+> **Bellota:** ¡Brontopress! ¡Siéntate encima si hace falta!
+> *(Bellota sale y entra Brontopress. Sigue el combate.)*
 > **Bellota:** …Vale, no eres de las Terrazas. Eres un forastero que pega fuerte.
 > **Bellota:** La Semilla ya no está. Se la llevaron arriba, "para que le dé el sol".
 > **Bellota:** Si la ves… no. Mejor no la toques. Es nuestra. Bueno, de todos. Bueno… ya me entiendes.
@@ -275,7 +280,10 @@ En la terraza más alta, rodeada de bancales, brilla la **Semilla Madre**: grand
 > **Terrazas:** ¡Un forastero! ¡Seguro que te mandan las Raíces!
 > *(Combate.)*
 > **Terrón:** Aquí arriba le da el sol. Abajo se pudriría. ¡No te la llevas!
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Terrón entra en la pantalla de combate y habla:)*
+> **Terrón:** Ni el viento me ha movido nunca de esta terraza.
+> **Terrón:** ¡SaberBeast! ¡Enséñale lo que es estar arriba!
+> *(Terrón sale y entra SaberBeast. Sigue el combate.)*
 > **Terrón:** …Tampoco crece aquí. La tierra es piedra. Lleva tres lunas sin brotar.
 > **Terrón:** Ellos tienen agua. Nosotros, sol. Y nos pasamos el día peleando.
 
@@ -387,7 +395,10 @@ Para llegar al escenario hay que vencer a los miembros:
 > **Cascabel:** ¡Tú no sales en el cartel!
 > *(Combate.)*
 > **Bombo:** ¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!! ¿Vienes a vernos? ¿No? ¡¡PUES A LUCHAR!!
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Bombo entra en la pantalla de combate y habla:)*
+> **Bombo:** ¡¡ESTO ES EL GRAN FINAL!!
+> **Bombo:** ¡¡REDOBLE DE TAMBOR!! *(Toca un redoble.)* ¡¡ICTIOREY!!
+> *(Bombo sale y entra Ictiorey. Sigue el combate.)*
 > **Bombo:** …Nadie nos escuchaba. Si no hacemos ruido, no existimos.
 > **Bombo:** Las redes eran para el banquete. Para que viniera mucha gente.
 > **Bombo:** …Vale, las quitamos. ¡Pero la próxima fiesta será MÁS GRANDE! ¡Al pantano, Estruendo!
@@ -428,7 +439,10 @@ El jugador sigue la luz del escenario. Los Estruendo tienen **miembros nuevos**:
 > **Pandero:** ¡Este concierto lo verá todo el pantano!
 > *(Combate.)*
 > **Bombo:** ¡¡TÚ OTRA VEZ!! ¡Esta vez el escenario es más grande!
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Bombo entra en la pantalla de combate y habla:)*
+> **Bombo:** ¡¡QUE SE APAGUEN LAS LUCES!!
+> **Bombo:** …No, espera, que no se apaguen. ¡¡FERROBOA, AL ESCENARIO!!
+> *(Bombo sale y entra Ferroboa. Sigue el combate.)*
 > **Bombo:** …El escenario brilla. Pero no ha venido nadie.
 > **Bombo:** Claro. Si nos llevamos la luz… nadie encuentra el camino hasta nosotros.
 > **Bombo:** ¡¡Estruendo!! ¡Los hongos, a los caminos! ¡Que venga TODO el pantano!
@@ -534,9 +548,9 @@ En ese momento **el suelo tiembla**. A lo lejos, el volcán **Tova** echa humo.
 
 > **Abuela Arena:** Tova despierta… Las cuatro bestias antiguas también. Lo cuentan los sabios: búscalos.
 
-> **Abuela Arena:** A unas se llega por agua. A otra, subiendo al volcán. Y a la más alta… solo volando.
+> **Ocre:** Para llegar a donde viven, tendrás que volar. Mi tribu cruza el desierto por el aire: te enseñamos.
 
-*(Se abren los santuarios de los legendarios. A volar se aprende más adelante, en los volcanes ✅.)*
+*(Se abren los santuarios de los legendarios. La tribu de la Arena enseña a **volar en un dino** ✅. Solo hace falta tener un dino **Volador** en el equipo ✅.)*
 
 ### Escena 5 · El Cañón de los Huesos (mapa 3)
 Un cañón estrecho de roca roja, lleno de huesos de dinos antiguos. Al fondo, la guarida de los Buitres: **jaulas de ramas llenas de dinos robados**.
@@ -552,7 +566,10 @@ Los Buitres defienden la guarida:
 > **Cardo:** Al que le quitan, que se aguante. A nosotros nos quitaron todo.
 > *(Combate.)*
 > **Espina:** Así funciona el desierto: o robas, o te roban.
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Espina entra en la pantalla de combate y habla:)*
+> **Espina:** ¿Sabes qué pasa aquí cuando pierdes? Que nadie viene a buscarte.
+> **Espina:** Titanis. Termina esto.
+> *(Espina sale y entra Titanis. Sigue el combate.)*
 > **Espina:** …Nos quitaron el agua cuando éramos niños. Y los dinos. Nadie nos ayudó.
 > **Espina:** Aprendimos a no esperar nada de nadie.
 > **Espina:** …Llévatelos. Que vuelvan con los suyos.
@@ -599,7 +616,7 @@ Fin del capítulo 4. Sigue el **cuarto nudo**: los volcanes.
 > ✅ Lo pidió el autor:
 > - **La gente es normal, pero muy preocupada por su aspecto.** Abusan de las **aguas termales**, que dicen que rejuvenecen.
 > - **La ropa es fresca y enseña un poco**, para que todos luzcan lo que tienen.
-> - **5 mapas.** En el **3** se consigue la habilidad de **volar**.
+> - **5 mapas.** ~~En el 3 se consigue la habilidad de volar~~: el autor la devolvió al desierto, tras la líder 6.
 > - Para volar o montar en un dino acuático **solo hace falta tener un dino Volador o uno de Agua**.
 > - Hay **un entrenador que cambia uno de tus dinos por uno de Tierra al azar**, que depende del dino que ofreces. Los legendarios no cuentan. Pregunta si de verdad quieres cambiar.
 > - **Hay menos tiendas cerradas y más hamacas**, por el calor.
@@ -610,7 +627,6 @@ Fin del capítulo 4. Sigue el **cuarto nudo**: los volcanes.
 - Sin termas, el pueblo entero se siente feo y viejo.
 - La líder **Lumbre** se niega a luchar "sin su baño".
 - El jugador libera las termas.
-- Por el camino aprende a volar.
 - Llega a Ciudad Ceniza, vence a Lumbre y sube hacia el cráter de Tova.
 
 ### Escena 1 · Los Campos de Ceniza (mapa 1)
@@ -652,7 +668,10 @@ Para subir a la Gran Terma hay que vencer a los Vapores, que se relajan en el ag
 > **Rodaja:** ¿Tú sabes lo que cuesta estar así de guapo? ¡Pues esto!
 > *(Combate.)*
 > **Bruma:** Esta agua es nuestra. Si la comparten… se gasta. Y nosotros envejecemos.
-> *(Combate.)*
+> *(Combate. ✅ Antes de sacar a su último dino, Bruma entra en la pantalla de combate y habla:)*
+> **Bruma:** ¡Me estás haciendo sudar! ¡Y el sudor da arrugas!
+> **Bruma:** ¡Angusurus, rápido, que se me corre la mascarilla!
+> *(Bruma sale y entra Angusurus. Sigue el combate.)*
 > **Bruma:** …Llevamos años bañándonos aquí. Y seguimos cumpliendo años.
 > **Bruma:** ¿Y si las termas no rejuvenecen? ¿Y si solo… sientan bien?
 > **Bruma:** Entonces mejor bañarse todos juntos. Por lo menos nos reímos.
@@ -664,19 +683,17 @@ Los Vapores quitan las piedras y las toallas. Las pozas vuelven a echar vapor y 
 
 🟡 A partir de aquí, **bañarse en las termas cura al equipo** (PS, PA y estados) gratis. Es la curación propia de esta zona, además de Rufina.
 
-### Escena 4 · El Risco de las Fumarolas (mapa 3) ✅
+### Escena 4 · El Risco de las Fumarolas (mapa 3) 🟡
 Un camino que sube entre columnas de vapor. Las fumarolas lanzan corrientes de aire caliente hacia arriba, y los dinos voladores juegan en ellas.
 
 Arriba de todo, junto a la fumarola más grande, está **Céfira**, la domadora del viento:
 
 > **Céfira:** ¿Ves cómo suben? El aire caliente los lleva. Solo hay que dejarse llevar.
-> **Céfira:** ¿Tienes un dino que vuele? Pues ya está. Súbete y no mires abajo. O sí, que es bonito.
-
-*(El jugador aprende a **volar en un dino** ✅. Solo hace falta tener un dino **Volador** en el equipo ✅.)*
-
-> **Céfira:** Desde arriba se ve todo: el mar de ceniza, Tova… y, muy lejos, la montaña helada.
-
-*(Con el vuelo se puede viajar a cualquier pueblo visitado y llegar a la cima helada y al Lago de la Cumbre.)*
+> **Céfira:** Ya sabes volar, ¿eh? A ver si sabes luchar en el aire.
+> *(Combate opcional.)*
+> **Céfira:** No mires abajo. O sí, que es bonito. Toma, para el camino.
+> *(Le da al jugador una **Raíz vigorosa** 🟡.)*
+> **Céfira:** Desde aquí se ve todo: el mar de ceniza, Tova… y, muy lejos, la montaña helada.
 
 ### Escena 5 · Ciudad Ceniza (mapa 4)
 La ciudad más grande del viaje:
@@ -705,17 +722,153 @@ Antes de Lumbre luchan **2 guerreros de la tribu**. Después, el combate, el má
 > **Lumbre:** Te ganaste esto. Y te lo digo radiante.
 > *(Le da al jugador la **Brasa eterna**, el trofeo de la tribu 🟡, el último.)*
 > **Lumbre:** Tova se está despertando. Si vas a subir… sube con todo.
+> **Lumbre:** Y otra cosa. Detrás de la ciudad se ha abierto el camino a **Pueblo Espejismo**. Allí no duermen: dicen que ven a alguien.
 
 ### Escena 7 · La Subida a Tova (mapa 5)
-El último camino:
-- Sube entre ríos de lava y rocas negras.
-- El cielo está rojo.
+Un camino **opcional** desde Ciudad Ceniza:
+- Sube entre ríos de lava y rocas negras, bajo un cielo rojo.
 - En el último refugio antes del cráter vive **Ceniza Vieja**, la sabia de Tova (leyenda de Lavasuchus, al final de este archivo).
 - Arriba, en el cráter, **Lavasuchus** (nivel 30).
 
-🔴 **El final del juego** (qué pasa en la cima, el combate final y los finales) lo escribe el autor.
+El camino de la historia sigue hacia Pueblo Espejismo.
 
 Fin del capítulo 5.
+
+---
+
+## Capítulo 6: Pueblo Espejismo (el final) ✅/🟡
+
+> ✅ Escrito por el autor; solo se corrigieron la ortografía y la puntuación. 🟡 Lo que el autor dejó abierto (cómo se llega, el rival, las frases de Sekita sobre el pasado y el texto del final al perder) se rellenó con propuestas.
+
+### Escena 1 · El camino a Pueblo Espejismo
+✅ Después de vencer a Lumbre se abre el camino hacia **Pueblo Espejismo**.
+
+🟡 Detrás de Ciudad Ceniza, una grieta en la montaña se abre a una cueva enorme. Las paredes están llenas de **rocas que brillan** de colores: rojas, azules, verdes y moradas.
+
+En la entrada espera el **rival** (6.ª y última batalla):
+
+> **Rival:** ¡Ey, ey, ey! ¿Tú también lo has oído? ¡Dicen que arriba hay un fantasma!
+> **Rival:** Antes de subir… una más. La última. Con todo.
+> *(Combate: 6 dinos, as de nivel 30.)*
+> **Rival:** Bueeeeeno. Sube tú. Yo me quedo aquí… cuidando la entrada. No porque me dé miedo, ¿eh?
+
+### Escena 2 · Pueblo Espejismo ✅
+✅ Un pueblo dentro de una cueva llena de rocas brillantes. Sus habitantes **se ven sabios y mayores**, y tienen **buen gusto para adornar con piedras preciosas**: las llevan en la ropa, en el pelo y en las paredes de sus casas.
+
+✅ Varios NPC hablan de un **espejismo que atormenta a todos**, con una frase que todos conocen:
+
+> **«Este mundo y sus dinos caerán en caos…»**
+
+> **Anciano de las gemas:** Cada noche, arriba, en la cima, se forma una figura. Y siempre dice lo mismo.
+> **Anciana tejedora de cuentas:** «Este mundo y sus dinos caerán en caos…». Ya no duermo, niño.
+> **Pulidor de piedras:** Las piedras de arriba brillan más cada día. Como si alguien las estuviera llenando.
+> **Niña de la cueva:** Mi abuela dice que es un fantasma de antes del fuego. ¿Tú crees en fantasmas?
+> **Guardián del camino alto:** El camino a la cima está abierto. Nadie sube. Tú decides.
+
+**Rufina** y **Harry** tienen aquí su última tienda, adornada con gemas (`personajes.md`).
+
+### Escena 3 · La cima de las gemas ✅
+✅ Cuando el jugador investiga, sube por un camino de la cueva. En la cima, llena de piedras preciosas, **se empieza a formar el espejismo**… y es **Sekita**.
+
+✅ **Cinemática de la llegada** (el autor quiere que se vea al personaje llegando; detalle en `cinematica.md`, 5.6):
+- El jugador sube los últimos escalones del Camino alto.
+- A cada paso, las gemas de las paredes se encienden.
+- Sale a la cima y la cámara se abre: el cielo, la piedra que parece un rubí y el eco de «…caerán en caos…».
+- El jugador se acerca a la piedra y ve su reflejo. Detrás del reflejo hay otra figura.
+
+> *(La luz de las gemas se junta en el centro. Aparece una silueta transparente que tiembla, como el aire sobre la lava.)*
+> **Sekita:** Vaya, vaya, vaya…
+> **Sekita:** Miles de años esperando… y llega un crío con un dino. Qué poético.
+
+✅ El profesor Sekita, con ayuda de sus dinos, dejó **parte de su energía** guardada para presenciar este nuevo mundo. La aparición habla del pasado, de cómo lo logró todo, de la derrota del protagonista y del caos 🟡:
+
+> **Sekita:** Hace mucho, en la cima de otro volcán, un muchacho como tú me plantó cara. *(o "una muchacha")*
+> **Sekita:** Perdió. Le quité su bestia… y con ella, el mundo.
+> **Sekita:** Lava, ceniza, invierno. Todo lo que ves nació de aquel día.
+> **Sekita:** Mis dinos me ayudaron a guardar un poco de mí en estas piedras. Para ver qué crecía sobre las ruinas.
+> **Sekita:** Y para una última batalla.
+> **Sekita:** Veamos si este mundo nuevo sabe pelear mejor que el viejo.
+
+✅ **El combate final.** El equipo de Sekita, todos **en su última evolución**:
+- El inicial **fuerte contra el del jugador**.
+- **Mamuthus** y **SaberBeast**, las dos bestias de Dino-dots 1, en sus evoluciones: **Tundruthus** y **Meganflow**.
+- **Otros 3 dinos de Dino-dots 1**, también evolucionados.
+
+El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparentes, como el propio Sekita.
+
+🟡 **Antes de su último dino**, como los jefes de banda, Sekita entra en la pantalla de combate:
+
+> **Sekita:** Las dos bestias, otra vez… como aquel día. Tú no lo recuerdas. Yo sí.
+> **Sekita:** ¡Vamos, viejo Mamuthus! *(Sale Tundruthus.)*
+
+### Escena 4a · Si el jugador pierde ✅
+> **Sekita:** Este mundo ha avanzado, pero todos siguen siendo mochos.
+> **Sekita:** Jajajajaja. Podría reinar si quisiera… si tan solo tuviera un cuerpo.
+> **Sekita:** Baja, cura a tus dinos y vuelve. Hasta vencerme.
+
+✅ **La cinemática final:**
+1. El protagonista sale volando en un dino volador.
+2. Se ven pasar las diferentes zonas: el desierto, los ríos, el bosque y la tundra.
+3. Llega a casa y habla con su madre, recordando la aventura.
+4. Al final, un **pixel art** del protagonista y su madre en una montaña de la tundra, mirando el paisaje y recordando todo, con sus dinos alrededor.
+
+🟡 Diálogo con la madre:
+
+> **Madre:** Has vuelto. Y con más dinos de los que caben en la cueva.
+> **Madre:** Cuéntamelo todo. Despacio. Tenemos toda la noche.
+
+✅ **Pantalla final al perder** (pixel art):
+- En la tundra, al borde de una montaña.
+- El protagonista y su madre, al lado de una hoguera, con ropa de la tundra.
+- Los dinos del equipo jugando alrededor.
+
+🟡 **Texto final al perder:**
+
+> **Sekita sigue esperando en la cima de las gemas…**
+> **Tu aventura todavía no ha terminado.**
+
+*(Al pulsar Continuar empieza el postgame: Sekita se puede volver a desafiar. Escena 5.)*
+
+### Escena 4b · Si el jugador gana ✅
+> **Sekita:** Vaya…
+> **Sekita:** Pasa el tiempo y se pierde la práctica, jaja.
+> **Sekita:** Wow, parece que fue ayer cuando…
+> **Sekita:** …cuando liberé el caos en esta tierra.
+> **Sekita:** Parece que del caos nace el orden…
+> **Sekita:** Curioso, cuanto menos…
+> *(Te mira.)*
+> **Sekita:** Aún eres joven. Aprovecha tu vida.
+> **Sekita:** Y no persigas un sueño que te mata…
+> **Sekita:** Adiós, y suerte en este nuevo mundo.
+> *(La energía de Sekita se desvanece. Las gemas de la cima dejan de temblar y brillan tranquilas.)*
+
+✅ **La cinemática final:**
+1. Igual que al perder: el protagonista vuelve volando, pasando por todas las zonas, y habla con su madre en casa.
+2. Al terminar, aparece con su madre **en la cima de las gemas**: la llevó allí para contarle su aventura, junto a sus dinos, y para ver dónde acabó todo.
+
+🟡 Diálogo con la madre:
+
+> **Madre:** ¿Aquí estaba?
+> **Madre:** …Brilla bonito, para ser un sitio tan triste.
+> **Madre:** Estoy orgullosa de ti, mi campeón. *(o "mi campeona")*
+
+✅ **Pantalla final al ganar** (pixel art):
+- En el monte de las piedras preciosas.
+- El protagonista y su madre junto a una **piedra grande y brillante, que parece un rubí**. En ella se reflejan los dos mientras él le cuenta su historia.
+- Los dinos alrededor, disfrutando de la paz.
+- Todos con la **ropa de esta zona**, adornada con gemas.
+
+✅ **Texto final** (pixel art):
+
+> **Gracias por jugar esta aventura**
+> **Ahora evoluciona y cubre tus debilidades**
+> **Como hicieron los dinos con el tiempo.**
+
+### Escena 5 · El postgame ✅
+- ✅ **Si perdiste:** puedes volver a la cima y desafiar a Sekita otra vez, las veces que haga falta. Al ganarle, se ve el **final de ganar** (escena 4b).
+- ✅ **Una vez vencido Sekita** (a la primera o en el postgame), **se puede volver a luchar contra todos los líderes**. Llevan el mismo equipo, pero **todos en su última evolución y a nivel 30**.
+- 🟡 Al volver a hablar con cada líder: "¿Revancha? Esta vez, con todo." Al ganar dan monedas, pero no trofeo (ya lo tienes).
+- 🟡 Tras vencer a Sekita, la cima de las gemas queda tranquila y el rival se queda en Pueblo Espejismo. Se le puede retar cuando quieras (6 dinos, nivel 30).
 
 ---
 

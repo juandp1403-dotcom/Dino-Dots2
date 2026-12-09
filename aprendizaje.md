@@ -22,7 +22,7 @@
 
 ### T-Rey → T-Doom (al nivel 16)
 
-- **T-Rey:** 5 Arañazo · 5 Meneo · 6 *Mordisco* · 8 *Mordisco pírico* · 10 Bola de fuego · 12 *Salto ágil* · 14 ★ Explosión de almas · 15 *Garrazo*
+- **T-Rey:** 5 Arañazo · 5 Bola de fuego · 6 *Mordisco* · 8 *Mordisco pírico* · 10 Meneo · 12 *Salto ágil* · 14 ★ Explosión de almas · 15 *Garrazo*
 - **T-Doom:** 16 Lanzallamas · 17 *Tornado dragón* · 20 Cola ferroza · 21 *Blindaje* · 24 ★ Rugido titánico · 26 *Plancha terrestre* · 28 ★ Quemador de almas · 30 *Grito dragón*
 
 ### Veloraz → Uthabite (al nivel 14)
@@ -42,7 +42,7 @@
 
 ### Mozza → Deprax (al nivel 16)
 
-- **Mozza:** 5 Mordisco · 5 Chapoteo · 6 *Coletazo* · 8 *Coletazo marino* · 10 Agua control · 12 *Salto ágil* · 14 ★ Géiser · 15 *Pulsochorro*
+- **Mozza:** 5 Mordisco · 5 Agua control · 6 *Coletazo* · 8 *Coletazo marino* · 10 Chapoteo · 12 *Salto ágil* · 14 ★ Géiser · 15 *Pulsochorro*
 - **Deprax:** 16 Giro torpedo · 17 *Cornada* · 21 *Llave polar* · 25 *Zambullida* · 28 ★ Prensa marina · 30 *Ecorracido*  (ya trae de Mozza: Chapoteo, Géiser)
 
 ### Ictiorey → Shastatitan (al nivel 18)

@@ -21,6 +21,8 @@ const COLOR_DESHABILITADO: Color = Color(1, 1, 1, 0.45)
 @export var permite_cancelar: bool = true
 ## Variación de tema de las etiquetas (p. ej. TextoTabla, letra clara sobre madera).
 @export var variacion_texto: StringName = &""
+## Filas que caben a la vista (0 = todas). Con más opciones, la lista se desplaza con el cursor.
+@export var filas_visibles: int = 0
 
 var indice: int = 0
 var activo: bool = false
@@ -31,6 +33,8 @@ var _cursor: TextureRect
 var _resultado: int = SIN_RESULTADO
 ## Cuadro en que se activó: la pulsación que cerró el texto anterior no debe elegir nada.
 var _cuadro_activacion: int = -1
+## Primera fila a la vista (lista con desplazamiento).
+var _primera_fila: int = 0
 
 
 func _ready() -> void:
@@ -53,12 +57,12 @@ func configurar(opciones: PackedStringArray, p_columnas: int = -1, habilitadas: 
 		var etiqueta: Label = Label.new()
 		etiqueta.text = _opciones[i]
 		etiqueta.theme_type_variation = variacion_texto
-		etiqueta.position = _posicion(i) + Vector2(ANCHO_CURSOR, 0)
 		if i < _habilitadas.size() and not _habilitadas[i]:
 			etiqueta.modulate = COLOR_DESHABILITADO
 		add_child(etiqueta)
 		_etiquetas.append(etiqueta)
 	indice = clampi(indice, 0, maxi(0, _opciones.size() - 1))
+	_primera_fila = 0
 	_actualizar_cursor()
 
 
@@ -146,9 +150,21 @@ func _process_cursor() -> void:
 
 
 func _posicion(i: int) -> Vector2:
-	return Vector2((i % columnas) * ancho_columna, (i / columnas) * alto_fila)
+	return Vector2((i % columnas) * ancho_columna, (i / columnas - _primera_fila) * alto_fila)
+
+
+## Opción `i` a la vista (siempre, sin desplazamiento).
+func _a_la_vista(i: int) -> bool:
+	var fila: int = i / columnas
+	return filas_visibles <= 0 or (fila >= _primera_fila and fila < _primera_fila + filas_visibles)
 
 
 func _actualizar_cursor() -> void:
+	if filas_visibles > 0:
+		var fila: int = indice / columnas
+		_primera_fila = clampi(_primera_fila, fila - filas_visibles + 1, fila)
+	for i: int in _etiquetas.size():
+		_etiquetas[i].position = _posicion(i) + Vector2(ANCHO_CURSOR, 0)
+		_etiquetas[i].visible = _a_la_vista(i)
 	if _cursor != null:
 		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR

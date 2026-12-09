@@ -18,6 +18,9 @@ extends RefCounted
 ## Dino-dots 2 (Hito 3b, Diseñoataques.md): estados paralizado, congelado y envenenado (uno a la vez),
 ## aturdir, atrapado, ataques de carga, prioridad / siempre último, potencias condicionales,
 ## Contraplaca, Ataque en manada e Ira del Rey. Al subir de nivel el dino aprende sus ataques.
+##
+## Salvajes (Hito 6, GDD 6.3.1–6.3.2): con `salvaje` el jugador puede HUIR (siempre funciona) y lanzar
+## redes (objetos.md): si atrapa, el combate termina en CAPTURA y el dino queda en `dino_capturado`.
 
 signal mensaje(texto: String)
 signal ps_cambiado(lado: int, ps_actual: int, ps_max: int)
@@ -45,9 +48,11 @@ signal nivel_subido(indice: int, nivel: int, ps_actual: int, ps_max: int)
 ## El dino `indice` del equipo quiere aprender `movimiento` pero ya sabe 4: la interfaz pregunta
 ## cuál olvida (AprenderAtaque). Si tenía un hueco, lo aprende solo ("¡X aprendió Y!").
 signal ataque_por_aprender(indice: int, movimiento: Movimiento)
+## El jugador lanzó una red al salvaje: `sacudidas` (0–3) es cuánto aguantó antes de romperla.
+signal red_lanzada(id: StringName, sacudidas: int, atrapado: bool)
 
-enum Estado { INTRO, ELEGIR_ACCION, RESOLVER_TURNO, FIN_DE_TURNO, CAMBIO_RIVAL, CAMBIO_OBLIGADO, VICTORIA, DERROTA }
-enum Resultado { VICTORIA, DERROTA }
+enum Estado { INTRO, ELEGIR_ACCION, RESOLVER_TURNO, FIN_DE_TURNO, CAMBIO_RIVAL, CAMBIO_OBLIGADO, VICTORIA, DERROTA, HUIDA, CAPTURA }
+enum Resultado { VICTORIA, DERROTA, HUIDA, CAPTURA }
 
 const RUTA_FORCEJEO: String = "res://data/movimientos/forcejeo.tres"
 
@@ -59,6 +64,9 @@ const ACCION_OBJETO: String = "objeto"
 const ACCION_CAMBIO: String = "cambio"
 const ACCION_RECARGAR: String = "recargar"
 const ACCION_FORCEJEO: String = "forcejeo"
+## Solo contra salvajes.
+const ACCION_HUIR: String = "huir"
+const TEXTO_YA_TIENE_DUENO: String = "¡Ese dino ya tiene dueño!"
 
 const NOMBRES_STATS_LARGOS: Dictionary[String, String] = {
 	"atq": "el Ataque", "def": "la Defensa", "atqe": "el Ataque Especial",
@@ -89,6 +97,8 @@ var textos_entre_dinos: Dictionary = {}
 var salvaje: bool = false
 ## Para las pruebas: puntos que recibió cada dino del equipo en este combate.
 var experiencia_repartida: Array[int] = []
+## El salvaje atrapado con una red (resultado CAPTURA), o null.
+var dino_capturado: DinoInstancia = null
 
 var _rivales_enviados: int = 0
 
@@ -126,7 +136,9 @@ func iniciar() -> void:
 		_terminar(Resultado.DERROTA)
 		return
 	mensaje.emit("¡Adelante, %s!" % jugador.etiqueta)
-	if nombre_entrenador.is_empty():
+	if salvaje:
+		mensaje.emit("¡Un %s salvaje te sale al paso!" % rival.dino.nombre_mayusculas())
+	elif nombre_entrenador.is_empty():
 		mensaje.emit("¡%s te desafía!" % rival.dino.nombre_mayusculas())
 	else:
 		mensaje.emit("¡%s envía a %s!" % [nombre_entrenador, rival.dino.nombre_mayusculas()])
@@ -134,7 +146,7 @@ func iniciar() -> void:
 
 
 func ha_terminado() -> bool:
-	return estado in [Estado.VICTORIA, Estado.DERROTA]
+	return estado in [Estado.VICTORIA, Estado.DERROTA, Estado.HUIDA, Estado.CAPTURA]
 
 
 # --- Consultas para la interfaz ---
@@ -183,6 +195,8 @@ func jugador_atrapado() -> bool:
 func puede_usar_objeto(id: StringName, indice: int = -1) -> bool:
 	if indice < 0:
 		indice = indice_activo
+	if Objetos.es_red(id):
+		return salvaje
 	if indice >= equipo.size():
 		return false
 	return id in Objetos.EN_COMBATE and Objetos.sirve(id, equipo[indice].dino)
@@ -226,11 +240,21 @@ func estado_equipo_rival() -> Array[bool]:
 ## Acción del jugador: {"tipo":"movimiento","indice":i} | {"tipo":"objeto","id":&"pocion","objetivo":i} |
 ## (Hierba Med.: además "ataque":i, el que recupera sus PA)
 ## {"tipo":"cambio","indice":i} | {"tipo":"recargar"} | {"tipo":"forcejeo"}.
+## Con salvajes, además: {"tipo":"huir"} y las redes ({"tipo":"objeto","id":&"red"}).
 ## Si el dino debe recargar o no tiene PA, el motor corrige la acción. Un cambio imposible
-## (a un dino debilitado o al que ya lucha) se ignora sin gastar el turno.
+## (a un dino debilitado o al que ya lucha) se ignora sin gastar el turno; huir o lanzar una red
+## contra un entrenador, también.
 func elegir_accion(accion: Dictionary) -> void:
 	if estado != Estado.ELEGIR_ACCION:
 		push_error("MotorCombate: elegir_accion() fuera de ELEGIR_ACCION")
+		return
+	var tipo_pedido: String = accion.get("tipo", "")
+	if tipo_pedido == ACCION_HUIR:
+		if salvaje:
+			_huir()
+		return
+	if tipo_pedido == ACCION_OBJETO and Objetos.es_red(StringName(accion.get("id", &""))) and not salvaje:
+		mensaje.emit(TEXTO_YA_TIENE_DUENO)
 		return
 	if accion.get("tipo", "") == ACCION_CAMBIO and accion_forzada(jugador).is_empty() \
 			and (not puede_cambiar_a(int(accion.get("indice", -1))) or jugador_atrapado()):
@@ -256,6 +280,8 @@ func elegir_accion(accion: Dictionary) -> void:
 		# Se busca el luchador al ejecutar: tras un cambio, el rival ataca al dino que entró.
 		var luchador: Luchador = jugador if par[0] else rival
 		_ejecutar(luchador, par[1])
+		if ha_terminado():   # el salvaje quedó atrapado
+			return
 		_anunciar_debilitados()
 
 	_fin_de_turno()
@@ -384,6 +410,9 @@ func _descongelar(luchador: Luchador) -> void:
 
 
 func _usar_objeto(id: StringName, indice: int, ataque: int) -> void:
+	if Objetos.es_red(id):
+		_lanzar_red(id)
+		return
 	var destino: Luchador = equipo[clampi(indice, 0, equipo.size() - 1)]
 	objeto_usado.emit(id)
 	mensaje.emit("¡Usaste %s!" % Objetos.nombre(id))
@@ -395,6 +424,64 @@ func _usar_objeto(id: StringName, indice: int, ataque: int) -> void:
 	if destino == jugador:
 		ps_cambiado.emit(JUGADOR, jugador.dino.ps_actual, jugador.dino.ps_max())
 	mensaje.emit("¡%s recuperó %d PS!" % [destino.etiqueta, curado])
+
+
+# --- Salvajes: huir y atrapar ---
+
+## Huir siempre funciona (GDD 6.3.2): termina al instante, sin ganar ni perder nada.
+func _huir() -> void:
+	estado = Estado.RESOLVER_TURNO
+	mensaje.emit("¡Escapaste sin problemas!")
+	_terminar(Resultado.HUIDA)
+
+
+## objetos.md, Redes: dificultad de la especie × red × vida × estado (máximo 1).
+func probabilidad_captura(id: StringName) -> float:
+	var red: float = Objetos.multiplicador_red(id)
+	if red == Objetos.SIEMPRE_ATRAPA:
+		return 1.0
+	var dino: DinoInstancia = rival.dino
+	var maximo: float = float(dino.ps_max())
+	var vida: float = (3.0 * maximo - 2.0 * dino.ps_actual) / (3.0 * maximo)
+	return minf(1.0, dificultad_captura(dino.especie) * red * vida * multiplicador_estado_captura(rival.estado()))
+
+
+static func dificultad_captura(especie: DinoEspecie) -> float:
+	if especie.es_legendario:
+		return Balance.DIFICULTAD_LEGENDARIO
+	if especie.id in Balance.ESPECIES_MUY_RARAS:
+		return Balance.DIFICULTAD_MUY_RARO
+	if especie.total_stats >= Balance.TOTAL_EVOLUCION:
+		return Balance.DIFICULTAD_EVOLUCION
+	if especie.total_stats >= Balance.TOTAL_BASE_FUERTE:
+		return Balance.DIFICULTAD_BASE_FUERTE
+	return Balance.DIFICULTAD_BASE
+
+
+static func multiplicador_estado_captura(estado_dino: String) -> float:
+	match estado_dino:
+		Luchador.ESTADO_PARALIZADO, Luchador.ESTADO_CONGELADO:
+			return Balance.CAPTURA_PARALIZADO_CONGELADO
+		Luchador.ESTADO_QUEMADO, Luchador.ESTADO_ENVENENADO:
+			return Balance.CAPTURA_QUEMADO_ENVENENADO
+	return 1.0
+
+
+## Se gasta la red. Si falla, el salvaje la rompe y el turno sigue (él ataca).
+func _lanzar_red(id: StringName) -> void:
+	objeto_usado.emit(id)
+	mensaje.emit("¡Lanzaste una %s!" % Objetos.nombre(id).to_upper())
+	var probabilidad: float = probabilidad_captura(id)
+	var atrapado: bool = probabilidad >= 1.0 or rng.randf() < probabilidad
+	# Cuanto más cerca estuvo, más aguanta la red antes de romperse.
+	var sacudidas: int = 3 if atrapado else clampi(int(probabilidad * 4.0 + rng.randf()), 0, 2)
+	red_lanzada.emit(id, sacudidas, atrapado)
+	if not atrapado:
+		mensaje.emit("¡El dino rompió la red!")
+		return
+	dino_capturado = rival.dino
+	mensaje.emit("¡Atrapaste a %s!" % rival.dino.nombre_mayusculas())
+	_terminar(Resultado.CAPTURA)
 
 
 ## Cambio voluntario: el dino activo vuelve y entra el elegido.
@@ -928,11 +1015,15 @@ func _primer_disponible() -> int:
 func _siguiente_rival() -> Luchador:
 	var dino: DinoInstancia = rivales_pendientes.pop_front()
 	_rivales_enviados += 1
-	return Luchador.new(dino, RIVAL, "%s rival" % dino.nombre_mayusculas())
+	return Luchador.new(dino, RIVAL, ("%s salvaje" if salvaje else "%s rival") % dino.nombre_mayusculas())
 
 
 func _terminar(resultado: Resultado) -> void:
-	estado = Estado.VICTORIA if resultado == Resultado.VICTORIA else Estado.DERROTA
+	match resultado:
+		Resultado.VICTORIA: estado = Estado.VICTORIA
+		Resultado.DERROTA: estado = Estado.DERROTA
+		Resultado.HUIDA: estado = Estado.HUIDA
+		Resultado.CAPTURA: estado = Estado.CAPTURA
 	combate_terminado.emit(resultado)
 
 

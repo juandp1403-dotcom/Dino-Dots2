@@ -471,6 +471,12 @@ EFECTOS = {
 		(0, notas(chip.cuerno, "C5:2 E5:2 G5:2 C6:2 B5:1 C6:1 E6:6", 0.09), 1),
 		(0, tambor(190, 82, 0.3), 0.8), (0.36, tambor(190, 82, 0.3), 0.8), (0.72, tambor(150, 52, 0.5), 1.0)),
 	"subir_nivel": lambda: juntar((0, notas(chip.flauta, "G4:1 C5:1 E5:1 G5:1 E5:1 G5:1 C6:5", 0.075), 1), (0, tambor(190, 82, 0.3), 0.7), (0.45, tambor(190, 82, 0.3), 0.7)),
+	# Hito 6: redes y huida (objetos.md, Redes; GDD 6.3.2)
+	"red_lanzar": lambda: juntar((0, soplo(0.3, 500, 3500, [(0, 0), (0.4, 1), (1, 0)], 8000), 0.9), (0.24, tambor(220, 90, 0.16, 0.8), 0.8)),
+	"red_sacudida": lambda: juntar((0, chip.palos(), 0.9), (0.05, tambor(180, 110, 0.1, 0.6), 0.6)),
+	"red_rota": lambda: juntar((0, soplo(0.22, 1500, 7000, [1, 0.5, 0], 12000), 1), (0, chip.palos(), 0.8), (0.04, chip.palos(), 0.7), (0.09, chip.palos(), 0.6)),
+	"atrapado": lambda: juntar((0, notas(chip.cuerno, "G4:1 C5:1 E5:1 G5:2 E5:1 G5:5", 0.09), 1), (0, tambor(190, 82, 0.3), 0.8), (0.45, tambor(150, 52, 0.5), 1.0)),
+	"huir": lambda: juntar(*[(i * 0.09, soplo(0.08, 300, 1800, [(0, 0), (0.3, 1), (1, 0)], 7000), 0.8) for i in range(5)]),
 }
 
 
