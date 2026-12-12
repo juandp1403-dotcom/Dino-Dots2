@@ -51,7 +51,7 @@ theme_type_variation = &"Tabla"
 layout_mode = 0
 offset_left = 7.0
 offset_top = 2.0
-offset_right = 85.0
+offset_right = 82.0
 offset_bottom = 15.0
 theme_type_variation = &"TextoTabla"
 
@@ -98,7 +98,7 @@ theme_type_variation = &"Tabla"
 layout_mode = 0
 offset_left = 7.0
 offset_top = 2.0
-offset_right = 85.0
+offset_right = 82.0
 offset_bottom = 15.0
 theme_type_variation = &"TextoTabla"
 

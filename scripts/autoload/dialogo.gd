@@ -14,9 +14,12 @@ const MARGEN_OPCIONES: Vector2 = Vector2(6, 5)
 const ALTO_FILA: float = 13.0
 const SEGUNDOS_FUNDIDO_SUBTITULO: float = 0.5
 const COLOR_SUBTITULO: Color = Color("#F4EAD8")
+const MARCO_RETRATO: Texture2D = preload("res://assets/sprites/ui/marco.png")
 
 var activo: bool = false
 var _caja: CajaTexto
+var _marco_retrato: NinePatchRect
+var _retrato: TextureRect
 var _panel_opciones: Panel
 var _menu: MenuOpciones
 var _velo: ColorRect
@@ -29,8 +32,26 @@ func _ready() -> void:
 	_caja = CajaTexto.new()
 	_caja.position = RECT_CAJA.position
 	_caja.size = RECT_CAJA.size
+	_caja.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_caja.visible = false
 	add_child(_caja)
+	_marco_retrato = NinePatchRect.new()
+	_marco_retrato.texture = MARCO_RETRATO
+	_marco_retrato.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_marco_retrato.patch_margin_left = 10
+	_marco_retrato.patch_margin_top = 10
+	_marco_retrato.patch_margin_right = 10
+	_marco_retrato.patch_margin_bottom = 10
+	_marco_retrato.position = Vector2(2, 56)
+	_marco_retrato.size = Vector2(56, 56)
+	_marco_retrato.visible = false
+	add_child(_marco_retrato)
+	_retrato = TextureRect.new()
+	_retrato.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_retrato.position = Vector2(4, 4)
+	_retrato.size = Vector2(48, 48)
+	_retrato.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_marco_retrato.add_child(_retrato)
 	_panel_opciones = Panel.new()
 	_panel_opciones.visible = false
 	add_child(_panel_opciones)
@@ -59,9 +80,15 @@ func _ready() -> void:
 
 
 ## Muestra los textos uno tras otro y espera a que el jugador los cierre.
-func decir(textos: Variant, quien: String = "") -> void:
+## Opcionalmente muestra un `retrato` (48x48) en marco de madera/hueso y dispara un `emote` en `emisor`.
+func decir(textos: Variant, quien: String = "", retrato: Texture2D = null, emisor: Node = null, emote: StringName = &"") -> void:
+	if emisor != null and emote != &"" and emisor.has_method(&"mostrar_emote"):
+		await emisor.mostrar_emote(emote)
 	var lista: Array = textos if textos is Array else [textos]
 	_abrir()
+	if retrato != null:
+		_retrato.texture = retrato
+		_marco_retrato.visible = true
 	for texto: Variant in lista:
 		await _caja.mostrar(String(texto), 0.0, false, true, quien)
 	await _cerrar()
@@ -126,6 +153,7 @@ func _abrir() -> void:
 
 func _cerrar() -> void:
 	_caja.visible = false
+	_marco_retrato.visible = false
 	# La pulsación que cerró la caja no debe llegar al jugador en el mismo cuadro.
 	await get_tree().process_frame
 	activo = false

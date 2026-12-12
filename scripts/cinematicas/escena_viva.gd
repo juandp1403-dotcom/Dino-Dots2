@@ -83,6 +83,10 @@ func _elipse(centro: Vector2, radios: Vector2, color: Color) -> Polygon2D:
 func _persona(capa: Sprite2D, nombre: String, pies: Vector2, fila: int) -> Sprite2D:
 	var persona: Sprite2D = Sprite2D.new()
 	persona.texture = load(RUTA_PERSONA % nombre)
+	persona.set_meta(&"textura_normal", persona.texture)
+	var ruta_poses: String = RUTA_PERSONA % (nombre + "_poses")
+	if ResourceLoader.exists(ruta_poses):
+		persona.set_meta(&"textura_poses", load(ruta_poses))
 	persona.hframes = 3
 	persona.vframes = 4
 	persona.frame = fila * 3
@@ -146,6 +150,7 @@ func _caminar(dino: DinoVivo, hasta: float, segundos: float) -> void:
 
 ## Al llegar mira al centro de la escena, o hacia `mira`.
 func _andar(persona: Sprite2D, hasta: Vector2, segundos: float, mira: int = -1) -> void:
+	_poner_pose(persona, -1)
 	var desde: Vector2 = persona.position
 	var fila: int = DERECHA if hasta.x > desde.x else IZQUIERDA
 	if mira < 0:
@@ -165,8 +170,34 @@ func _saltar(nodo: Node2D, hasta: Vector2, altura: float, segundos: float) -> Tw
 	return tween
 
 
-## Sale despedido y cae tendido.
+## Aplica una pose de la hoja 4x2 si el personaje tiene `textura_poses`; con índice < 0 vuelve a 3x4.
+func _poner_pose(persona: Sprite2D, indice: int, voltear_h: bool = false) -> void:
+	var poses: Texture2D = (persona.get_meta(&"textura_poses") if persona.has_meta(&"textura_poses") else null) as Texture2D
+	if indice < 0 or poses == null:
+		var normal: Texture2D = (persona.get_meta(&"textura_normal") if persona.has_meta(&"textura_normal") else null) as Texture2D
+		if normal != null and persona.texture != normal:
+			persona.texture = normal
+		persona.hframes = 3
+		persona.vframes = 4
+		persona.flip_h = false
+		return
+	if not persona.has_meta(&"textura_normal"):
+		persona.set_meta(&"textura_normal", persona.texture)
+	persona.texture = poses
+	persona.hframes = 4
+	persona.vframes = 2
+	persona.frame = clampi(indice, 0, 7)
+	persona.flip_h = voltear_h
+
+
+## Sale despedido y cae tendido. Usa pose dedicada (2: caído) si hay hoja de poses; si no, recorte/rotación.
 func _tumbar(capa: Sprite2D, persona: Sprite2D, hasta: Vector2, altura: float) -> void:
+	if persona.has_meta(&"textura_poses"):
+		_poner_pose(persona, 2, hasta.x < persona.position.x)
+		persona.rotation = 0.0
+		persona.offset = PIES
+		_saltar(persona, hasta, altura, 0.5).tween_callback(_polvo.bind(capa, hasta))
+		return
 	persona.frame = ABAJO * 3
 	persona.offset = Vector2(-12, -16)
 	_cambiar(persona, "rotation", signf(hasta.x - persona.position.x) * PI / 2.0, 0.3)
@@ -174,6 +205,9 @@ func _tumbar(capa: Sprite2D, persona: Sprite2D, hasta: Vector2, altura: float) -
 
 
 func _levantar(persona: Sprite2D, suelo: float) -> void:
+	if persona.has_meta(&"textura_poses"):
+		_poner_pose(persona, -1)
+		persona.frame = ABAJO * 3
 	persona.rotation = 0.0
 	persona.offset = PIES
 	persona.position.y = suelo

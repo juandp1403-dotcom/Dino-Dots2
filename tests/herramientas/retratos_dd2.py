@@ -103,7 +103,7 @@ def paleta_corta(pix: np.ndarray, colores: int = COLORES_RETRATO) -> np.ndarray:
 ## Personajes nuevos de la tundra: diseños de Gemini aprobados por el autor, con fondo magenta.
 DISENOS = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj tundra" / "caminar"
 NUEVOS_TUNDRA = {"rival_chica": 88, "cazador": 88, "pescadora_del_hielo": 88, "guerrero_del_hielo": 88,
-                 "guerrera_del_hielo": 88, "explorador": 88}
+                 "guerrera_del_hielo": 88, "explorador": 88, "nino_de_la_tribu": 72}
 
 
 def sin_magenta(ruta: Path) -> np.ndarray:

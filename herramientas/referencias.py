@@ -13,6 +13,16 @@ from PIL import Image
 PREFIJO = "Gemini_Generated_Image_"
 
 
+def limpiar_chroma_y_alfa(rgba: np.ndarray, umbral_magenta: float = 65.0, umbral_alfa: int = 200) -> np.ndarray:
+	"""Elimina halos #FF00FF por distancia RGB y binariza el canal alfa para bordes duros de 1 px."""
+	salida = rgba.copy()
+	rgb = salida[:, :, :3].astype(float)
+	dist_magenta = np.linalg.norm(rgb - np.array([255.0, 0.0, 255.0]), axis=2)
+	salida[dist_magenta < umbral_magenta, 3] = 0
+	salida[:, :, 3] = np.where(salida[:, :, 3] < umbral_alfa, 0, 255)
+	return salida
+
+
 def _cuadricula(a: np.ndarray, eje: int, aprox: float) -> tuple:
 	"""Periodo y posición del primer borde de la cuadrícula en un eje."""
 	bordes = np.abs(np.diff(a, axis=eje)).sum(2)

@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from referencias import reducida, recortada
+from referencias import reducida, recortada, limpiar_chroma_y_alfa
 
 RAIZ = Path(__file__).resolve().parents[1]
 DD1 = Path("C:/Users/ASUS/Documents/Juego Dino-dots/assets/sprites/dinos")
@@ -82,16 +82,15 @@ def a_pixel_art(nombre: str, lado: float) -> np.ndarray:
 		img = sin_huecos(img)
 	if nombre in SIN_RESPLANDOR:
 		img = sin_resplandor(img)
-	img[:, :, 3] = np.where(img[:, :, 3] > 127, 255, 0)
+	img = limpiar_chroma_y_alfa(img)
 	factor = lado / area(img)
 	# primero una reducción suave hasta 4 veces el tamaño final, para que `reducida` sea rápida
 	previo = min(1.0, factor * 4)
 	if previo < 1:
 		im = Image.fromarray(img, "RGBA")
 		w, h = round(im.width * previo), round(im.height * previo)
-		color = im.convert("RGB").resize((w, h), Image.BOX)
-		alfa = im.getchannel("A").resize((w, h), Image.BOX).point(lambda v: 255 if v > 127 else 0)
-		img = np.dstack([np.asarray(color), np.asarray(alfa)]).astype(np.uint8)
+		im_red = im.resize((w, h), Image.NEAREST)
+		img = limpiar_chroma_y_alfa(np.asarray(im_red))
 		factor = lado / area(img)
 	salida = reducida(img, factor)
 	salida = limpia(salida)

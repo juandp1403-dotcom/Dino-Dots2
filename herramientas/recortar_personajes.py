@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 from recortar_referencias import fondo_de
+from referencias import limpiar_chroma_y_alfa
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "arte" / "referencias" / "personajes"
@@ -114,7 +115,8 @@ def main(carpeta: Path) -> None:
 				ys, xs = np.where(m)
 				y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
 				rgba = np.dstack([a[y0:y1, x0:x1], m[y0:y1, x0:x1] * 255]).astype(np.uint8)
-				Image.fromarray(rgba, "RGBA").save(destino / f"{nombre}.png")
+				rgba = limpiar_chroma_y_alfa(rgba)
+				Image.fromarray(rgba, "RGBA").save(destino / f"{nombre}.png", format="PNG")
 				hechos.append((zona, nombre, rgba))
 				print(f"{zona:10s} {nombre:28s} {x1 - x0}x{y1 - y0}")
 	vista(hechos)
@@ -128,11 +130,13 @@ def vista(hechos: list) -> None:
 	d = ImageDraw.Draw(hoja)
 	for i, (zona, nombre, rgba) in enumerate(hechos):
 		im = Image.fromarray(rgba, "RGBA")
-		im.thumbnail((T - 6, T - 6), Image.LANCZOS)
+		escala = min((T - 6) / max(1, im.width), (T - 6) / max(1, im.height), 1.0)
+		if escala < 1.0:
+			im = im.resize((max(1, round(im.width * escala)), max(1, round(im.height * escala))), Image.NEAREST)
 		x, y = (i % por_fila) * T, (i // por_fila) * (T + 14)
 		hoja.paste(im, (x + 3, y + T - 3 - im.height), im)
 		d.text((x + 2, y + T), nombre[:22], fill="white")
-	hoja.save(RAIZ / "arte" / "personajes_vista.png")
+	hoja.save(RAIZ / "arte" / "personajes_vista.png", format="PNG")
 
 
 if __name__ == "__main__":

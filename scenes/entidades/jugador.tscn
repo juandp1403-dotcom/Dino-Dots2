@@ -22,3 +22,8 @@ hframes = 3
 vframes = 4
 
 [node name="Camara" type="Camera2D" parent="."]
+
+[node name="Emote" type="Sprite2D" parent="."]
+visible = false
+z_index = 5
+offset = Vector2(0, -24)

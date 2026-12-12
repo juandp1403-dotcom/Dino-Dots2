@@ -4,21 +4,18 @@ extends Control
 ## o Continuar → la última partida guardada → el escenario donde quedó. Abajo, la guía de teclas (cada una se ilumina al pulsarla).
 
 const ESCENA_INTRO: String = "res://scenes/cinematicas/intro.tscn"
-const ESCENA_NIVEL_0: String = "res://scenes/niveles/nivel_0_prado.tscn"
 const CARPETA_NIVELES: String = "res://scenes/niveles/"
-const ESCENA_PRUEBA_COMBATE: String = "res://tests/escenas/prueba_pantalla_combate.tscn"
 
 const CONTORNO: Color = Color("#2B1D12")
 ## Con el menú abierto, la escena se oscurece un poco.
 const VELO_MENU: Color = Color(0.1, 0.07, 0.04, 0.18)
 const TECLA_ACTIVA: Color = Color("#C83C28")
 
-enum Opcion { NUEVA, CONTINUAR, COMBATE, SALIR }
-const OPCIONES: PackedStringArray = ["Nueva partida", "Continuar", "Probar combate", "Salir"]
+enum Opcion { NUEVA, CONTINUAR, SALIR }
+const OPCIONES: PackedStringArray = ["Nueva partida", "Continuar", "Salir"]
 const AYUDAS: PackedStringArray = [
 	"Empieza una aventura nueva.",
 	"Sigue desde tu última partida guardada.",
-	"Combates de prueba contra varios dinos.",
 	"Cierra el juego.",
 ]
 ## [texto de la tecla, qué hace, acciones que la iluminan]
@@ -32,8 +29,8 @@ const RECT_PARTIDA: Rect2 = Rect2(4, 47, 232, 62)
 const ANCHO_DINO: float = 42.0
 const RECT_TECLAS: Rect2 = Rect2(4, 132, 232, 26)
 
-## En el juego exportado no están las pruebas, y en el navegador no hay nada que cerrar: esas opciones no salen.
-var _opciones: Array[Opcion] = [Opcion.NUEVA, Opcion.CONTINUAR, Opcion.COMBATE, Opcion.SALIR]
+## En el navegador no hay nada que cerrar: SALIR no sale.
+var _opciones: Array[Opcion] = [Opcion.NUEVA, Opcion.CONTINUAR, Opcion.SALIR]
 var _menu: MenuOpciones
 var _panel_menu: Panel
 ## La lista de "Continuar" (null si está cerrada).
@@ -51,8 +48,6 @@ var esperando_aceptar: bool = true
 func _ready() -> void:
 	Sonido.escena("titulo")
 	_hay_partida = EstadoJuego.existe_partida()
-	if not ResourceLoader.exists(ESCENA_PRUEBA_COMBATE):
-		_opciones.erase(Opcion.COMBATE)
 	if OS.has_feature("web"):
 		_opciones.erase(Opcion.SALIR)
 	escena = EscenaTitulo.new()
@@ -134,15 +129,10 @@ func _bucle_menu() -> void:
 				return
 			Opcion.CONTINUAR:
 				if _hay_partida and await _elegir_partida() and EstadoJuego.cargar():
-					var escena: String = EstadoJuego.escena_actual
-					if escena.is_empty() or not ResourceLoader.exists(escena):
-						escena = ESCENA_NIVEL_0
+					var escena: String = EstadoJuego.escena_para_continuar()
 					# Las cinemáticas ya cuentan dónde quedó la historia.
 					Transicion.cambiar_escena(escena, EstadoJuego.ultima_visita() if escena.begins_with(CARPETA_NIVELES) else "")
 					return
-			Opcion.COMBATE:
-				Transicion.cambiar_escena(ESCENA_PRUEBA_COMBATE)
-				return
 			Opcion.SALIR:
 				Sonido.cerrar_juego()
 				return

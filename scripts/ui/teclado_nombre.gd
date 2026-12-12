@@ -16,6 +16,8 @@ const ANCHO_LETRA_NOMBRE: float = 9.0
 const SEGUNDOS_PASO: float = 0.22
 
 var nombre: String = ""
+## Lo que pregunta arriba (cámbialo antes de añadirlo al árbol; p. ej. el mote de un dino atrapado).
+var titulo: String = "¿Cómo te llamas?"
 ## Tecla señalada, como [columna, fila]; la última fila es BORRAR y LISTO.
 var columna: int = 1
 var fila: int = 3
@@ -30,7 +32,7 @@ var _tiempo: float = 0.0
 func _ready() -> void:
 	theme_type_variation = &"Marco"
 	size = TAMANO
-	_etiqueta("¿Cómo te llamas?", Vector2(38, 5))
+	_etiqueta(titulo, Vector2(38, 5))
 	for i: int in EstadoJuego.LARGO_MAX_NOMBRE:
 		var letra: Label = _etiqueta("_", Vector2(38 + i * ANCHO_LETRA_NOMBRE, 20))
 		_letras.append(letra)
@@ -53,7 +55,8 @@ func escribir(inicial: String, textura: Texture2D) -> String:
 	nombre = inicial
 	columna = 1
 	fila = FILAS.size()
-	_personaje.texture = textura
+	_personaje.texture = textura   # una hoja de caminar (3×4); sin ella no se dibuja nadie
+	_personaje.visible = textura != null
 	_actualizar()
 	visible = true
 	_cuadro_activacion = Engine.get_process_frames()

@@ -10,6 +10,7 @@ const PERSONAJES: Dictionary[String, Texture2D] = {
 	"hombre": preload("res://assets/sprites/personajes/hombre.png"),
 	"mujer": preload("res://assets/sprites/personajes/mujer.png"),
 }
+const RUTA_POSES_PERSONA: String = "res://assets/sprites/personajes/%s_poses.png"
 const CUADRO: Vector2 = Vector2(24, 32)
 const FILA_ABAJO: int = 0
 const FILA_ESPALDA: int = 1
@@ -79,6 +80,10 @@ func _sombra(base: Vector2, medio: float) -> void:
 func _persona(fila: int, base: Vector2, personaje: String = EstadoJuego.personaje) -> Sprite2D:
 	var sprite: Sprite2D = Sprite2D.new()
 	sprite.texture = PERSONAJES.get(personaje, PERSONAJES["hombre"])
+	sprite.set_meta(&"textura_normal", sprite.texture)
+	var ruta_poses: String = RUTA_POSES_PERSONA % personaje
+	if ResourceLoader.exists(ruta_poses):
+		sprite.set_meta(&"textura_poses", load(ruta_poses))
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(Vector2(0, fila * CUADRO.y), CUADRO)
 	sprite.centered = false
@@ -89,13 +94,36 @@ func _persona(fila: int, base: Vector2, personaje: String = EstadoJuego.personaj
 
 
 func _sentar(persona: Sprite2D) -> void:
+	var poses: Texture2D = (persona.get_meta(&"textura_poses") if persona.has_meta(&"textura_poses") else null) as Texture2D
+	if poses != null:
+		if not persona.has_meta(&"textura_normal"):
+			persona.set_meta(&"textura_normal", persona.texture)
+		persona.texture = poses
+		persona.region_enabled = false
+		persona.hframes = 4
+		persona.vframes = 2
+		persona.frame = 0
+		persona.centered = false
+		persona.offset = Vector2(-CUADRO.x / 2.0, -CUADRO.y)
+		return
 	persona.region_rect = Rect2(0, FILA_ESPALDA * CUADRO.y, CUADRO.x, ALTO_SENTADO)
 	persona.offset.y = -ALTO_SENTADO
 
 
 ## El personaje del jugador, caído en el suelo.
-func _tendido(centro: Vector2) -> Sprite2D:
-	var persona: Sprite2D = _persona(FILA_ABAJO, centro)
+func _tendido(centro: Vector2, personaje: String = EstadoJuego.personaje) -> Sprite2D:
+	var persona: Sprite2D = _persona(FILA_ABAJO, centro, personaje)
+	var poses: Texture2D = (persona.get_meta(&"textura_poses") if persona.has_meta(&"textura_poses") else null) as Texture2D
+	if poses != null:
+		persona.texture = poses
+		persona.region_enabled = false
+		persona.hframes = 4
+		persona.vframes = 2
+		persona.frame = 2
+		persona.centered = true
+		persona.offset = Vector2.ZERO
+		persona.rotation = 0.0
+		return persona
 	persona.region_rect.size.y = 30.0   # sin la sombra de los pies
 	persona.centered = true
 	persona.offset = Vector2.ZERO
@@ -105,8 +133,17 @@ func _tendido(centro: Vector2) -> Sprite2D:
 
 ## Da `casillas` pasos.
 func _andar(persona: Sprite2D, fila: int, direccion: Vector2, casillas: int) -> void:
+	if not persona.region_enabled:
+		var normal: Texture2D = (persona.get_meta(&"textura_normal") if persona.has_meta(&"textura_normal") else null) as Texture2D
+		if normal != null:
+			persona.texture = normal
+		persona.region_enabled = true
+		persona.hframes = 1
+		persona.vframes = 1
+		persona.centered = false
+		persona.rotation = 0.0
 	persona.region_rect = Rect2(Vector2(0, fila * CUADRO.y), CUADRO)
-	persona.offset.y = -CUADRO.y
+	persona.offset = Vector2(-CUADRO.x / 2.0, -CUADRO.y)
 	for i: int in casillas:
 		persona.region_rect.position.x = CUADRO.x * (1 + i % 2)
 		var paso: Tween = create_tween()

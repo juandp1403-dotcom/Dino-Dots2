@@ -1,0 +1,173 @@
+class_name NivelDD2
+extends Nivel
+## Base de los mapas de Dino-dots 2 (mundo.md): la música de su zona, los dinos salvajes de la hierba
+## alta, los combates contra entrenadores y volver al último sitio donde se curó al perder.
+##
+## Además de lo de `Nivel`, la escena puede tener:
+##   HierbaAlta (TileMapLayer, oculta)  casillas donde salen salvajes (letra `w` en generar_niveles.gd)
+## Los salvajes de cada mapa están en `Salvajes.TABLAS[<nombre de la escena>]`.
+
+const TEXTO_VUELVE_DERROTADO: String = "Tus dinos estaban agotados. Ya descansaron, ¡ten más cuidado!"
+const RUTA_RETRATO: String = "res://assets/sprites/personajes/retratos/%s.png"
+## La nieve que salta al pisar la hierba alta.
+const COLOR_SOPLO: Color = Color("#F4FAFF")
+
+## Para las pruebas: probabilidad de encuentro por paso (%) y el último salvaje que salió.
+var prob_encuentro: int = Balance.PROB_ENCUENTRO
+var ultimo_salvaje: DinoInstancia = null
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+@onready var hierba_alta: TileMapLayer = get_node_or_null("HierbaAlta") as TileMapLayer
+
+
+func _ready() -> void:
+	rng.randomize()
+	super()
+
+
+func _zona() -> String:
+	return "tundra"
+
+
+## Fondo de los combates de este mapa (assets/sprites/ui/combate_<escenario>.png).
+func _escenario_combate() -> String:
+	return "tundra"
+
+
+## Nombre del mapa para la tabla de salvajes.
+func nombre_mapa() -> String:
+	return scene_file_path.get_file().get_basename()
+
+
+func en_hierba_alta(casilla: Vector2i) -> bool:
+	return hierba_alta != null and hierba_alta.get_cell_source_id(casilla) != -1
+
+
+func _al_terminar_paso(casilla: Vector2i) -> void:
+	super(casilla)
+	if not en_hierba_alta(casilla):
+		return
+	_soplar_hierba(casilla)
+	if jugador.bloqueado or not EstadoJuego.equipo_puede_luchar():
+		return
+	if rng.randi_range(1, 100) <= prob_encuentro:
+		await encuentro_salvaje(casilla)
+
+
+## Sale un dino de la tabla del parche donde está `casilla`.
+func encuentro_salvaje(casilla: Vector2i) -> int:
+	var sorteo: Dictionary = Salvajes.sortear(Salvajes.tabla(nombre_mapa(), casilla), rng)
+	if sorteo.is_empty():
+		return -1
+	jugador.bloqueado = true
+	await jugador.mostrar_emote(&"!", 0.5)
+	var resultado: int = await combate_salvaje(EstadoJuego.crear_dino(sorteo["especie"], sorteo["nivel"]))
+	if resultado != MotorCombate.Resultado.DERROTA:
+		jugador.bloqueado = false
+	return resultado
+
+
+## Un solo dino, IA azar, sin monedas al ganar; se puede huir y lanzar redes (GDD 6.3.2).
+func combate_salvaje(dino: DinoInstancia) -> int:
+	ultimo_salvaje = dino
+	var opciones: Dictionary = {
+		"salvaje": true,
+		"modo_ia": IaRival.MODO_AZAR,
+		"escenario": _escenario_combate(),
+		"premios_victoria": [],
+	}
+	var resultado: int = await _combatir([dino] as Array[DinoInstancia], opciones)
+	if resultado == MotorCombate.Resultado.DERROTA:
+		await volver_a_curarse()
+	return resultado
+
+
+## Combate contra un entrenador que se habla con él. `equipo`: [[especie, nivel], …].
+## `textos`: "reto" (antes), "vencido" (tras ganarle, antes del premio), "despues" (si se le habla
+## otra vez), "gana" (si el jugador pierde). Devuelve true si el jugador ya le ganó.
+func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dictionary, monedas: int = Balance.MONEDAS_VICTORIA) -> bool:
+	if EstadoJuego.bandera(bandera):
+		await npc.decir(textos.get("despues", "…"))
+		return true
+	await npc.mostrar_emote(&"!", 0.6)
+	await npc.decir(textos.get("reto", "¡Vamos a luchar!"))
+	var rivales: Array[DinoInstancia] = []
+	for par: Array in equipo:
+		rivales.append(EstadoJuego.crear_dino(par[0], par[1]))
+	var premios: Array = _lista(textos.get("vencido", []))
+	premios.append({"monedas": monedas})
+	var opciones: Dictionary = {
+		"modo_ia": IaRival.MODO_ENTRENADOR,
+		"nombre_entrenador": npc.nombre,
+		"quien": npc.nombre,
+		"escenario": _escenario_combate(),
+		"premios_victoria": premios,
+		"textos_derrota": _lista(textos.get("gana", [])),
+	}
+	var retrato: Texture2D = retrato_de(npc)
+	if retrato != null:
+		opciones["retrato_entrenador"] = retrato
+	var resultado: int = await _combatir(rivales, opciones)
+	if resultado == MotorCombate.Resultado.VICTORIA:
+		EstadoJuego.poner_bandera(bandera)
+		return true
+	await volver_a_curarse()
+	return false
+
+
+static func _lista(valor: Variant) -> Array:
+	return (valor as Array).duplicate() if valor is Array else [valor]
+
+
+## El retrato de combate del NPC, por el nombre de su hoja de caminar.
+static func retrato_de(npc: Npc) -> Texture2D:
+	if npc.textura == null:
+		return null
+	var ruta: String = RUTA_RETRATO % npc.textura.resource_path.get_file().get_basename()
+	return load(ruta) if ResourceLoader.exists(ruta) else null
+
+
+## Quien cura al equipo (la madre, Rufina) apunta aquí su sitio: al perder, el jugador vuelve a él.
+func apuntar_curacion(punto: StringName) -> void:
+	EstadoJuego.lugar_curacion = [scene_file_path, String(punto)]
+
+
+## Tras perder (la pantalla ya está en negro y las monedas ya se descontaron): el equipo curado, en
+## el último sitio donde se curó.
+func volver_a_curarse() -> void:
+	EstadoJuego.curar_equipo()
+	EstadoJuego.vuelve_derrotado = true
+	EstadoJuego.punto_entrada = StringName(EstadoJuego.lugar_curacion[1])
+	await Transicion.cambiar_escena(EstadoJuego.lugar_curacion[0])
+
+
+## Si el jugador llega derrotado, quien cura se lo dice (y queda apuntado que ya lo dijo).
+func recibir_derrotado(quien: Npc) -> void:
+	if not EstadoJuego.vuelve_derrotado:
+		return
+	EstadoJuego.vuelve_derrotado = false
+	jugador.bloqueado = true
+	while Transicion.ocupada:
+		await get_tree().process_frame
+	await quien.decir(TEXTO_VUELVE_DERROTADO)
+	jugador.bloqueado = false
+
+
+## Un soplo de nieve a los pies al pisar la hierba alta.
+func _soplar_hierba(casilla: Vector2i) -> void:
+	var soplo: CPUParticles2D = CPUParticles2D.new()
+	soplo.position = Jugador.a_posicion(casilla) + Vector2(0, 6)
+	soplo.z_index = 1
+	soplo.emitting = true
+	soplo.one_shot = true
+	soplo.amount = 6
+	soplo.lifetime = 0.35
+	soplo.explosiveness = 1.0
+	soplo.direction = Vector2.UP
+	soplo.spread = 70.0
+	soplo.initial_velocity_min = 14.0
+	soplo.initial_velocity_max = 26.0
+	soplo.gravity = Vector2(0, 60)
+	soplo.color = COLOR_SOPLO
+	add_child(soplo)
+	get_tree().create_timer(0.6).timeout.connect(soplo.queue_free)

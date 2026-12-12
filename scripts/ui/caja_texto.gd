@@ -124,15 +124,18 @@ func _escribir(pagina: String, quien: String = "") -> void:
 
 func _esperar_aceptar() -> void:
 	var tiempo: float = 0.0
+	var base_y: float = size.y - 16.0
 	esperando = true
 	while true:
 		await get_tree().process_frame
 		tiempo += get_process_delta_time()
 		_indicador.visible = fmod(tiempo, PERIODO_PARPADEO * 2.0) < PERIODO_PARPADEO
+		_indicador.position.y = base_y + roundf(sin(tiempo * 8.0))
 		if Input.is_action_just_pressed(&"aceptar"):
 			Sonido.efecto(&"texto")
 			break
 	esperando = false
+	_indicador.position.y = base_y
 	_indicador.visible = false
 
 

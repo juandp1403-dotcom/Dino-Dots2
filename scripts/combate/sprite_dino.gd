@@ -13,6 +13,10 @@ const COLOR_TEXTO_OSCURO: Color = Color("#2B1D12")
 var especie: DinoEspecie
 
 
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+
 func mostrar_especie(p_especie: DinoEspecie) -> void:
 	especie = p_especie
 	modulate = Color.WHITE
@@ -30,7 +34,7 @@ func _draw() -> void:
 		reflejar = false
 	if textura != null:
 		var tam_tex: Vector2 = textura.get_size()
-		var pos: Vector2 = Vector2(roundf((size.x - tam_tex.x) / 2.0), size.y - tam_tex.y)
+		var pos: Vector2 = Vector2(roundf((size.x - tam_tex.x) / 2.0), roundf(size.y - tam_tex.y))
 		if reflejar:
 			# Con ancho negativo Godot refleja la textura sin moverla de sitio.
 			draw_texture_rect(textura, Rect2(pos, Vector2(-tam_tex.x, tam_tex.y)), false)

@@ -1,9 +1,9 @@
 extends Control
 ## Elegir personaje (GDD 3 y 4.1): el chico o la chica de Dino-dots 2 (personajes.md, «Jugador»), y su nombre.
-## Después empieza el Nivel 0.
+## Después empieza la partida en la cueva del jugador, en Pueblo Velecium (historia.md, capítulo 1).
 
 const ESCENA_TITULO: String = "res://scenes/ui/titulo.tscn"
-const ESCENA_NIVEL_0: String = "res://scenes/niveles/nivel_0_prado.tscn"
+const ESCENA_NIVEL_0: String = EstadoJuego.ESCENA_INICIO
 const FONDO: Texture2D = preload("res://assets/sprites/ui/personaje_fondo_dd2.png")
 const RETRATOS: Array[Texture2D] = [
 	preload("res://assets/sprites/personajes/retratos/jugador.png"),

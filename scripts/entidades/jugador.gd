@@ -50,13 +50,21 @@ var _girando: bool = false
 var _seguir_caminando: bool = false
 var _pasos: int = 0
 var _ignorar_pulsaciones: bool = false
+var _tween_emote: Tween
+var _tween_camara: Tween
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var camara: Camera2D = $Camara
+@onready var emote: Sprite2D = get_node_or_null("Emote") as Sprite2D
 
 
 func _ready() -> void:
 	sprite.texture = TEXTURAS.get(EstadoJuego.personaje_visible(), TEXTURAS["hombre"])
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if emote == null:
+		emote = _crear_emote()
+	BurbujaEmote.crear_sombra(self)
+	position = position.round()
 	_mostrar_cuadro(0)
 
 
@@ -70,7 +78,7 @@ static func a_casilla(p: Vector2) -> Vector2i:
 
 func colocar(p_casilla: Vector2i, p_direccion: Vector2i = Vector2i.DOWN) -> void:
 	casilla = p_casilla
-	position = a_posicion(casilla)
+	position = a_posicion(casilla).round()
 	if FILA_DIRECCION.has(p_direccion):
 		direccion = p_direccion
 	_mostrar_cuadro(0)
@@ -84,6 +92,59 @@ func ajustar_camara(rect: Rect2i) -> void:
 	camara.limit_right = rect.end.x
 	camara.limit_bottom = rect.end.y
 	camara.reset_smoothing()
+
+
+## Desacopla la cámara del jugador y hace un paneo suave hasta `destino_mundo`.
+func mover_camara_a(destino_mundo: Vector2, segundos: float = 1.2) -> void:
+	if _tween_camara != null and _tween_camara.is_valid():
+		_tween_camara.kill()
+	if not camara.top_level:
+		var centro_actual: Vector2 = camara.get_screen_center_position() if is_inside_tree() else camara.global_position
+		camara.top_level = true
+		camara.global_position = centro_actual
+	if segundos <= 0.0:
+		camara.global_position = destino_mundo
+		camara.reset_smoothing()
+		return
+	_tween_camara = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween_camara.tween_property(camara, "global_position", destino_mundo, segundos)
+	await _tween_camara.finished
+
+
+## Devuelve la cámara al jugador suavemente y la vuelve a acoplar.
+func devolver_camara(segundos: float = 0.8) -> void:
+	if _tween_camara != null and _tween_camara.is_valid():
+		_tween_camara.kill()
+	if segundos <= 0.0:
+		camara.top_level = false
+		camara.position = Vector2.ZERO
+		camara.reset_smoothing()
+		return
+	camara.top_level = true
+	_tween_camara = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween_camara.tween_property(camara, "global_position", global_position, segundos)
+	await _tween_camara.finished
+	camara.top_level = false
+	camara.position = Vector2.ZERO
+	camara.reset_smoothing()
+
+
+## Muestra una burbuja de emoción sobre la cabeza (!, ?, ..., sudor, corazon, enojo).
+func mostrar_emote(tipo: StringName, duracion: float = 0.9) -> void:
+	if emote == null:
+		emote = _crear_emote()
+	_tween_emote = BurbujaEmote.animar(self, emote, tipo, duracion, _tween_emote)
+	await _tween_emote.finished
+
+
+func _crear_emote() -> Sprite2D:
+	var nodo: Sprite2D = Sprite2D.new()
+	nodo.name = "Emote"
+	nodo.offset = Vector2(0, -24)
+	nodo.z_index = 5
+	nodo.visible = false
+	add_child(nodo)
+	return nodo
 
 
 func puede_actuar() -> bool:
@@ -182,7 +243,7 @@ func _avanzar(revisar_salidas: bool) -> void:
 	tween.tween_property(self, "position", a_posicion(destino), SEGUNDOS_POR_CASILLA)
 	tween.parallel().tween_callback(_mostrar_cuadro.bind(0)).set_delay(SEGUNDOS_POR_CASILLA * 0.5)
 	await tween.finished
-	position = a_posicion(casilla)
+	position = a_posicion(casilla).round()
 	moviendo = false
 	_seguir_caminando = revisar_salidas
 	paso_terminado.emit(casilla)

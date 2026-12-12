@@ -62,7 +62,7 @@ TUNDRA: dict[str, int] = {
     "viejo_pescador": 28, "guardian_del_glaciar": 31, "cazadora_de_paso": 30, "vecino_de_la_salida": 31,
     "vecina_tejedora": 27, "nino_con_mocos": 22,
     "rival_chica": 30, "cazador": 31, "pescadora_del_hielo": 31, "guerrero_del_hielo": 31, "guerrera_del_hielo": 30,
-    "explorador": 30,
+    "explorador": 30, "nino_de_la_tribu": 23,
 }
 
 

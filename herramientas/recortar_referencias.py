@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 from PIL import Image
+from referencias import limpiar_chroma_y_alfa
 
 RAIZ = Path(__file__).resolve().parents[1]
 # Hoja (nombre ya cambiado por el de sus dinos) -> dinos de izquierda a derecha
@@ -84,6 +85,7 @@ def main(carpeta: Path) -> None:
 			ys, xs = np.where(m)
 			y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
 			rgba = np.dstack([a[y0:y1, x0:x1], m[y0:y1, x0:x1] * 255]).astype(np.uint8)
+			rgba = limpiar_chroma_y_alfa(rgba)
 			Image.fromarray(rgba, "RGBA").save(salida / f"{dino}.png")
 			print(f"{dino:14s} {x1 - x0}x{y1 - y0}")
 

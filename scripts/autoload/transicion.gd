@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Autoload Transicion: fundido a negro y cambio de escena (GDD 3 y 12.1).
 ## De un escenario a otro, la pantalla se cierra en un círculo sobre el jugador y se vuelve a abrir.
-## Uso:  await Transicion.cambiar_escena("res://scenes/niveles/nivel_1_guanaco.tscn")
+## Uso:  await Transicion.cambiar_escena("res://scenes/niveles/deshielo.tscn")
 
 signal escena_cambiada(ruta: String)
 

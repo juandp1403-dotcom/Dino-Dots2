@@ -50,6 +50,14 @@ func _ready() -> void:
 	_ayuda = _crear_etiqueta(_caja_ayuda, "", Vector2(8, 6))
 	_ayuda.size = Vector2(224, 26)
 	_ayuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var placa: Panel = _crear_panel(self, Rect2(4, 4, 96, 20))
+	placa.theme_type_variation = &"Tablon"
+	var nombre_lbl: Label = _crear_etiqueta(placa, EstadoJuego.nombre_visible(), Vector2(6, 3))
+	nombre_lbl.theme_type_variation = &"TextoTabla"
+	var monedas_lbl: Label = _crear_etiqueta(placa, "%d M" % EstadoJuego.monedas, Vector2(54, 3))
+	monedas_lbl.size = Vector2(36, 14)
+	monedas_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	monedas_lbl.theme_type_variation = &"NivelTabla"
 
 
 ## Muestra el menú hasta que el jugador lo cierra.

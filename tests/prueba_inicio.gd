@@ -5,7 +5,7 @@ extends PruebaBase
 const TITULO: String = "res://scenes/ui/titulo.tscn"
 const INTRO: String = "res://scenes/cinematicas/intro.tscn"
 const ELEGIR: String = "res://scenes/ui/elegir_personaje.tscn"
-const NIVEL_0: String = "res://scenes/niveles/nivel_0_prado.tscn"
+const NIVEL_0: String = "res://scenes/niveles/velecium_cueva.tscn"
 const MAX_CUADROS: int = 6000
 
 var _estado: Node

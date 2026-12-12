@@ -10,8 +10,10 @@ extends CanvasLayer
 ##   pantalla.queue_free()
 ##
 ## Acciones (GDD 10.1): LUCHAR, DINOS (cambiar de dino, gasta el turno) y MOCHILA (objeto
-## sobre cualquier dino del equipo). No hay HUIR. Si el dino del jugador se debilita y le
-## quedan otros, la pantalla del equipo se abre sin poder cancelar (cambio obligado).
+## sobre cualquier dino del equipo). Contra un salvaje (opción "salvaje" del motor, GDD 6.3.2) hay
+## además HUIR, y las redes de la mochila se lanzan al salvaje; si lo atrapa, el jugador puede
+## ponerle un mote y el dino va al equipo o, si está lleno, al corral de Rufina. Si el dino del
+## jugador se debilita y le quedan otros, la pantalla del equipo se abre sin poder cancelar.
 ##
 ## Opciones además de las del motor (modo_ia, nombre_entrenador, textos_entre_dinos):
 ##   "mensajes_primer_turno": Array[String]  textos antes de la primera elección (tutorial)
@@ -29,6 +31,8 @@ signal combate_finalizado(resultado: int)
 const FONDO_COMBATE: Texture2D = preload("res://assets/sprites/ui/combate_fondo.png")
 ## Fondo propio de cada escenario (por el nombre de su escena); sin él, se usa FONDO_COMBATE.
 const RUTA_FONDO_ESCENARIO: String = "res://assets/sprites/ui/combate_%s.png"
+## Fondo de respaldo en Dino-dots 2 (FONDO_COMBATE es el prado de Dino-dots 1).
+const FONDO_DD2: String = "tundra"
 ## Las plataformas ya van pintadas en el fondo: generar_ui.py lee estas medidas.
 const CENTRO_PLATAFORMA_RIVAL: Vector2 = Vector2(186, 72)
 const RADIOS_PLATAFORMA_RIVAL: Vector2 = Vector2(46, 10)
@@ -42,7 +46,8 @@ const SEGUNDOS_EMBESTIDA: float = 0.08
 const SEGUNDOS_DEBILITADO: float = 0.35
 const SEGUNDOS_FUNDIDO: float = 0.3
 const ACCIONES: PackedStringArray = ["LUCHAR", "DINOS", "MOCHILA"]
-enum Accion { LUCHAR, DINOS, MOCHILA }
+const ACCIONES_SALVAJE: PackedStringArray = ["LUCHAR", "DINOS", "MOCHILA", "HUIR"]
+enum Accion { LUCHAR, DINOS, MOCHILA, HUIR }
 const OPCIONES_DINO_COMBATE: PackedStringArray = ["CAMBIAR", "DATOS", "VOLVER"]
 const TEXTO_ELEGIR_DINO: String = "Elige un dino."
 const TEXTO_CAMBIO_OBLIGADO: String = "¿Qué dino enviarás a luchar?"
@@ -84,6 +89,17 @@ const PIEZAS_GOLPE: Dictionary[String, Array] = {
 const SEGUNDOS_RETRATO: float = 0.3
 ## Un golpe que quita esta parte de los PS suena más fuerte.
 const PARTE_GOLPE_FUERTE: float = 0.35
+## La red (objetos.md, Redes): su dibujo, o una provisional si aún no hay.
+const RUTA_RED: String = "res://assets/sprites/ui/%s.png"
+const COLOR_RED_PROVISIONAL: Dictionary[StringName, Color] = {
+	&"red": Color("#D8C078"), &"red_cuero": Color("#8A5A32"), &"red_hueso": Color("#F0E8D8"), &"red_metalica": Color("#9AA4B0"),
+}
+const SEGUNDOS_VUELO_RED: float = 0.45
+const SEGUNDOS_SACUDIDA: float = 0.32
+const TEXTO_MOTE: String = "¿Quieres ponerle un mote a %s?"
+const SI_NO: PackedStringArray = ["SÍ", "NO"]
+const TEXTO_AL_CORRAL: String = "Tu equipo está lleno: %s se fue al corral de Rufina."
+const TEXTO_SE_UNE: String = "¡%s se une a tu equipo!"
 
 @onready var fondo: Control = $Fondo
 @onready var sprite_rival: SpriteDino = $SpriteRival
@@ -125,6 +141,10 @@ var _movimiento: StringName = &""
 var _ataque: String = "normal"
 var _animacion: AnimacionAtaque
 var _ids_mochila: Array[StringName] = []
+## Los tablones de las acciones (el cuarto, HUIR, solo contra salvajes).
+var _tablones: Array[Panel] = []
+## La red lanzada, mientras está sobre el salvaje.
+var _red: Sprite2D = null
 ## Índice en el equipo del dino que se ve en el recuadro del jugador.
 var _indice_mostrado: int = -1
 
@@ -138,6 +158,7 @@ func _ready() -> void:
 	_poner_tablones()
 	menu_movimientos.seleccion_cambiada.connect(_actualizar_info_movimiento)
 	menu_mochila.seleccion_cambiada.connect(_actualizar_descripcion_mochila)
+	menu_mochila.filas_visibles = 4
 	barra_jugador.valor_mostrado.connect(_al_cambiar_ps_jugador)
 	puntos_rival = PuntosEquipo.new()
 	puntos_rival.position = POSICION_PUNTOS_RIVAL
@@ -170,6 +191,8 @@ func combatir(equipo: Array[DinoInstancia], rivales: Array[DinoInstancia], opcio
 	Sonido.musica(_opciones.get("musica", Sonido.musica_de_combate()))
 	Sonido.ambiente(&"")   # sin pájaros ni viento
 	motor = MotorCombate.new(equipo, rivales, opciones, rng)
+	menu_acciones.configurar(ACCIONES_SALVAJE if motor.salvaje else ACCIONES, 2)
+	_tablones[Accion.HUIR].visible = motor.salvaje
 	_conectar_motor()
 	_preparar_interfaz()
 	await _presentar_rival()
@@ -194,7 +217,7 @@ func combatir(equipo: Array[DinoInstancia], rivales: Array[DinoInstancia], opcio
 		motor.elegir_accion(accion)
 		await _procesar_cola()
 
-	if resultado == MotorCombate.Resultado.VICTORIA:
+	if resultado == MotorCombate.Resultado.VICTORIA and not motor.salvaje:
 		EstadoJuego.ultimo_rival = _nombre_rival()
 	await _mostrar_final()
 	await _fundir(1.0)
@@ -220,7 +243,9 @@ func _conectar_motor() -> void:
 	motor.entrenador_habla.connect(func(t: Array) -> void: _cola.append({"tipo": "entrenador", "textos": t}))
 	motor.objeto_usado.connect(func(id: StringName) -> void:
 		EstadoJuego.quitar_objeto(id)
-		_cola.append({"tipo": "objeto"}))
+		_cola.append({"tipo": "objeto", "id": id}))
+	motor.red_lanzada.connect(func(id: StringName, sacudidas: int, atrapado: bool) -> void:
+		_cola.append({"tipo": "red", "id": id, "sacudidas": sacudidas, "atrapado": atrapado}))
 	motor.combate_terminado.connect(func(r: int) -> void: resultado = r)
 	motor.experiencia_cambiada.connect(func(i: int, desde: int, hasta: int, maximo: int) -> void:
 		_cola.append({"tipo": "exp", "indice": i, "desde": desde, "hasta": hasta, "max": maximo}))
@@ -277,12 +302,13 @@ func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	nivel_rival.text = texto_nivel(dino.nivel)
 	barra_rival.fijar(dino.ps_actual, dino.ps_max())
 	_mostrar_estado(quemado_rival, dino.estado)
+	EstadoJuego.anotar_visto(dino.especie.id)   # la Dinorecorder lo dibuja (GDD 6.3.3)
 
 
 ## Cada acción sobre su tablón de madera (interfaz.md 3); el elegido se aclara.
 func _poner_tablones() -> void:
-	var tablones: Array[Panel] = []
-	for i: int in ACCIONES.size():
+	var tablones: Array[Panel] = _tablones
+	for i: int in ACCIONES_SALVAJE.size():
 		var tablon: Panel = Panel.new()
 		tablon.theme_type_variation = &"Tablon"
 		tablon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -297,6 +323,7 @@ func _poner_tablones() -> void:
 			tablones[i].modulate = COLOR_TABLON_ELEGIDO if i == elegido else Color.WHITE
 	menu_acciones.seleccion_cambiada.connect(aclarar)
 	aclarar.call(menu_acciones.indice)
+	tablones[Accion.HUIR].visible = false
 
 
 ## La etiqueta QUE / PAR / CON / ENV del recuadro, o nada si no tiene estado.
@@ -341,8 +368,12 @@ func _elegir_accion_jugador() -> Dictionary:
 				var indice_dino: int = await _elegir_dino(false)
 				if indice_dino >= 0:
 					return {"tipo": MotorCombate.ACCION_CAMBIO, "indice": indice_dino}
+			Accion.HUIR:
+				return {"tipo": MotorCombate.ACCION_HUIR}
 			Accion.MOCHILA:
 				var id: StringName = await _elegir_objeto()
+				if Objetos.es_red(id):
+					return {"tipo": MotorCombate.ACCION_OBJETO, "id": id}
 				if id != &"":
 					var objetivo: Vector2i = await _elegir_objetivo(id)
 					if objetivo.x >= 0:
@@ -453,6 +484,9 @@ func _elegir_objeto() -> StringName:
 	_ids_mochila.clear()
 	var nombres: PackedStringArray = []
 	for id: StringName in Objetos.EN_COMBATE:
+		# Las redes, solo si hay alguna (la mochila del combate muestra 4 filas y se desplaza).
+		if Objetos.es_red(id) and EstadoJuego.cantidad_objeto(id) <= 0:
+			continue
 		_ids_mochila.append(id)
 		nombres.append("%s ×%d" % [Objetos.nombre(id), EstadoJuego.cantidad_objeto(id)])
 	nombres.append("Volver")
@@ -467,6 +501,8 @@ func _elegir_objeto() -> StringName:
 		var id: StringName = _ids_mochila[indice]
 		if EstadoJuego.cantidad_objeto(id) <= 0:
 			await caja_texto.mostrar("No te queda ninguna %s." % Objetos.nombre(id))
+		elif Objetos.es_red(id) and not motor.salvaje:
+			await caja_texto.mostrar(MotorCombate.TEXTO_YA_TIENE_DUENO)
 		elif not _alguien_puede_usar(id):
 			await caja_texto.mostrar(TEXTO_SIN_EFECTO)
 		else:
@@ -499,7 +535,7 @@ func _procesar_cola() -> void:
 		var evento: Dictionary = _cola.pop_front()
 		match evento["tipo"]:
 			"mensaje":
-				var auto: bool = not _cola.is_empty() and _cola[0]["tipo"] in ["movimiento", "golpe", "ps", "retirada", "enviado"]
+				var auto: bool = not _cola.is_empty() and _cola[0]["tipo"] in ["movimiento", "golpe", "ps", "retirada", "enviado", "red"]
 				if not _cola.is_empty() and _cola[0]["tipo"] in ["enviado", "rival"]:
 					# "¡Adelante, X!": el dino y su recuadro aparecen junto con el texto.
 					var aparicion: Tween = _sacar_dino(_cola.pop_front())
@@ -509,7 +545,10 @@ func _procesar_cola() -> void:
 				else:
 					await caja_texto.mostrar(evento["texto"], 0.0, auto)
 			"objeto":
-				Sonido.efecto(&"curar")
+				if not Objetos.es_red(evento.get("id", &"")):
+					Sonido.efecto(&"curar")
+			"red":
+				await _animar_red(evento["id"], evento["sacudidas"], evento["atrapado"])
 			"movimiento":
 				# El tipo sin tildes: "Eléctrico" → golpe_electrico.png.
 				_ataque = String(evento["ataque"]).to_lower().replace("é", "e").replace("ó", "o")
@@ -722,6 +761,10 @@ func _mostrar_final() -> void:
 					EstadoJuego.agregar_objeto(id)
 					Sonido.efecto(&"objeto")
 					await caja_texto.mostrar("¡Recibiste una %s!" % Objetos.nombre(id).to_upper())
+		MotorCombate.Resultado.HUIDA:
+			Sonido.efecto(&"huir")
+		MotorCombate.Resultado.CAPTURA:
+			await _guardar_capturado(motor.dino_capturado)
 		MotorCombate.Resultado.DERROTA:
 			Sonido.musica(&"")
 			Sonido.efecto(&"derrota")
@@ -736,6 +779,109 @@ func _mostrar_final() -> void:
 				await caja_texto.mostrar("Perdiste %d monedas…" % perdidas)
 
 
+# --- Redes (Hito 6) ---
+
+## La red vuela hasta el salvaje, lo envuelve y se sacude; si lo atrapa se queda, si no, se rompe.
+func _animar_red(id: StringName, sacudidas: int, atrapado: bool) -> void:
+	_red = Sprite2D.new()
+	_red.texture = _textura_red(id)
+	var destino: Vector2 = CENTRO_PLATAFORMA_RIVAL + Vector2(0, -18)
+	var origen: Vector2 = CENTRO_PLATAFORMA_JUGADOR + Vector2(10, -30)
+	_red.position = origen
+	_red.scale = Vector2(0.4, 0.4)
+	add_child(_red)
+	move_child(_red, $CajaRival.get_index())   # delante del salvaje y detrás de los recuadros
+	Sonido.efecto(&"red_lanzar")
+	# Vuela en arco hacia el salvaje.
+	var vuelo: Tween = create_tween().set_parallel()
+	vuelo.tween_method(func(t: float) -> void:
+		_red.position = origen.lerp(destino, t) + Vector2(0, -40.0 * sin(PI * t)), 0.0, 1.0, SEGUNDOS_VUELO_RED)
+	vuelo.tween_property(_red, "scale", Vector2.ONE, SEGUNDOS_VUELO_RED)
+	vuelo.tween_property(_red, "rotation", TAU, SEGUNDOS_VUELO_RED)
+	await vuelo.finished
+	_red.rotation = 0.0
+	# Lo envuelve: el salvaje se encoge un poco y se oscurece bajo la red.
+	var envolver: Tween = create_tween().set_parallel()
+	envolver.tween_property(sprite_rival, "modulate", Color(0.6, 0.6, 0.65), 0.15)
+	await envolver.finished
+	for i: int in sacudidas:
+		Sonido.efecto(&"red_sacudida")
+		var sacudida: Tween = create_tween()
+		sacudida.tween_property(_red, "rotation", 0.25, SEGUNDOS_SACUDIDA * 0.25)
+		sacudida.tween_property(_red, "rotation", -0.25, SEGUNDOS_SACUDIDA * 0.5)
+		sacudida.tween_property(_red, "rotation", 0.0, SEGUNDOS_SACUDIDA * 0.25)
+		sacudida.tween_interval(0.25)
+		await sacudida.finished
+	if atrapado:
+		Sonido.efecto(&"atrapado")
+		var quieto: Tween = create_tween().set_parallel()
+		quieto.tween_property(sprite_rival, "modulate:a", 0.0, 0.4)
+		quieto.tween_property(_red, "position:y", destino.y + 14.0, 0.4)
+		await quieto.finished
+		return
+	Sonido.efecto(&"red_rota")
+	_salpicar(sprite_rival, 12)
+	var rota: Tween = create_tween().set_parallel()
+	rota.tween_property(_red, "scale", Vector2(1.6, 1.6), 0.18)
+	rota.tween_property(_red, "modulate:a", 0.0, 0.18)
+	rota.tween_property(sprite_rival, "modulate", Color.WHITE, 0.18)
+	await rota.finished
+	_red.queue_free()
+	_red = null
+
+
+## El dibujo de la red (assets/sprites/ui/<id>.png) o una malla provisional de su color.
+func _textura_red(id: StringName) -> Texture2D:
+	var ruta: String = RUTA_RED % id
+	if ResourceLoader.exists(ruta):
+		return load(ruta)
+	var lado: int = 28
+	var imagen: Image = Image.create(lado, lado, false, Image.FORMAT_RGBA8)
+	var color: Color = COLOR_RED_PROVISIONAL.get(id, Color.WHEAT)
+	var oscuro: Color = color.darkened(0.45)
+	for y: int in lado:
+		for x: int in lado:
+			var dx: float = (x + 0.5 - lado / 2.0) / (lado / 2.0)
+			var dy: float = (y + 0.5 - lado / 2.0) / (lado / 2.0)
+			var dentro: float = dx * dx + dy * dy
+			if dentro > 1.0:
+				continue
+			if dentro > 0.8:
+				imagen.set_pixel(x, y, oscuro)
+			elif (x + y) % 6 == 0 or (x - y + 60) % 6 == 0:
+				imagen.set_pixel(x, y, color)
+	return ImageTexture.create_from_image(imagen)
+
+
+## Tras atrapar: el mote (opcional) y al equipo o, si está lleno, al corral (objetos.md, Redes).
+func _guardar_capturado(dino: DinoInstancia) -> void:
+	if dino == null:
+		return
+	Sonido.musica(&"victoria")
+	var nombre: String = dino.nombre_mayusculas()
+	if await Dialogo.preguntar(TEXTO_MOTE % nombre, SI_NO, false) == 0:
+		var capa: CanvasLayer = CanvasLayer.new()
+		capa.layer = 25
+		add_child(capa)
+		var fondo_teclado: Panel = Panel.new()
+		fondo_teclado.size = Vector2(240, 160)
+		capa.add_child(fondo_teclado)
+		var teclado: TecladoNombre = TecladoNombre.new()
+		teclado.titulo = "Mote de %s:" % dino.especie.nombre
+		teclado.position = Vector2(18, 7)
+		capa.add_child(teclado)
+		var mote: String = (await teclado.escribir("", null)).strip_edges()
+		capa.queue_free()
+		if not mote.is_empty() and mote.to_upper() != dino.especie.nombre.to_upper():
+			dino.mote = mote
+	nombre = dino.nombre_mayusculas()
+	if EstadoJuego.guardar_capturado(dino):
+		Sonido.efecto(&"se_une")
+		await caja_texto.mostrar(TEXTO_SE_UNE % nombre)
+	else:
+		await caja_texto.mostrar(TEXTO_AL_CORRAL % nombre)
+
+
 func _fundir(opacidad: float) -> void:
 	if opacidad <= 0.0:
 		fundido.color.a = 1.0
@@ -746,5 +892,7 @@ func _fundir(opacidad: float) -> void:
 
 func _dibujar_fondo() -> void:
 	var ruta: String = RUTA_FONDO_ESCENARIO % _opciones.get("escenario", EstadoJuego.escena_actual.get_file().get_basename())
+	if not ResourceLoader.exists(ruta) and not EstadoJuego.es_escena_dd1(EstadoJuego.escena_actual):
+		ruta = RUTA_FONDO_ESCENARIO % FONDO_DD2   # un mapa de Dino-dots 2 sin fondo propio: nunca el prado de DD1
 	_textura_fondo = load(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
 	fondo.draw_texture(_textura_fondo, Vector2.ZERO)

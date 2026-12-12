@@ -1,7 +1,8 @@
 extends SceneTree
 ## Herramienta: genera el TileSet del prado y las escenas de los niveles a partir de sus
 ## mapas en texto.
-## Uso (desde la raíz):  godot --headless --path . -s res://tests/herramientas/generar_niveles.gd
+## Uso (desde la raíz):  godot --headless --path . -s res://tests/herramientas/generar_niveles.gd [-- Nombre ...]
+## Con nombres después de `--`, solo genera esos niveles (p. ej. `-- Velecium Deshielo`).
 ## OJO: sobrescribe assets/sprites/tiles/prado.tres y las escenas de scenes/niveles/
 ## (los cambios hechos a mano en el editor se pierden). Ejecutar antes:
 ##   python tests/herramientas/pintar_mapas.py   (pinta el fondo de cada nivel desde estos mapas)
@@ -17,6 +18,13 @@ const RUTA_NIVEL_3: String = "res://scenes/niveles/nivel_3_ladera.tscn"
 const RUTA_NIVEL_4: String = "res://scenes/niveles/nivel_4_cueva.tscn"
 const RUTA_NIVEL_5: String = "res://scenes/niveles/nivel_5_cima.tscn"
 const RUTA_NIVEL_5_POSTGAME: String = "res://scenes/niveles/nivel_5_postgame.tscn"
+# Dino-dots 2 · Capítulo 1, la tundra (mundo.md 8). Fondos de Gemini a 480×320 (tests/herramientas/mapas_dd2.py):
+# 30×20 casillas y la cámara sigue al jugador, con las proporciones de Dino-dots 1.
+const RUTA_VELECIUM: String = "res://scenes/niveles/velecium.tscn"
+const RUTA_VELECIUM_CUEVA: String = "res://scenes/niveles/velecium_cueva.tscn"
+const RUTA_VELECIUM_TIENDA: String = "res://scenes/niveles/velecium_tienda.tscn"
+const RUTA_DESHIELO: String = "res://scenes/niveles/deshielo.tscn"
+const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
 const SCRIPT_INTERACTUABLE: String = "res://scripts/entidades/interactuable.gd"
@@ -45,7 +53,7 @@ const BLOQUEAN: Array[int] = [
 ]
 const VECINOS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
-## Leyenda de los mapas (pantalla fija de 15x10 casillas = 240x160 px):
+## Leyenda de los mapas (15x10 mínimo o mapas amplios de 45x30 / 75x50 casillas):
 ##   T bosque denso   A árbol (copa; el tronco va en la casilla de abajo, marcada con |)
 ##   . pasto   , flores   = camino   ~ agua   o roca   b arbusto
 ##   r costillas de dino   c cráneo de dino   e huevo roto (decorado, no bloquea)
@@ -54,6 +62,8 @@ const VECINOS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Ve
 ##   O montón de rocas   M muro de rocas   B arbusto quemado   h H matas de pasto (no bloquean)
 ##   L lava   X roca de 2x2 donde está una bestia
 ##   N U S  camino con salida o inicio (las salidas y los puntos se definen en NIVELES)
+## Dino-dots 2 (el dibujo es el fondo de Gemini; las letras solo dicen por dónde se camina):
+##   M no se pasa (roca, árbol, tienda, mueble…)   . se camina   w hierba alta (salen dinos salvajes)
 const CAMINO: String = "=NSU"
 const SUELO: Dictionary = {",": Casilla.FLORES}
 const OBSTACULOS: Dictionary = {
@@ -238,6 +248,171 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaSur": [Vector2i(7, 9), RUTA_NIVEL_4, "Norte"],
 		},
 	},
+	# --- Dino-dots 2 · Capítulo 1: la tundra (mundo.md 8.1 y 8) ---
+	{
+		"nombre": "Velecium",
+		"escena": RUTA_VELECIUM,
+		"script": "res://scripts/niveles/velecium.gd",
+		# Ladera nevada: la cueva del jugador (puerta en 8-9,4), la tienda del profesor (puerta en 20-21,12),
+		# la hoguera casi apagada (13-16,10-11) y el camino que baja al Deshielo (14-15,19).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMM..MMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM.M..M.MMMM.MMMMM...MMMMM",
+			"MMMMMMMM..MM.............MMMMM",
+			"MMMMMMMM..............M..MMMMM",
+			"MM..................MMMMM...MM",
+			"MMMM...............MMMMMMM..MM",
+			"MM...........MMMM..MMMMMMMMMMM",
+			"MM...........MMMM..MMMMMMMMMMM",
+			"MMMM...............M..MMMMMMMM",
+			"MMMM....................MMMMMM",
+			"MMMM........................MM",
+			"MMMMMM..................MMMMMM",
+			"MMMMMMMMMMM............MMMMMMM",
+			"MMMMMMMMMMMM........MMMMMMMMMM",
+			"MMMMMMMMMMMMMM...MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(9, 5), Vector2i.DOWN],
+			"Cueva": [Vector2i(9, 5), Vector2i.DOWN],
+			"Tienda": [Vector2i(20, 13), Vector2i.DOWN],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"PuertaCueva": [Vector2i(8, 4), RUTA_VELECIUM_CUEVA, "Sur"],
+			"PuertaCueva2": [Vector2i(9, 4), RUTA_VELECIUM_CUEVA, "Sur"],
+			"PuertaTienda": [Vector2i(20, 12), RUTA_VELECIUM_TIENDA, "Sur"],
+			"PuertaTienda2": [Vector2i(21, 12), RUTA_VELECIUM_TIENDA, "Sur"],
+			"SalidaSur": [Vector2i(14, 19), RUTA_DESHIELO, "Norte"],
+			"SalidaSur2": [Vector2i(15, 19), RUTA_DESHIELO, "Norte"],
+		},
+		"npcs": {
+			"TipoRaro": [Vector2i(9, 7), "tipo_raro", Vector2i.UP, "Tipo raro"],
+			"VecinaTejedora": [Vector2i(4, 8), "vecina_tejedora", Vector2i.DOWN, "Vecina tejedora"],
+			"NinoConMocos": [Vector2i(12, 12), "nino_con_mocos", Vector2i.RIGHT, "Niño"],
+			"VecinoSalida": [Vector2i(15, 18), "vecino_de_la_salida", Vector2i.UP, "Vecino"],
+		},
+	},
+	{
+		"nombre": "VeleciumCueva",
+		"escena": RUTA_VELECIUM_CUEVA,
+		"script": "res://scripts/niveles/velecium_cueva.gd",
+		# Interior de una pantalla (240×160, como Dino-dots 1): la cama (2-5,3-4), la fogata (9-10,4-5)
+		# con su tronco (9-10,6) y la salida abajo (7-8,9).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM..MMM..MM",
+			"MM......MMM..MM",
+			"MM.......MM..MM",
+			"MM...........MM",
+			"MMMMMMM..MMMMMM",
+			"MMMMMMM..MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(4, 5), Vector2i.DOWN],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+			"JuntoMadre": [Vector2i(11, 6), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_VELECIUM, "Cueva"],
+			"Salida2": [Vector2i(8, 9), RUTA_VELECIUM, "Cueva"],
+		},
+		"npcs": {
+			"Madre": [Vector2i(11, 5), "madre", Vector2i.LEFT, "Madre"],
+		},
+	},
+	{
+		"nombre": "VeleciumTienda",
+		"escena": RUTA_VELECIUM_TIENDA,
+		"script": "res://scripts/niveles/velecium_tienda.gd",
+		# Interior de una pantalla (240×160): la mesa con las 3 redes de los iniciales (6-8,4-5),
+		# las pieles y cestas a los lados y la puerta abajo (7-8,9).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM....MMMMM",
+			"MMMMMMMMM...MMM",
+			"MMM...MMM...MMM",
+			"MMMM.........MM",
+			"MMMM.........MM",
+			"MMMMMMM..MMMMMM",
+			"MMMMMMM..MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_VELECIUM, "Tienda"],
+			"Salida2": [Vector2i(8, 9), RUTA_VELECIUM, "Tienda"],
+		},
+		"npcs": {
+			"Farmsworth": [Vector2i(9, 4), "farmsworth", Vector2i.DOWN, "Profesor Farmsworth"],
+			"Rival": [Vector2i(-4, -4), "rival_chico", Vector2i.UP, "Rival"],
+		},
+	},
+	{
+		"nombre": "Deshielo",
+		"escena": RUTA_DESHIELO,
+		"script": "res://scripts/niveles/deshielo.gd",
+		# Campamento del Deshielo: entra arriba (14-15,0), gira a la derecha por las filas 10-11 y sale por
+		# la derecha (29,10-11) hacia el Barranco. Tiendas de Rufina (3-8,5-9) y de Harry (20-25,3-8), la
+		# hoguera (8-10,10-11) y el lago helado. Hierba alta: el parche obligatorio al bajar (10-19,4-7), el
+		# grande junto a las tiendas (4-11,12-17) y el de la orilla helada (16-21,12-17).
+		"mapa": [
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMM............MMMMMMMM",
+			"MMMMM.....wwwwwwwwww.MMM..MMMM",
+			"MMMM.MM...wwwwwwwwwwMMMMMMMMMM",
+			"MM.MMMMMM...ww..ww..MMMMMMMMMM",
+			"MM.MMMMMM...ww..ww..MMMMMMMMMM",
+			"MM.MMMMMM...........MMMMMMMMMM",
+			"MM.MMMMMM...............MMMMMM",
+			"MMMM....MMM...................",
+			"MMMM....MMM...................",
+			"MMMMwwww..........wwww......MM",
+			"MMMMwwww..........wwwwMMMMMMMM",
+			"MMMMwwwwwwww....wwww.MMMMMMMMM",
+			"MMMMwwwwwwww....wwwwMMMMMMMMMM",
+			"MMMMMMwwwwMM....ww.MMMMMMMMMMM",
+			"MMMMMMwwwwMM....wwMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM.....MMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 1), Vector2i.DOWN],
+			"Norte": [Vector2i(14, 1), Vector2i.DOWN],
+			"Este": [Vector2i(28, 10), Vector2i.LEFT],
+			"JuntoRufina": [Vector2i(6, 11), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(14, 0), RUTA_VELECIUM, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 0), RUTA_VELECIUM, "Sur"],
+			"SalidaEste": [Vector2i(29, 10), "", ""],
+			"SalidaEste2": [Vector2i(29, 11), "", ""],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(6, 10), "rufina_tundra", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(21, 9), "harry_tundra", Vector2i.DOWN, "Harry"],
+			"TipoRaro": [Vector2i(15, 3), "tipo_raro", Vector2i.DOWN, "Tipo raro"],
+			"CazadoraDePaso": [Vector2i(17, 9), "cazadora_de_paso", Vector2i.DOWN, "Cazadora de paso"],
+			"ViejoPescador": [Vector2i(20, 14), "viejo_pescador", Vector2i.RIGHT, "Viejo pescador"],
+			"Cazador": [Vector2i(11, 8), "cazador", Vector2i.DOWN, "Cazador"],
+			"NinoDeLaTribu": [Vector2i(13, 15), "nino_de_la_tribu", Vector2i.LEFT, "Niño de la tribu"],
+			"PescadoraDelHielo": [Vector2i(23, 12), "pescadora_del_hielo", Vector2i.LEFT, "Pescadora del hielo"],
+		},
+	},
 ]
 
 
@@ -245,7 +420,10 @@ func _initialize() -> void:
 	await process_frame
 	var tileset: TileSet = _crear_tileset()
 	var codigo: int = 0
+	var elegidos: PackedStringArray = OS.get_cmdline_user_args()
 	for propios: Dictionary in NIVELES:
+		if not elegidos.is_empty() and propios["nombre"] not in elegidos:
+			continue
 		var datos: Dictionary = propios
 		for otro: Dictionary in NIVELES:
 			if otro["nombre"] == propios.get("copia"):
@@ -341,8 +519,11 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 	_hijo(raiz, fondo, "Fondo", raiz)
 	var suelo: TileMapLayer = _capa(raiz, "Suelo", tileset)
 	var obstaculos: TileMapLayer = _capa(raiz, "Obstaculos", tileset)
+	var hierba: TileMapLayer = _capa(raiz, "HierbaAlta", tileset) if "w" in "".join(mapa) else null
 	var entidades: Node2D = _hijo(raiz, Node2D.new(), "Entidades", raiz)
 	entidades.y_sort_enabled = true
+	var primer_plano: Node2D = _hijo(raiz, Node2D.new(), "PrimerPlano", raiz)
+	primer_plano.z_index = 6
 	var puntos: Node2D = _hijo(raiz, Node2D.new(), "Puntos", raiz)
 	var salidas: Node2D = _hijo(raiz, Node2D.new(), "Salidas", raiz)
 
@@ -353,6 +534,8 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 			suelo.set_cell(celda, 0, _coords_atlas(_casilla_suelo(mapa, celda)))
 			if OBSTACULOS.has(c):
 				obstaculos.set_cell(celda, 0, _coords_atlas(OBSTACULOS[c]))
+			if c == "w":
+				hierba.set_cell(celda, 0, _coords_atlas(Casilla.PASTO_2))
 
 	var jugador: Node2D = (load(ESCENA_JUGADOR) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_hijo(entidades, jugador, "Jugador", raiz)
@@ -377,6 +560,14 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 		salida.set(&"punto_destino", StringName(datos_salida[2]))
 		var ancho: int = datos_salida[3] if datos_salida.size() > 3 else 1
 		_forma(salida, Vector2(T * ancho - 2, T - 2), raiz)
+
+	# Dino-dots 2: nombre del nodo → [casilla, hoja de caminar, dirección, nombre que se ve].
+	for nombre: String in datos.get("npcs", {}):
+		var npc: Array = datos["npcs"][nombre]
+		_npc(entidades, nombre, npc[0], RUTA_PERSONAJES % npc[1], raiz)
+		var nodo: Node = entidades.get_node(nombre)
+		nodo.set(&"direccion", npc[2])
+		nodo.set(&"nombre", npc[3])
 
 	match datos["nombre"]:
 		"Nivel0Prado":

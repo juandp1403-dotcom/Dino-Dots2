@@ -337,7 +337,7 @@ func _prueba_objetos() -> void:
 	comprobar(motor.puede_usar_objeto(Objetos.HIERBA), "La Hierba Med. sirve si faltan PA")
 	motor.elegir_accion({"tipo": "objeto", "id": Objetos.HIERBA, "ataque": 0})
 	comprobar(j.pa_actuales[0] == j.movimientos()[0].pa_max, "La Hierba Med. recupera los PA del ataque elegido")
-	comprobar(not MotorCombate.Resultado.has("HUIDA") and not MotorCombate.Estado.has("HUIDA"), "Ya no existe Huir (GDD 10.1)")
+	comprobar(MotorCombate.Resultado.has("HUIDA"), "En Dino-dots 2 vuelve Huir (solo contra salvajes)")
 
 
 ## Equipo y cambio de dino (GDD 8.5 y 10.1.1).

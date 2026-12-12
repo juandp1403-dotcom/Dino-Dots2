@@ -24,6 +24,11 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"final": "6 Final",
 	"postgame": "7 Postgame",
 	"nivel_5_postgame": "7 Arctodus",
+	# Dino-dots 2: "zona · lugar"; en Continuar se muestra el lugar.
+	"velecium_cueva": "Tundra · Velecium",
+	"velecium_tienda": "Tundra · Velecium",
+	"velecium": "Tundra · Velecium",
+	"deshielo": "Tundra · Deshielo",
 }
 
 const ULTIMO_NIVEL: int = 5
@@ -52,6 +57,22 @@ const BANDERA_ALBEIRO_POSTGAME: StringName = &"albeiro_postgame"
 const BANDERA_ARCTODUS: StringName = &"arctodus"
 const BANDERA_POSTGAME_GANADO: StringName = &"postgame_ganado"
 const BANDERA_REVANCHA_PERDIDA: StringName = &"revancha_perdida"
+# Dino-dots 2 · Capítulo 1 (historia.md).
+const BANDERA_TIPO_RARO_VELECIUM: StringName = &"tipo_raro_velecium"
+const BANDERA_MAPA_DE_MADRE: StringName = &"mapa_de_madre"
+const BANDERA_REDES_TIPO_RARO: StringName = &"redes_tipo_raro"
+const BANDERA_RUFINA_CONOCIDA: StringName = &"rufina_conocida"
+const BANDERA_HARRY_CONOCIDO: StringName = &"harry_conocido"
+## Dónde se cura el equipo tras perder si aún no curó en ningún sitio: junto a la madre (personajes.md).
+const CURACION_INICIAL: Array = ["res://scenes/niveles/velecium_cueva.tscn", "JuntoMadre"]
+## Donde empieza Dino-dots 2 (la cueva de la madre, en Velecium).
+const ESCENA_INICIO: String = "res://scenes/niveles/velecium_cueva.tscn"
+## Escenas de Dino-dots 1 que siguen en el proyecto solo como referencia (y para sus pruebas): el
+## juego nunca entra en ellas. Una partida guardada en una de ellas sigue donde se curó por última vez.
+const ESCENAS_DD1: PackedStringArray = [
+	"nivel_0_prado", "nivel_1_guanaco", "nivel_2_tesos", "nivel_3_ladera", "nivel_4_cueva",
+	"nivel_5_cima", "nivel_5_postgame", "final", "postgame",
+]
 ## En el orden de la historia.
 const LIDERES: Dictionary[StringName, String] = {
 	BANDERA_STELLER_VENCIDO: "Steller",
@@ -96,6 +117,10 @@ var corral: Array[DinoInstancia] = []
 ## en que se anotaron.
 var dinos_vistos: Array[StringName] = []
 var dinos_capturados: Array[StringName] = []
+## Última curación [escena, punto]: al perder, el jugador vuelve allí con el equipo curado (GDD 6.3.2).
+var lugar_curacion: Array = CURACION_INICIAL.duplicate()
+## El jugador acaba de llegar derrotado al lugar de curación (no se guarda): quien cura lo dice.
+var vuelve_derrotado: bool = false
 ## {id_especie (String): {stat: valor}}, generado al empezar la partida.
 var stats_especies: Dictionary = {}
 var equipo_steller: Array[StringName] = []
@@ -157,6 +182,8 @@ func reiniciar() -> void:
 	corral = []
 	dinos_vistos = []
 	dinos_capturados = []
+	lugar_curacion = CURACION_INICIAL.duplicate()
+	vuelve_derrotado = false
 	stats_especies = {}
 	equipo_steller = []
 	equipo_rosendo = []
@@ -546,6 +573,7 @@ func a_diccionario() -> Dictionary:
 		"corral": corral_datos,
 		"dinos_vistos": dinos_vistos.map(func(id: StringName) -> String: return String(id)),
 		"dinos_capturados": dinos_capturados.map(func(id: StringName) -> String: return String(id)),
+		"lugar_curacion": lugar_curacion.duplicate(),
 		"stats_especies": stats_especies.duplicate(true),
 		"equipo_steller": equipo_steller.map(func(id: StringName) -> String: return String(id)),
 		"equipo_rosendo": equipo_rosendo.map(func(id: StringName) -> String: return String(id)),
@@ -638,7 +666,7 @@ func partida_guardada() -> Dictionary:
 	var escenario: String = _escenario(datos.get("escena_actual", ""))
 	return {
 		"nombre": datos.get("nombre_jugador", ""),
-		"nivel": "Nivel " + escenario[0] if int(escenario[0]) <= ULTIMO_NIVEL else "Postgame",
+		"nivel": escenario.get_slice(" · ", 1) if " · " in escenario else ("Nivel " + escenario[0] if int(escenario[0]) <= ULTIMO_NIVEL else "Postgame"),
 		"dinos": datos.get("equipo", []).map(func(dino: Dictionary) -> String: return dino.get("especie", "")),
 	}
 
@@ -656,6 +684,22 @@ func ultima_visita() -> String:
 	elif ultimo_rival.begins_with("Profesor "):
 		rival = "al " + ultimo_rival
 	return "En la última visita, %s derrotó %s con ayuda de su %s." % [nombre_jugador, rival, dino]
+
+
+static func es_escena_dd1(ruta: String) -> bool:
+	return ruta.get_file().get_basename() in ESCENAS_DD1
+
+
+## La escena con la que sigue la partida cargada. Si se guardó en un mapa de Dino-dots 1 (o en uno que
+## ya no existe), sigue en el último sitio donde se curó, con `punto_entrada` apuntando a él.
+func escena_para_continuar() -> String:
+	if not escena_actual.is_empty() and ResourceLoader.exists(escena_actual) and not es_escena_dd1(escena_actual):
+		return escena_actual
+	var lugar: Array = lugar_curacion if lugar_curacion.size() == 2 else CURACION_INICIAL
+	if es_escena_dd1(lugar[0]) or not ResourceLoader.exists(lugar[0]):
+		lugar = CURACION_INICIAL
+	punto_entrada = StringName(lugar[1])
+	return lugar[0]
 
 
 func _escenario(escena: String) -> String:
@@ -725,6 +769,9 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	for id: String in datos.get("dinos_capturados", []):
 		if Catalogo.existe_especie(StringName(id)):
 			anotar_capturado(StringName(id))
+	var lugar: Array = datos.get("lugar_curacion", [])
+	if lugar.size() == 2 and ResourceLoader.exists(String(lugar[0])):
+		lugar_curacion = [String(lugar[0]), String(lugar[1])]
 	# Partidas anteriores a la Dinorecorder: lo que ya tenía cuenta como capturado.
 	for dino: DinoInstancia in equipo + corral:
 		anotar_capturado(dino.especie.id)
