@@ -1,7 +1,8 @@
 extends PruebaNivel
-## Postgame: las dos rutas completas, desde "Continuar" en el título hasta su final.
+## Postgame de Dino-dots 1: las dos rutas completas, desde la partida guardada hasta su final.
 ## Buena: nota, regalo, Albeiro, Arctodus, perder, volver y ganar. Mala: contraparte, Albeiro
-## tendido, trono, perder y ganar la revancha. Después, "Continuar" repite el final.
+## tendido, trono, perder y ganar la revancha. Después, volver a la partida repite el final.
+## Como "Continuar" ya no abre escenas de Dino-dots 1, la prueba carga la partida y entra a su escena.
 
 const RUTA_PRUEBA: String = "user://prueba_postgame.json"
 const POSTGAME: String = "res://scenes/cinematicas/postgame.tscn"
@@ -143,22 +144,17 @@ func _ruta_mala() -> void:
 func _comprobar_epilogo(tipo: int) -> void:
 	await _hasta_titulo()
 	await _continuar()
-	comprobar(current_scene.scene_file_path == POSTGAME, "Continuar abre el prado")
+	comprobar(current_scene.scene_file_path == POSTGAME, "la partida vuelve al prado")
 	await _hasta_final(tipo)
 	await _hasta_titulo()
 
 
 func _continuar() -> void:
 	estado.reiniciar()
-	if current_scene == null or current_scene.scene_file_path != TITULO:
-		change_scene_to_file(TITULO)
-	await _esperar(func() -> bool: return current_scene != null and current_scene.scene_file_path == TITULO and current_scene.esperando_aceptar)
-	await _tocar(&"aceptar")   # PULSA ACEPTAR
-	await _esperar(func() -> bool: return current_scene._menu.activo)
-	await _tocar(&"aceptar")
-	await _esperar(func() -> bool: return current_scene._lista_partidas != null)
-	await _tocar(&"aceptar")
-	await _esperar(func() -> bool: return current_scene != null and current_scene.scene_file_path != TITULO)
+	comprobar(estado.cargar(), "se carga la partida guardada")
+	var escena: String = estado.escena_actual
+	transicion.cambiar_escena(escena, estado.ultima_visita() if escena.begins_with("res://scenes/niveles/") else "")
+	await _esperar(func() -> bool: return current_scene != null and current_scene.scene_file_path == escena and not transicion.ocupada)
 
 
 func _cargar_en(escena: String, punto: StringName) -> void:

@@ -4,7 +4,6 @@ extends Node2D
 ## movimientos y los efectos. Todo va con tweens de sus propios nodos: al borrar la escena, se detiene.
 
 const RUTA: String = "res://assets/sprites/cinematica/%s.png"
-const RUTA_DINO: String = "res://assets/sprites/dinos/%s.png"
 const RUTA_PERSONA: String = "res://assets/sprites/personajes/%s.png"
 const RUTA_OBJETO: String = "res://assets/sprites/mapas/objetos/%s.png"
 const RUTA_EFECTO: String = "res://assets/sprites/ui/ataques/%s.png"
@@ -54,7 +53,7 @@ func _primer_plano() -> void:
 
 
 func _dino(capa: Sprite2D, id: String, pies: Vector2, a_la_derecha: bool = false) -> DinoVivo:
-	return _con_sombra(capa, DinoVivo.new(load(RUTA_DINO % id), pies, a_la_derecha))
+	return _con_sombra(capa, DinoVivo.new(Catalogo.textura_dino(StringName(id)), pies, a_la_derecha))
 
 
 func _lejano(capa: Sprite2D, id: String, pies: Vector2, a_la_derecha: bool = false) -> DinoVivo:
@@ -82,11 +81,12 @@ func _elipse(centro: Vector2, radios: Vector2, color: Color) -> Polygon2D:
 
 func _persona(capa: Sprite2D, nombre: String, pies: Vector2, fila: int) -> Sprite2D:
 	var persona: Sprite2D = Sprite2D.new()
-	persona.texture = load(RUTA_PERSONA % nombre)
+	persona.texture = TexturaHD.cargar(RUTA_PERSONA % nombre)
+	TexturaHD.filtrar(persona)
 	persona.set_meta(&"textura_normal", persona.texture)
-	var ruta_poses: String = RUTA_PERSONA % (nombre + "_poses")
-	if ResourceLoader.exists(ruta_poses):
-		persona.set_meta(&"textura_poses", load(ruta_poses))
+	var poses: Texture2D = TexturaHD.cargar(RUTA_PERSONA % (nombre + "_poses"))
+	if poses != null:
+		persona.set_meta(&"textura_poses", poses)
 	persona.hframes = 3
 	persona.vframes = 4
 	persona.frame = fila * 3
@@ -284,6 +284,7 @@ func _polvo(capa: Sprite2D, pies: Vector2) -> void:
 	p.scale_amount_min = 2.0
 	p.scale_amount_max = 4.0
 	p.color_ramp = _degradado(Color("#EADFB4"), Color(0.8, 0.72, 0.5, 0.0))
+	_como_humo(p)
 
 
 func _polvo_al_correr(capa: Sprite2D, dino: DinoVivo, segundos: float, detras: float = 20.0) -> void:
@@ -309,8 +310,72 @@ func _resplandor(capa: Sprite2D, centro: Vector2) -> void:
 
 # ------------------------------------------------------------------ partículas
 
+## Formas de las partículas, hechas una sola vez: miden 1 píxel del juego y las partículas las escalan.
+## El juego se dibuja a ×4, así que son redondas y suaves en vez de cuadros.
+static var _punto: Texture2D
+static var _bocanada: Texture2D
+
+
+## Un disco de borde limpio: gotas, brasas, chispas, nieve.
+static func textura_punto() -> Texture2D:
+	if _punto == null:
+		_punto = _forma(16, [Vector3(0, 0, 1.0)], 4.0, false)
+	return _punto
+
+
+## Una bocanada de humo: varios bultos, más clara arriba y blanda en el borde.
+static func textura_humo() -> Texture2D:
+	if _bocanada == null:
+		_bocanada = _forma(48, [Vector3(0, 0.12, 0.6), Vector3(-0.36, 0.2, 0.42), Vector3(0.36, 0.16, 0.46),
+				Vector3(-0.14, -0.3, 0.44), Vector3(0.24, -0.24, 0.4)], 1.5, true)
+	return _bocanada
+
+
+static func _forma(lado: int, bultos: Array, dureza: float, sombreada: bool) -> ImageTexture:
+	var imagen: Image = Image.create(lado, lado, false, Image.FORMAT_RGBA8)
+	var centro: float = (lado - 1) / 2.0
+	for y: int in lado:
+		for x: int in lado:
+			var punto: Vector2 = Vector2(x - centro, y - centro) / (lado / 2.0)
+			var alfa: float = 0.0
+			for bulto: Vector3 in bultos:
+				var d: float = punto.distance_to(Vector2(bulto.x, bulto.y)) / bulto.z
+				alfa = maxf(alfa, clampf((1.0 - d) * dureza, 0.0, 1.0))
+			var luz: float = clampf(1.08 - 0.32 * (punto.y + 1.0) / 2.0 - 0.1 * (punto.x + 1.0) / 2.0, 0.0, 1.0) if sombreada else 1.0
+			imagen.set_pixel(x, y, Color(luz, luz, luz, alfa))
+	imagen.generate_mipmaps()
+	var textura: ImageTexture = ImageTexture.create_from_image(imagen)
+	textura.set_size_override(Vector2i(1, 1))
+	return textura
+
+
+## Partículas de humo: bocanadas giradas al azar, más grandes que un punto.
+func _como_humo(p: CPUParticles2D, crecer: float = 1.7) -> CPUParticles2D:
+	p.texture = textura_humo()
+	p.scale_amount_min *= crecer
+	p.scale_amount_max *= crecer
+	p.angle_min = 0.0
+	p.angle_max = 360.0
+	return p
+
+
+## Partículas de piedra (la del autor): giran y caen; `caliente` las pone al rojo y se enfrían al caer.
+func _como_piedras(p: CPUParticles2D, tamano: Vector2, caliente: bool) -> CPUParticles2D:
+	p.texture = load(RUTA % "dd2_piedra")
+	p.scale_amount_min = tamano.x
+	p.scale_amount_max = tamano.y
+	p.angle_min = 0.0
+	p.angle_max = 360.0
+	p.angular_velocity_min = -360.0
+	p.angular_velocity_max = 360.0
+	p.color_ramp = _degradado(Color(1.6, 0.8, 0.4), Color(0.45, 0.36, 0.34)) if caliente else _degradado(Color(0.8, 0.72, 0.66), Color(0.62, 0.56, 0.52, 0.0))
+	return p
+
+
 func _particulas(padre: Node2D, sitio: Vector2, cuantas: int, vida: float, velocidad: Vector2, gravedad: Vector2 = Vector2.ZERO) -> CPUParticles2D:
 	var p: CPUParticles2D = CPUParticles2D.new()
+	p.texture = textura_punto()
+	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	p.position = sitio
 	p.amount = cuantas
 	p.lifetime = vida
@@ -339,6 +404,7 @@ func _crater(capa: Sprite2D, sitio: Vector2) -> void:
 	humo.scale_amount_min = 4.0
 	humo.scale_amount_max = 9.0
 	humo.color_ramp = _degradado(Color("#7A6258"), Color(0.62, 0.5, 0.45, 0.0))
+	_como_humo(humo)
 	var chispas: CPUParticles2D = _particulas(capa, sitio, 12, 1.1, Vector2(26, 44), Vector2(0, 60))
 	chispas.spread = 32.0
 	chispas.scale_amount_max = 2.0
@@ -415,6 +481,66 @@ func _chorro(capa: Sprite2D, boca: Vector2, direccion: Vector2, dibujo: String, 
 	else:
 		p.angle_max = 360.0
 	_en(segundos, func() -> void: p.emitting = false)
+
+
+## Una roca que cae y revienta: destello en el suelo, esquirlas, polvo y brasas.
+func _impacto(capa: Node2D, sitio: Vector2, fuerza: float = 1.0) -> void:
+	var luz: Polygon2D = _elipse(sitio, Vector2(14, 5) * fuerza, Color(1.0, 0.75, 0.35, 0.55))
+	capa.add_child(luz)
+	var apaga: Tween = luz.create_tween()
+	apaga.tween_property(luz, "modulate:a", 0.0, 0.7)
+	apaga.tween_callback(luz.queue_free)
+	var esquirlas: CPUParticles2D = _estallido(capa, sitio - Vector2(0, 2), int(10 * fuerza), 1.0, Vector2(40, 95) * fuerza, Vector2(0, 240))
+	esquirlas.spread = 75.0
+	_como_piedras(esquirlas, Vector2(0.14, 0.32), true)
+	var nube: CPUParticles2D = _estallido(capa, sitio - Vector2(0, 3), 8, 1.1, Vector2(8, 22), Vector2(0, -6))
+	nube.spread = 90.0
+	nube.scale_amount_min = 3.0
+	nube.scale_amount_max = 6.0 * fuerza
+	nube.color_ramp = _degradado(Color(0.42, 0.34, 0.32, 0.9), Color(0.3, 0.27, 0.27, 0.0))
+	_como_humo(nube)
+
+
+## Chispas de luz que suben alrededor de quien evoluciona.
+func _chispas_de_luz(capa: Node2D, sitio: Vector2, ancho: float, segundos: float) -> void:
+	var p: CPUParticles2D = _particulas(capa, sitio, 26, 1.0, Vector2(14, 30), Vector2(0, -10))
+	p.emission_rect_extents = Vector2(ancho / 2.0, 3)
+	p.spread = 20.0
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.0
+	p.color_ramp = _degradado(Color("#FFFFFF"), Color(0.7, 0.86, 1.0, 0.0))
+	_en(segundos, func() -> void: p.emitting = false)
+	_en(segundos + 1.2, p.queue_free)
+
+
+## La evolución, como en el combate: el dino se vuelve una silueta blanca que cambia entre su forma
+## y la nueva, cada vez más deprisa; al final, un destello y la nueva forma con sus colores.
+func _evolucionar(dino: DinoVivo, id: String) -> void:
+	var antes: Texture2D = dino.texture
+	var despues: Texture2D = Catalogo.textura_dino(StringName(id))
+	var capa: Node2D = dino.get_parent() as Node2D
+	var ancho: float = despues.get_width() * absf(dino.scale.x)
+	Sonido.suceso(&"nota_grave")
+	_chispas_de_luz(capa, dino.position, ancho, 1.6)
+	var tween: Tween = dino.create_tween()
+	tween.tween_property(dino, "blanco", 1.0, 0.35)
+	for pausa: float in [0.3, 0.24, 0.18, 0.14, 0.11, 0.09, 0.07, 0.06]:
+		tween.tween_callback(func() -> void: _poner_dibujo(dino, despues if dino.texture == antes else antes))
+		tween.tween_interval(pausa)
+	tween.tween_callback(func() -> void:
+		_poner_dibujo(dino, despues)
+		Sonido.suceso(&"destello")
+		_destello(Color("#F2F6FF"), 0.75)
+		var estalla: CPUParticles2D = _estallido(capa, dino.position - Vector2(0, despues.get_height() * absf(dino.scale.y) / 2.0), 30, 0.8, Vector2(30, 70))
+		estalla.spread = 180.0
+		estalla.scale_amount_max = 2.0
+		estalla.color_ramp = _degradado(Color.WHITE, Color(0.7, 0.86, 1.0, 0.0)))
+	tween.tween_property(dino, "blanco", 0.0, 0.6)
+
+
+func _poner_dibujo(dino: DinoVivo, dibujo: Texture2D) -> void:
+	dino.texture = dibujo
+	dino.offset = Vector2(-floorf(dibujo.get_width() / 2.0), dino.hundido - dibujo.get_height())
 
 
 func _degradado(desde: Color, hasta: Color) -> Gradient:

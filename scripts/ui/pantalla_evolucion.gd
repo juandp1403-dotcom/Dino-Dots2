@@ -60,7 +60,7 @@ func _ready() -> void:
 	_material.shader.code = SHADER_SILUETA
 	_dino = TextureRect.new()
 	_dino.material = _material
-	_dino.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_dino.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_dino)
 
 	_destello = _rect(Color(1, 1, 1, 0))

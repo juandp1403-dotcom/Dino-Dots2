@@ -7,6 +7,8 @@ const ID_FORCEJEO: StringName = &"forcejeo"
 ## Las especies 1–15 son las de Dino-dots 1. El contenido heredado (niveles, líderes y regalos de la
 ## primera parte) solo sortea entre ellas hasta que lo reemplacen los niveles nuevos (GDD 15.1, hito 0).
 const ULTIMO_NUMERO_DINO_DOTS_1: int = 15
+## Imagen de cada dino; si hay versión en alta resolución, la carga TexturaHD.
+const RUTA_DINOS: String = "res://assets/sprites/dinos/%s.png"
 
 var _especies: Dictionary[StringName, DinoEspecie] = {}
 var _movimientos: Dictionary[StringName, Movimiento] = {}
@@ -31,6 +33,14 @@ func cargar() -> void:
 			push_error("Catalogo: %s no es una DinoEspecie" % recurso.resource_path)
 			continue
 		_especies[especie.id] = especie
+		var dibujo: Texture2D = textura_dino(especie.id)
+		if TexturaHD.escala_de(dibujo) > 1.0:
+			especie.sprite_frente = dibujo
+
+
+## La imagen de un dino: la de alta resolución si la hay; si no, la de siempre.
+func textura_dino(id: StringName) -> Texture2D:
+	return TexturaHD.cargar(RUTA_DINOS % id)
 
 
 func obtener_especie(id: StringName) -> DinoEspecie:

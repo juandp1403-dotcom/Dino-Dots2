@@ -121,8 +121,10 @@ func _bucle_menu() -> void:
 	while Transicion.ocupada:
 		await get_tree().process_frame
 	await _pulsar_aceptar()
-	while true:
+	while is_inside_tree():
 		var eleccion: int = await _menu.elegir()
+		if eleccion < 0 or not is_inside_tree():
+			continue
 		match _opciones[eleccion]:
 			Opcion.NUEVA:
 				Transicion.cambiar_escena(ESCENA_INTRO)
@@ -141,6 +143,8 @@ func _bucle_menu() -> void:
 ## "PULSA ACEPTAR": el tambor, un destello blanco como de nieve, y el menú entra desde la derecha.
 func _pulsar_aceptar() -> void:
 	while not Input.is_action_just_pressed(&"aceptar"):
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 	esperando_aceptar = false
 	Sonido.suceso(&"tambor_piel")

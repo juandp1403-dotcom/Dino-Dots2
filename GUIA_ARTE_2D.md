@@ -3,8 +3,9 @@
 Medidas y flujo reales del repo. Si algo aquí no coincide con el código, manda el código y se corrige esta guía.
 
 ## 1. Pantalla y nitidez
-- **Viewport** `240×160`, `stretch/mode = "viewport"`, `scale_mode = "integer"`.
-- **Filtro** `Nearest` en todo; sin escalas fraccionarias; posiciones en reposo con `.round()`.
+- **Juego** de `240×160` (todas las medidas de esta guía), dibujado en una ventana de `960×640` (×4): `stretch/mode = "canvas_items"`, `scale_mode = "integer"`.
+- **Densidad mixta**: mapas, personajes, fondos y UI son pixel art de 240×160 (un píxel del juego = 4×4 en pantalla). **Los dinos, los retratos de combate y la gente de las cinemáticas** llevan 4 píxeles reales por píxel del juego (sección 4b): se ven con todo el detalle de su dibujo.
+- **Filtro** `Nearest` en todo lo de 240×160; sin escalas fraccionarias; posiciones en reposo con `.round()`. Los dinos usan `Linear with mipmaps`.
 - **Casilla** `16×16` (`Jugador.TAM_CASILLA`).
 
 ## 2. Mapas (la medida que manda)
@@ -43,6 +44,23 @@ Medidas y flujo reales del repo. Si algo aquí no coincide con el código, manda
   - la del jugador, centro `(58,109)`, radios `(52,11)`.
   El escenario lo elige `_escenario_combate()` del nivel.
 
+## 4b. Alta resolución (dinos, retratos y cinemáticas)
+- **Cómo funciona**: `assets/sprites_hd/` repite las rutas de `assets/sprites/` con imágenes a ×4 (4 píxeles reales por píxel del juego). `TexturaHD.cargar(ruta_normal)` devuelve la HD si existe (con mipmaps y con el tamaño lógico de la normal) y si no, la normal; `TexturaHD.filtrar(nodo)` le pone el filtro que corresponde. Todo el código mide en píxeles del juego como siempre.
+- **Dinos**: `python tests/herramientas/dinos_hd_dd2.py [id ...] [--vista carpeta]`, desde `~/Pictures/Imagenes Dino-dots/Imagenes evolucion/Dinos/<Nombre>.jpeg|png` (2048×2048, fondo magenta, cuadrícula regular de 5 a 8 px). Recupera los píxeles nativos, quita el magenta y escala a 4 veces su tamaño en el juego. Los nombres que no son el id van en `ARCHIVOS`.
+  - Tamaño en el juego (reglas de `dinos_pixel_dd2.py`): el lado del área visible. La final de una línea de DD1 mide la base de DD1 ÷ 0.75 (máx. 66); la base, el 75 % de su final; legendarios 74. Caja máxima `92×74` (legendarios `100×74`).
+  - `Catalogo.textura_dino(id)` la carga y reemplaza `sprite_frente`. Sin versión HD, el dino usa su sprite de siempre.
+- **Personajes**: `python tests/herramientas/personajes_hd_dd2.py [retratos|figuras|gente|hojas] [--vista carpeta]`.
+  - `retratos`: los de combate, del mismo alto que los de `retratos_dd2.py`, desde las referencias del autor o los diseños de Gemini.
+  - `hojas`: las hojas de caminar a ×4 (mismos cuadros, mismos pies). **El mapa sigue usando las de 240×160**; las HD solo salen en cinemáticas (`EscenaViva._persona`, `EscenaIntro._chibi`).
+- **Sombreadores**: Godot da `TEXTURE_PIXEL_SIZE` en píxeles del juego (el tamaño lógico). Un sombreador que cuente píxeles de la imagen multiplica por la escala (`DinoVivo` y `DinoFino` tienen el uniform `escala`).
+
+## 4c. Cinemáticas
+- **La gente va en chibi**, la misma del mapa (hoja de caminar, en HD si la hay): de frente, de espaldas, caminando con sus pasos; arrodillada o montada recortando las piernas (`RECORTE_RODILLAS`, `RECORTE_JINETE`). Nada de figuras de proporción adulta: hacían ver chicos a los dinos.
+- **Los dinos cercanos van todos a la misma escala por escena** (`EscenaIntro.ESCALA`): así conservan los tamaños de combate entre especies y un evolucionado es más grande que su base. Solo los lejanos van más pequeños.
+- **Partículas con forma**: `EscenaViva.textura_punto()` (gotas, brasas, nieve) y `textura_humo()` (bocanadas), nunca cuadros sin textura. `_como_humo`, `_como_piedras` (la piedra del autor, al rojo si `caliente`) e `_impacto` para lo que cae.
+- **Partículas que van con algo que se mueve** (una nube, una roca que cae): `local_coords = true`, o se quedan atrás regadas.
+- **Evolución**: `EscenaViva._evolucionar(dino, id)`: silueta blanca que alterna entre la forma vieja y la nueva, cada vez más rápido, destello y la nueva con sus colores.
+
 ## 5. Estética
 - **Luz** arriba a la izquierda. **Materiales**: piel, hueso, piedra, fibra, madera; nada metálico moderno.
 - **Contorno** de color: un tono oscuro del propio color, no negro puro (lo hacen las herramientas).
@@ -61,6 +79,6 @@ Medidas y flujo reales del repo. Si algo aquí no coincide con el código, manda
 | Música | Cada nivel nuevo define `_zona()` (o llama `Sonido.zona()`). |
 
 ## 7. Reglas de trabajo
-1. **Arte nuevo**: Gemini → herramienta de reducción → revisar a ×3 → recién entonces al juego. Nunca dibujos por código para mapas, personajes ni fondos.
+1. **Arte nuevo**: Gemini → herramienta de reducción (o `dinos_hd_dd2.py` para dinos) → revisar a ×4 → recién entonces al juego. Nunca dibujos por código para mapas, personajes ni fondos.
 2. **Cada mapa nuevo**: revisar colisiones sobre la cuadrícula, generar la escena, y comprobar en el juego que el personaje cabe por puertas y caminos.
 3. **Ediciones** quirúrgicas: solo los bloques que cambian.

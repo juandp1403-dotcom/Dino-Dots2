@@ -75,6 +75,8 @@ func elegir() -> int:
 	_resultado = SIN_RESULTADO
 	activar()
 	while _resultado == SIN_RESULTADO:
+		if not is_inside_tree():   # la escena se cambió mientras esperaba
+			return -1
 		await get_tree().process_frame
 	return _resultado
 

@@ -85,7 +85,7 @@ func _prueba_final(carta: int, gana: bool) -> void:
 	await _hasta_titulo()
 	comprobar(current_scene.scene_file_path == ESCENA_TITULO, "después se vuelve al título")
 
-	# "Continuar" empieza el postgame.
+	# "Continuar" ya no abre escenas de Dino-dots 1 (sirven de referencia): vuelve al sitio de curación de Dino-dots 2.
 	estado.reiniciar()
 	for i: int in 600:   # el título espera PULSA ACEPTAR antes del menú
 		if current_scene.get("esperando_aceptar"):
@@ -100,10 +100,11 @@ func _prueba_final(carta: int, gana: bool) -> void:
 	await _fisica(6)
 	await _tocar(&"aceptar")   # la partida de la lista
 	for i: int in 600:
-		if current_scene != null and current_scene.scene_file_path == estado.ESCENA_POSTGAME and not transicion.ocupada:
+		if current_scene != null and current_scene.scene_file_path != ESCENA_TITULO and not transicion.ocupada:
 			break
 		await process_frame
-	comprobar(current_scene.scene_file_path == estado.ESCENA_POSTGAME, "Continuar empieza el postgame")
+	var escena: String = current_scene.scene_file_path if current_scene != null else ""
+	comprobar(escena != ESCENA_TITULO and not estado.es_escena_dd1(escena), "Continuar no abre Dino-dots 1 (%s)" % escena)
 	comprobar(estado.equipo.size() == 3 and estado.personaje == "mujer", "la partida guardada conserva al equipo")
 
 

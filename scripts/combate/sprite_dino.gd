@@ -14,7 +14,7 @@ var especie: DinoEspecie
 
 
 func _ready() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 func mostrar_especie(p_especie: DinoEspecie) -> void:

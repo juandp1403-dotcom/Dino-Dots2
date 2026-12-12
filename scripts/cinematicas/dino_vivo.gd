@@ -11,6 +11,12 @@ uniform float pasos = 0.0;
 uniform float agacha = 0.0;
 uniform float hundido = 0.0;
 uniform float fase = 0.0;
+// Píxeles reales de la imagen por píxel del juego (4 en los dinos de alta resolución). Godot da
+// TEXTURE_PIXEL_SIZE en píxeles del juego (el tamaño lógico): los movimientos van en píxeles enteros
+// del juego; el detalle, a la resolución real de la imagen.
+uniform float escala = 1.0;
+// 1 = silueta blanca (la evolución).
+uniform float blanco = 0.0;
 const float MARGEN = 10.0;
 const float PATAS = 0.24;
 varying vec4 tinte;
@@ -21,26 +27,28 @@ void vertex() {
 	tinte = COLOR;
 }
 void fragment() {
-	vec2 tamano = 1.0 / TEXTURE_PIXEL_SIZE;
+	vec2 tamano = escala / TEXTURE_PIXEL_SIZE;
 	vec2 real = UV * tamano;
 	vec2 p = floor(real);
 	// Nítido a cualquier tamaño: solo se mezclan los colores justo en el borde entre dos píxeles.
 	vec2 f = real - p;
 	vec2 ancho = max(fwidth(real), vec2(0.0001));
 	vec2 nitido = clamp(f / ancho, 0.0, 0.5) + clamp((f - 1.0) / ancho + 0.5, 0.0, 0.5);
-	bool bajo_el_agua = p.y >= tamano.y - hundido;
+	bool bajo_el_agua = p.y >= tamano.y - hundido * escala;
 	float alto = 1.0 - (p.y + 0.5) / tamano.y;
 	float t = TIME * 2.4 + fase;
-	p.x -= round(cuello * sin(t * 0.8 + alto) * alto * alto);
-	p.y -= round((agacha + respira * (0.5 - 0.5 * sin(t))) * clamp(alto * 1.2 - 0.1, 0.0, 1.0));
+	p.x -= round(cuello * sin(t * 0.8 + alto) * alto * alto) * escala;
+	p.y -= round((agacha + respira * (0.5 - 0.5 * sin(t))) * clamp(alto * 1.2 - 0.1, 0.0, 1.0)) * escala;
 	if (pasos > 0.0 && alto < PATAS) {
 		float giro = TIME * 9.0 + fase + step(tamano.x * 0.5, p.x) * PI;
 		float baja = 1.0 - max(alto, 0.0) / PATAS;
-		p.y += round(max(sin(giro), 0.0) * pasos * baja);
-		p.x += round(cos(giro) * baja);
+		p.y += round(max(sin(giro), 0.0) * pasos * baja) * escala;
+		p.x += round(cos(giro) * baja) * escala;
 	}
-	vec2 uv = (p + nitido) * TEXTURE_PIXEL_SIZE;
-	COLOR = texture(TEXTURE, uv) * tinte;
+	vec2 uv = (p + nitido) / tamano;
+	// Achicado, la mipmap que toca según el tamaño real en pantalla (sin parpadeo de píxeles).
+	COLOR = textureGrad(TEXTURE, uv, dFdx(UV), dFdy(UV)) * tinte;
+	COLOR.rgb = mix(COLOR.rgb, vec3(1.0), blanco);
 	if (bajo_el_agua || uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
 		COLOR.a = 0.0;
 	}
@@ -70,6 +78,11 @@ var agacha: float = 0.0:
 		agacha = valor
 		_material().set_shader_parameter(&"agacha", valor)
 
+## 1 = silueta blanca (la evolución).
+var blanco: float = 0.0:
+	set(valor):
+		blanco = valor
+		_material().set_shader_parameter(&"blanco", valor)
 ## Píxeles de abajo que tapa el agua; `position` queda en la superficie.
 var hundido: float = 0.0:
 	set(valor):
@@ -84,8 +97,14 @@ func _init(dibujo: Texture2D, pies: Vector2, a_la_derecha: bool = false) -> void
 	offset = Vector2(-floorf(dibujo.get_width() / 2.0), -dibujo.get_height())
 	position = pies
 	scale.x = -1.0 if a_la_derecha else 1.0
-	texture_filter = TEXTURE_FILTER_LINEAR
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_material().set_shader_parameter(&"fase", randf() * TAU)
+	_al_cambiar_dibujo()
+	texture_changed.connect(_al_cambiar_dibujo)
+
+
+func _al_cambiar_dibujo() -> void:
+	_material().set_shader_parameter(&"escala", TexturaHD.escala_de(texture))
 
 
 ## Lo achica para que quepa en `caja`, sin perder detalle (ver `DinoFino.con_detalle`).

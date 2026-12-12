@@ -6,7 +6,6 @@ extends Control
 ## que termina exactamente en esta imagen.
 
 const FONDO: Texture2D = preload("res://assets/sprites/ui/titulo_dd2.png")
-const VOLTARDILLA: Texture2D = preload("res://assets/sprites/dinos/voltardilla.png")
 const SOL: Vector2 = Vector2(178, 51)
 const TOVA: Vector2 = Vector2(146, 60)
 const RIO: Array[Vector2] = [Vector2(186, 89), Vector2(180, 91), Vector2(174, 93), Vector2(168, 95), Vector2(163, 97), Vector2(159, 99)]
@@ -105,7 +104,7 @@ func _init() -> void:
 	(_fondo.material as ShaderMaterial).shader = sombreado
 	_fondo.show_behind_parent = true
 	add_child(_fondo)
-	_voltardilla = DinoVivo.new(VOLTARDILLA, HOMBRO, true)
+	_voltardilla = DinoVivo.new(Catalogo.textura_dino(&"voltardilla"), HOMBRO, true)
 	_voltardilla.scale = Vector2(-ESCALA_VOLTARDILLA, ESCALA_VOLTARDILLA)
 	_voltardilla.respira = 2.0
 	_voltardilla.cuello = 1.0

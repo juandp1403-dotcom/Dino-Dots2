@@ -124,7 +124,7 @@ static func retrato_de(npc: Npc) -> Texture2D:
 	if npc.textura == null:
 		return null
 	var ruta: String = RUTA_RETRATO % npc.textura.resource_path.get_file().get_basename()
-	return load(ruta) if ResourceLoader.exists(ruta) else null
+	return TexturaHD.cargar(ruta)
 
 
 ## Quien cura al equipo (la madre, Rufina) apunta aquí su sitio: al perder, el jugador vuelve a él.

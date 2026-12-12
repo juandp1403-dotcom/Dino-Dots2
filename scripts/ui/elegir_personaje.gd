@@ -36,8 +36,8 @@ func _ready() -> void:
 	add_child(fondo)
 	for i: int in RETRATOS.size():
 		var retrato: TextureRect = TextureRect.new()
-		retrato.texture = RETRATOS[i]
-		retrato.position = Vector2(CENTROS[i] - RETRATOS[i].get_width() / 2, Y_RETRATO + 72.0 - RETRATOS[i].get_height())
+		retrato.texture = TexturaHD.cargar(RETRATOS[i].resource_path)
+		retrato.position = Vector2(CENTROS[i] - retrato.texture.get_width() / 2, Y_RETRATO + 72.0 - retrato.texture.get_height())
 		add_child(retrato)
 		_retratos.append(retrato)
 	_flecha = Label.new()
