@@ -7,6 +7,7 @@ const MAPAS_TUNDRA: PackedStringArray = [
 	"res://scenes/niveles/velecium_cueva.tscn",
 	"res://scenes/niveles/velecium_tienda.tscn",
 	"res://scenes/niveles/deshielo.tscn",
+	"res://scenes/niveles/barranco.tscn",
 ]
 
 var _estado: Node

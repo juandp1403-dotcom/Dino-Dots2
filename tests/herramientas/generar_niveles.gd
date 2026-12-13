@@ -24,6 +24,7 @@ const RUTA_VELECIUM: String = "res://scenes/niveles/velecium.tscn"
 const RUTA_VELECIUM_CUEVA: String = "res://scenes/niveles/velecium_cueva.tscn"
 const RUTA_VELECIUM_TIENDA: String = "res://scenes/niveles/velecium_tienda.tscn"
 const RUTA_DESHIELO: String = "res://scenes/niveles/deshielo.tscn"
+const RUTA_BARRANCO: String = "res://scenes/niveles/barranco.tscn"
 const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
@@ -399,8 +400,8 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaNorte": [Vector2i(14, 0), RUTA_VELECIUM, "Sur"],
 			"SalidaNorte2": [Vector2i(15, 0), RUTA_VELECIUM, "Sur"],
-			"SalidaEste": [Vector2i(29, 10), "", ""],
-			"SalidaEste2": [Vector2i(29, 11), "", ""],
+			"SalidaEste": [Vector2i(29, 10), RUTA_BARRANCO, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 11), RUTA_BARRANCO, "Oeste"],
 		},
 		"npcs": {
 			"Rufina": [Vector2i(6, 10), "rufina_tundra", Vector2i.DOWN, "Rufina"],
@@ -411,6 +412,54 @@ const NIVELES: Array[Dictionary] = [
 			"Cazador": [Vector2i(11, 8), "cazador", Vector2i.DOWN, "Cazador"],
 			"NinoDeLaTribu": [Vector2i(13, 15), "nino_de_la_tribu", Vector2i.LEFT, "Niño de la tribu"],
 			"PescadoraDelHielo": [Vector2i(23, 12), "pescadora_del_hielo", Vector2i.LEFT, "Pescadora del hielo"],
+		},
+	},
+	{
+		"nombre": "Barranco",
+		"escena": RUTA_BARRANCO,
+		"script": "res://scripts/niveles/barranco.gd",
+		# Barranco Humeante: el camino cruza de oeste (0,10-11, desde el Deshielo) a este (29,10-11, hacia
+		# Colmillo Blanco). Arriba, entre paredes de roca, la hoguera enorme de los Tizones (13-16,3-8) con
+		# sus montones de leña (10-13 y 17-20). Hierba alta: un parche junto a las rocas de la izquierda
+		# (4-10,7-9) y el grande junto a las rocas de abajo (17-24,12-15), donde sale Mamuthus.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMM...MMMMMM",
+			"MMMM..wwwww..MMMMMMMM...MMMMMM",
+			"MMMMwwwwwwMM.MMMM........MMMMM",
+			".MMMwwwwwwMM.........MMMM...M.",
+			"......................MM......",
+			"..............................",
+			"M..................wwwwww.....",
+			"MM..M............wwwwwwww..MMM",
+			"MMMMM............wwwwwww.MMMMM",
+			"MMMMMM.....MMM....wwww...MMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Este": [Vector2i(28, 10), Vector2i.LEFT],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 10), RUTA_DESHIELO, "Este"],
+			"SalidaOeste2": [Vector2i(0, 11), RUTA_DESHIELO, "Este"],
+			"SalidaEste": [Vector2i(29, 10), "", ""],
+			"SalidaEste2": [Vector2i(29, 11), "", ""],
+		},
+		"npcs": {
+			"PastorDeMamuts": [Vector2i(8, 13), "pastor_de_mamuts", Vector2i.UP, "Pastor de mamuts"],
+			"Chispa": [Vector2i(12, 7), "chispa", Vector2i.DOWN, "Chispa"],
+			"Hollin": [Vector2i(19, 8), "hollin", Vector2i.DOWN, "Hollín"],
+			"Brasa": [Vector2i(15, 9), "brasa", Vector2i.DOWN, "Brasa"],
 		},
 	},
 ]

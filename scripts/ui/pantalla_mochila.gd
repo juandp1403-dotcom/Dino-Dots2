@@ -15,7 +15,7 @@ const ICONOS_BOLSILLO: PackedStringArray = ["hoja", "red", "colmillo"]
 const CONTENIDO: Array[Array] = [
 	[Objetos.POCION, Objetos.SUPERPOCION, Objetos.HIERBA],
 	[Objetos.RED, Objetos.RED_CUERO, Objetos.RED_HUESO, Objetos.RED_METALICA],
-	[Objetos.AMBAR],
+	[Objetos.AMBAR, Objetos.LENA_TRIBU],
 ]
 const RUTA_ICONO: String = "res://assets/sprites/ui/objetos/%s.png"
 const RUTA_MOCHILA: String = "res://assets/sprites/ui/mochila.png"
@@ -48,6 +48,7 @@ var _lianas: Array[Control] = []
 var _nombre_bolsillo: Label
 var _filas: Control
 var _titulo: Label
+var _ayuda: Label
 var _descripcion: Label
 var _cambio: int = 0
 
@@ -154,6 +155,7 @@ func _construir() -> void:
 	ayuda.size = Vector2(224, 13)
 	ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ayuda.modulate.a = 0.6
+	_ayuda = ayuda
 
 
 ## Abre la mochila y espera: el objeto elegido, o &"" si se cierra. Izquierda y derecha cambian de
@@ -232,6 +234,10 @@ func _dibujar_filas() -> void:
 		var icono: TextureRect = _icono(String(ids[i]))
 		icono.position = Vector2(13, y + 1)
 		_filas.add_child(icono)
+		if Objetos.es_clave(ids[i]):
+			if en_combate:
+				icono.modulate = MenuOpciones.COLOR_DESHABILITADO
+			continue
 		var cantidad: Label = _etiqueta(_filas, "×%02d" % EstadoJuego.cantidad_objeto(ids[i]), Vector2(RECT_LISTA.size.x - 46, y + 1))
 		cantidad.theme_type_variation = &"NivelTabla"
 		cantidad.size = Vector2(32, 13)
@@ -252,6 +258,9 @@ func _al_senalar(indice: int) -> void:
 	else:
 		_titulo.text = NOMBRES_BOLSILLO[bolsillo]
 		_descripcion.text = TEXTO_VACIO
+	# Un nombre largo (LEÑA DE LA TRIBU) taparía la ayuda: entonces la ayuda se aparta.
+	var libre: float = _ayuda.size.x - _titulo.get_minimum_size().x - 6.0
+	_ayuda.visible = _ayuda.get_minimum_size().x <= libre
 
 
 ## Una liana verde enrollada alrededor del bolsillo abierto, con unas hojitas.

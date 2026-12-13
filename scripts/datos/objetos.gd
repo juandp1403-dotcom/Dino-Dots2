@@ -20,9 +20,12 @@ const REDES: Array[StringName] = [RED, RED_CUERO, RED_HUESO, RED_METALICA]
 ## La Red de hierro no asegura la captura, pero ningún dino (ni un legendario) aguanta más: la
 ## décima que se le lanza en el mismo combate lo atrapa seguro.
 const MAXIMO_REDES_HIERRO: int = 10
+## Objetos clave (objetos.md): no se venden ni se gastan; se llevan a alguien. La Leña de la tribu
+## la dan los Tizones en el Barranco Humeante y se entrega en Colmillo Blanco.
+const LENA_TRIBU: StringName = &"lena_tribu"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
 const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
@@ -35,6 +38,9 @@ const DATOS: Dictionary = {
 	RED_CUERO: {"nombre": "Red resistente", "cura": 0, "red": 1.75, "descripcion": "Reforzada con palos. Atrapa mejor que la básica."},
 	RED_HUESO: {"nombre": "Red potente", "cura": 0, "red": 2.5, "descripcion": "Con acabados de piedra. Atrapa mucho mejor."},
 	RED_METALICA: {"nombre": "Red de hierro", "cura": 0, "red": 4.0, "descripcion": "La más potente. Ningún dino aguanta diez."},
+	LENA_TRIBU: {"nombre": "Leña de la tribu", "cura": 0, "clave": true,
+			"descripcion": "Leña seca de los Tizones. Para el fuego del campamento de Colmillo Blanco.",
+			"al_usar": "Hay que llevarla al campamento de Colmillo Blanco. Allí la esperan."},
 }
 
 
@@ -50,6 +56,16 @@ static func hace_evolucionar(id: StringName) -> bool:
 	return id == AMBAR
 
 
+## Objeto clave: no se usa sobre un dino, no se vende y en la mochila no lleva cantidad.
+static func es_clave(id: StringName) -> bool:
+	return bool(DATOS[id].get("clave", false))
+
+
+## Lo que se dice si se intenta usar un objeto clave desde la mochila.
+static func texto_al_usar(id: StringName) -> String:
+	return DATOS[id].get("al_usar", "Ahora no es momento de usar eso.")
+
+
 static func es_red(id: StringName) -> bool:
 	return id in REDES
 
@@ -61,7 +77,7 @@ static func multiplicador_red(id: StringName) -> float:
 
 ## True si el objeto tendría algún efecto en ese dino.
 static func sirve(id: StringName, dino: DinoInstancia) -> bool:
-	if dino.esta_debilitado() or es_red(id):
+	if dino.esta_debilitado() or es_red(id) or es_clave(id):
 		return false
 	if hace_evolucionar(id):
 		return dino.puede_evolucionar()

@@ -26,7 +26,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites_hd" / "mapas"
 INTERIORES = {"velecium_cueva": "Mapas tundra", "velecium_tienda": "Mapas tundra"}
-EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra"}
+EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco": "Mapas tundra"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).
@@ -99,6 +99,7 @@ def achicar_pasto(nombre: str):
     return retocar
 
 
+# El Barranco no se retoca: su hierba ya viene en matas de una casilla, más bajas que la gente.
 RETOQUES = {"velecium_tienda": vaciar_mesa, "deshielo": achicar_pasto("deshielo")}
 
 

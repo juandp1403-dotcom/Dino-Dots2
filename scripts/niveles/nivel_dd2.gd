@@ -18,6 +18,8 @@ var ultimo_salvaje: DinoInstancia = null
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Entrenadores que retan al jugador cuando pasa por delante, como en Pokémon (`vigilar`): Npc → [bandera, alcance].
 var vigias: Dictionary[Npc, Array] = {}
+## Para las pruebas: el resultado de cada combate contra un entrenador, en orden.
+var resultados_entrenadores: Array[int] = []
 
 @onready var hierba_alta: TileMapLayer = get_node_or_null("HierbaAlta") as TileMapLayer
 
@@ -150,7 +152,8 @@ func _retar_al_verte(npc: Npc, distancia: int) -> void:
 
 ## Combate contra un entrenador que se habla con él. `equipo`: [[especie, nivel], …].
 ## `textos`: "reto" (antes), "vencido" (tras ganarle, antes del premio), "despues" (si se le habla
-## otra vez), "gana" (si el jugador pierde). Devuelve true si el jugador ya le ganó.
+## otra vez), "gana" (si el jugador pierde), "ultimo" (lo que dice antes de sacar su último dino).
+## Devuelve true si el jugador ya le ganó.
 ## `monedas`: lo que paga; si no se da, 10 × el nivel de su as (Balance.monedas_por_equipo).
 func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dictionary, monedas: int = -1) -> bool:
 	if EstadoJuego.bandera(bandera):
@@ -176,10 +179,13 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 		"premios_victoria": premios,
 		"textos_derrota": _lista(textos.get("gana", [])),
 	}
+	if textos.has("ultimo") and equipo.size() > 1:
+		opciones["textos_entre_dinos"] = {equipo.size() - 1: _lista(textos["ultimo"])}
 	var retrato: Texture2D = retrato_de(npc)
 	if retrato != null:
 		opciones["retrato_entrenador"] = retrato
 	var resultado: int = await _combatir(rivales, opciones)
+	resultados_entrenadores.append(resultado)
 	if resultado == MotorCombate.Resultado.VICTORIA:
 		EstadoJuego.poner_bandera(bandera)
 		return true

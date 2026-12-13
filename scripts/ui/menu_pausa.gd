@@ -176,6 +176,9 @@ func _ver_dinorecorder() -> void:
 
 
 func _usar_objeto(id: StringName) -> void:
+	if Objetos.es_clave(id):
+		await Dialogo.decir(Objetos.texto_al_usar(id))
+		return
 	if EstadoJuego.equipo.is_empty():
 		await Dialogo.decir("Todavía no tienes ningún dino para usarlo.")
 		return

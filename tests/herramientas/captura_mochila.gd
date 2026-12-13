@@ -11,7 +11,7 @@ func _initialize() -> void:
 	var estado: Node = root.get_node("EstadoJuego")
 	estado.nueva_partida("mujer", "")
 	for datos: Array in [[&"pocion", 5], [&"superpocion", 2], [&"hierba_med", 3], [&"red", 6], [&"red_cuero", 3],
-			[&"red_hueso", 1], [&"red_metalica", 1], [&"ambar", 1]]:
+			[&"red_hueso", 1], [&"red_metalica", 1], [&"ambar", 1], [&"lena_tribu", 1]]:
 		for i: int in datos[1]:
 			estado.agregar_objeto(datos[0])
 	var mochila: Control = (load("res://scripts/ui/pantalla_mochila.gd") as GDScript).new()
@@ -27,6 +27,8 @@ func _initialize() -> void:
 	await _tocar(&"mover_derecha")
 	await _cuadros(4)
 	await _captura("04_objetos")
+	await _tocar(&"mover_abajo")
+	await _captura("05_objetos_lena")
 	mochila.queue_free()
 	await _cuadros(2)
 	var combate: Control = (load("res://scripts/ui/pantalla_mochila.gd") as GDScript).new()

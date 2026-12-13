@@ -44,6 +44,8 @@ const TABLAS: Dictionary = {
 
 const PARCHES: Dictionary = {
 	"deshielo": {"orilla": Rect2i(16, 12, 6, 6)},
+	# El parche grande, junto a las rocas de abajo: ahí pastan los Mamuthus (mundo.md 8).
+	"barranco": {"rocas": Rect2i(17, 12, 8, 4)},
 }
 
 
