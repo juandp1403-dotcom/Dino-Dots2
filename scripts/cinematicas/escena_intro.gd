@@ -16,22 +16,29 @@ const CAPAS_DD2: Array[Array] = [
 ]
 ## Dónde pisan los personajes en el fondo de cada escena (y en píxeles de la imagen).
 const PISO: Array[float] = [148.0, 118.0, 120.0, 384.0, 122.0, 0.0]
-const OSCURO: Color = Color(0.16, 0.12, 0.14)
+## Las bestias de Sekita: en penumbra (se ven sus rasgos y quién las monta), con los ojos rojos.
+const OSCURO: Color = Color(0.42, 0.33, 0.37)
 const OJOS_ROJOS: Color = Color("#ff3a2a")
 const CENIZA_GRIS: Color = Color("#9a9496")
 const BRASA: Color = Color("#ff8a3a")
 const JUNTO_AL_FUEGO: Color = Color(1.0, 0.82, 0.66)
 const CRATERES_1: Array[Vector2] = [Vector2(70, 58), Vector2(152, 80), Vector2(205, 90)]
 const CRATER_TOVA: Vector2 = Vector2(124, 70)
-## Ojos (en píxeles de su sprite) de las bestias, para que brillen rojos.
-const OJOS: Dictionary = {"mamuthus": [Vector2(24, 15)], "saberbeast": [Vector2(21, 8)], "arctodus": [Vector2(15, 11), Vector2(22, 11)]}
+## Centro de los ojos de las bestias (en píxeles del juego de su dibujo), para que brillen rojos.
+const OJOS: Dictionary = {"sekita_mamuthus": [Vector2(30.5, 30.5)], "saberbeast": [Vector2(16.5, 14.3)]}
 ## Escala de los dinos cercanos en cada escena, la misma para todos: conservan los tamaños de combate entre
-## especies (un evolucionado es más grande que su base) y quedan grandes al lado de la gente chibi.
+## especies (un evolucionado es más grande que su base) y quedan grandes al lado de la gente.
 ## Los lejanos (el vigía, los que pastan en el valle) van más pequeños por la distancia.
 const ESCALA: Array[float] = [0.78, 0.7, 0.8, 0.66, 0.6, 0.6]
-## Píxeles de abajo que se ocultan del chibi: arrodillado o montado, sin piernas a la vista.
-const RECORTE_RODILLAS: float = 8.0
-const RECORTE_JINETE: float = 11.0
+## Lo que mide de pie cada persona en la escena 2, en píxeles del juego (en las demás, en proporción a la escala de
+## sus dinos, ESCALA): bastante más baja que los dinos. Sus poses (`fig_alfi_camina`…) van a la misma escala.
+const ALTO_GENTE: Dictionary = {
+	"fig_hombre": 24.0, "fig_mujer": 23.0, "fig_rosendo": 25.0, "fig_josefina": 24.0, "fig_steller": 25.0,
+	"fig_arthur": 21.0, "fig_alfi": 21.0, "fig_lucia": 19.0,
+	"gente_jugador": 24.0, "gente_jugadora": 23.0, "gente_pastor_de_mamuts": 25.0, "gente_cazadora_de_paso": 24.0,
+}
+## Cada cuánto rebota una figura al caminar (segundos por paso).
+const SEGUNDOS_PASO: float = 0.16
 
 var indice: int
 var camara: Vector2 = Vector2.ZERO:
@@ -94,7 +101,8 @@ func _colocar() -> void:
 		var temblor: float = _sacudida if _factores[i] > 0.0 else 0.0
 		if sitio.y + temblor > 0.0:   # que no se vea el borde de arriba: entonces tiembla hacia arriba
 			temblor = -temblor
-		capas[i].position = (sitio + Vector2(0, temblor)).round()
+		# a píxeles reales de la pantalla (¼ del juego): los fondos son HD y el paneo queda suave
+		capas[i].position = ((sitio + Vector2(0, temblor)) * TexturaHD.ESCALA).round() / TexturaHD.ESCALA
 
 
 ## Tiembla el fondo (sin enseñar su borde de arriba).
@@ -138,18 +146,54 @@ func _dino_a(capa: Sprite2D, id: String, pies: Vector2, escala: float, a_la_dere
 	return dino
 
 
-## Oscuro y con los ojos rojos, como las bestias del final malo de Dino-dots 1.
+## En penumbra y con los ojos rojos, como las bestias del final malo de Dino-dots 1. Los ojos van en una capa
+## hija con el mismo tamaño y el mismo material (el mismo shader con los mismos valores), así que se deforman
+## igual que el dibujo: siguen a la cabeza al respirar, agacharse o correr. La penumbra va en `self_modulate`
+## para que no los apague.
 func _oscurecer(dino: DinoVivo, id: String) -> void:
-	dino.modulate = OSCURO
-	for ojo: Vector2 in OJOS.get(id, []):
-		var brillo: ColorRect = ColorRect.new()
-		brillo.color = OJOS_ROJOS
-		brillo.size = Vector2(2, 1)
-		brillo.position = ojo + dino.offset
-		brillo.use_parent_material = false
-		brillo.top_level = false
-		dino.add_child(brillo)
-		brillo.modulate = Color(1.0 / OSCURO.r, 1.0 / OSCURO.g, 1.0 / OSCURO.b)   # que el tinte no lo apague
+	dino.self_modulate = OSCURO
+	if not OJOS.has(id):
+		return
+	var ojos: Sprite2D = Sprite2D.new()
+	ojos.texture = _textura_ojos(dino.texture, OJOS[id])
+	ojos.centered = false
+	ojos.offset = dino.offset
+	ojos.material = dino.material
+	ojos.texture_filter = dino.texture_filter
+	dino.add_child(ojos)
+	var latido: Tween = ojos.create_tween().set_loops()
+	latido.tween_property(ojos, "modulate:a", 0.6, 0.8).set_trans(Tween.TRANS_SINE)
+	latido.tween_property(ojos, "modulate:a", 1.0, 0.8).set_trans(Tween.TRANS_SINE)
+
+
+## Una imagen del tamaño del dibujo, transparente salvo los ojos: un brillo rojo con el centro claro y un halo.
+func _textura_ojos(dibujo: Texture2D, puntos: Array) -> Texture2D:
+	var logico: Vector2 = dibujo.get_size()
+	var k: float = TexturaHD.escala_de(dibujo)
+	var imagen: Image = Image.create(int(logico.x * k), int(logico.y * k), false, Image.FORMAT_RGBA8)
+	for ojo: Vector2 in puntos:
+		var centro: Vector2 = ojo * k
+		for y: int in range(int(centro.y - 3.0 * k), int(centro.y + 3.0 * k) + 1):
+			for x: int in range(int(centro.x - 3.0 * k), int(centro.x + 3.0 * k) + 1):
+				if x < 0 or y < 0 or x >= imagen.get_width() or y >= imagen.get_height():
+					continue
+				var d: float = Vector2((x + 0.5 - centro.x) / (1.2 * k), (y + 0.5 - centro.y) / (0.7 * k)).length()
+				if d < 1.0:
+					imagen.set_pixel(x, y, OJOS_ROJOS.lerp(Color("#ffd2a0"), clampf(1.0 - d * 2.2, 0.0, 1.0)))
+				elif d < 2.4:
+					imagen.set_pixel(x, y, Color(OJOS_ROJOS, 0.45 * (2.4 - d) / 1.4))
+	var textura: ImageTexture = ImageTexture.create_from_image(imagen)
+	textura.set_size_override(logico)
+	return textura
+
+
+## Sekita en su Mamuthus (un solo dibujo del autor, `dd2_sekita_mamuthus`), en penumbra y con los ojos rojos de la bestia.
+func _sekita_en_mamuthus(capa: Sprite2D, pies: Vector2) -> DinoVivo:
+	var dino: DinoVivo = _con_sombra(capa, DinoVivo.new(TexturaHD.cargar(RUTA % "dd2_sekita_mamuthus"), pies))
+	dino.scale = Vector2.ONE * ESCALA[indice]
+	dino.cuello = 0.4   # Sekita va arriba: que no se bambolee como una cabeza
+	_oscurecer(dino, "sekita_mamuthus")
+	return dino
 
 
 ## Los dinos cercanos de esta escena (ver ESCALA).
@@ -157,59 +201,48 @@ func _cerca(capa: Sprite2D, id: String, pies: Vector2, a_la_derecha: bool = fals
 	return _dino_a(capa, id, pies, ESCALA[indice], a_la_derecha)
 
 
-## Una persona chibi, la misma del mapa (su hoja de caminar: 3 cuadros × 4 direcciones), con los pies en `pies`.
-## En alta resolución si tiene hoja HD. `recorte`: píxeles de abajo que no se ven (de rodillas, montado).
-func _chibi(capa: Node2D, nombre: String, pies: Vector2, fila: int, columna: int = 0, recorte: float = 0.0) -> Sprite2D:
-	var persona: Sprite2D = Sprite2D.new()
-	persona.centered = false
-	persona.position = pies
-	_hoja_chibi(persona, nombre, recorte)
-	_cuadro(persona, fila, columna)
-	capa.add_child(persona)
-	return persona
+## Una persona de la cinemática, de pie en `pies`: la figura `dd2_<nombre>` en alta resolución (`fig_…`, la gente
+## de Dino-dots 1 con sus poses: de rodillas, empujando, caminando, recibiendo; `gente_…`, la de Dino-dots 2).
+## Miran a la derecha; `mira_izquierda` las voltea.
+func _figura(capa: Node2D, nombre: String, pies: Vector2, mira_izquierda: bool = false) -> Sprite2D:
+	var figura: Sprite2D = Sprite2D.new()
+	figura.centered = false
+	figura.position = pies
+	figura.flip_h = mira_izquierda
+	_poner_figura(figura, nombre)
+	capa.add_child(figura)
+	return figura
 
 
-func _hoja_chibi(persona: Sprite2D, nombre: String, recorte: float = 0.0) -> void:
-	persona.texture = TexturaHD.cargar(RUTA_PERSONA % nombre)
-	TexturaHD.filtrar(persona)
-	persona.set_meta(&"celda", persona.texture.get_size() / Vector2(3, 4))
-	persona.set_meta(&"recorte", recorte)
+## Cambia la figura (otra pose u otra persona) con los pies en el mismo sitio.
+func _poner_figura(figura: Sprite2D, nombre: String) -> void:
+	figura.texture = TexturaHD.cargar(RUTA % ("dd2_" + nombre))
+	TexturaHD.filtrar(figura)
+	figura.offset = Vector2(-floorf(figura.texture.get_width() / 2.0), -figura.texture.get_height())
+	figura.scale = Vector2.ONE * _escala_gente(nombre)
 
 
-## Un cuadro de la hoja: `fila` es la dirección (ABAJO, ESPALDA, IZQUIERDA, DERECHA) y `columna`, 0 quieto o 1-2 los pasos.
-func _cuadro(persona: Sprite2D, fila: int, columna: int = 0) -> void:
-	var celda: Vector2 = persona.get_meta(&"celda")
-	var recorte: float = persona.get_meta(&"recorte")
-	persona.region_enabled = true
-	persona.region_rect = Rect2(Vector2(columna, fila) * celda, celda - Vector2(0, recorte))
-	persona.offset = Vector2(-floorf(celda.x / 2.0), -(celda.y - recorte))
-	persona.set_meta(&"fila", fila)
+## La escala de una figura para que su persona mida lo de ALTO_GENTE en esta escena.
+func _escala_gente(nombre: String) -> float:
+	for persona: String in ALTO_GENTE:
+		if nombre == persona or nombre.begins_with(persona + "_"):
+			var de_pie: Texture2D = TexturaHD.cargar(RUTA % ("dd2_" + persona))
+			return ALTO_GENTE[persona] / de_pie.get_height() * ESCALA[indice] / ESCALA[1]
+	return 1.0
 
 
-## Una persona montada en un dino: va con él (hija suya), no se encoge con su escala y mira hacia donde él.
-func _jinete(dino: DinoVivo, nombre: String, lomo: Vector2) -> Sprite2D:
-	var fila: int = DERECHA if dino.scale.x < 0.0 else IZQUIERDA
-	var persona: Sprite2D = _chibi(dino, nombre, lomo + dino.offset, fila, 0, RECORTE_JINETE)
-	persona.offset.y += 3.0   # se sienta en el lomo
-	persona.scale = Vector2(1.0 / dino.scale.x, 1.0 / dino.scale.y)
-	persona.show_behind_parent = false
-	if dino.modulate == OSCURO:
-		# Sobre una bestia oscurecida: en penumbra, pero que se vea quién la monta.
-		persona.modulate = Color(0.62 / OSCURO.r, 0.56 / OSCURO.g, 0.6 / OSCURO.b)
-	return persona
-
-
-## Camina hasta `hasta` con su animación de pasos y al llegar se queda quieto, mirando hacia donde iba.
-func _paso_a_paso(persona: Sprite2D, hasta: Vector2, segundos: float) -> Tween:
-	var desde: Vector2 = persona.position
-	var fila: int = DERECHA if hasta.x > desde.x else IZQUIERDA
-	var tween: Tween = persona.create_tween()
+## Camina hasta `hasta` con un pequeño rebote a cada paso, mirando hacia donde va. `al_llegar`: la pose
+## en la que se queda (p. ej. de pie después de caminar).
+func _paso_a_paso(figura: Sprite2D, hasta: Vector2, segundos: float, al_llegar: String = "") -> Tween:
+	var desde: Vector2 = figura.position
+	figura.flip_h = hasta.x < desde.x
+	var tween: Tween = figura.create_tween()
 	tween.tween_method(func(t: float) -> void:
-		persona.position = desde.lerp(hasta, t / segundos)
-		_cuadro(persona, fila, 1 + int(t / SEGUNDOS_CUADRO) % 2), 0.0, segundos, segundos)
+		figura.position = desde.lerp(hasta, t / segundos) - Vector2(0, 1.0 if int(t / SEGUNDOS_PASO) % 2 else 0.0), 0.0, segundos, segundos)
 	tween.tween_callback(func() -> void:
-		persona.position = hasta
-		_cuadro(persona, fila))
+		figura.position = hasta
+		if not al_llegar.is_empty():
+			_poner_figura(figura, al_llegar))
 	return tween
 
 
@@ -222,12 +255,13 @@ func _hoguera(capa: Node2D, sitio: Vector2, encendida: bool) -> Sprite2D:
 	capa.add_child(hoguera)
 	var cuadros: Array[Texture2D] = []
 	for i: int in 4:
-		cuadros.append(load(RUTA % ("dd2_hoguera_%d" % i)))
+		cuadros.append(TexturaHD.cargar(RUTA % ("dd2_hoguera_%d" % i)))
 	var mostrar: Callable = func(i: int) -> void:
 		var cuadro: Texture2D = cuadros[1 + i % 3] if hoguera.get_meta("encendida") else cuadros[0]
 		hoguera.texture = cuadro
 		hoguera.offset = Vector2(-floorf(cuadro.get_width() / 2.0), -cuadro.get_height())
 	mostrar.call(0)
+	TexturaHD.filtrar(hoguera)
 	var llamas: Tween = hoguera.create_tween().set_loops()
 	for i: int in 3:
 		llamas.tween_interval(0.13)
@@ -237,7 +271,8 @@ func _hoguera(capa: Node2D, sitio: Vector2, encendida: bool) -> Sprite2D:
 
 func _pieza(capa: Node2D, nombre: String, sitio: Vector2) -> Sprite2D:
 	var pieza: Sprite2D = Sprite2D.new()
-	pieza.texture = load(RUTA % ("dd2_" + nombre))
+	pieza.texture = TexturaHD.cargar(RUTA % ("dd2_" + nombre))
+	TexturaHD.filtrar(pieza)
 	pieza.centered = false
 	pieza.position = sitio
 	capa.add_child(pieza)
@@ -314,23 +349,20 @@ func _caida() -> void:
 	var ceniza: ColorRect = _velo(cima, Color("#3a3436"))
 	var suelo_cima: Callable = func(x: float) -> Vector2: return Vector2(x, _suelo(cima, x) + 2.0)
 	# En la cima: Sekita sobre Mamuthus, SaberBeast al lado y, de espaldas y de rodillas, el protagonista de Dino-dots 1.
-	var mamut: DinoVivo = _cerca(cima, "mamuthus", suelo_cima.call(134.0))
-	_oscurecer(mamut, "mamuthus")
-	var sekita: Sprite2D = _jinete(mamut, "sekita", Vector2(36, 9))
+	var mamut: DinoVivo = _sekita_en_mamuthus(cima, suelo_cima.call(134.0))
 	var sable: DinoVivo = _cerca(cima, "saberbeast", suelo_cima.call(176.0))
 	_oscurecer(sable, "saberbeast")
-	_chibi(cima, "hombre", suelo_cima.call(84.0) + Vector2(0, 1), ESPALDA, 0, RECORTE_RODILLAS)
+	_figura(cima, "fig_hombre_rodillas", suelo_cima.call(84.0) + Vector2(0, 1))
 	for bestia: DinoVivo in [mamut, sable]:
 		bestia.respira = 2.0
 	_mover_camara(Vector2(0, -4), 12.5)
 	_en(3.0, func() -> void:
-		_saltar(sekita, sekita.position, 4.0, 0.3)
 		Sonido.grito(&"mamuthus")
 		Sonido.grito(&"saberbeast")
 		for bestia: DinoVivo in [mamut, sable]:
 			_cambiar(bestia, "agacha", -3.0, 0.3)
 			bestia.respira = 4.0
-		_rugido(cima, mamut.punto(18, 18), "aro")
+		_rugido(cima, mamut.punto(22, 38), "aro")
 		_rugido(cima, sable.punto(16, 14), "aro")
 		_temblar(1.2, 2.0))
 	_en(4.2, func() -> void:
@@ -365,8 +397,8 @@ func _refugios() -> void:
 	cuerda.width = 1.0
 	cuerda.default_color = Color("#c9a96b")
 	ladera.add_child(cuerda)
-	var empujan: Array[Sprite2D] = [_chibi(ladera, "arthur", Vector2(-44, _suelo(ladera, 0) + 2), DERECHA),
-			_chibi(ladera, "rosendo", Vector2(-56, _suelo(ladera, 0) + 3), DERECHA)]
+	var empujan: Array[Sprite2D] = [_figura(ladera, "fig_arthur_empuja", Vector2(-44, _suelo(ladera, 0) + 2)),
+			_figura(ladera, "fig_rosendo_empuja", Vector2(-56, _suelo(ladera, 0) + 3))]
 	var arrastre: Callable = func(t: float) -> void:
 		var x: float = lerpf(10.0, 118.0, t)
 		bronto.position.x = x
@@ -375,19 +407,19 @@ func _refugios() -> void:
 		empujan[0].position.x = x - 60.0
 		empujan[1].position.x = x - 74.0
 		for i: int in empujan.size():
-			_cuadro(empujan[i], DERECHA, 1 + (int(t * 40.0) + i) % 2)
+			empujan[i].offset.y = -empujan[i].texture.get_height() - (1.0 if (int(t * 40.0) + i) % 2 else 0.0)
 	bronto.pasos = 2.0
 	var tween: Tween = bronto.create_tween()
 	tween.tween_method(arrastre, 0.0, 1.0, 11.0)
 	tween.tween_callback(func() -> void:
 		bronto.pasos = 0.0
 		for persona: Sprite2D in empujan:
-			_cuadro(persona, DERECHA))
+			persona.offset.y = -persona.texture.get_height())
 	# El refugio crece fila a fila: un Mamuthus levanta cada piedra con la trompa y la coloca.
 	var base_refugio: float = _suelo(ladera, 180) + 2.0
 	var refugio: Sprite2D = _pieza(ladera, "refugio_1", Vector2.ZERO)
 	var filas: Callable = func(etapa: int) -> void:   # las 5 etapas del refugio del autor, de la base al techo de pieles
-		refugio.texture = load(RUTA % ("dd2_refugio_%d" % etapa))
+		refugio.texture = TexturaHD.cargar(RUTA % ("dd2_refugio_%d" % etapa))
 		refugio.position = Vector2(180.0 - floorf(refugio.texture.get_width() / 2.0), base_refugio - refugio.texture.get_height())
 	filas.call(1)
 	var mamut: DinoVivo = _cerca(ladera, "mamuthus", Vector2(240, _suelo(ladera, 240) + 2.0))
@@ -406,11 +438,12 @@ func _refugios() -> void:
 		hoguera.set_meta("encendida", true)
 		_resplandor(ladera, fogata))
 	for i: int in 2:
-		var nino: Sprite2D = _chibi(ladera, ["alfi", "lucia"][i], Vector2(232.0 + i * 10.0, _suelo(ladera, 0) + 1.0), DERECHA)
-		_en(5.8 + i * 0.4, _paso_a_paso.bind(nino, Vector2(254.0 + i * 8.0, nino.position.y), 1.2))
+		var quien: String = ["fig_alfi", "fig_lucia"][i]
+		var nino: Sprite2D = _figura(ladera, quien + "_camina", Vector2(232.0 + i * 10.0, _suelo(ladera, 0) + 1.0))
+		_en(5.8 + i * 0.4, _paso_a_paso.bind(nino, Vector2(254.0 + i * 8.0, nino.position.y), 1.2, quien))
 	# Un Mozza saca peces del río humeante y se los da a una mujer.
 	var mozza: DinoVivo = _cerca(ladera, "mozza", Vector2(338, _suelo(ladera, 330) + 4.0))
-	var mujer: Sprite2D = _chibi(ladera, "josefina", Vector2(300.0, _suelo(ladera, 0) + 1.0), DERECHA)
+	var mujer: Sprite2D = _figura(ladera, "fig_josefina_recibe", Vector2(300.0, _suelo(ladera, 0) + 1.0))
 	var vapor: CPUParticles2D = _particulas(ladera, Vector2(334, _suelo(ladera, 334) + 2.0), 10, 2.0, Vector2(6, 12))
 	vapor.emission_rect_extents = Vector2(10, 1)
 	vapor.scale_amount_max = 4.0
@@ -456,9 +489,7 @@ func _choque() -> void:
 	_lluvia(Color(CENIZA_GRIS, 0.8), 50, Vector2(20, 34), Vector2(-0.25, 1))
 	var y_suelo: float = PISO[2]
 	var oso: DinoVivo = _cerca(llanura, "arctodus", Vector2(58, y_suelo), true)
-	var mamut: DinoVivo = _cerca(llanura, "mamuthus", Vector2(184, y_suelo + 2))
-	_oscurecer(mamut, "mamuthus")
-	_jinete(mamut, "sekita", Vector2(36, 9))
+	var mamut: DinoVivo = _sekita_en_mamuthus(llanura, Vector2(184, y_suelo + 2))
 	var sable: DinoVivo = _cerca(llanura, "saberbeast", Vector2(216, y_suelo + 6))
 	_oscurecer(sable, "saberbeast")
 	for dino: DinoVivo in [oso, mamut, sable]:
@@ -609,7 +640,7 @@ func _bomba(i: int) -> void:
 	chispas.spread = 180.0
 	chispas.color_ramp = _degradado(Color("#FFF2B0"), Color(0.85, 0.25, 0.1, 0.0))
 	var roca: Sprite2D = Sprite2D.new()
-	roca.texture = load(RUTA % "dd2_piedra")
+	roca.texture = TexturaHD.cargar(RUTA % "dd2_piedra")
 	roca.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	roca.scale = Vector2.ONE * (0.5 + (i % 3) * 0.12)
 	roca.modulate = Color(1.8, 0.95, 0.5)   # al rojo vivo
@@ -633,14 +664,17 @@ func _bomba(i: int) -> void:
 func _huida(capa: Sprite2D) -> void:
 	Sonido.callar_gritos()
 	var y: float = PISO[3]
-	# Un Veloraz con un niño encima, un Brontopress con tres personas y una mujer que tira de un Trice.
+	# Huyen juntos, a pie al lado de sus dinos: un Veloraz con Alfi, un Brontopress con Arthur, Lucía y Steller
+	# y una mujer que tira de un Trice.
 	var veloraz: DinoVivo = _cerca(capa, "veloraz", Vector2(250, y))
-	_jinete(veloraz, "alfi", Vector2(30, 20))
 	var bronto: DinoVivo = _cerca(capa, "brontopress", Vector2(306, y + 8))
-	for i: int in 3:
-		_jinete(bronto, ["arthur", "lucia", "steller"][i], Vector2(22 + i * 11, 20))
 	var trice: DinoVivo = _cerca(capa, "trice", Vector2(370, y + 4))
-	var mujer: Sprite2D = _chibi(capa, "mujer", Vector2(340, y + 4), IZQUIERDA)
+	var mujer: Sprite2D = _figura(capa, "fig_mujer", Vector2(340, y + 4), true)
+	# [figura, x de salida, x de llegada, segundos], como el dino con el que corre
+	for corre: Array in [["fig_alfi_camina", 262.0, -48.0, 2.4], ["fig_arthur", 292.0, -54.0, 3.0],
+			["fig_lucia_camina", 314.0, -32.0, 3.0], ["fig_steller", 330.0, -16.0, 3.0]]:
+		var figura: Sprite2D = _figura(capa, corre[0], Vector2(corre[1], y + 6), true)
+		_paso_a_paso(figura, Vector2(corre[2], y + 6), corre[3])
 	Sonido.grito(&"veloraz")
 	Sonido.grito(&"brontopress")
 	for par: Array in [[veloraz, -60.0, 2.4], [bronto, -40.0, 3.0], [trice, -10.0, 3.0]]:
@@ -715,8 +749,8 @@ func _invierno() -> void:
 		_cerca(cueva, "veloraz", Vector2(212, suelo + 4)),
 	]
 	var gente: Array[Sprite2D] = []
-	for par: Array in [["hombre", 92.0], ["mujer", 148.0], ["steller", 105.0], ["josefina", 135.0]]:
-		var persona: Sprite2D = _chibi(cueva, par[0], Vector2(par[1], suelo + 1), ABAJO)
+	for par: Array in [["fig_hombre", 92.0], ["fig_mujer", 148.0], ["fig_steller", 105.0], ["fig_josefina", 135.0]]:
+		var persona: Sprite2D = _figura(cueva, par[0], Vector2(par[1], suelo + 1))
 		persona.modulate = JUNTO_AL_FUEGO
 		gente.append(persona)
 	for dino: DinoVivo in dinos:
@@ -753,14 +787,14 @@ func _invierno() -> void:
 	# La evolución: los dinos, como en el combate; la gente, una generación nueva.
 	_en(7.0, func() -> void:
 		_evolucionar(dinos[0], "t_doom")
-		_cambiar_persona(gente[0], "jugador"))
+		_cambiar_persona(gente[0], "gente_jugador"))
 	_en(9.5, func() -> void:
 		_evolucionar(dinos[1], "tundruthus")
 		_evolucionar(dinos[2], "uthabite")
-		_cambiar_persona(gente[1], "jugadora")
-		_cambiar_persona(gente[2], "pastor_de_mamuts"))
+		_cambiar_persona(gente[1], "gente_jugadora")
+		_cambiar_persona(gente[2], "gente_pastor_de_mamuts"))
 	_en(12.0, func() -> void:
-		_cambiar_persona(gente[3], "cazadora_de_paso")
+		_cambiar_persona(gente[3], "gente_cazadora_de_paso")
 		var crio: DinoVivo = _cerca(cueva, "criolophus", Vector2(30, suelo + 6), true)
 		crio.modulate = Color(JUNTO_AL_FUEGO, 0.0)
 		_cambiar(crio, "modulate:a", 1.0, 0.6))
@@ -778,15 +812,12 @@ func _invierno() -> void:
 
 ## La gente de Dino-dots 2 releva a la de Dino-dots 1: se desvanece entre chispas y aparece la nueva, de frente.
 func _cambiar_persona(persona: Sprite2D, nombre: String) -> void:
-	if not ResourceLoader.exists(RUTA_PERSONA % nombre):
-		return
 	var capa: Node2D = persona.get_parent() as Node2D
 	_chispas_de_luz(capa, persona.position, 14.0, 0.8)
 	var tween: Tween = persona.create_tween()
 	tween.tween_property(persona, "modulate:a", 0.0, 0.45)
 	tween.tween_callback(func() -> void:
-		_hoja_chibi(persona, nombre)
-		_cuadro(persona, ABAJO))
+		_poner_figura(persona, nombre))
 	tween.tween_property(persona, "modulate:a", 1.0, 0.5)
 
 

@@ -61,6 +61,7 @@ func _hoja(fotos: Array[Image], ruta: String) -> void:
 	for k: int in fotos.size():
 		var foto: Image = fotos[k]
 		foto.convert(Image.FORMAT_RGBA8)
+		foto.save_png(ruta.replace(".png", "_%d.png" % k))   # a tamaño real, para ver el detalle HD
 		foto.resize(240, 160, Image.INTERPOLATE_NEAREST)
 		hoja.blit_rect(foto, Rect2i(0, 0, 240, 160), Vector2i((k % COLUMNAS) * 242, (k / COLUMNAS) * 162))
 	hoja.resize(hoja.get_width() * 2, hoja.get_height() * 2, Image.INTERPOLATE_NEAREST)

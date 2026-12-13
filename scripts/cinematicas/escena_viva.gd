@@ -41,7 +41,8 @@ func mover(t: float) -> void:
 
 func _capa(nombre: String) -> void:
 	var capa: Sprite2D = Sprite2D.new()
-	capa.texture = load(RUTA % nombre)
+	capa.texture = TexturaHD.cargar(RUTA % nombre)
+	TexturaHD.filtrar(capa)
 	capa.centered = false
 	add_child(capa)
 	capas.append(capa)
@@ -361,7 +362,7 @@ func _como_humo(p: CPUParticles2D, crecer: float = 1.7) -> CPUParticles2D:
 
 ## Partículas de piedra (la del autor): giran y caen; `caliente` las pone al rojo y se enfrían al caer.
 func _como_piedras(p: CPUParticles2D, tamano: Vector2, caliente: bool) -> CPUParticles2D:
-	p.texture = load(RUTA % "dd2_piedra")
+	p.texture = TexturaHD.cargar(RUTA % "dd2_piedra")
 	p.scale_amount_min = tamano.x
 	p.scale_amount_max = tamano.y
 	p.angle_min = 0.0
