@@ -191,13 +191,14 @@ mouse_filter = 2
 [node name="Menu" type="Control" parent="PanelMovimientos"]
 anchors_preset = 0
 offset_left = 14.0
-offset_top = 4.0
+offset_top = 5.0
 offset_right = 160.0
 offset_bottom = 44.0
 mouse_filter = 2
 script = ExtResource("5_menu")
 ancho_columna = 140.0
-alto_fila = 10.0
+alto_fila = 9.0
+letra_chica = true
 
 [node name="PanelInfoMovimiento" type="Panel" parent="."]
 visible = false

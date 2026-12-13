@@ -29,6 +29,9 @@ const RUTA_COLMILLO: String = "res://scenes/niveles/colmillo_blanco.tscn"
 const RUTA_GLACIAR_1: String = "res://scenes/niveles/glaciar_1.tscn"
 const RUTA_GLACIAR_2: String = "res://scenes/niveles/glaciar_2.tscn"
 const RUTA_GLACIAR_3: String = "res://scenes/niveles/glaciar_3.tscn"
+const RUTA_RAIZ_AFUERAS: String = "res://scenes/niveles/raiz_afueras.tscn"
+const RUTA_ALDEA_RAIZ: String = "res://scenes/niveles/aldea_raiz.tscn"
+const RUTA_GRAN_ARBOL: String = "res://scenes/niveles/gran_arbol_copa.tscn"
 const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
@@ -646,12 +649,157 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaSur": [Vector2i(13, 19), RUTA_GLACIAR_2, "Norte"],
 			"SalidaSur2": [Vector2i(14, 19), RUTA_GLACIAR_2, "Norte"],
 			"SalidaSur3": [Vector2i(15, 19), RUTA_GLACIAR_2, "Norte"],
-			"SalidaNorte": [Vector2i(13, 0), "", ""],
-			"SalidaNorte2": [Vector2i(14, 0), "", ""],
-			"SalidaNorte3": [Vector2i(15, 0), "", ""],
+			"SalidaNorte": [Vector2i(13, 0), RUTA_RAIZ_AFUERAS, "Sur"],
+			"SalidaNorte2": [Vector2i(14, 0), RUTA_RAIZ_AFUERAS, "Sur"],
+			"SalidaNorte3": [Vector2i(15, 0), RUTA_RAIZ_AFUERAS, "Sur"],
 		},
 		"npcs": {
 			"Rival": [Vector2i(14, 3), "rival_chico", Vector2i.DOWN, "Rival"],
+		},
+	},
+	{
+		"nombre": "RaizAfueras",
+		"escena": RUTA_RAIZ_AFUERAS,
+		"script": "res://scripts/niveles/raiz_afueras.gd",
+		# Afueras de Aldea Raíz (mundo.md 9, mapa 1): la nieve se acaba de golpe (filas 16-19) y empieza el
+		# bosque. Un camino recto (14-15) va del Paso del Glaciar (abajo, 13-15,19) a la aldea (arriba, 14-15,0).
+		# Helechos altos a cada lado: el izquierdo (4-13,6-13) y el derecho (16-23,4-9).
+		"mapa": [
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMM.MMM..........MMMMMMMMM",
+			"MMMMMMM...........wwwMMMMMMMMM",
+			"MMMMM.............wwwwww.MMMMM",
+			"MMMMM.wwww......wwwwwwww.MMMMM",
+			"MMMMM.wwww......wwwwwwww.MMMMM",
+			"MM..wwwwwwwwww....wwwwww.MMMMM",
+			"MM..wwwwwwwwww....wwwwww..MMMM",
+			"MMMMwwwwwwwwww..............MM",
+			"MMMMwwwwwwwwww............MMMM",
+			"MMMM..wwwwww..............MMMM",
+			"MMMM..wwwwww..............MMMM",
+			"MMMM........MM............MMMM",
+			"MMMMMMM.....MM..........MMMMMM",
+			"MMMMMMM.................MMMMMM",
+			"MM......................MMMMMM",
+			"MMMMM....................MMMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.UP],
+			"Sur": [Vector2i(14, 17), Vector2i.UP],
+			"Norte": [Vector2i(14, 2), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(13, 19), RUTA_GLACIAR_3, "Norte"],
+			"SalidaSur2": [Vector2i(14, 19), RUTA_GLACIAR_3, "Norte"],
+			"SalidaSur3": [Vector2i(15, 19), RUTA_GLACIAR_3, "Norte"],
+			"SalidaNorte": [Vector2i(14, 0), RUTA_ALDEA_RAIZ, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 0), RUTA_ALDEA_RAIZ, "Sur"],
+		},
+		"npcs": {
+			"Recolectora": [Vector2i(17, 11), "recolectora", Vector2i.LEFT, "Recolectora"],
+			"Cazador": [Vector2i(11, 4), "cazador_del_bosque", Vector2i.RIGHT, "Cazador"],
+		},
+	},
+	{
+		"nombre": "AldeaRaiz",
+		"escena": RUTA_ALDEA_RAIZ,
+		"script": "res://scripts/niveles/aldea_raiz.gd",
+		# Aldea Raíz (mundo.md 9; historia.md, escenas 1-3): el camino (14-15) sube de las afueras (abajo) al
+		# Gran Árbol, cuya escalera (14-15,5) lleva a la copa; cruza el huerto de las Raíces (10-13 y 16-19,6-9).
+		# A la derecha (fila 9) sigue hacia la ladera (aún cerrada). Tienda de Rufina (2-6,9-13), de Harry
+		# (22-27,10-13), hamacas, hogueras y el huerto de abajo (16-22,15-19). Sin hierba alta.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
+			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
+			"MM........MMMM..MMMM........MM",
+			"MMMMMMM...MMMM..MMMM..........",
+			"MMMMMMM.MMMMM.........MMMMMMMM",
+			"MMMMMMM.MMMMM...MMMMMMMMMMMMMM",
+			"MMMMMMM.MMMMM...MMMMMMMMMMMMMM",
+			"MMMMMMM..MM.....MMMMMMMMMMMMMM",
+			"MMMMM....MM.MM..MMMMMM....MMMM",
+			"MMMMMMMMMMM.MM..MMMMMMM...MMMM",
+			"MMMMMMMMMMMMM...MMMMMMM.MMMMMM",
+			"MMMMMMMMMMMMM...MMMMMMM.MMMMMM",
+			"MMMMMM...MMM....MMMMMMM.MMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.UP],
+			"Sur": [Vector2i(14, 17), Vector2i.UP],
+			"Escalera": [Vector2i(14, 6), Vector2i.DOWN],
+			"Este": [Vector2i(28, 9), Vector2i.LEFT],
+			"JuntoRufina": [Vector2i(7, 14), Vector2i.LEFT],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(14, 19), RUTA_RAIZ_AFUERAS, "Norte"],
+			"SalidaSur2": [Vector2i(15, 19), RUTA_RAIZ_AFUERAS, "Norte"],
+			"SalidaArbol": [Vector2i(14, 5), RUTA_GRAN_ARBOL, "Escalera"],
+			"SalidaArbol2": [Vector2i(15, 5), RUTA_GRAN_ARBOL, "Escalera"],
+			"SalidaEste": [Vector2i(29, 9), "", ""],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(6, 14), "rufina_bosque", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(24, 14), "harry_bosque", Vector2i.DOWN, "Harry"],
+			"RaizHombre": [Vector2i(13, 10), "raiz_hombre", Vector2i.RIGHT, "Raíz"],
+			"RaizMujer": [Vector2i(16, 8), "raiz_mujer", Vector2i.LEFT, "Raíz"],
+			"Bellota": [Vector2i(13, 7), "bellota", Vector2i.RIGHT, "Bellota"],
+			"Vecino": [Vector2i(7, 10), "vecino_de_la_hamaca", Vector2i.DOWN, "Vecino"],
+			"Nina": [Vector2i(18, 10), "nina_con_parasiphon", Vector2i.DOWN, "Niña"],
+			"Abuelo": [Vector2i(23, 15), "abuelo_de_las_plantas", Vector2i.LEFT, "Abuelo"],
+			"Musico": [Vector2i(6, 8), "musico", Vector2i.DOWN, "Músico"],
+		},
+	},
+	{
+		"nombre": "GranArbolCopa",
+		"escena": RUTA_GRAN_ARBOL,
+		"script": "res://scripts/niveles/gran_arbol_copa.gd",
+		# La copa del Gran Árbol (historia.md, escena 3): la plataforma grande (9-21,6-12) con la hamaca de Olmo
+		# arriba (15,6), dos plataformas a los lados unidas por puentes (2-5 y 24-28, 7-11) y el hueco de la
+		# escalera (14-15,12-13), por donde se baja a la aldea.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMM........MMMMMMMMMMM",
+			"MM....MMM.............MM.....M",
+			"MMMM..MMM.............MM..MM.M",
+			"MM...........................M",
+			"MMMM.........................M",
+			"MM....MMMMM........MM.MM.....M",
+			"MMMMMMMMMMMMM.....MMM.MMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 11), Vector2i.UP],
+			"Escalera": [Vector2i(14, 11), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaEscalera": [Vector2i(14, 13), RUTA_ALDEA_RAIZ, "Escalera"],
+			"SalidaEscalera2": [Vector2i(15, 13), RUTA_ALDEA_RAIZ, "Escalera"],
+		},
+		"npcs": {
+			"Olmo": [Vector2i(15, 6), "olmo", Vector2i.DOWN, "Olmo"],
+			"Guerrero": [Vector2i(11, 9), "guerrero_del_bosque", Vector2i.RIGHT, "Guerrero"],
+			"Guerrera": [Vector2i(19, 8), "guerrera_del_bosque", Vector2i.LEFT, "Guerrera"],
 		},
 	},
 ]

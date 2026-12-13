@@ -12,6 +12,9 @@ del autor en `arte/jugador/` (fondo magenta).
 Personajes de la tundra (hojas de Gemini en la carpeta de imágenes del autor, mismo formato):
     python tests/herramientas/hojas_jugador_dd2.py --tundra [--vista carpeta]
 Gemini llena cada celda igual sea niño o adulto: la estatura de cada uno en el mapa está en `TUNDRA`.
+
+Personajes del bosque (carpeta `Pj bosque/caminar`), igual:
+    python tests/herramientas/hojas_jugador_dd2.py --bosque [--vista carpeta]
 """
 
 import sys
@@ -72,6 +75,17 @@ TUNDRA: dict[str, int] = {
 }
 
 
+CARPETA_BOSQUE = CARPETA_TUNDRA.parent.parent / "Pj bosque" / "caminar"
+BOSQUE: dict[str, int] = {
+    "olmo": 31, "bellota": 29, "raiz_hombre": 29, "raiz_mujer": 29, "vecino_de_la_hamaca": 28,
+    "recolectora": 29, "musico": 27, "abuelo_de_las_plantas": 25, "nina_con_parasiphon": 21,
+    "rufina_bosque": 28, "harry_bosque": 32, "guerrero_del_bosque": 32, "guerrera_del_bosque": 31,
+    "cazador_del_bosque": 32,
+}
+## Hoja → hojas que la usan mientras no tengan la suya (ahora ninguna).
+COPIAS_BOSQUE: dict[str, list[str]] = {}
+
+
 ## Personajes cuyo rojo es fino y se pierde al reducir (las franjas del abrigo de Rufina): se refuerza.
 REFORZAR_ROJO = {"rufina_tundra"}
 PARTE_ROJA = 0.16
@@ -128,11 +142,13 @@ def hoja(ruta: Path, alto_figura: int = ALTO_FIGURA, rojo: bool = False) -> Imag
     return salida
 
 
-def tundra(vista: Path | None) -> None:
+def tundra(vista: Path | None, carpeta: Path = CARPETA_TUNDRA, altos: dict | None = None,
+           copias: dict | None = None, nombre_vista: str = "hojas_tundra_x3.png") -> None:
     hechas = []
-    for nombre, alto in TUNDRA.items():
-        imagen = hoja(CARPETA_TUNDRA / f"{nombre}_caminar.png", alto, nombre in REFORZAR_ROJO)
-        imagen.save(PERSONAJES / f"{nombre}.png")
+    for nombre, alto in (TUNDRA if altos is None else altos).items():
+        imagen = hoja(carpeta / f"{nombre}_caminar.png", alto, nombre in REFORZAR_ROJO)
+        for destino in [nombre, *(copias or {}).get(nombre, [])]:
+            imagen.save(PERSONAJES / f"{destino}.png")
         hechas.append((nombre, imagen))
     if vista:
         por_fila = 6
@@ -140,7 +156,7 @@ def tundra(vista: Path | None) -> None:
         mosaico = Image.new("RGBA", (por_fila * 78, filas * 134), (40, 52, 80, 255))
         for i, (_, imagen) in enumerate(hechas):
             mosaico.alpha_composite(imagen, ((i % por_fila) * 78 + 3, (i // por_fila) * 134 + 3))
-        mosaico.resize((mosaico.width * 3, mosaico.height * 3), Image.Resampling.NEAREST).save(vista / "hojas_tundra_x3.png")
+        mosaico.resize((mosaico.width * 3, mosaico.height * 3), Image.Resampling.NEAREST).save(vista / nombre_vista)
     print("Listo:", ", ".join(n for n, _ in hechas))
 
 
@@ -151,6 +167,9 @@ def main() -> None:
         vista.mkdir(parents=True, exist_ok=True)
     if "--tundra" in sys.argv:
         tundra(vista)
+        return
+    if "--bosque" in sys.argv:
+        tundra(vista, CARPETA_BOSQUE, BOSQUE, COPIAS_BOSQUE, "hojas_bosque_x3.png")
         return
     for nombre in ("jugador", "jugadora"):
         imagen = hoja(FUENTE / f"{nombre}_caminar.jpg")

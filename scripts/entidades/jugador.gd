@@ -32,6 +32,21 @@ const TEXTURAS: Dictionary[String, Texture2D] = {
 	"hombre": preload("res://assets/sprites/personajes/jugador.png"),   # el chico de Dino-dots 2
 	"mujer": preload("res://assets/sprites/personajes/jugadora.png"),   # la chica de Dino-dots 2
 }
+## Reacciones en el mapa (tests/herramientas/reacciones_jugador_dd2.py): cuadros de 24×32 como los de caminar,
+## filas FILA_SORPRESA y FILA_RETO (columnas: abajo, arriba, izquierda, derecha) y FILA_VICTORIA (4 cuadros).
+const REACCIONES: Dictionary[String, Texture2D] = {
+	"hombre": preload("res://assets/sprites/personajes/jugador_reacciones.png"),
+	"mujer": preload("res://assets/sprites/personajes/jugadora_reacciones.png"),
+}
+const FILA_SORPRESA: int = 0
+const FILA_RETO: int = 1
+const FILA_VICTORIA: int = 2
+const COLUMNA_REACCION: Dictionary[Vector2i, int] = {
+	Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.RIGHT: 3,
+}
+## Cuánto sube (px) al saltar de la sorpresa y en el salto de la victoria.
+const SALTO_SORPRESA: float = 4.0
+const SALTO_VICTORIA: float = 7.0
 ## Fila de la hoja de sprites para cada dirección (columnas: quieto, paso A, paso B).
 const FILA_DIRECCION: Dictionary[Vector2i, int] = {
 	Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.RIGHT: 3,
@@ -59,6 +74,9 @@ var _pasos: int = 0
 var _ignorar_pulsaciones: bool = false
 var _tween_emote: Tween
 var _tween_camara: Tween
+## La pose de reacción (sorpresa, guardia, victoria), encima de la hoja de caminar, que se esconde mientras.
+var reaccion: Sprite2D
+var _tween_reaccion: Tween
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var camara: Camera2D = $Camara
@@ -73,7 +91,84 @@ func _ready() -> void:
 	if emote == null:
 		emote = _crear_emote()
 	BurbujaEmote.crear_sombra(self)
+	_crear_reaccion()
 	position = position.round()
+	_mostrar_cuadro(0)
+
+
+func _crear_reaccion() -> void:
+	reaccion = Sprite2D.new()
+	reaccion.name = "Reaccion"
+	reaccion.texture = REACCIONES.get(EstadoJuego.personaje_visible(), REACCIONES["hombre"])
+	reaccion.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	reaccion.hframes = 4
+	reaccion.vframes = 3
+	reaccion.offset = sprite.offset
+	reaccion.visible = false
+	add_child(reaccion)
+	move_child(reaccion, sprite.get_index() + 1)
+	TexturaHD.usar_hd(reaccion)
+
+
+## True mientras muestra una reacción en lugar de la hoja de caminar.
+func reaccionando() -> bool:
+	return reaccion != null and reaccion.visible
+
+
+func _pose(fila: int, columna: int) -> void:
+	reaccion.frame = fila * 4 + columna
+	reaccion.visible = true
+	sprite.visible = false
+
+
+## Salta del susto mirando hacia donde mira (sale un dino salvaje de la hierba). Vuelve a su pose al acabar.
+func sorprenderse() -> void:
+	_pose(FILA_SORPRESA, COLUMNA_REACCION.get(direccion, 0))
+	await _saltar(SALTO_SORPRESA, 0.1, 0.13)
+	await get_tree().create_timer(0.22).timeout
+	dejar_reaccion()
+
+
+## Se pone en guardia hacia donde mira (un entrenador lo reta) hasta `dejar_reaccion()`.
+func ponerse_en_guardia() -> void:
+	_pose(FILA_RETO, COLUMNA_REACCION.get(direccion, 0))
+
+
+## La celebración tras vencer a un líder: se prepara, salta con el puño arriba, aterriza festejando y
+## termina en su pose de victoria (de frente). Después vuelve a mirar hacia donde miraba.
+func celebrar() -> void:
+	_pose(FILA_VICTORIA, 0)
+	await get_tree().create_timer(0.35).timeout
+	_pose(FILA_VICTORIA, 1)
+	Sonido.efecto(&"etapa_sube")
+	await _saltar(SALTO_VICTORIA, 0.22, 0.22)
+	_pose(FILA_VICTORIA, 2)
+	await _saltar(1.5, 0.05, 0.07)
+	await get_tree().create_timer(0.3).timeout
+	_pose(FILA_VICTORIA, 3)
+	await get_tree().create_timer(1.0).timeout
+	dejar_reaccion()
+
+
+func _saltar(alto: float, subida: float, bajada: float) -> void:
+	if _tween_reaccion != null and _tween_reaccion.is_valid():
+		_tween_reaccion.kill()
+	var base: Vector2 = sprite.offset
+	_tween_reaccion = create_tween()
+	_tween_reaccion.tween_property(reaccion, "offset", base - Vector2(0, alto), subida).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween_reaccion.tween_property(reaccion, "offset", base, bajada).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await _tween_reaccion.finished
+
+
+## Vuelve a la hoja de caminar (quieto, mirando hacia donde mira).
+func dejar_reaccion() -> void:
+	if reaccion == null:
+		return
+	if _tween_reaccion != null and _tween_reaccion.is_valid():
+		_tween_reaccion.kill()
+	reaccion.offset = sprite.offset
+	reaccion.visible = false
+	sprite.visible = true
 	_mostrar_cuadro(0)
 
 

@@ -18,7 +18,7 @@ from redes_hd import guardar
 
 RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = Path("C:/Users/ASUS/Pictures/Imagenes Dino-dots/Imagenes evolucion/objetos")
-ICONOS = ["hoja_calmante", "unguento_caliente", "antidoto", "colmillo_hielo"]
+ICONOS = ["hoja_calmante", "unguento_caliente", "antidoto", "colmillo_hielo", "hoja_roble"]
 ## Aire alrededor del objeto, en fracción del lado.
 MARGEN = 0.05
 
@@ -35,7 +35,8 @@ def sin_magenta(ruta: Path) -> np.ndarray:
         tamanos = np.bincount(etiquetas.ravel())
         tamanos[0] = 0
         figura = np.isin(etiquetas, np.nonzero(tamanos > tamanos.max() * 0.01)[0])
-    figura = ndimage.binary_fill_holes(figura)
+    # Los huecos de dentro vuelven, salvo los que son fondo (el ojo de un cordón): esos se recortan como el borde.
+    figura = ndimage.binary_fill_holes(figura) & ~ndimage.binary_dilation(fondo, iterations=2)
     return np.dstack([pix / 255.0, figura.astype(float)])
 
 

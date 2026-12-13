@@ -39,7 +39,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 UI = RAIZ / "assets" / "sprites" / "ui"
 TAMANO_COMBATE = (240, 160)
 COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra", "combate_colmillo": "Mapas tundra",
-            "combate_glaciar": "Mapas tundra"}
+            "combate_glaciar": "Mapas tundra", "combate_bosque": "Mapas bosque", "combate_olmo": "Mapas bosque"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -59,6 +59,9 @@ MAPAS = {
     "glaciar_1": "Mapas tundra",
     "glaciar_2": "Mapas tundra",
     "glaciar_3": "Mapas tundra",
+    "raiz_afueras": "Mapas bosque",
+    "aldea_raiz": "Mapas bosque",
+    "gran_arbol_copa": "Mapas bosque",
 }
 ## Mapas que no van al tamaño normal: nombre → (ancho, alto) en px, múltiplos de 16 y en 3:2.
 ## Interiores: 240×160 (una pantalla fija). Exteriores grandes: hasta 720×480.

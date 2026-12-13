@@ -30,6 +30,8 @@ const COLOR_DESHABILITADO: Color = Color(1, 1, 1, 0.45)
 @export var filas_visibles: int = 0
 ## Espacio extra entre el cursor y el texto (p. ej. para un icono, en la mochila).
 @export var sangria: float = 0.0
+## Las opciones en letra chica (LetraChica), para listas apretadas como los ataques del combate.
+@export var letra_chica: bool = false
 
 var indice: int = 0
 var activo: bool = false
@@ -64,6 +66,8 @@ func configurar(opciones: PackedStringArray, p_columnas: int = -1, habilitadas: 
 		var etiqueta: Label = Label.new()
 		etiqueta.text = _opciones[i]
 		etiqueta.theme_type_variation = variacion_texto
+		if letra_chica:
+			LetraChica.aplicar(etiqueta)
 		if i < _habilitadas.size() and not _habilitadas[i]:
 			etiqueta.modulate = COLOR_DESHABILITADO
 		add_child(etiqueta)

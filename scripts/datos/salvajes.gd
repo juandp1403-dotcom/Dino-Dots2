@@ -59,6 +59,17 @@ const TABLAS: Dictionary = {
 	"glaciar_1": TABLA_GLACIAR,
 	"glaciar_2": TABLA_GLACIAR,
 	"glaciar_3": TABLA_GLACIAR,
+	# Afueras de Aldea Raíz (9–11, mundo.md 3.2): los helechos altos a los dos lados del camino. Veloraz
+	# (Fuego) le gana a Olmo: sale a menudo, para quien eligió a Mozza.
+	"raiz_afueras": {
+		COMUN: [
+			{"especie": &"parasiphon", "peso": 35, "min": 9, "max": 11},
+			{"especie": &"veloraz", "peso": 30, "min": 9, "max": 11},
+			{"especie": &"saberbeast", "peso": 15, "min": 9, "max": 11},
+			{"especie": &"voltardilla", "peso": 15, "min": 9, "max": 11},
+			{"especie": &"pachydomo", "peso": 5, "min": 10, "max": 11},
+		],
+	},
 }
 
 const PARCHES: Dictionary = {

@@ -133,7 +133,7 @@ func _mapa_3() -> void:
 	comprobar(nivel.retrato_de(rival) != null, "El rival tiene retrato")
 	comprobar(nivel.equipo_rival() == [[&"mamuthus", 8], [&"trice", 10]], "Su equipo: Mamuthus 8 y su inicial, Trice 10")
 	var bosque: Node = nivel.get_node("Salidas/SalidaNorte")
-	comprobar(bosque.destino.is_empty(), "El bosque aún no está (Próximamente)")
+	comprobar(bosque.destino == "res://scenes/niveles/raiz_afueras.tscn" and bosque.punto_destino == &"Sur", "Al norte, las afueras de Aldea Raíz")
 	var monedas: int = estado.monedas
 	# Subiendo por el camino, el rival ve al jugador.
 	jugador.colocar(Vector2i(13, 9), Vector2i.UP)

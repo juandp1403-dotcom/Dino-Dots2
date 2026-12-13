@@ -34,6 +34,9 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"glaciar_1": "Tundra · Paso del Glaciar",
 	"glaciar_2": "Tundra · Paso del Glaciar",
 	"glaciar_3": "Tundra · Paso del Glaciar",
+	"raiz_afueras": "Bosque · Afueras de Aldea Raíz",
+	"aldea_raiz": "Bosque · Aldea Raíz",
+	"gran_arbol_copa": "Bosque · El Gran Árbol",
 }
 
 const ULTIMO_NIVEL: int = 5

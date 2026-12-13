@@ -77,6 +77,11 @@ const MONEDAS_POR_NIVEL_JEFE: int = 20
 const MONEDAS_POR_NIVEL_LIDER: int = 40
 const PRECIO_POCION: int = 50
 const PRECIO_HIERBA: int = 75
+## Curas de estado y Ámbar (objetos.md).
+const PRECIO_HOJA_CALMANTE: int = 60
+const PRECIO_UNGUENTO: int = 60
+const PRECIO_ANTIDOTO: int = 80
+const PRECIO_AMBAR: int = 500
 ## Redes (objetos.md, Redes).
 const PRECIO_RED: int = 40
 const PRECIO_RED_CUERO: int = 120

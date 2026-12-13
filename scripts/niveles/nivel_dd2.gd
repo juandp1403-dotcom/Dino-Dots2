@@ -112,7 +112,8 @@ func encuentro_salvaje(casilla: Vector2i) -> int:
 	if sorteo.is_empty():
 		return -1
 	jugador.bloqueado = true
-	await jugador.mostrar_emote(&"!", 0.5)
+	jugador.mostrar_emote(&"!", 0.5)
+	await jugador.sorprenderse()
 	var resultado: int = await combate_salvaje(EstadoJuego.crear_dino(sorteo["especie"], sorteo["nivel"]))
 	if resultado != MotorCombate.Resultado.DERROTA:
 		jugador.bloqueado = false
@@ -172,15 +173,19 @@ func _retar_al_verte(npc: Npc, distancia: int) -> void:
 	jugador.bloqueado = true
 	npc.set_meta(&"ya_te_vio", true)
 	await npc.mostrar_emote(&"!", 0.7)
+	# Se vuelve hacia el entrenador y se pone en guardia mientras llega.
+	jugador.colocar(jugador.casilla, -npc.direccion)
+	jugador.ponerse_en_guardia()
 	var pasos: Array[Vector2i] = []
 	for i: int in distancia - 1:
 		pasos.append(npc.direccion)
 	await npc.seguir_ruta(pasos)
-	jugador.colocar(jugador.casilla, -npc.direccion)
 	if npc.accion.is_valid():
 		await npc.accion.call(jugador)
-	if is_instance_valid(jugador) and not Transicion.ocupada:
-		jugador.bloqueado = false
+	if is_instance_valid(jugador):
+		jugador.dejar_reaccion()
+		if not Transicion.ocupada:
+			jugador.bloqueado = false
 
 
 ## Combate contra un entrenador que se habla con él. `equipo`: [[especie, nivel], …].
@@ -198,6 +203,7 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 		npc.remove_meta(&"ya_te_vio")
 	else:
 		await npc.mostrar_emote(&"!", 0.6)
+	jugador.ponerse_en_guardia()
 	await npc.decir(textos.get("reto", "¡Vamos a luchar!"))
 	var rivales: Array[DinoInstancia] = []
 	for par: Array in equipo:
@@ -221,8 +227,11 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 		opciones["retrato_entrenador"] = retrato
 	var resultado: int = await _combatir(rivales, opciones)
 	resultados_entrenadores.append(resultado)
+	jugador.dejar_reaccion()
 	if resultado == MotorCombate.Resultado.VICTORIA:
 		EstadoJuego.poner_bandera(bandera)
+		if modo_ia == IaRival.MODO_LIDER:
+			await jugador.celebrar()
 		return true
 	await volver_a_curarse()
 	return false
