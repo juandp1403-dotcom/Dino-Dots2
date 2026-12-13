@@ -1,0 +1,497 @@
+{
+	"t_rey": {
+		"numero": 1,
+		"frase": "Dino llama",
+		"altura": "1,2 m",
+		"peso": "45 kg",
+		"habitat": "Pueblo Velecium, en la tundra",
+		"dieta": "Carne asada en su propia cola",
+		"biologia": "La llama de su cola nunca se apaga. Si se debilita, la llama se vuelve chiquita y azul."
+	},
+	"t_doom": {
+		"numero": 2,
+		"frase": "Dino de forja",
+		"altura": "3,5 m",
+		"peso": "1,8 t",
+		"habitat": "Tundra y faldas del volcán Tova",
+		"dieta": "Carne y minerales que funde al morder",
+		"biologia": "Su piel se volvió hierro con el calor de su llama. Donde pisa deja huellas de metal fundido."
+	},
+	"trice": {
+		"numero": 3,
+		"frase": "Dino brote",
+		"altura": "1,0 m",
+		"peso": "60 kg",
+		"habitat": "Pastos de la tundra junto a Velecium",
+		"dieta": "Brotes, musgo y hojas tiernas",
+		"biologia": "Le crecen hojas en la gola. Toma el sol para curarse y es tranquilo hasta que lo provocan."
+	},
+	"styleaf": {
+		"numero": 4,
+		"frase": "Dino escudo",
+		"altura": "3,0 m",
+		"peso": "2,2 t",
+		"habitat": "Claros del bosque y la tundra",
+		"dieta": "Ramas, cortezas y helechos",
+		"biologia": "Su gola de púas es un escudo de hojas duras. Embiste con fuerza para proteger a su manada."
+	},
+	"mozza": {
+		"numero": 5,
+		"frase": "Dino ola",
+		"altura": "1,3 m",
+		"peso": "40 kg",
+		"habitat": "Lagos de la tundra junto a Velecium",
+		"dieta": "Peces pequeños y cangrejos",
+		"biologia": "Juguetón y curioso. Salta fuera del agua para mirar a los viajeros que cruzan el lago."
+	},
+	"deprax": {
+		"numero": 6,
+		"frase": "Depredador X",
+		"altura": "5,0 m",
+		"peso": "2,5 t",
+		"habitat": "Mar abierto y desembocadura del río",
+		"dieta": "Peces grandes y reptiles marinos",
+		"biologia": "Sus mandíbulas aprietan como una prensa. Pelea cuerpo a cuerpo hasta en las corrientes."
+	},
+	"veloraz": {
+		"numero": 7,
+		"frase": "Raptor de llama azul",
+		"altura": "1,6 m",
+		"peso": "25 kg",
+		"habitat": "Aldea Raíz, en el bosque",
+		"dieta": "Carne de presas rápidas",
+		"biologia": "Arde con fuego azul como un soplete. Caza en silencio y su llama solo se ve al atacar."
+	},
+	"uthabite": {
+		"numero": 8,
+		"frase": "Raptor tormenta",
+		"altura": "4,5 m",
+		"peso": "500 kg",
+		"habitat": "Bosque de tormentas eléctricas",
+		"dieta": "Presas grandes que aturde con rayos",
+		"biologia": "Su fuego se cargó de electricidad. Salta entre los árboles dejando chispas en la corteza."
+	},
+	"carnivex": {
+		"numero": 9,
+		"frase": "Dino toro",
+		"altura": "2,2 m",
+		"peso": "300 kg",
+		"habitat": "Dunas Blancas y Forja, en el desierto",
+		"dieta": "Carne de presas del desierto",
+		"biologia": "Sus cuernos tienen llamitas verdes. Embiste de frente y se calienta antes de cada carga."
+	},
+	"carnopress": {
+		"numero": 10,
+		"frase": "Dino sismo",
+		"altura": "6,0 m",
+		"peso": "2,0 t",
+		"habitat": "Cañón de los Huesos, en el desierto",
+		"dieta": "Presas grandes y raíces del subsuelo",
+		"biologia": "Se mete bajo la arena y embiste desde abajo. Sus cuernos rompen la roca como si fuera barro."
+	},
+	"dracobeast": {
+		"numero": 11,
+		"frase": "Dino dragón",
+		"altura": "2,5 m",
+		"peso": "350 kg",
+		"habitat": "Campos de Ceniza, junto al volcán Tova",
+		"dieta": "Carne y carbón del volcán",
+		"biologia": "Sus alas arden pero aún no puede volar. Ruge para asustar y escupe fuego por la boca."
+	},
+	"pyrobeast": {
+		"numero": 12,
+		"frase": "Dragón de llama azul",
+		"altura": "5,5 m",
+		"peso": "1,5 t",
+		"habitat": "Risco de las Fumarolas, en el volcán",
+		"dieta": "Carne y lava fresca",
+		"biologia": "Anda en cuatro patas y sus llamas son tan calientes que se vuelven azules. Es raro de ver."
+	},
+	"ictiorey": {
+		"numero": 13,
+		"frase": "Ballena reptil",
+		"altura": "4,0 m",
+		"peso": "1,2 t",
+		"habitat": "Aguas hondas del Río Grande",
+		"dieta": "Peces y calamares",
+		"biologia": "Canta bajo el agua como una ballena. Lanza chorros tan fuertes que voltean una balsa."
+	},
+	"shastatitan": {
+		"numero": 14,
+		"frase": "Titán marino",
+		"altura": "12,0 m",
+		"peso": "8,0 t",
+		"habitat": "Río Grande y lagos helados de la tundra",
+		"dieta": "Cardúmenes enteros de peces",
+		"biologia": "Enfría el agua a su alrededor. Cuando sale a respirar, deja placas de hielo flotando."
+	},
+	"dunkletipus": {
+		"numero": 15,
+		"frase": "Pez acorazado",
+		"altura": "3,0 m",
+		"peso": "500 kg",
+		"habitat": "Puerto Junco y el Río Grande",
+		"dieta": "Peces, conchas y todo lo que muerda",
+		"biologia": "No tiene dientes: sus mandíbulas son placas de hueso que cortan como una guillotina."
+	},
+	"xiphaudax": {
+		"numero": 16,
+		"frase": "Pez Guillotina",
+		"altura": "5,5 m",
+		"peso": "900 kg",
+		"habitat": "Fondo rocoso del Río Grande",
+		"dieta": "Peces grandes que traga enteros",
+		"biologia": "Sus escamas se volvieron de hierro. Nada tan rápido que corta las redes de los pescadores."
+	},
+	"spirokraken": {
+		"numero": 17,
+		"frase": "Pulpo espiral",
+		"altura": "2,5 m",
+		"peso": "150 kg",
+		"habitat": "Cuevas sumergidas del Río Grande",
+		"dieta": "Cangrejos, peces y almejas",
+		"biologia": "Se esconde en las cuevas del río. Suelta tinta y atrapa a sus presas con los tentáculos."
+	},
+	"gigactopus": {
+		"numero": 18,
+		"frase": "Kraken eléctrico",
+		"altura": "9,0 m",
+		"peso": "1,5 t",
+		"habitat": "Pantano Relámpago y aguas hondas",
+		"dieta": "Peces grandes que aturde con descargas",
+		"biologia": "Sus anillos brillan de azul antes de soltar una descarga. Hunde balsas si lo molestan."
+	},
+	"parasiphon": {
+		"numero": 19,
+		"frase": "Dino trompeta",
+		"altura": "1,8 m",
+		"peso": "200 kg",
+		"habitat": "Aldea Raíz y Bosque Hondo",
+		"dieta": "Hojas, flores y frutas caídas",
+		"biologia": "Su cresta suena como una trompeta. La usa para llamar a la manada cuando hay peligro."
+	},
+	"lambeaurorus": {
+		"numero": 20,
+		"frase": "Dino aurora",
+		"altura": "6,0 m",
+		"peso": "2,5 t",
+		"habitat": "Bosque encantado bajo la aurora",
+		"dieta": "Hojas escarchadas y bayas de invierno",
+		"biologia": "Su llamado hace brillar el cielo con luces de colores. Las hojas de su lomo nunca se caen."
+	},
+	"brontopress": {
+		"numero": 21,
+		"frase": "Dino montaña",
+		"altura": "9,0 m",
+		"peso": "15,0 t",
+		"habitat": "Bosque Hondo y Refugio del Risco",
+		"dieta": "Copas de árboles enteras",
+		"biologia": "Es tan grande que parece una colina. Cuando duerme, los pájaros hacen nidos en su lomo."
+	},
+	"diploquake": {
+		"numero": 22,
+		"frase": "Dino terremoto",
+		"altura": "20,0 m",
+		"peso": "13,0 t",
+		"habitat": "Laderas rocosas del bosque encantado",
+		"dieta": "Árboles altos y raíces",
+		"biologia": "Su cola es un látigo y sus pasos hacen temblar el suelo. Desde lejos parece una cordillera."
+	},
+	"estegostrius": {
+		"numero": 23,
+		"frase": "Dino placas",
+		"altura": "2,5 m",
+		"peso": "1,0 t",
+		"habitat": "Orillas del río en Puerto Junco",
+		"dieta": "Helechos y plantas bajas",
+		"biologia": "Sus placas guardan sol y lo usan para curarse. Es gentil, pero su cola tiene púas."
+	},
+	"mirambique": {
+		"numero": 24,
+		"frase": "Dino rayo verde",
+		"altura": "6,0 m",
+		"peso": "2,0 t",
+		"habitat": "Claros húmedos del bosque encantado",
+		"dieta": "Plantas bajas y hongos brillantes",
+		"biologia": "Sus púas acumulan electricidad. Antes de una tormenta, su cuello largo chisporrotea."
+	},
+	"saberbeast": {
+		"numero": 25,
+		"frase": "Dientes de sable",
+		"altura": "1,8 m",
+		"peso": "300 kg",
+		"habitat": "Matorrales del bosque y el Risco",
+		"dieta": "Carne de presas grandes",
+		"biologia": "Sus colmillos son tan largos que no puede cerrar la boca. Caza al acecho y muerde una vez."
+	},
+	"meganflow": {
+		"numero": 26,
+		"frase": "Felino volcánico",
+		"altura": "2,2 m",
+		"peso": "350 kg",
+		"habitat": "Cañones calientes cerca del volcán",
+		"dieta": "Carne cocida por el calor del suelo",
+		"biologia": "Sus colmillos arden al rojo vivo. Es más delgado que SaberBeast, pero mucho más veloz."
+	},
+	"mamuthus": {
+		"numero": 27,
+		"frase": "Mamut lanudo",
+		"altura": "3,0 m",
+		"peso": "5,0 t",
+		"habitat": "Llanos nevados de la tundra",
+		"dieta": "Pasto, cortezas y raíces bajo la nieve",
+		"biologia": "Su pelo lo protege del invierno volcánico. Con la trompa aparta la nieve para comer."
+	},
+	"tundruthus": {
+		"numero": 28,
+		"frase": "Mamut glaciar",
+		"altura": "4,0 m",
+		"peso": "8,0 t",
+		"habitat": "Cumbres nevadas del glaciar",
+		"dieta": "Pasto helado y líquenes",
+		"biologia": "Sus colmillos están cubiertos de hielo que nunca se derrite. Canta con su trompa al viento."
+	},
+	"arctodus": {
+		"numero": 29,
+		"frase": "Oso de cara corta",
+		"altura": "2,0 m",
+		"peso": "700 kg",
+		"habitat": "Campos de Ceniza y Termas, en el volcán",
+		"dieta": "Carne, raíces y miel",
+		"biologia": "Se para en dos patas para verse más grande. Lleva rocas pegadas al pelo de tanto rodar."
+	},
+	"angusurus": {
+		"numero": 30,
+		"frase": "Oso de roca",
+		"altura": "3,4 m",
+		"peso": "1,6 t",
+		"habitat": "Cuevas de la Subida a Tova, en el volcán",
+		"dieta": "Carne y todo lo que encuentra",
+		"biologia": "Su abrazo rompe rocas. Las piedras de sus hombros son tan duras como una armadura."
+	},
+	"pterocatcher": {
+		"numero": 31,
+		"frase": "Dino pescador",
+		"altura": "1,0 m",
+		"peso": "15 kg",
+		"habitat": "Acantilados de la tundra junto al mar",
+		"dieta": "Peces que pesca en picada",
+		"biologia": "Vuela bajo sobre el agua y atrapa peces con el pico. Deja caer los que no le gustan."
+	},
+	"quetzalodon": {
+		"numero": 32,
+		"frase": "Gigante del cielo",
+		"altura": "5,0 m",
+		"peso": "250 kg",
+		"habitat": "Orillas del Río Grande y el lago",
+		"dieta": "Peces y presas pequeñas de la orilla",
+		"biologia": "Sus alas miden como una casa. Se zambulle desde muy alto para pescar en lo hondo del río."
+	},
+	"phorusrhacos": {
+		"numero": 33,
+		"frase": "Ave del terror",
+		"altura": "1,5 m",
+		"peso": "70 kg",
+		"habitat": "Dunas Blancas y Oasis Hueso, en el desierto",
+		"dieta": "Lagartos y presas pequeñas",
+		"biologia": "No vuela, pero corre más que un caballo. Patea y remata con su pico en forma de hacha."
+	},
+	"titanis": {
+		"numero": 34,
+		"frase": "Ave titán",
+		"altura": "2,5 m",
+		"peso": "200 kg",
+		"habitat": "Llanuras secas del desierto",
+		"dieta": "Presas grandes que derriba a patadas",
+		"biologia": "Su pico parte huesos. Sus patas son tan fuertes que hacen temblar la arena al correr."
+	},
+	"hieratorei": {
+		"numero": 35,
+		"frase": "Águila corona",
+		"altura": "1,4 m",
+		"peso": "20 kg",
+		"habitat": "Cumbres del Cañón, en el desierto",
+		"dieta": "Presas que caza desde el aire",
+		"biologia": "Sus plumas forman una corona. Cae en picada desde las nubes sin que la presa lo vea venir."
+	},
+	"argelenken": {
+		"numero": 36,
+		"frase": "Ave de oro",
+		"altura": "3,5 m",
+		"peso": "80 kg",
+		"habitat": "Picos altos sobre el desierto",
+		"dieta": "Presas grandes y carroña",
+		"biologia": "Sus garras se volvieron de oro y hierro. Cuando abre las alas tapa el sol del mediodía."
+	},
+	"voltardilla": {
+		"numero": 37,
+		"frase": "Ardilla chispa",
+		"altura": "0,4 m",
+		"peso": "3 kg",
+		"habitat": "Pinos de la tundra y Aldea Raíz",
+		"dieta": "Semillas, nueces y piñas",
+		"biologia": "Frota su cola esponjada para cargarse de estática. Si la tocas, te da corrientazo."
+	},
+	"fulgopetauro": {
+		"numero": 38,
+		"frase": "Ardilla tormenta",
+		"altura": "1,2 m",
+		"peso": "12 kg",
+		"habitat": "Copas del bosque en noches de tormenta",
+		"dieta": "Frutas, nueces y savia",
+		"biologia": "Planea entre los árboles dejando una estela de rayos. De noche parece un relámpago."
+	},
+	"criolophus": {
+		"numero": 39,
+		"frase": "Dino escarcha",
+		"altura": "2,0 m",
+		"peso": "250 kg",
+		"habitat": "Tundra y Paso del Glaciar",
+		"dieta": "Carne de presas del hielo",
+		"biologia": "Su cresta es de hielo y crece en invierno. La usa para enfriar el aire antes de soplar."
+	},
+	"glacitaurus": {
+		"numero": 40,
+		"frase": "Dino invierno",
+		"altura": "4,5 m",
+		"peso": "1,2 t",
+		"habitat": "Subida nevada al glaciar",
+		"dieta": "Carne y hielo para calmar la sed",
+		"biologia": "Aprendió a pelear para sobrevivir al invierno volcánico. Sus brazos guardan escarcha."
+	},
+	"pachydomo": {
+		"numero": 41,
+		"frase": "Cabeza dura",
+		"altura": "1,6 m",
+		"peso": "180 kg",
+		"habitat": "Rocas de la tundra y Paso del Glaciar",
+		"dieta": "Plantas duras, semillas y frutos",
+		"biologia": "Su cráneo es una cúpula de hueso. Resuelve todos sus problemas a cabezazos."
+	},
+	"stygiferro": {
+		"numero": 42,
+		"frase": "Cúpula de hierro",
+		"altura": "2,8 m",
+		"peso": "600 kg",
+		"habitat": "Riscos del Colmillo Blanco",
+		"dieta": "Plantas duras y minerales",
+		"biologia": "Su cúpula se volvió de hierro y la rodean púas. Sus cabezazos suenan como una campana."
+	},
+	"minmetal": {
+		"numero": 43,
+		"frase": "Mini acorazado",
+		"altura": "1,0 m",
+		"peso": "250 kg",
+		"habitat": "Forja y Dunas Blancas, en el desierto",
+		"dieta": "Plantas bajas y piedras de hierro",
+		"biologia": "Come minerales para endurecer sus placas. Si lo asustan, se enrolla como una piedra."
+	},
+	"ankylomaza": {
+		"numero": 44,
+		"frase": "Dino maza",
+		"altura": "6,5 m",
+		"peso": "6,0 t",
+		"habitat": "Canteras de hierro del desierto",
+		"dieta": "Plantas bajas y piedras de hierro",
+		"biologia": "Su cola es una maza de hierro que hace temblar el suelo. Es casi imposible de voltear."
+	},
+	"truenolobo": {
+		"numero": 45,
+		"frase": "Lobo trueno",
+		"altura": "0,9 m",
+		"peso": "35 kg",
+		"habitat": "Tundra, en noches de ceniza y rayos",
+		"dieta": "Carne que caza en manada",
+		"biologia": "Su pelo se eriza con la estática. Nunca pelea solo: aúlla para llamar a su manada."
+	},
+	"aenoborus": {
+		"numero": 46,
+		"frase": "Lobo boreal",
+		"altura": "1,5 m",
+		"peso": "90 kg",
+		"habitat": "Subida nevada al glaciar, en manada",
+		"dieta": "Presas grandes de las montañas",
+		"biologia": "Guía a su manada entre la ventisca. Su aullido trae nieve y rayos al mismo tiempo."
+	},
+	"manglespino": {
+		"numero": 47,
+		"frase": "Cría de manglar",
+		"altura": "2,5 m",
+		"peso": "180 kg",
+		"habitat": "Manglares del Pantano Relámpago",
+		"dieta": "Peces y cangrejos del manglar",
+		"biologia": "Se esconde entre las raíces del manglar. Le crece musgo en la vela y nadie lo ve llegar."
+	},
+	"deltaspino": {
+		"numero": 48,
+		"frase": "Rey del delta",
+		"altura": "14,0 m",
+		"peso": "7,0 t",
+		"habitat": "Orillas y deltas del Río Grande",
+		"dieta": "Peces gigantes y presas de la orilla",
+		"biologia": "Su vela se endureció como barro seco. Domina el río y nadie pesca donde él está."
+	},
+	"ferroboa": {
+		"numero": 49,
+		"frase": "Boa de hierro",
+		"altura": "3,0 m",
+		"peso": "90 kg",
+		"habitat": "Árboles del pantano en Tres Ríos",
+		"dieta": "Ranas, aves y presas pequeñas",
+		"biologia": "Se enrosca en las ramas y espera. Sus escamas verdes son tan duras como el hierro."
+	},
+	"tormentoboa": {
+		"numero": 50,
+		"frase": "Serpiente tormenta",
+		"altura": "13,0 m",
+		"peso": "1,1 t",
+		"habitat": "Pantano Relámpago, bajo la tormenta",
+		"dieta": "Presas grandes que aprieta y aturde",
+		"biologia": "Sus escamas de metal atraen los rayos. Cuando cae una tormenta, se carga y se vuelve feroz."
+	},
+	"yutyrano": {
+		"numero": 51,
+		"frase": "Rey del hielo",
+		"altura": "9,0 m",
+		"peso": "1,4 t",
+		"habitat": "Cima helada, sobre el glaciar",
+		"dieta": "Presas grandes de las montañas",
+		"biologia": "Bestia antigua de la Cima helada. Sus plumas parecen pelaje y su cresta de hielo no cede."
+	},
+	"lavasuchus": {
+		"numero": 52,
+		"frase": "Cocodrilo de lava",
+		"altura": "12,0 m",
+		"peso": "8,0 t",
+		"habitat": "Cráter de Tova, en el volcán",
+		"dieta": "Rocas ardientes y lo que caiga a la lava",
+		"biologia": "Nada en la lava como en el agua. Solo asoman sus ojos y sus placas de obsidiana."
+	},
+	"silvatherium": {
+		"numero": 53,
+		"frase": "Coloso del bosque",
+		"altura": "8,0 m",
+		"peso": "17,0 t",
+		"habitat": "Corazón del bosque encantado",
+		"dieta": "Copas de los árboles más altos",
+		"biologia": "Le crecen flores en el lomo. Su savia morada brilla y es venenosa para quien lo ataque."
+	},
+	"gigantopitlan": {
+		"numero": 54,
+		"frase": "Guardián del jade",
+		"altura": "3,0 m",
+		"peso": "550 kg",
+		"habitat": "Pirámide en una isla del Gran Lago",
+		"dieta": "Frutas, bambú y raíces",
+		"biologia": "Guarda la pirámide azteca. Se golpea el pecho antes de pelear y aplasta con los puños."
+	},
+	"elasmodraco": {
+		"numero": 55,
+		"frase": "Dragón del lago",
+		"altura": "14,0 m",
+		"peso": "3,0 t",
+		"habitat": "Lago de la Cumbre, sobre el glaciar",
+		"dieta": "Peces de las aguas heladas y hondas",
+		"biologia": "Muy pocos lo han visto. Asoma su cuello larguísimo y desaparece en una ola de niebla."
+	}
+}

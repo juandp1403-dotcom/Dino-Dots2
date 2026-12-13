@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/escudo_hoja.tres" id="4_70djm"]
 [ext_resource type="Resource" path="res://data/movimientos/golpe_otonal.tres" id="5_vhqnq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_6teja"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/styleaf.png" id="sprite_styleaf"]
 
 [resource]
 script = ExtResource("6_6teja")
 id = &"styleaf"
-numero = 24
+numero = 4
 nombre = "Styleaf"
-sprite_frente = ExtResource("sprite_styleaf")
 tipo = "Planta"
 tipo_secundario = "Lucha"
 total_stats = 460
@@ -28,25 +26,26 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_22bks")]([ExtResource("2_gb4nm"), ExtResource("3_7jeb4"), ExtResource("4_70djm"), ExtResource("5_vhqnq")])
 color_principal = Color(0.30980393, 0.43137255, 0.22745098, 1)
+sprite_frente = ExtResource("sprite_styleaf")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"escudo_hoja",
 "nivel": 16
 }, {
-"movimiento": &"llave_polar",
+"movimiento": &"ecorracido",
 "nivel": 17
 }, {
-"movimiento": &"ecorracido",
+"movimiento": &"fotosintesis",
 "nivel": 21
 }, {
 "movimiento": &"cornada",
 "nivel": 22
 }, {
-"movimiento": &"patadon_terrestre",
+"movimiento": &"mordisco",
 "nivel": 25
 }, {
 "movimiento": &"impulso_cerox",
 "nivel": 28
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"hojas_vibrantes",
 "nivel": 30
 }])

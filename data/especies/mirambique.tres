@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/escudo_hoja.tres" id="4_6gick"]
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_jr6gw"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_8yd1k"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/mirambique.png" id="sprite_mirambique"]
 
 [resource]
 script = ExtResource("6_8yd1k")
 id = &"mirambique"
-numero = 27
+numero = 24
 nombre = "Mirambique"
-sprite_frente = ExtResource("sprite_mirambique")
 tipo = "Planta"
 tipo_secundario = "Eléctrico"
 total_stats = 540
@@ -28,11 +26,12 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_kb7hs")]([ExtResource("2_05hsh"), ExtResource("3_fv4mo"), ExtResource("4_6gick"), ExtResource("5_jr6gw")])
 color_principal = Color(0.6901961, 0.53333336, 0.3137255, 1)
+sprite_frente = ExtResource("sprite_mirambique")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"escudo_hoja",
 "nivel": 20
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"choque_estatico",
 "nivel": 21
 }, {
 "movimiento": &"salto_agil",
@@ -44,12 +43,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"carga_aleta",
 "nivel": 25
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"hojas_vibrantes",
 "nivel": 27
 }, {
 "movimiento": &"puas_vitales",
 "nivel": 28
 }, {
-"movimiento": &"cola_ferroza",
+"movimiento": &"fotosintesis",
 "nivel": 30
 }])

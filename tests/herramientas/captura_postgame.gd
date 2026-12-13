@@ -25,7 +25,7 @@ func _initialize() -> void:
 	estado.ruta_guardado = RUTA_PRUEBA
 	dialogo = root.get_node("Dialogo")
 	transicion = root.get_node("Transicion")
-	estado.nueva_partida("hombre", "Kum")
+	estado.nueva_partida("hombre", "Finn")
 	for id: StringName in [&"t_rey", &"ictiorey", &"trice"]:
 		estado.agregar_dino(id)
 	for bandera: StringName in [&"bolsa_abierta", &"tutorial_hecho", &"kelvin_vencido", &"albeiro_cueva", &"presentado_profesor sekita",

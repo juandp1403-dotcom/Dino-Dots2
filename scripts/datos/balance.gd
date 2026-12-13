@@ -66,6 +66,15 @@ const MONEDAS_VICTORIA: int = 25
 const MONEDAS_DERROTA: int = 15
 ## Vencer a un líder (Steller, Rosendo o Kelvin) da 100 en lugar de 25.
 const MONEDAS_LIDER: int = 100
+## Dino-dots 2: vencer a un dino salvaje da monedas (el autor, 2026-12-12), para no quedarse sin redes.
+const MONEDAS_SALVAJE: int = 15
+## Casillas que ve un entrenador delante de él: si el jugador pasa por ahí, viene a retarlo (como en Pokémon).
+const ALCANCE_VISTA_ENTRENADOR: int = 4
+## Dino-dots 2 (objetos.md, Cuánto dinero hay): los entrenadores pagan según el nivel de su as, así
+## que el premio crece a la par que los precios de la tienda de Harry.
+const MONEDAS_POR_NIVEL_ENTRENADOR: int = 10
+const MONEDAS_POR_NIVEL_JEFE: int = 20
+const MONEDAS_POR_NIVEL_LIDER: int = 40
 const PRECIO_POCION: int = 50
 const PRECIO_HIERBA: int = 75
 ## Redes (objetos.md, Redes).
@@ -115,3 +124,15 @@ const PARTE_EXP_EQUIPO: float = 0.5
 
 # --- Equipo (GDD 8.5) ---
 const MAX_EQUIPO: int = 6
+## El corral de Rufina (el autor, 2026-12-12): 5 corrales, uno por región, de 15 espacios cada uno.
+const CORRALES: int = 5
+const ESPACIOS_POR_CORRAL: int = 15
+const ESPACIOS_CORRAL: int = CORRALES * ESPACIOS_POR_CORRAL
+
+
+## Lo que paga un rival de Dino-dots 2 al perder: `por_nivel` × el nivel de su as (su dino más alto).
+static func monedas_por_equipo(niveles: Array, por_nivel: int = MONEDAS_POR_NIVEL_ENTRENADOR) -> int:
+	var as_nivel: int = NIVEL_MINIMO
+	for nivel: Variant in niveles:
+		as_nivel = maxi(as_nivel, int(nivel))
+	return por_nivel * as_nivel

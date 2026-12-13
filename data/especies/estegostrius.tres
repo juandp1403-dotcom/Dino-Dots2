@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_1f326")
 id = &"estegostrius"
-numero = 12
+numero = 23
 nombre = "Estegostrius"
 tipo = "Planta"
 total_stats = 360
@@ -38,7 +38,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"hojas_vibrantes",
 "nivel": 6
 }, {
-"movimiento": &"blindaje",
+"movimiento": &"mordisco",
 "nivel": 10
 }, {
 "movimiento": &"golpe_otonal",
@@ -50,6 +50,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"placas_vitales",
 "nivel": 18
 }, {
-"movimiento": &"choque_estatico",
+"movimiento": &"escudo_hoja",
 "nivel": 19
 }])

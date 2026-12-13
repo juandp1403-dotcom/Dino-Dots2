@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_revs0")
 id = &"veloraz"
-numero = 4
+numero = 7
 nombre = "Veloraz"
 tipo = "Fuego"
 total_stats = 280
@@ -32,7 +32,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"coletazo",
 "nivel": 5
 }, {
-"movimiento": &"salto_agil",
+"movimiento": &"mordisco_pirico",
 "nivel": 5
 }, {
 "movimiento": &"garrazo",
@@ -41,7 +41,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"mordisco",
 "nivel": 8
 }, {
-"movimiento": &"mordisco_pirico",
+"movimiento": &"salto_agil",
 "nivel": 9
 }, {
 "movimiento": &"bola_de_fuego",

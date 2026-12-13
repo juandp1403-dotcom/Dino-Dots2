@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/ecorracido.tres" id="4_lv8pr"]
 [ext_resource type="Resource" path="res://data/movimientos/hachazo.tres" id="5_r1diq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_a2iy7"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/stygiferro.png" id="sprite_stygiferro"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_a2iy7")
 id = &"stygiferro"
 numero = 42
 nombre = "Stygiferro"
-sprite_frente = ExtResource("sprite_stygiferro")
 tipo = "Lucha"
 tipo_secundario = "Hierro"
 total_stats = 480
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_btog8")]([ExtResource("2_ndlol"), ExtResource("3_582sr"), ExtResource("4_lv8pr"), ExtResource("5_r1diq")])
 color_principal = Color(0.3529412, 0.2901961, 0.26666668, 1)
+sprite_frente = ExtResource("sprite_stygiferro")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"hachazo",
 "nivel": 17
@@ -38,12 +37,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"blindaje",
 "nivel": 22
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"cornada",
 "nivel": 25
 }, {
 "movimiento": &"cupula_de_hierro",
 "nivel": 28
 }, {
-"movimiento": &"llave_polar",
+"movimiento": &"meneo",
 "nivel": 30
 }])

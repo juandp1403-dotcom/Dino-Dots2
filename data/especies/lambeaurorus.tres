@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="4_r22c8"]
 [ext_resource type="Resource" path="res://data/movimientos/hojas_vibrantes.tres" id="5_um1fg"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_heys3"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/lambeaurorus.png" id="sprite_lambeaurorus"]
 
 [resource]
 script = ExtResource("6_heys3")
 id = &"lambeaurorus"
-numero = 25
+numero = 20
 nombre = "Lambeaurorus"
-sprite_frente = ExtResource("sprite_lambeaurorus")
 tipo = "Planta"
 tipo_secundario = "Hielo"
 total_stats = 500
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_glw5v")]([ExtResource("2_0ud2b"), ExtResource("3_p82be"), ExtResource("4_r22c8"), ExtResource("5_um1fg")])
 color_principal = Color(0.56078434, 0.78431374, 0.8784314, 1)
+sprite_frente = ExtResource("sprite_lambeaurorus")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"aurora_boreal",
 "nivel": 18
@@ -38,12 +37,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"aullido_boreal",
 "nivel": 22
 }, {
-"movimiento": &"ventarron",
+"movimiento": &"aliento_gelido",
 "nivel": 26
 }, {
 "movimiento": &"parallamado",
 "nivel": 28
 }, {
-"movimiento": &"meneo",
+"movimiento": &"serenata",
 "nivel": 30
 }])

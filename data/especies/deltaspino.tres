@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/marea_de_lodo.tres" id="4_o4lml"]
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_y7ije"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_td680"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/deltaspino.png" id="sprite_deltaspino"]
 
 [resource]
 script = ExtResource("6_td680")
 id = &"deltaspino"
-numero = 49
+numero = 48
 nombre = "Deltaspino"
-sprite_frente = ExtResource("sprite_deltaspino")
 tipo = "Agua"
 tipo_secundario = "Tierra"
 total_stats = 500
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_lm6rb")]([ExtResource("2_kh7ch"), ExtResource("3_coh50"), ExtResource("4_o4lml"), ExtResource("5_y7ije")])
 color_principal = Color(0.627451, 0.5019608, 0.3764706, 1)
+sprite_frente = ExtResource("sprite_deltaspino")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"garrazo",
 "nivel": 18

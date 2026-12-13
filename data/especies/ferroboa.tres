@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_nge65"]
 [ext_resource type="Resource" path="res://data/movimientos/latigo_de_lianas.tres" id="5_swyya"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1xl2c"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/ferroboa.png" id="sprite_ferroboa"]
 
 [resource]
 script = ExtResource("6_1xl2c")
 id = &"ferroboa"
-numero = 50
+numero = 49
 nombre = "Ferroboa"
-sprite_frente = ExtResource("sprite_ferroboa")
 tipo = "Planta"
 tipo_secundario = "Hierro"
 total_stats = 330
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_vaaj7")]([ExtResource("2_ry3jh"), ExtResource("3_177mm"), ExtResource("4_nge65"), ExtResource("5_swyya")])
 color_principal = Color(0.24705882, 0.47843137, 0.2901961, 1)
+sprite_frente = ExtResource("sprite_ferroboa")
 evoluciona_a = &"tormentoboa"
 nivel_evolucion = 20
 aprendizaje = Array[Dictionary]([{
@@ -52,6 +51,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"latigo_de_lianas",
 "nivel": 18
 }, {
-"movimiento": &"choque_estatico",
+"movimiento": &"enredo",
 "nivel": 19
 }])

@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/bloque_de_piramide.tres" id="4_8j6or"]
 [ext_resource type="Resource" path="res://data/movimientos/gran_aplastamiento.tres" id="5_3vpl4"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_i46lm"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/gigantopitlan.png" id="sprite_gigantopitlan"]
 
 [resource]
 script = ExtResource("6_i46lm")
 id = &"gigantopitlan"
-numero = 55
+numero = 54
 nombre = "Gigantopitlán"
-sprite_frente = ExtResource("sprite_gigantopitlan")
 tipo = "Lucha"
 total_stats = 600
 perfil = Dictionary[String, String]({
@@ -28,3 +26,4 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_1f64u")]([ExtResource("2_uhwm1"), ExtResource("3_xpkj8"), ExtResource("4_8j6or"), ExtResource("5_3vpl4")])
 es_legendario = true
 color_principal = Color(0.7529412, 0.3764706, 0.16470589, 1)
+sprite_frente = ExtResource("sprite_gigantopitlan")

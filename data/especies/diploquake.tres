@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/sismo.tres" id="4_bnufg"]
 [ext_resource type="Resource" path="res://data/movimientos/coletazo.tres" id="5_movqp"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_e2n66"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/diploquake.png" id="sprite_diploquake"]
 
 [resource]
 script = ExtResource("6_e2n66")
 id = &"diploquake"
-numero = 26
+numero = 22
 nombre = "Diploquake"
-sprite_frente = ExtResource("sprite_diploquake")
 tipo = "Planta"
 tipo_secundario = "Tierra"
 total_stats = 480
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_ys4q6")]([ExtResource("2_07npo"), ExtResource("3_4ouk7"), ExtResource("4_bnufg"), ExtResource("5_movqp")])
 color_principal = Color(0.23137255, 0.2901961, 0.16470589, 1)
+sprite_frente = ExtResource("sprite_diploquake")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"plancha_terrestre",
 "nivel": 17
@@ -41,12 +40,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"sismo",
 "nivel": 23
 }, {
-"movimiento": &"ventarron",
+"movimiento": &"escudo_hoja",
 "nivel": 26
 }, {
 "movimiento": &"cola_latigo",
 "nivel": 28
 }, {
-"movimiento": &"salto_agil",
+"movimiento": &"golpe_otonal",
 "nivel": 30
 }])

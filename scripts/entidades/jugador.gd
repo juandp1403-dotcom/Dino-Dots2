@@ -61,6 +61,8 @@ var _tween_camara: Tween
 func _ready() -> void:
 	sprite.texture = TEXTURAS.get(EstadoJuego.personaje_visible(), TEXTURAS["hombre"])
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# La hoja HD (cuatro veces más detalle a la misma medida) si la tiene: se le ven la cara y la ropa.
+	TexturaHD.usar_hd(sprite)
 	if emote == null:
 		emote = _crear_emote()
 	BurbujaEmote.crear_sombra(self)

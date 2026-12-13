@@ -98,6 +98,7 @@ func _ready() -> void:
 
 func _entrenador(npc: Npc, datos: Array) -> void:
 	npc.accion = func(_j: Node) -> void: await luchar_entrenador(npc, datos[0], datos[1], datos[2])
+	vigilar(npc, datos[0])
 
 
 ## Escena 5: el tipo raro enseña a atrapar y regala 5 redes.

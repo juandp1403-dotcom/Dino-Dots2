@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/fragua_viva.tres" id="4_rcaql"]
 [ext_resource type="Resource" path="res://data/movimientos/embite_solar.tres" id="5_2ydao"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_googe"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/pyrobeast.png" id="sprite_pyrobeast"]
 
 [resource]
 script = ExtResource("6_googe")
 id = &"pyrobeast"
-numero = 19
+numero = 12
 nombre = "Pyrobeast"
-sprite_frente = ExtResource("sprite_pyrobeast")
 tipo = "Fuego"
 tipo_secundario = "Dragón"
 total_stats = 540
@@ -28,14 +26,15 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_dq3nc")]([ExtResource("2_frvk6"), ExtResource("3_42oo1"), ExtResource("4_rcaql"), ExtResource("5_2ydao")])
 color_principal = Color(0.10980392, 0.13333334, 0.21960784, 1)
+sprite_frente = ExtResource("sprite_pyrobeast")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"tornado_dragon",
 "nivel": 20
 }, {
-"movimiento": &"vuelo_veloz",
+"movimiento": &"bola_de_fuego",
 "nivel": 21
 }, {
-"movimiento": &"ventarron",
+"movimiento": &"aranazo",
 "nivel": 24
 }, {
 "movimiento": &"mordisco_pirico",
@@ -44,6 +43,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"embite_solar",
 "nivel": 28
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"ecorracido",
 "nivel": 30
 }])

@@ -477,6 +477,11 @@ EFECTOS = {
 	"red_rota": lambda: juntar((0, soplo(0.22, 1500, 7000, [1, 0.5, 0], 12000), 1), (0, chip.palos(), 0.8), (0.04, chip.palos(), 0.7), (0.09, chip.palos(), 0.6)),
 	"atrapado": lambda: juntar((0, notas(chip.cuerno, "G4:1 C5:1 E5:1 G5:2 E5:1 G5:5", 0.09), 1), (0, tambor(190, 82, 0.3), 0.8), (0.45, tambor(150, 52, 0.5), 1.0)),
 	"huir": lambda: juntar(*[(i * 0.09, soplo(0.08, 300, 1800, [(0, 0), (0.3, 1), (1, 0)], 7000), 0.8) for i in range(5)]),
+	# Combate: una estadística sube (barridos que trepan y brillan) o baja (barridos que caen)
+	"etapa_sube": lambda: juntar(*[(i * 0.11, barrido(0.17, [420 + i * 160, 980 + i * 220], [0, 1, 0.3, 0], triangulo), 0.8) for i in range(4)],
+			(0.3, tintineo(0.5, 5, 3600), 0.35)),
+	"etapa_baja": lambda: juntar(*[(i * 0.12, barrido(0.19, [1050 - i * 170, 380 - i * 60], [0, 1, 0.3, 0], triangulo), 0.8) for i in range(4)],
+			(0.05, soplo(0.6, 200, 900, [(0, 0), (0.3, 1), (1, 0)], 5000), 0.4)),
 }
 
 

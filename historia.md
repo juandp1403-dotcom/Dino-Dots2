@@ -82,7 +82,7 @@ Después, el profesor:
 
 ### Escena 3 · Llega el rival
 
-El rival tiene la misma edad que el jugador: es el personaje que el jugador **no escogió** (si el jugador es chico, el rival es la chica, y al revés). Llega gritando:
+El rival tiene la misma edad que el jugador: es el personaje que el jugador **no escogió** (si el jugador es Finn, el rival es Luz, y al revés; el rival conserva su nombre de siempre). Llega gritando:
 
 > **Rival:** ¡Ey, ey, ey! Hasta ahora llego, pero bueeeeeno.
 > **Rival:** ¿Qué queda?

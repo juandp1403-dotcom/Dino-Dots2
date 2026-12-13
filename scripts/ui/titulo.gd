@@ -1,7 +1,7 @@
 extends Control
 ## Pantalla de título (GDD 3, interfaz.md 2): la escena viva del risco (`EscenaTitulo`) con el logo y "PULSA ACEPTAR".
 ## Al pulsar suena un tambor, la nieve destella y entra el menú: Nueva partida → cinemática → elegir personaje → Nivel 0,
-## o Continuar → la última partida guardada → el escenario donde quedó. Abajo, la guía de teclas (cada una se ilumina al pulsarla).
+## o Continuar → una de las 2 partidas guardadas → el escenario donde quedó. Abajo, la guía de teclas (cada una se ilumina al pulsarla).
 
 const ESCENA_INTRO: String = "res://scenes/cinematicas/intro.tscn"
 const CARPETA_NIVELES: String = "res://scenes/niveles/"
@@ -15,7 +15,7 @@ enum Opcion { NUEVA, CONTINUAR, SALIR }
 const OPCIONES: PackedStringArray = ["Nueva partida", "Continuar", "Salir"]
 const AYUDAS: PackedStringArray = [
 	"Empieza una aventura nueva.",
-	"Sigue desde tu última partida guardada.",
+	"Sigue una de tus partidas guardadas.",
 	"Cierra el juego.",
 ]
 ## [texto de la tecla, qué hace, acciones que la iluminan]
@@ -25,15 +25,20 @@ const TECLAS: Array = [
 	["Flechas", "Mover", [&"mover_arriba", &"mover_abajo", &"mover_izquierda", &"mover_derecha"]],
 	["Esc", "Menú", [&"menu"]],
 ]
-const RECT_PARTIDA: Rect2 = Rect2(4, 47, 232, 62)
-const ANCHO_DINO: float = 42.0
+## Las 2 ranuras de partida, una tarjeta debajo de otra: nombre, lugar y los 6 dinos del equipo.
+const RECT_RANURA: Rect2 = Rect2(4, 41, 232, 35)
+const SEPARACION_RANURAS: float = 36.0
+const ANCHO_DINO: float = 22.0
+const CAJA_DINO: Vector2 = Vector2(21, 27)
+const TEXTO_SOBRESCRIBIR: String = "Al guardar se borrará la partida de %s. ¿Empezar en esta ranura?"
+const SI_NO: PackedStringArray = ["Sí", "No"]
 const RECT_TECLAS: Rect2 = Rect2(4, 132, 232, 26)
 
 ## En el navegador no hay nada que cerrar: SALIR no sale.
 var _opciones: Array[Opcion] = [Opcion.NUEVA, Opcion.CONTINUAR, Opcion.SALIR]
 var _menu: MenuOpciones
 var _panel_menu: Panel
-## La lista de "Continuar" (null si está cerrada).
+## La lista de ranuras de "Continuar" o "Nueva partida" (null si está cerrada).
 var _lista_partidas: MenuOpciones = null
 var _ayuda: Label
 var _teclas: Array[Panel] = []
@@ -47,7 +52,7 @@ var esperando_aceptar: bool = true
 
 func _ready() -> void:
 	Sonido.escena("titulo")
-	_hay_partida = EstadoJuego.existe_partida()
+	_hay_partida = EstadoJuego.hay_alguna_partida()
 	if OS.has_feature("web"):
 		_opciones.erase(Opcion.SALIR)
 	escena = EscenaTitulo.new()
@@ -127,10 +132,21 @@ func _bucle_menu() -> void:
 			continue
 		match _opciones[eleccion]:
 			Opcion.NUEVA:
+				# Sin ninguna partida guardada, va a la primera ranura sin preguntar.
+				var libre: int = 0 if not _hay_partida else await _elegir_ranura(true)
+				if libre < 0:
+					continue
+				EstadoJuego.usar_ranura(libre)
 				Transicion.cambiar_escena(ESCENA_INTRO)
 				return
 			Opcion.CONTINUAR:
-				if _hay_partida and await _elegir_partida() and EstadoJuego.cargar():
+				if not _hay_partida:
+					continue
+				var elegida: int = await _elegir_ranura(false)
+				if elegida < 0:
+					continue
+				EstadoJuego.usar_ranura(elegida)
+				if EstadoJuego.cargar():
 					var escena: String = EstadoJuego.escena_para_continuar()
 					# Las cinemáticas ya cuentan dónde quedó la historia.
 					Transicion.cambiar_escena(escena, EstadoJuego.ultima_visita() if escena.begins_with(CARPETA_NIVELES) else "")
@@ -160,36 +176,75 @@ func _pulsar_aceptar() -> void:
 	await get_tree().process_frame
 
 
-## Lista con la última partida guardada. True si el jugador la elige.
-func _elegir_partida() -> bool:
-	var partida: Dictionary = EstadoJuego.partida_guardada()
-	if partida.is_empty():
-		_hay_partida = false   # está dañada
+## Las 2 ranuras de partida. Para continuar solo se eligen las que tienen partida; para una nueva, cualquiera
+## (si tiene partida, pregunta antes: se borrará al guardar). Devuelve la ranura, o -1 si se vuelve atrás.
+func _elegir_ranura(nueva: bool) -> int:
+	var partidas: Array[Dictionary] = []
+	for ruta: String in EstadoJuego.rutas_ranuras:
+		partidas.append(EstadoJuego.partida_guardada(ruta))
+	if not nueva and partidas.all(func(p: Dictionary) -> bool: return p.is_empty()):
+		_hay_partida = false   # están dañadas
 		_llenar_menu()
-		return false
-	var dinos: Array = partida["dinos"]
+		return -1
 	_panel_menu.visible = false
-	var panel: Panel = _panel(RECT_PARTIDA, &"Marco")
+	var tarjetas: Control = Control.new()
+	tarjetas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_capa_menu.add_child(tarjetas)
+	var textos: PackedStringArray = []
+	var habilitadas: Array[bool] = []
+	for i: int in partidas.size():
+		_tarjeta(tarjetas, i, partidas[i])
+		textos.append("%d  %s" % [i + 1, partidas[i]["nombre"]] if not partidas[i].is_empty() else "%d  Vacía" % (i + 1))
+		habilitadas.append(nueva or not partidas[i].is_empty())
 	_lista_partidas = MenuOpciones.new()
-	_lista_partidas.position = Vector2(8, 7)
-	panel.add_child(_lista_partidas)
-	_lista_partidas.configurar([partida["nombre"]])
-	_etiqueta(partida["nivel"], Vector2(98, 7), panel)
-	var cuantos: Label = _etiqueta("1 dino" if dinos.size() == 1 else "%d dinos" % dinos.size(), Vector2(160, 7), panel)
-	cuantos.size.x = RECT_PARTIDA.size.x - 168.0
-	cuantos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	for i: int in dinos.size():
+	_lista_partidas.position = RECT_RANURA.position + Vector2(10, 3)
+	_lista_partidas.alto_fila = SEPARACION_RANURAS
+	_lista_partidas.ancho_columna = 80.0
+	tarjetas.add_child(_lista_partidas)
+	_lista_partidas.indice = habilitadas.find(true)
+	_lista_partidas.configurar(textos, 1, habilitadas)
+	_ayuda.text = "¿En qué ranura empiezas?" if nueva else "¿Qué partida sigues?"
+	var elegida: int = -1
+	while true:
+		elegida = await _lista_partidas.elegir()
+		if elegida < 0:
+			break
+		if not habilitadas[elegida]:
+			continue
+		if nueva and not partidas[elegida].is_empty():
+			var respuesta: int = await Dialogo.preguntar(TEXTO_SOBRESCRIBIR % partidas[elegida]["nombre"], SI_NO)
+			if respuesta != 0:
+				continue
+		break
+	_lista_partidas = null
+	tarjetas.queue_free()
+	_panel_menu.visible = true
+	_al_cambiar_seleccion(_menu.indice)
+	return elegida
+
+
+## La tarjeta de una ranura: nombre (lo pone la lista), lugar y los 6 dinos del equipo en pequeño.
+func _tarjeta(padre: Control, numero: int, partida: Dictionary) -> void:
+	var rect: Rect2 = Rect2(RECT_RANURA.position + Vector2(0, numero * SEPARACION_RANURAS), RECT_RANURA.size)
+	var tarjeta: Panel = Panel.new()
+	tarjeta.theme_type_variation = &"Marco"
+	tarjeta.position = rect.position
+	tarjeta.size = rect.size
+	tarjeta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	padre.add_child(tarjeta)
+	var lugar: Label = _etiqueta("Sin partida guardada" if partida.is_empty() else partida["nivel"], Vector2(19, 19), tarjeta)
+	lugar.scale = Vector2(0.75, 0.75)
+	lugar.modulate.a = 0.75
+	if partida.is_empty():
+		tarjeta.modulate = Color(1, 1, 1, 0.8)
+		return
+	var dinos: Array = partida["dinos"]
+	var x0: float = rect.size.x - 6.0 - Balance.MAX_EQUIPO * ANCHO_DINO
+	for i: int in mini(dinos.size(), Balance.MAX_EQUIPO):
 		if Catalogo.existe_especie(dinos[i]):
 			var dibujo: DinoFino = DinoFino.new()
-			panel.add_child(dibujo)
-			dibujo.mostrar(Catalogo.obtener_especie(dinos[i]), Vector2(11.0 + (i + 0.5) * ANCHO_DINO, RECT_PARTIDA.size.y - 9.0))
-	_ayuda.text = "Tu última partida guardada."
-	var elegida: bool = await _lista_partidas.elegir() == 0
-	if not elegida:
-		_lista_partidas = null
-		panel.queue_free()
-		_panel_menu.visible = true
-	return elegida
+			tarjeta.add_child(dibujo)
+			dibujo.mostrar(Catalogo.obtener_especie(dinos[i]), Vector2(x0 + (i + 0.5) * ANCHO_DINO, rect.size.y - 3.0), CAJA_DINO)
 
 
 func _process(_delta: float) -> void:

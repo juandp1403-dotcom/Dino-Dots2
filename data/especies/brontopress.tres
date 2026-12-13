@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_xpdk7")
 id = &"brontopress"
-numero = 11
+numero = 21
 nombre = "Brontopress"
 tipo = "Planta"
 total_stats = 330

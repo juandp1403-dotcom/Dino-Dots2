@@ -16,13 +16,28 @@ const COLOR_SOPLO: Color = Color("#F4FAFF")
 var prob_encuentro: int = Balance.PROB_ENCUENTRO
 var ultimo_salvaje: DinoInstancia = null
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+## Entrenadores que retan al jugador cuando pasa por delante, como en Pokémon (`vigilar`): Npc → [bandera, alcance].
+var vigias: Dictionary[Npc, Array] = {}
 
 @onready var hierba_alta: TileMapLayer = get_node_or_null("HierbaAlta") as TileMapLayer
 
 
 func _ready() -> void:
 	rng.randomize()
+	_fondo_hd()
 	super()
+
+
+## Si el dibujo del mapa tiene versión HD (assets/sprites_hd/mapas/, 4 píxeles reales por píxel del
+## juego), se usa esa: los interiores conservan el detalle del dibujo del autor (pinturas, redes…).
+func _fondo_hd() -> void:
+	var fondo: Sprite2D = get_node_or_null(^"Fondo") as Sprite2D
+	if fondo == null or fondo.texture == null or fondo.texture.resource_path.is_empty():
+		return
+	var hd: Texture2D = TexturaHD.cargar(fondo.texture.resource_path)
+	if TexturaHD.escala_de(hd) > 1.0:
+		fondo.texture = hd
+		TexturaHD.filtrar(fondo)
 
 
 func _zona() -> String:
@@ -45,6 +60,8 @@ func en_hierba_alta(casilla: Vector2i) -> bool:
 
 func _al_terminar_paso(casilla: Vector2i) -> void:
 	super(casilla)
+	if await _te_ve_un_entrenador(casilla):
+		return
 	if not en_hierba_alta(casilla):
 		return
 	_soplar_hierba(casilla)
@@ -67,14 +84,14 @@ func encuentro_salvaje(casilla: Vector2i) -> int:
 	return resultado
 
 
-## Un solo dino, IA azar, sin monedas al ganar; se puede huir y lanzar redes (GDD 6.3.2).
+## Un solo dino, IA azar; se puede huir y lanzar redes (GDD 6.3.2). Al ganar da MONEDAS_SALVAJE.
 func combate_salvaje(dino: DinoInstancia) -> int:
 	ultimo_salvaje = dino
 	var opciones: Dictionary = {
 		"salvaje": true,
 		"modo_ia": IaRival.MODO_AZAR,
 		"escenario": _escenario_combate(),
-		"premios_victoria": [],
+		"premios_victoria": [{"monedas": Balance.MONEDAS_SALVAJE}],
 	}
 	var resultado: int = await _combatir([dino] as Array[DinoInstancia], opciones)
 	if resultado == MotorCombate.Resultado.DERROTA:
@@ -82,19 +99,74 @@ func combate_salvaje(dino: DinoInstancia) -> int:
 	return resultado
 
 
+## El entrenador vigila: mientras no lo hayan vencido (`bandera`), si el jugador se pone en línea delante de él,
+## a `alcance` casillas o menos y sin nada en medio, se le ve el "!", camina hasta él y lo reta (su `accion`).
+func vigilar(npc: Npc, bandera: StringName, alcance: int = Balance.ALCANCE_VISTA_ENTRENADOR) -> void:
+	vigias[npc] = [bandera, alcance]
+
+
+## True si un entrenador vio al jugador en `casilla` y lo retó.
+func _te_ve_un_entrenador(casilla: Vector2i) -> bool:
+	if jugador.bloqueado or not EstadoJuego.equipo_puede_luchar():
+		return false
+	for npc: Npc in vigias:
+		if not is_instance_valid(npc) or not npc.visible or npc.process_mode == Node.PROCESS_MODE_DISABLED:
+			continue
+		if EstadoJuego.bandera(vigias[npc][0]):
+			continue
+		var distancia: int = distancia_de_vista(npc, casilla, vigias[npc][1])
+		if distancia > 0:
+			await _retar_al_verte(npc, distancia)
+			return true
+	return false
+
+
+## Casillas entre el entrenador y `casilla` si la tiene a la vista (en su dirección, sin muros ni gente en medio);
+## 0 si no la ve.
+func distancia_de_vista(npc: Npc, casilla: Vector2i, alcance: int) -> int:
+	for paso: int in range(1, alcance + 1):
+		var c: Vector2i = npc.casilla + npc.direccion * paso
+		if c == casilla:
+			return paso
+		if not jugador.casilla_libre(c):
+			return 0
+	return 0
+
+
+func _retar_al_verte(npc: Npc, distancia: int) -> void:
+	jugador.bloqueado = true
+	npc.set_meta(&"ya_te_vio", true)
+	await npc.mostrar_emote(&"!", 0.7)
+	var pasos: Array[Vector2i] = []
+	for i: int in distancia - 1:
+		pasos.append(npc.direccion)
+	await npc.seguir_ruta(pasos)
+	jugador.colocar(jugador.casilla, -npc.direccion)
+	if npc.accion.is_valid():
+		await npc.accion.call(jugador)
+	if is_instance_valid(jugador) and not Transicion.ocupada:
+		jugador.bloqueado = false
+
+
 ## Combate contra un entrenador que se habla con él. `equipo`: [[especie, nivel], …].
 ## `textos`: "reto" (antes), "vencido" (tras ganarle, antes del premio), "despues" (si se le habla
 ## otra vez), "gana" (si el jugador pierde). Devuelve true si el jugador ya le ganó.
-func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dictionary, monedas: int = Balance.MONEDAS_VICTORIA) -> bool:
+## `monedas`: lo que paga; si no se da, 10 × el nivel de su as (Balance.monedas_por_equipo).
+func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dictionary, monedas: int = -1) -> bool:
 	if EstadoJuego.bandera(bandera):
 		await npc.decir(textos.get("despues", "…"))
 		return true
-	await npc.mostrar_emote(&"!", 0.6)
+	if npc.has_meta(&"ya_te_vio"):  # ya vino caminando con su "!" (vigilar)
+		npc.remove_meta(&"ya_te_vio")
+	else:
+		await npc.mostrar_emote(&"!", 0.6)
 	await npc.decir(textos.get("reto", "¡Vamos a luchar!"))
 	var rivales: Array[DinoInstancia] = []
 	for par: Array in equipo:
 		rivales.append(EstadoJuego.crear_dino(par[0], par[1]))
 	var premios: Array = _lista(textos.get("vencido", []))
+	if monedas < 0:
+		monedas = Balance.monedas_por_equipo(equipo.map(func(par: Array) -> int: return par[1]))
 	premios.append({"monedas": monedas})
 	var opciones: Dictionary = {
 		"modo_ia": IaRival.MODO_ENTRENADOR,

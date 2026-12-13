@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/choque_estatico.tres" id="4_jt3vs"]
 [ext_resource type="Resource" path="res://data/movimientos/chispazo.tres" id="5_0gnm3"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_xdm0u"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/voltardilla.png" id="sprite_voltardilla"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_xdm0u")
 id = &"voltardilla"
 numero = 37
 nombre = "Voltardilla"
-sprite_frente = ExtResource("sprite_voltardilla")
 tipo = "Eléctrico"
 total_stats = 300
 perfil = Dictionary[String, String]({
@@ -27,13 +25,14 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_ybire")]([ExtResource("2_5ybbl"), ExtResource("3_6mtd4"), ExtResource("4_jt3vs"), ExtResource("5_0gnm3")])
 color_principal = Color(0.2901961, 0.2901961, 0.3137255, 1)
+sprite_frente = ExtResource("sprite_voltardilla")
 evoluciona_a = &"fulgopetauro"
 nivel_evolucion = 16
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"mordisco",
 "nivel": 5
 }, {
-"movimiento": &"salto_agil",
+"movimiento": &"choque_estatico",
 "nivel": 5
 }, {
 "movimiento": &"aranazo",
@@ -42,7 +41,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"coletazo",
 "nivel": 8
 }, {
-"movimiento": &"choque_estatico",
+"movimiento": &"salto_agil",
 "nivel": 10
 }, {
 "movimiento": &"meneo",

@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/geiser.tres" id="4_7g8kq"]
 [ext_resource type="Resource" path="res://data/movimientos/prensa_marina.tres" id="5_rmvxj"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_t7med"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/deprax.png" id="sprite_deprax"]
 
 [resource]
 script = ExtResource("6_t7med")
 id = &"deprax"
-numero = 20
+numero = 6
 nombre = "Deprax"
-sprite_frente = ExtResource("sprite_deprax")
 tipo = "Agua"
 tipo_secundario = "Lucha"
 total_stats = 460
@@ -28,22 +26,23 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_7w00y")]([ExtResource("2_ov4r4"), ExtResource("3_qoq33"), ExtResource("4_7g8kq"), ExtResource("5_rmvxj")])
 color_principal = Color(0.12156863, 0.24705882, 0.4, 1)
+sprite_frente = ExtResource("sprite_deprax")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"giro_torpedo",
 "nivel": 16
 }, {
-"movimiento": &"cornada",
+"movimiento": &"llave_polar",
 "nivel": 17
 }, {
-"movimiento": &"llave_polar",
+"movimiento": &"zambullida",
 "nivel": 21
 }, {
-"movimiento": &"zambullida",
+"movimiento": &"ecorracido",
 "nivel": 25
 }, {
 "movimiento": &"prensa_marina",
 "nivel": 28
 }, {
-"movimiento": &"ecorracido",
+"movimiento": &"pulsochorro",
 "nivel": 30
 }])

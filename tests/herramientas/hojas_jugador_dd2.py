@@ -29,7 +29,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 FUENTE = RAIZ / "arte" / "jugador"
 PERSONAJES = RAIZ / "assets" / "sprites" / "personajes"
 CUADRO = (24, 32)
-ALTO_FIGURA = 30
+ALTO_FIGURA = 29
 
 
 def celdas(ruta: Path) -> tuple[np.ndarray, list[list[tuple]]]:
@@ -56,13 +56,19 @@ def celdas(ruta: Path) -> tuple[np.ndarray, list[list[tuple]]]:
 
 CARPETA_TUNDRA = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj tundra" / "caminar"
 ## Alto en el mapa (px) de la figura de frente quieta, con lo que lleve encima de la cabeza (lanza, cayado, corona).
+## El protagonista (15–16 años) mide ALTO_FIGURA; los adultos le sacan cabeza y media o dos píxeles, los ancianos se
+## encogen un poco y los niños se quedan por los dos tercios.
 TUNDRA: dict[str, int] = {
-    "rival_chico": 30, "madre": 30, "farmsworth": 26, "tipo_raro": 30, "rufina_tundra": 27, "harry_tundra": 31,
-    "nevra": 31, "nina_del_hielo": 23, "brasa": 31, "chispa": 24, "hollin": 26, "pastor_de_mamuts": 31,
-    "viejo_pescador": 28, "guardian_del_glaciar": 31, "cazadora_de_paso": 30, "vecino_de_la_salida": 31,
-    "vecina_tejedora": 27, "nino_con_mocos": 22,
-    "rival_chica": 30, "cazador": 31, "pescadora_del_hielo": 31, "guerrero_del_hielo": 31, "guerrera_del_hielo": 30,
-    "explorador": 30, "nino_de_la_tribu": 23,
+    # Jóvenes como el protagonista.
+    "rival_chico": 29, "rival_chica": 29, "chispa": 25, "hollin": 27,
+    # Adultos.
+    "madre": 31, "tipo_raro": 31, "harry_tundra": 32, "nevra": 32, "brasa": 32, "pastor_de_mamuts": 32,
+    "guardian_del_glaciar": 32, "cazadora_de_paso": 31, "vecino_de_la_salida": 32, "cazador": 32,
+    "pescadora_del_hielo": 31, "guerrero_del_hielo": 32, "guerrera_del_hielo": 31, "explorador": 32,
+    # Ancianos (Farmsworth es bajito y encorvado).
+    "farmsworth": 27, "rufina_tundra": 28, "viejo_pescador": 29, "vecina_tejedora": 28,
+    # Niños.
+    "nina_del_hielo": 21, "nino_con_mocos": 20, "nino_de_la_tribu": 22,
 }
 
 

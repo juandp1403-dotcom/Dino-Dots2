@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/octocontrol.tres" id="4_gywad"]
 [ext_resource type="Resource" path="res://data/movimientos/enredo.tres" id="5_btqmt"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_f0g2e"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/gigactopus.png" id="sprite_gigactopus"]
 
 [resource]
 script = ExtResource("6_f0g2e")
 id = &"gigactopus"
-numero = 23
+numero = 18
 nombre = "Gigactopus"
-sprite_frente = ExtResource("sprite_gigactopus")
 tipo = "Agua"
 tipo_secundario = "Eléctrico"
 total_stats = 540
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_hnbdl")]([ExtResource("2_uouxq"), ExtResource("3_6n536"), ExtResource("4_gywad"), ExtResource("5_btqmt")])
 color_principal = Color(0.3529412, 0.24705882, 0.47058824, 1)
+sprite_frente = ExtResource("sprite_gigactopus")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"enredo",
 "nivel": 20
@@ -35,7 +34,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"abrazo_voltaico",
 "nivel": 21
 }, {
-"movimiento": &"carga_aleta",
+"movimiento": &"choque_estatico",
 "nivel": 24
 }, {
 "movimiento": &"pulsochorro",

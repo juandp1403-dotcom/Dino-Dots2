@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_8d3g1")
 id = &"mamuthus"
-numero = 14
+numero = 27
 nombre = "Mamuthus"
 tipo = "Tierra"
 total_stats = 320
@@ -32,24 +32,24 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"trompada",
 "nivel": 5
 }, {
-"movimiento": &"meneo",
+"movimiento": &"plancha_terrestre",
 "nivel": 5
 }, {
 "movimiento": &"coletazo",
 "nivel": 6
 }, {
-"movimiento": &"aliento_gelido",
+"movimiento": &"grito_de_la_montana",
 "nivel": 9
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"meneo",
 "nivel": 11
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"ecorracido",
 "nivel": 13
 }, {
 "movimiento": &"carga_pesada",
 "nivel": 16
 }, {
-"movimiento": &"cornada",
+"movimiento": &"patadon_terrestre",
 "nivel": 17
 }])

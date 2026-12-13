@@ -34,9 +34,11 @@ const RUTA_FONDO_ESCENARIO: String = "res://assets/sprites/ui/combate_%s.png"
 ## Fondo de respaldo en Dino-dots 2 (FONDO_COMBATE es el prado de Dino-dots 1).
 const FONDO_DD2: String = "tundra"
 ## Las plataformas ya van pintadas en el fondo: generar_ui.py lee estas medidas.
-const CENTRO_PLATAFORMA_RIVAL: Vector2 = Vector2(186, 72)
+## El fondo sube un poco para que la plataforma del rival quede encima de la caja del jugador.
+const ALTURA_FONDO: float = -8.0
+const CENTRO_PLATAFORMA_RIVAL: Vector2 = Vector2(186, 64)
 const RADIOS_PLATAFORMA_RIVAL: Vector2 = Vector2(46, 10)
-const CENTRO_PLATAFORMA_JUGADOR: Vector2 = Vector2(58, 109)
+const CENTRO_PLATAFORMA_JUGADOR: Vector2 = Vector2(58, 101)
 const RADIOS_PLATAFORMA_JUGADOR: Vector2 = Vector2(52, 11)
 const ANCHO_TEXTO_CON_MENU: float = 104.0
 const PARPADEOS_GOLPE: int = 3
@@ -55,6 +57,7 @@ const TEXTO_ELEGIR_OBJETIVO: String = "¿En qué dino usarás %s?"
 const TEXTO_YA_LUCHA: String = "¡%s ya está luchando!"
 const TEXTO_SIN_FUERZAS: String = "¡%s no tiene fuerzas para luchar!"
 const TEXTO_SIN_EFECTO: String = "No tendrá ningún efecto."
+const TEXTO_SIN_SITIO: String = "Tu equipo y los corrales de Rufina están llenos: no cabe ni un dino más."
 const TEXTO_ATRAPADO: String = "¡%s está atrapado y no puede volver!"
 ## Lo que dice la etiqueta de estado de cada recuadro (y su color).
 const TEXTO_ESTADO: Dictionary[String, String] = {
@@ -66,9 +69,10 @@ const COLOR_ESTADO: Dictionary[String, Color] = {
 const POSICION_TABLON: Vector2 = Vector2(-4, -1)
 const TAMANO_TABLON: Vector2 = Vector2(56, 15)
 const COLOR_TABLON_ELEGIDO: Color = Color(1.25, 1.2, 1.1)
-const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(9, 37)
+## Los puntos del equipo van dentro de cada caja (interfaz.md 3), abajo a la izquierda.
+const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 29)
 const Y_RETRATO: float = 4.0
-const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(129, 94)
+const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(132, 95)
 const FIN_TEXTO_FALLO: String = "falló!"
 const RUTA_GOLPE: String = "res://assets/sprites/ui/golpe_%s.png"
 ## Cómo saltan las piezas de cada tipo de ataque: [velocidad, gravedad, giro por segundo].
@@ -89,13 +93,6 @@ const PIEZAS_GOLPE: Dictionary[String, Array] = {
 const SEGUNDOS_RETRATO: float = 0.3
 ## Un golpe que quita esta parte de los PS suena más fuerte.
 const PARTE_GOLPE_FUERTE: float = 0.35
-## La red (objetos.md, Redes): su dibujo, o una provisional si aún no hay.
-const RUTA_RED: String = "res://assets/sprites/ui/%s.png"
-const COLOR_RED_PROVISIONAL: Dictionary[StringName, Color] = {
-	&"red": Color("#D8C078"), &"red_cuero": Color("#8A5A32"), &"red_hueso": Color("#F0E8D8"), &"red_metalica": Color("#9AA4B0"),
-}
-const SEGUNDOS_VUELO_RED: float = 0.45
-const SEGUNDOS_SACUDIDA: float = 0.32
 const TEXTO_MOTE: String = "¿Quieres ponerle un mote a %s?"
 const SI_NO: PackedStringArray = ["SÍ", "NO"]
 const TEXTO_AL_CORRAL: String = "Tu equipo está lleno: %s se fue al corral de Rufina."
@@ -122,9 +119,6 @@ const TEXTO_SE_UNE: String = "¡%s se une a tu equipo!"
 @onready var panel_info: Panel = $PanelInfoMovimiento
 @onready var info_pa: Label = $PanelInfoMovimiento/PA
 @onready var info_tipo: Label = $PanelInfoMovimiento/Tipo
-@onready var panel_mochila: Panel = $PanelMochila
-@onready var menu_mochila: MenuOpciones = $PanelMochila/Menu
-@onready var desc_mochila: Label = $PanelMochila/Descripcion
 @onready var fundido: ColorRect = $Fundido
 
 var motor: MotorCombate
@@ -140,11 +134,13 @@ var _opciones: Dictionary = {}
 var _movimiento: StringName = &""
 var _ataque: String = "normal"
 var _animacion: AnimacionAtaque
-var _ids_mochila: Array[StringName] = []
+## La mochila (PantallaMochila, a pantalla completa) y su lista, para las pruebas.
+var panel_mochila: PantallaMochila
+var menu_mochila: MenuOpciones
 ## Los tablones de las acciones (el cuarto, HUIR, solo contra salvajes).
 var _tablones: Array[Panel] = []
 ## La red lanzada, mientras está sobre el salvaje.
-var _red: Sprite2D = null
+var _red: RedLanzada = null
 ## Índice en el equipo del dino que se ve en el recuadro del jugador.
 var _indice_mostrado: int = -1
 
@@ -157,8 +153,10 @@ func _ready() -> void:
 	menu_acciones.configurar(ACCIONES, 2)
 	_poner_tablones()
 	menu_movimientos.seleccion_cambiada.connect(_actualizar_info_movimiento)
-	menu_mochila.seleccion_cambiada.connect(_actualizar_descripcion_mochila)
-	menu_mochila.filas_visibles = 4
+	panel_mochila = PantallaMochila.new()
+	panel_mochila.visible = false
+	add_child(panel_mochila)
+	menu_mochila = panel_mochila.lista
 	barra_jugador.valor_mostrado.connect(_al_cambiar_ps_jugador)
 	puntos_rival = PuntosEquipo.new()
 	puntos_rival.position = POSICION_PUNTOS_RIVAL
@@ -235,6 +233,8 @@ func _conectar_motor() -> void:
 	motor.golpe_recibido.connect(func(l: int, d: int, _a: int, _b: int, m: int) -> void: _cola.append({"tipo": "golpe", "lado": l, "fuerte": d >= m * PARTE_GOLPE_FUERTE}))
 	motor.movimiento_usado.connect(func(l: int, m: Movimiento) -> void: _cola.append({"tipo": "movimiento", "lado": l, "id": m.id, "ataque": m.tipo}))
 	motor.estado_cambiado.connect(func(l: int, e: String) -> void: _cola.append({"tipo": "estado", "lado": l, "estado": e}))
+	motor.etapa_cambiada.connect(func(l: int, stat: String, _e: float, cambio: float) -> void:
+		_cola.append({"tipo": "etapa", "lado": l, "stat": stat, "cambio": cambio}))
 	motor.ataque_por_aprender.connect(func(i: int, m: Movimiento) -> void: _cola.append({"tipo": "aprender", "indice": i, "movimiento": m}))
 	motor.dino_debilitado.connect(func(l: int) -> void: _cola.append({"tipo": "debilitado", "lado": l}))
 	motor.rival_enviado.connect(func(l: Luchador) -> void: _cola.append({"tipo": "rival", "dino": l.dino}))
@@ -481,28 +481,20 @@ func _actualizar_info_movimiento(indice: int) -> void:
 
 
 func _elegir_objeto() -> StringName:
-	_ids_mochila.clear()
-	var nombres: PackedStringArray = []
-	for id: StringName in Objetos.EN_COMBATE:
-		# Las redes, solo si hay alguna (la mochila del combate muestra 4 filas y se desplaza).
-		if Objetos.es_red(id) and EstadoJuego.cantidad_objeto(id) <= 0:
-			continue
-		_ids_mochila.append(id)
-		nombres.append("%s ×%d" % [Objetos.nombre(id), EstadoJuego.cantidad_objeto(id)])
-	nombres.append("Volver")
-	menu_mochila.configurar(nombres, 1)
 	while true:
 		caja_texto.limpiar()
-		panel_mochila.visible = true
-		var indice: int = await menu_mochila.elegir()
+		var id: StringName = await panel_mochila.elegir(true)
 		panel_mochila.visible = false
-		if indice < 0 or indice >= _ids_mochila.size():
+		if id == &"":
 			return &""
-		var id: StringName = _ids_mochila[indice]
-		if EstadoJuego.cantidad_objeto(id) <= 0:
+		if id not in Objetos.EN_COMBATE:
+			await caja_texto.mostrar("Eso no sirve en combate.")
+		elif EstadoJuego.cantidad_objeto(id) <= 0:
 			await caja_texto.mostrar("No te queda ninguna %s." % Objetos.nombre(id))
 		elif Objetos.es_red(id) and not motor.salvaje:
 			await caja_texto.mostrar(MotorCombate.TEXTO_YA_TIENE_DUENO)
+		elif Objetos.es_red(id) and not EstadoJuego.hay_sitio_para_atrapar():
+			await caja_texto.mostrar(TEXTO_SIN_SITIO)
 		elif not _alguien_puede_usar(id):
 			await caja_texto.mostrar(TEXTO_SIN_EFECTO)
 		else:
@@ -515,10 +507,6 @@ func _alguien_puede_usar(id: StringName) -> bool:
 		if motor.puede_usar_objeto(id, i):
 			return true
 	return false
-
-
-func _actualizar_descripcion_mochila(indice: int) -> void:
-	desc_mochila.text = Objetos.descripcion(_ids_mochila[indice]) if indice < _ids_mochila.size() else "Volver al combate."
 
 
 func _ocultar_menus() -> void:
@@ -573,6 +561,9 @@ func _procesar_cola() -> void:
 				_mostrar_estado(etiqueta, evento["estado"])
 				if evento["estado"] == Luchador.ESTADO_QUEMADO:
 					Sonido.efecto(&"quemado")
+			"etapa":
+				# Destellos que suben o caen, antes del "¡El Ataque de X subió!".
+				await _animacion.etapa(_sprite(evento["lado"]), evento["stat"], evento["cambio"])
 			"debilitado":
 				_gritar(_sprite(evento["lado"]), true)
 				await _caer(evento["lado"])
@@ -783,74 +774,13 @@ func _mostrar_final() -> void:
 
 ## La red vuela hasta el salvaje, lo envuelve y se sacude; si lo atrapa se queda, si no, se rompe.
 func _animar_red(id: StringName, sacudidas: int, atrapado: bool) -> void:
-	_red = Sprite2D.new()
-	_red.texture = _textura_red(id)
-	var destino: Vector2 = CENTRO_PLATAFORMA_RIVAL + Vector2(0, -18)
-	var origen: Vector2 = CENTRO_PLATAFORMA_JUGADOR + Vector2(10, -30)
-	_red.position = origen
-	_red.scale = Vector2(0.4, 0.4)
+	_red = RedLanzada.new(id, sprite_rival)
 	add_child(_red)
 	move_child(_red, $CajaRival.get_index())   # delante del salvaje y detrás de los recuadros
-	Sonido.efecto(&"red_lanzar")
-	# Vuela en arco hacia el salvaje.
-	var vuelo: Tween = create_tween().set_parallel()
-	vuelo.tween_method(func(t: float) -> void:
-		_red.position = origen.lerp(destino, t) + Vector2(0, -40.0 * sin(PI * t)), 0.0, 1.0, SEGUNDOS_VUELO_RED)
-	vuelo.tween_property(_red, "scale", Vector2.ONE, SEGUNDOS_VUELO_RED)
-	vuelo.tween_property(_red, "rotation", TAU, SEGUNDOS_VUELO_RED)
-	await vuelo.finished
-	_red.rotation = 0.0
-	# Lo envuelve: el salvaje se encoge un poco y se oscurece bajo la red.
-	var envolver: Tween = create_tween().set_parallel()
-	envolver.tween_property(sprite_rival, "modulate", Color(0.6, 0.6, 0.65), 0.15)
-	await envolver.finished
-	for i: int in sacudidas:
-		Sonido.efecto(&"red_sacudida")
-		var sacudida: Tween = create_tween()
-		sacudida.tween_property(_red, "rotation", 0.25, SEGUNDOS_SACUDIDA * 0.25)
-		sacudida.tween_property(_red, "rotation", -0.25, SEGUNDOS_SACUDIDA * 0.5)
-		sacudida.tween_property(_red, "rotation", 0.0, SEGUNDOS_SACUDIDA * 0.25)
-		sacudida.tween_interval(0.25)
-		await sacudida.finished
-	if atrapado:
-		Sonido.efecto(&"atrapado")
-		var quieto: Tween = create_tween().set_parallel()
-		quieto.tween_property(sprite_rival, "modulate:a", 0.0, 0.4)
-		quieto.tween_property(_red, "position:y", destino.y + 14.0, 0.4)
-		await quieto.finished
-		return
-	Sonido.efecto(&"red_rota")
-	_salpicar(sprite_rival, 12)
-	var rota: Tween = create_tween().set_parallel()
-	rota.tween_property(_red, "scale", Vector2(1.6, 1.6), 0.18)
-	rota.tween_property(_red, "modulate:a", 0.0, 0.18)
-	rota.tween_property(sprite_rival, "modulate", Color.WHITE, 0.18)
-	await rota.finished
-	_red.queue_free()
-	_red = null
-
-
-## El dibujo de la red (assets/sprites/ui/<id>.png) o una malla provisional de su color.
-func _textura_red(id: StringName) -> Texture2D:
-	var ruta: String = RUTA_RED % id
-	if ResourceLoader.exists(ruta):
-		return load(ruta)
-	var lado: int = 28
-	var imagen: Image = Image.create(lado, lado, false, Image.FORMAT_RGBA8)
-	var color: Color = COLOR_RED_PROVISIONAL.get(id, Color.WHEAT)
-	var oscuro: Color = color.darkened(0.45)
-	for y: int in lado:
-		for x: int in lado:
-			var dx: float = (x + 0.5 - lado / 2.0) / (lado / 2.0)
-			var dy: float = (y + 0.5 - lado / 2.0) / (lado / 2.0)
-			var dentro: float = dx * dx + dy * dy
-			if dentro > 1.0:
-				continue
-			if dentro > 0.8:
-				imagen.set_pixel(x, y, oscuro)
-			elif (x + y) % 6 == 0 or (x - y + 60) % 6 == 0:
-				imagen.set_pixel(x, y, color)
-	return ImageTexture.create_from_image(imagen)
+	await _red.lanzar(CENTRO_PLATAFORMA_JUGADOR + Vector2(10, -30), CENTRO_PLATAFORMA_RIVAL, sacudidas, atrapado)
+	if not atrapado:
+		_red.queue_free()
+		_red = null
 
 
 ## Tras atrapar: el mote (opcional) y al equipo o, si está lleno, al corral (objetos.md, Redes).
@@ -895,4 +825,4 @@ func _dibujar_fondo() -> void:
 	if not ResourceLoader.exists(ruta) and not EstadoJuego.es_escena_dd1(EstadoJuego.escena_actual):
 		ruta = RUTA_FONDO_ESCENARIO % FONDO_DD2   # un mapa de Dino-dots 2 sin fondo propio: nunca el prado de DD1
 	_textura_fondo = load(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
-	fondo.draw_texture(_textura_fondo, Vector2.ZERO)
+	fondo.draw_texture(_textura_fondo, Vector2(0, ALTURA_FONDO))

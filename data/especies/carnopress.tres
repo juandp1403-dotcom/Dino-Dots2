@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/embestida_de_calor.tres" id="4_lrmxx"]
 [ext_resource type="Resource" path="res://data/movimientos/cornada_subterranea.tres" id="5_53j3d"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_mvc7c"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/carnopress.png" id="sprite_carnopress"]
 
 [resource]
 script = ExtResource("6_mvc7c")
 id = &"carnopress"
-numero = 18
+numero = 10
 nombre = "Carnopress"
-sprite_frente = ExtResource("sprite_carnopress")
 tipo = "Fuego"
 tipo_secundario = "Tierra"
 total_stats = 500
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_bwljs")]([ExtResource("2_ji8cp"), ExtResource("3_wdsl6"), ExtResource("4_lrmxx"), ExtResource("5_53j3d")])
 color_principal = Color(0.41960785, 0.2901961, 0.18039216, 1)
+sprite_frente = ExtResource("sprite_carnopress")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"grito_dragon",
 "nivel": 18

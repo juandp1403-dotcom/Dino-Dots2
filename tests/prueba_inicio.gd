@@ -17,6 +17,7 @@ func ejecutar() -> void:
 	_transicion = autoload("Transicion")
 	_estado.reiniciar()
 	_estado.ruta_guardado = "user://prueba_inicio.json"
+	_estado.rutas_ranuras = PackedStringArray(["user://prueba_inicio.json", "user://prueba_inicio_2.json"])
 	comprobar(ProjectSettings.get_setting("application/run/main_scene") == TITULO, "El juego empieza en la pantalla de título")
 
 	# Título → PULSA ACEPTAR → Nueva partida → cinemática completa, pasando las 6 escenas con `aceptar`.
@@ -31,7 +32,9 @@ func ejecutar() -> void:
 	for i: int in 6:
 		await _hasta(func() -> bool: return current_scene.indice == i and current_scene.get("_cortina").modulate.a <= 0.0)
 		comprobar(current_scene.indice == i, "Se ve la escena %d de la cinemática" % (i + 1))
-		comprobar(current_scene.get("_escena").vivos() > 0, "La escena %d tiene dinos vivos" % (i + 1))
+		# La 6 (el valle del título) ya no lleva a la Voltardilla, solo los voladores del fondo.
+		if i < 5:
+			comprobar(current_scene.get("_escena").vivos() > 0, "La escena %d tiene dinos vivos" % (i + 1))
 		var partes: int = current_scene.ESCENAS[i]["textos"].size()
 		for k: int in partes:
 			await _hasta(func() -> bool: return current_scene.get("_texto").text == current_scene.ESCENAS[i]["textos"][k])
@@ -79,7 +82,7 @@ func ejecutar() -> void:
 	var teclado: Node = current_scene.teclado
 	await _hasta(func() -> bool: return teclado.visible)
 	await _cuadros(2)
-	comprobar(teclado.nombre == "Ara", "La Mujer trae el nombre por defecto Ara")
+	comprobar(teclado.nombre == "Luz", "La Mujer trae el nombre por defecto Luz")
 	for i: int in 3:
 		await _tocar(&"cancelar")
 	comprobar(teclado.nombre.is_empty(), "`cancelar` borra las letras")
@@ -111,6 +114,8 @@ func ejecutar() -> void:
 	comprobar(_estado.partida_iniciada and _estado.equipo.is_empty(), "La partida es nueva")
 	current_scene.queue_free()
 	_estado.ruta_guardado = _estado.RUTA_GUARDADO_POR_DEFECTO
+	_estado.rutas_ranuras = _estado.RUTAS_RANURAS
+	_estado.ranura = 0
 	await _cuadros(2)
 
 

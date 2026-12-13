@@ -31,6 +31,11 @@ const VENENO: Color = Color(1.25, 0.7, 1.45)
 const HIERRO: Color = Color(1.2, 1.25, 1.45)
 const DRAGON: Color = Color(1.15, 0.7, 1.6)
 const ROJO: Color = Color(1.6, 0.9, 0.8)
+const TINTE_BAJA: Color = Color(0.55, 0.55, 0.85)
+## Una estadística que sube o baja tiñe al dino de su color (el Ataque, de rojo, como siempre).
+const COLORES_ETAPA: Dictionary[String, Color] = {
+	"atq": ROJO, "def": HIERRO, "vel": VERDE, "atqe": DRAGON, "defe": HIELO, "prec": AMARILLO,
+}
 ## Si un ataque no tuviera animación propia (uno que se añada más adelante), usa una según su categoría.
 const PROVISIONAL: Dictionary[String, StringName] = {
 	Movimiento.CATEGORIA_DANO: &"embestida", Movimiento.CATEGORIA_ESTADO: &"salto_agil",
@@ -46,6 +51,8 @@ var _dir: float = 1.0
 var _sitios: Dictionary[SpriteDino, Vector2] = {}
 var _tweens: Array[Tween] = []
 var _detras: Array[CanvasItem] = []
+## Para las pruebas y capturas: anima una estadística que sube o baja.
+var en_etapa: bool = false
 
 
 func animar(id: StringName, usuario: SpriteDino, objetivo: SpriteDino) -> void:
@@ -59,6 +66,26 @@ func animar(id: StringName, usuario: SpriteDino, objetivo: SpriteDino) -> void:
 		id = PROVISIONAL.get(Catalogo.obtener_movimiento(id).categoria if Catalogo.existe_movimiento(id) else "", &"embestida")
 	Sonido.efecto("ataque_" + id)
 	await call("_" + id)
+	_limpiar()
+
+
+## Una estadística sube o baja (el evento "etapa" del combate, después del ataque y antes del
+## mensaje): así se ven todas, no solo las de los ataques que lo dibujaban. `cambio` ±2 o más: más fuerte.
+func etapa(sprite: SpriteDino, stat: String, cambio: float) -> void:
+	en_etapa = true
+	_sitios = {sprite: sprite.position}
+	var color: Color = COLORES_ETAPA.get(stat, AMARILLO)
+	var mucho: bool = absf(cambio) >= 2.0
+	Sonido.efecto(&"etapa_sube" if cambio > 0.0 else &"etapa_baja")
+	if cambio > 0.0:
+		await _sube(sprite, color, 14 if mucho else 8)
+	else:
+		await _baja(sprite, color, 10 if mucho else 6)
+	_limpiar()
+	en_etapa = false
+
+
+func _limpiar() -> void:
 	for tween: Tween in _tweens:
 		tween.kill()
 	_tweens.clear()
@@ -633,7 +660,7 @@ func _rugido_titanico() -> void:
 	_terremoto(1.0)
 	_saltan("polvo", _pies(_usuario), 6, 50.0, 100.0)
 	await _rugir("aro_tierra")
-	await _baja(_objetivo)
+	await _espera(0.15)
 
 
 func _enredo() -> void:
@@ -661,13 +688,13 @@ func _ecorracido() -> void:
 		await _ir(_usuario, Vector2(0, -6), 0.06)
 		await _ir(_usuario, Vector2.ZERO, 0.06)
 		_polvareda(_usuario)
-	await _sube(_usuario, ROJO)
+	await _espera(0.15)
 
 
 func _aullido_boreal() -> void:
 	await _rugir("aro_hielo")
 	_saltan("copo", _rival, 8, 50.0, 40.0)
-	await _baja(_objetivo)
+	await _espera(0.15)
 
 
 func _bramido_ancestral() -> void:
@@ -675,7 +702,7 @@ func _bramido_ancestral() -> void:
 	_terremoto(0.8)
 	_llueven("hoja", 10, 0.04, 70.0, 0.5)
 	await _rugir("aro_tierra")
-	await _baja(_objetivo)
+	await _espera(0.15)
 
 
 # ------------------------------------------------------------------ fuego
@@ -849,7 +876,7 @@ func _escudo_hoja() -> void:
 	_tween().tween_property(escudo, "modulate:a", 1.0, 0.15)
 	await _espera(0.2)
 	await _parpadeo(escudo, 2)
-	await _sube(_usuario, VERDE)
+	await _espera(0.15)
 	escudo.visible = false
 
 
@@ -968,7 +995,7 @@ func _grito_de_la_montana() -> void:
 	_terremoto(0.5)
 	await _llueven("roca", 6, 0.07, 30.0, 0.3)
 	_estallar("explosion_polvo", _rival)
-	await _baja(_objetivo)
+	await _espera(0.15)
 
 
 func _patadon_terrestre() -> void:
@@ -1011,7 +1038,7 @@ func _escamas_de_obsidiana() -> void:
 	_tenir(_usuario, Color(0.55, 0.5, 0.65), 0.8)
 	await _parpadeo(escudo, 3)
 	_saltan("lava", _yo, 6, 40.0, 60.0)
-	await _sube(_usuario, Color(0.8, 0.7, 1.0))
+	await _espera(0.15)
 	escudo.visible = false
 
 
@@ -1260,7 +1287,7 @@ func _vuelo_veloz() -> void:
 	await _ir(_usuario, Vector2(_dir * 30, -60), 0.15)
 	_usuario.position = _sitios[_usuario] + Vector2(-_dir * 40, -50)
 	await _ir(_usuario, Vector2.ZERO, 0.15)
-	await _sube(_usuario, Color(1.3, 1.4, 1.6))
+	await _espera(0.15)
 
 
 func _picotazo() -> void:
@@ -1437,7 +1464,7 @@ func _golpes_de_pecho() -> void:
 		_fugaz(puno, 0.07)
 		_sacudir(_usuario, 0.06)
 		await _espera(0.11)
-	await _sube(_usuario, ROJO)
+	await _espera(0.15)
 
 
 func _gran_aplastamiento() -> void:
@@ -1512,7 +1539,7 @@ func _blindaje() -> void:
 	var escudo: Sprite2D = _pieza("escudo", _yo + Vector2(_dir * 30, 0))
 	_tenir(_usuario, HIERRO, 0.8)
 	await _parpadeo(escudo, 3)
-	await _sube(_usuario, HIERRO)
+	await _espera(0.15)
 	escudo.visible = false
 
 
@@ -1574,7 +1601,7 @@ func _furia_abisal() -> void:
 
 func _grito_terrible() -> void:
 	await _rugir("aro_dragon")
-	await _baja(_objetivo)
+	await _espera(0.15)
 
 
 func _ira_del_rey() -> void:
@@ -1641,19 +1668,27 @@ func _fugaz(pieza: Sprite2D, segundos: float) -> void:
 	pieza.create_tween().tween_callback(pieza.hide).set_delay(segundos)
 
 
-## Una estadística del dino sube: brilla y suben destellos.
-func _sube(sprite: SpriteDino, color: Color) -> void:
-	_tenir(sprite, color, 0.6)
-	await _subir("brillo", sprite, 8, 0.35)
+## Una estadística sube: el dino brilla del color de la estadística y le suben destellos de los pies.
+func _sube(sprite: SpriteDino, color: Color, cuantas: int = 8) -> void:
+	_tenir(sprite, color, 0.6 if cuantas <= 8 else 1.0)
+	var brillo: Color = Color.WHITE.lerp(color, 0.5)
+	for i: int in cuantas:
+		var pieza: Sprite2D = _pieza("brillo", _pies(sprite) + Vector2(randf_range(-28, 28), 0))
+		pieza.frame = i % pieza.hframes
+		pieza.modulate = brillo
+		_volar(pieza, pieza.position - Vector2(0, randf_range(34, 56)), 0.4, 0.0, true)
+		await _espera(0.35 / 8.0)
+	await _espera(0.2)
 
 
-## Una estadística del rival baja: se oscurece y le caen destellos encima.
-func _baja(sprite: SpriteDino) -> void:
-	_tenir(sprite, Color(0.55, 0.55, 0.85), 0.6)
+## Una estadística baja: el dino se oscurece y le caen destellos encima.
+func _baja(sprite: SpriteDino, color: Color = Color.WHITE, cuantas: int = 6) -> void:
+	_tenir(sprite, TINTE_BAJA.lerp(color.darkened(0.3), 0.3), 0.6 if cuantas <= 6 else 1.0)
+	var caen: Color = Color(0.6, 0.6, 1.0).lerp(color, 0.35)
 	var centro: Vector2 = _centro(sprite)
-	for i: int in 6:
+	for i: int in cuantas:
 		var pieza: Sprite2D = _pieza("brillo", centro + Vector2(randf_range(-24, 24), -40))
-		pieza.modulate = Color(0.6, 0.6, 1.0)
+		pieza.modulate = caen
 		_volar(pieza, pieza.position + Vector2(0, 50), 0.35, 0.0, true)
 		await _espera(0.05)
 	await _espera(0.3)

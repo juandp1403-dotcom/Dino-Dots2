@@ -107,7 +107,7 @@ func _ruta_buena() -> void:
 func _ruta_mala() -> void:
 	await _empezar("mujer", &"final_malo")
 	await _hasta_escena(CUEVA)
-	comprobar(jugador.sprite.texture.resource_path.ends_with("/jugador.png") and estado.nombre_visible() == "Genaro", "se juega con la contraparte")
+	comprobar(TexturaHD.ruta_de(jugador.sprite.texture).ends_with("/jugador.png") and estado.nombre_visible() == "Finn", "se juega con la contraparte")
 	comprobar(not nivel.salida_sur.activa, "no se puede volver atrás")
 	await _hablar_con(Vector2i(8, 1))
 	await _pasar(_libre)

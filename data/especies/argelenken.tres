@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/vuelo_veloz.tres" id="4_lqvxk"]
 [ext_resource type="Resource" path="res://data/movimientos/emboscada_voladora.tres" id="5_al6p5"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ikp2y"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/argelenken.png" id="sprite_argelenken"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_ikp2y")
 id = &"argelenken"
 numero = 36
 nombre = "Argelenken"
-sprite_frente = ExtResource("sprite_argelenken")
 tipo = "Volador"
 tipo_secundario = "Hierro"
 total_stats = 540
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_x1fuw")]([ExtResource("2_ijqlu"), ExtResource("3_imqhi"), ExtResource("4_lqvxk"), ExtResource("5_al6p5")])
 color_principal = Color(0.1254902, 0.1254902, 0.1254902, 1)
+sprite_frente = ExtResource("sprite_argelenken")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"vuelo_veloz",
 "nivel": 20
@@ -47,6 +46,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"garras_de_oro",
 "nivel": 28
 }, {
-"movimiento": &"llave_polar",
+"movimiento": &"planeo",
 "nivel": 30
 }])

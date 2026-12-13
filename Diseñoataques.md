@@ -34,7 +34,7 @@ Un dino solo puede tener **un estado a la vez** (quemado, paralizado, congelado 
   - 🟡 En cada combate nuevo, el daño vuelve a empezar en 2.
   - 🟡 Un dino de tipo **Hierro** no puede envenenarse.
   - Por ahora solo lo causa Savia letal (Silvatherium).
-- **Subir o bajar estadísticas:** dura hasta que el combate acabe; al terminar, el dino vuelve a lo que tenía originalmente. ✅ **El dino que recibe el cambio tiene su animación**: flechas doradas que suben si sube y flechas azules que caen si baja, sea cual sea la estadística (`interfaz.md`, 3.1).
+- **Subir o bajar estadísticas:** dura hasta que el combate acabe; al terminar, el dino vuelve a lo que tenía originalmente. ✅ **El dino que recibe el cambio tiene su animación**: la misma del "sube" de Ecorracido: destellos que suben, teñidos con el color de la estadística, si sube, y que caen si baja; vale para cualquier estadística (`interfaz.md`, 3.1).
 - **Retroceder:** el rival pierde su turno.
 - **Aturdir:** el rival pierde su siguiente acción.
 - **Atrapado** 🟡: el rival no puede cambiar de dino y pierde PS al final de cada turno durante 3 turnos (Enredo y Constrictor de acero).

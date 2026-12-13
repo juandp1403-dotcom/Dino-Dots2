@@ -1,6 +1,6 @@
 extends NivelTribu
 ## Nivel 2 — Tribu de los Tesos (GDD 7.4).
-## 1. Al entrar por primera vez, la contraparte (Rasputia o Genaro) regala un dino.
+## 1. Al entrar por primera vez, la contraparte (Finn o Luz) regala un dino.
 ## 2. Al hablar con Rosendo, un subordinado se acerca a pelear. 3. Después se puede retar al
 ## jefe de una vez o curarse antes (queda guardado). 4. Al vencer a Rosendo, él y sus 5
 ## hombres se van por la salida norte. Al perder, el jugador reaparece junto a Josefina.

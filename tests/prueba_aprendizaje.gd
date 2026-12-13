@@ -55,7 +55,7 @@ func _prueba_por_nivel() -> void:
 		[t_rey, 5, [&"aranazo", &"bola_de_fuego"], "Nivel 5: los dos primeros"],
 		[t_rey, 8, [&"aranazo", &"bola_de_fuego", &"mordisco", &"mordisco_pirico"], "Nivel 8: los cuatro primeros"],
 		[t_rey, 12, [&"mordisco", &"mordisco_pirico", &"meneo", &"salto_agil"], "Nivel 12: los 4 últimos"],
-		[t_doom, 17, [&"explosion_de_almas", &"garrazo", &"lanzallamas", &"tornado_dragon"], "T-Doom nivel 17: cuenta los de T-Rey"],
+		[t_doom, 17, [&"explosion_de_almas", &"garrazo", &"lanzallamas", &"grito_dragon"], "T-Doom nivel 17: cuenta los de T-Rey"],
 	]
 	for caso: Array in casos:
 		var obtenido: Array[StringName] = _ids(catalogo.ataques_por_nivel(caso[0], caso[1]))
@@ -168,10 +168,16 @@ func _prueba_guardado() -> void:
 
 # --- La pregunta en pantalla (AprenderAtaque) ---
 
-## Responde las preguntas de Dialogo con `respuestas` (índices, en orden) y acepta los textos.
+## Lo que mostró la pantalla de ataques cada vez que se eligió en ella: [filas, señalado, título del detalle].
+var vistos: Array = []
+
+
+## Responde las preguntas de Dialogo y la pantalla de ataques con `respuestas` (índices, en orden)
+## y acepta los textos.
 func _jugar(dino: DinoInstancia, mov: Movimiento, respuestas: Array[int]) -> Array:
 	var resultado: Array = []
 	var textos: PackedStringArray = []
+	vistos.clear()
 	# AprenderAtaque usa autoloads: se carga en tiempo de ejecución (las pruebas -s no pueden nombrarlo).
 	var script: GDScript = load("res://scripts/ui/aprender_ataque.gd")
 	var jugar: Callable = func() -> void: resultado.append(await script.call(&"ofrecer", dino, mov))
@@ -180,7 +186,19 @@ func _jugar(dino: DinoInstancia, mov: Movimiento, respuestas: Array[int]) -> Arr
 	for i: int in MAX_CUADROS:
 		if not resultado.is_empty():
 			break
-		if dialogo._menu.activo:
+		var pantallas: Array[Node] = root.get_tree().get_nodes_in_group(&"pantalla_aprender")
+		if not pantallas.is_empty() and pantallas[0]._resultado == -2:
+			# La pantalla de ataques: baja hasta el elegido (4 = el nuevo) y acepta.
+			var pantalla: Node = pantallas[0]
+			await process_frame
+			var objetivo_pantalla: int = pendientes.pop_front() if not pendientes.is_empty() else 0
+			for paso: int in objetivo_pantalla:
+				await _tocar(&"mover_abajo")
+			vistos.append([pantalla._filas.size(), pantalla.indice, pantalla.detalle.get_child(2).text])
+			await _tocar(&"aceptar")
+			while root.get_tree().get_nodes_in_group(&"pantalla_aprender").size() > 0:
+				await process_frame
+		elif dialogo._menu.activo:
 			await process_frame
 			var objetivo: int = pendientes.pop_front() if not pendientes.is_empty() else 0
 			for paso: int in objetivo:
@@ -210,10 +228,22 @@ func _prueba_dialogo() -> void:
 	r = await _jugar(dino, _mov(&"meneo"), [1, 0])
 	comprobar(r[0] == -1 and _ids(dino.ataques) == antes, "NO y dejar de aprender: no cambia nada")
 	comprobar(Array(r[1]).any(func(t: String) -> bool: return "no aprendió MENEO" in t), "Dice que no lo aprendió")
-	# Con 4: NO, y a "¿Dejar de aprender?" también NO: vuelve a preguntar; luego SÍ y olvida el cuarto.
+	comprobar(vistos.size() == 0, "Con NO no se abre la pantalla de ataques")
+	# Con 4: NO, y a "¿Dejar de aprender?" también NO: abre la pantalla y olvida el cuarto.
 	dino = estado.crear_dino(&"t_rey", 9)
-	r = await _jugar(dino, _mov(&"meneo"), [1, 1, 0, 3])
-	comprobar(r[0] == 3 and dino.ataques[3].id == &"meneo", "Si se arrepiente, vuelve a preguntar y al final aprende (hueco %d)" % r[0])
+	r = await _jugar(dino, _mov(&"meneo"), [1, 1, 3])
+	comprobar(r[0] == 3 and dino.ataques[3].id == &"meneo", "Si se arrepiente, va a la pantalla y al final aprende (hueco %d)" % r[0])
+	# La pantalla: 4 ataques más el nuevo, y el detalle sigue al cursor.
+	dino = estado.crear_dino(&"t_rey", 9)
+	r = await _jugar(dino, _mov(&"meneo"), [0, 1])
+	comprobar(vistos.size() == 1 and vistos[0][0] == 5, "La pantalla muestra los 4 ataques y el nuevo (%s)" % [vistos])
+	comprobar(vistos.size() == 1 and vistos[0][2] == "BOLA DE FUEGO", "El detalle muestra el ataque señalado (%s)" % [vistos])
+	# En la pantalla elige el nuevo: es no aprenderlo (con confirmación).
+	dino = estado.crear_dino(&"t_rey", 9)
+	antes = _ids(dino.ataques)
+	r = await _jugar(dino, _mov(&"meneo"), [0, 4, 0])
+	comprobar(r[0] == -1 and _ids(dino.ataques) == antes, "Elegir el nuevo en la pantalla y confirmar: no lo aprende")
+	comprobar(vistos.size() == 1 and vistos[0][1] == 4 and vistos[0][2] == "MENEO", "Señalando el nuevo, el detalle es el del nuevo (%s)" % [vistos])
 
 
 func _tocar(accion: StringName) -> void:

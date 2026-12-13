@@ -72,14 +72,17 @@ Objetos que afectan a los ataques (PA).
 
 ## Redes ✅/🟡
 
-✅ **Cada red es mejor que la anterior.** ✅ La **Red metálica asegura la captura.**
+✅ **Cada red es más potente que la anterior** (diseño del autor, 2026-12-12: arte/ui/referencias/3.png). ✅ La **Red de hierro** es muy potente: no asegura la captura, pero **la décima que se le lanza a un dino en el mismo combate lo atrapa seguro**, aunque sea legendario.
 
-| Objeto | Cómo atrapa (multiplicador) | Precio | Dónde se consigue | Desde | Aspecto 🟡 |
+| Objeto (id) | Cómo atrapa (multiplicador) | Precio | Dónde se consigue | Desde | Aspecto ✅ |
 |---|---|---|---|---|---|
-| **Red** 🟡 | ×1 | **40** | Harry; 5 de regalo del tipo raro; cráneos | El principio | Fibra trenzada, color paja |
-| **Red de cuero** 🟡 | ×1.5 | **120** | Harry; cráneos | 3.er líder | Tiras de cuero marrón con nudos gruesos |
-| **Red de hueso** 🟡 | ×2 | **300** | Harry; cráneos; ✅ regalo de la Cazadora de huesos (Cañón de los Huesos) | 6.º líder | Cuerdas con cuentas y anillas de hueso blanco que la hacen pesar |
-| **Red metálica** ✅ | **Siempre atrapa** ✅ | **3000** 🟡 | 🟡 Premio del **7.º líder**, Óxido (la Forja, la única tribu que trabaja el metal); después, Harry la vende | 7.º líder | Malla de hierro forjado que brilla |
+| **Red básica** (`red`) | ×1 | **40** | Harry; 5 de regalo del tipo raro; cráneos | El principio | Red simple de cuero, con lazos en las esquinas |
+| **Red resistente** (`red_cuero`) | ×1.75 | **120** | Harry; cráneos | 3.er líder | Reforzada con palos de madera atados |
+| **Red potente** (`red_hueso`) | ×2.5 | **300** | Harry; cráneos; ✅ regalo de la Cazadora de huesos (Cañón de los Huesos) | 6.º líder | Marco de palos con acabados de piedra |
+| **Red de hierro** (`red_metalica`) | ×4, y la décima atrapa seguro | **3000** 🟡 | 🟡 Premio del **7.º líder**, Óxido (la Forja, la única tribu que trabaja el metal); después, Harry la vende | 7.º líder | Malla de hierro gris |
+
+- **Al lanzarla:** vuela girando, cae sobre el dino y se cierra: se ve la red con un bulto oscuro dentro que se sacude.
+- **Si el dino la rompe, lo hace a su manera, según su tipo:** el fuego la quema, el agua la empapa y la arrastra, el hielo la congela y la parte en esquirlas, el rayo la chamusca, la planta la revienta con hojas, la tierra la sacude en polvo, el viento se la lleva, la lucha la rasga en dos, el hierro la corta en pedazos y el dragón la deshace con energía.
 
 ### Cómo funciona la captura 🟡
 - ✅ Se usa **solo contra dinos salvajes** 🟡, nunca contra los de un entrenador ("¡Ese dino ya tiene dueño!").
@@ -101,16 +104,21 @@ Objetos que afectan a los ataques (PA).
   |---|---|---|---|
   | Base de 280–330 (Voltardilla, Criolophus…) | 0.60 | 20 % | 60 % |
   | Base de 360 (Spirokraken, Hieratorei…) | 0.45 | 15 % | 45 % |
-  | Evolución salvaje (460–540) | 0.25 | 8 % | 25 % (50 % con Red de hueso) |
-  | Elasmodraco (500, muy raro) | 0.12 | 4 % | 12 % (24 % con Red de hueso) |
-  | Legendario (600) | 0.05 | 2 % | 5 % (15 % con Red de hueso y paralizado) |
+  | Evolución salvaje (460–540) | 0.25 | 8 % | 25 % (62 % con Red potente) |
+  | Elasmodraco (500, muy raro) | 0.12 | 4 % | 12 % (48 % con Red de hierro) |
+  | Legendario (600) | 0.05 | 2 % (7 % con Red de hierro) | 5 % (30 % con Red de hierro y paralizado); la 10.ª Red de hierro atrapa seguro |
 
 - **Al fallar:** "¡El dino rompió la red!". Se gasta la red y el turno, y el salvaje ataca.
 - **Al atrapar:**
   - Se le pone un mote (opcional).
   - Se anota completo en la Dinorecorder.
   - Si el equipo ya tiene 6 ✅, va al **corral** 🟡 (ver abajo).
-- 🟡 **El corral:** los dinos que no caben en el equipo se guardan en el **corral de Rufina**. Se cambian en cualquiera de sus tiendas, junto a la hoguera.
+- ✅ **El corral** (el autor, 2026-12-12): los dinos que no caben en el equipo se guardan en el **corral de Rufina**. Se cambian en cualquiera de sus tiendas, junto a la hoguera.
+  - Son **5 corrales, uno por región** (Tundra, Bosque, Ríos, Desierto y Volcán), con **15 espacios** cada uno: **75 dinos** en total.
+  - Cada corral tiene de fondo el paisaje de su región y los dinos se ven en pequeño, como en el PC de Pokémon. A la izquierda va el equipo y abajo el pergamino con el nombre, el nivel, los tipos y los PS del dino señalado.
+  - Z toma un dino y lo suelta en otro sitio (si hay otro, se cambian); X lo devuelve o cierra. En la cabecera, izquierda y derecha cambian de corral. Siempre queda un dino en el equipo.
+  - Un atrapado con el equipo lleno va al primer espacio libre. Si el equipo y los 75 espacios están llenos, no se puede lanzar una red.
+  - 🟡 El fondo de cada corral se hace al construir su región (por ahora Tundra y Bosque tienen el suyo; Ríos, Desierto y Volcán usan uno provisional de Dino-dots 1).
 
 ---
 
@@ -148,7 +156,8 @@ Para que los precios tengan sentido (GDD 11):
 
 | Origen | Monedas |
 |---|---|
-| Entrenador | 10 × el nivel de su as (un entrenador de nivel 6 da 60) |
+| Dino salvaje vencido ✅ | **15** (el autor, 2026-12-12: así no se queda sin redes tan rápido) |
+| Entrenador ✅ | 10 × el nivel de su as (un entrenador de nivel 6 da 60): ✅ el premio crece a la par que los precios de la tienda |
 | Jefe de banda | 20 × su nivel |
 | Líder | 40 × su nivel (el líder 1 da 360; el 8, 1200) |
 | Perder | −15 ✅ (heredado) |

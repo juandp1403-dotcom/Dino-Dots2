@@ -35,7 +35,9 @@ void fragment() {
 ## Nodos opcionales (fogatas, antorchas, grietas de lava) donde añadir parpadeo cálido.
 @export var luces_fuego: Array[Node2D] = []
 
-static var _textura_nube: Texture2D
+## Formas distintas de nube (se reparten entre las sombras).
+const FORMAS_NUBE: int = 3
+static var _texturas_nube: Dictionary[int, Texture2D] = {}
 static var _textura_luz: Texture2D
 
 var _capa_nubes: Node2D
@@ -185,24 +187,21 @@ func _crear_capa_nubes() -> void:
 	_capa_nubes.z_index = 3
 	add_child(_capa_nubes)
 
-	var mat_mul: CanvasItemMaterial = CanvasItemMaterial.new()
-	mat_mul.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
-	var tex: Texture2D = _obtener_textura_nube()
-
-	var tinte: Color = Color(0.84, 0.88, 0.96, 1.0)
+	# La sombra: una mancha suave, transparente por fuera (nada de rectángulos), del color de la
+	# sombra del cielo de cada bioma.
+	var sombra: Color = Color(0.10, 0.14, 0.30, 0.20)
 	if bioma == Bioma.VOLCAN or bioma == Bioma.CIMA:
-		tinte = Color(0.8, 0.76, 0.78, 1.0)
+		sombra = Color(0.18, 0.10, 0.10, 0.24)
 	elif bioma == Bioma.TUNDRA:
-		tinte = Color(0.86, 0.92, 1.0, 1.0)
+		sombra = Color(0.12, 0.20, 0.40, 0.16)
 
 	var area_total: float = maxf(1.0, area_mapa.size.x * area_mapa.size.y)
 	var cantidad: int = clampi(int(roundf(area_total / (180.0 * 140.0))), 2, 18)
 	for i: int in cantidad:
 		var nube: Sprite2D = Sprite2D.new()
-		nube.texture = tex
-		nube.material = mat_mul
-		nube.modulate = tinte
-		nube.scale = Vector2(randf_range(0.9, 1.6), randf_range(0.8, 1.3))
+		nube.texture = _obtener_textura_nube(i % FORMAS_NUBE)
+		nube.modulate = sombra
+		nube.scale = Vector2(randf_range(1.0, 1.6), randf_range(0.9, 1.3))
 		nube.position = Vector2(
 			randf_range(area_mapa.position.x - 40.0, area_mapa.end.x + 40.0),
 			randf_range(area_mapa.position.y - 30.0, area_mapa.end.y + 30.0)
@@ -313,32 +312,40 @@ func _degradado(desde: Color, hasta: Color) -> Gradient:
 	return grad
 
 
-static func _obtener_textura_nube() -> Texture2D:
-	if _textura_nube != null:
-		return _textura_nube
-	var ancho: int = 96
-	var alto: int = 48
+## Una forma de nube: varios lóbulos con el borde difuminado y un poco de ruido, blanca, con la
+## forma en el alfa. Se tiñe con `modulate` (el color y la fuerza de la sombra).
+static func _obtener_textura_nube(forma: int = 0) -> Texture2D:
+	if _texturas_nube.has(forma):
+		return _texturas_nube[forma]
+	var ancho: int = 128
+	var alto: int = 64
+	var azar: RandomNumberGenerator = RandomNumberGenerator.new()
+	azar.seed = 4021 + forma * 97
+	var lobulos: Array[Array] = []
+	var x: float = 22.0
+	while x < ancho - 22.0:
+		var radio: Vector2 = Vector2(azar.randf_range(14, 22), azar.randf_range(10, 16))
+		lobulos.append([Vector2(x, alto / 2.0 + azar.randf_range(-6, 6)), radio])
+		x += azar.randf_range(12, 20)
+	var ruido: FastNoiseLite = FastNoiseLite.new()
+	ruido.seed = azar.randi()
+	ruido.frequency = 0.08
 	var img: Image = Image.create(ancho, alto, false, Image.FORMAT_RGBA8)
-	img.fill(Color.WHITE)
-	var lobulos: Array[Array] = [
-		[Vector2(30, 26), Vector2(22, 12)],
-		[Vector2(50, 20), Vector2(26, 15)],
-		[Vector2(68, 27), Vector2(20, 11)],
-	]
-	for y: int in alto:
-		for x: int in ancho:
+	for py: int in alto:
+		for px: int in ancho:
 			var fuerza: float = 0.0
 			for lob: Array in lobulos:
 				var c: Vector2 = lob[0]
 				var r: Vector2 = lob[1]
-				var d: float = pow((x - c.x) / r.x, 2.0) + pow((y - c.y) / r.y, 2.0)
-				if d < 1.0:
-					fuerza = maxf(fuerza, 1.0 - d)
-			if fuerza > 0.0:
-				var sombra: float = 1.0 - clampf(fuerza * 0.28, 0.0, 0.24)
-				img.set_pixel(x, y, Color(sombra, sombra, sombra, 1.0))
-	_textura_nube = ImageTexture.create_from_image(img)
-	return _textura_nube
+				var d: float = pow((px - c.x) / r.x, 2.0) + pow((py - c.y) / r.y, 2.0)
+				fuerza = maxf(fuerza, 1.0 - d)
+			fuerza += ruido.get_noise_2d(px, py) * 0.18
+			var alfa: float = smoothstep(0.0, 0.45, fuerza)
+			if alfa > 0.0:
+				img.set_pixel(px, py, Color(1, 1, 1, alfa))
+	var textura: Texture2D = ImageTexture.create_from_image(img)
+	_texturas_nube[forma] = textura
+	return textura
 
 
 static func _obtener_textura_luz() -> Texture2D:

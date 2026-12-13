@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/trompada.tres" id="4_wg03j"]
 [ext_resource type="Resource" path="res://data/movimientos/serenata.tres" id="5_f16t6"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_pbise"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/tundruthus.png" id="sprite_tundruthus"]
 
 [resource]
 script = ExtResource("6_pbise")
 id = &"tundruthus"
-numero = 29
+numero = 28
 nombre = "Tundruthus"
-sprite_frente = ExtResource("sprite_tundruthus")
 tipo = "Tierra"
 tipo_secundario = "Hielo"
 total_stats = 500
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_6bi3h")]([ExtResource("2_bi2t2"), ExtResource("3_t33xa"), ExtResource("4_wg03j"), ExtResource("5_f16t6")])
 color_principal = Color(0.47843137, 0.3529412, 0.2509804, 1)
+sprite_frente = ExtResource("sprite_tundruthus")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"serenata",
 "nivel": 18
@@ -44,6 +43,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"marfil_helado",
 "nivel": 28
 }, {
-"movimiento": &"patadon_terrestre",
+"movimiento": &"aliento_gelido",
 "nivel": 30
 }])

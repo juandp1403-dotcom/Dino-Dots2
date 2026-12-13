@@ -23,12 +23,16 @@ func _preparar(ruta_guardado: String) -> void:
 	estado = autoload("EstadoJuego")
 	transicion = autoload("Transicion")
 	estado.ruta_guardado = ruta_guardado
+	# El título solo ve las ranuras de la prueba, no las partidas reales.
+	estado.rutas_ranuras = PackedStringArray([ruta_guardado, ruta_guardado.replace(".json", "_2.json")])
 	Engine.time_scale = ESCALA_TIEMPO
 
 
 func _limpiar(ruta_guardado: String) -> void:
 	Engine.time_scale = 1.0
 	estado.ruta_guardado = estado.RUTA_GUARDADO_POR_DEFECTO
+	estado.rutas_ranuras = estado.RUTAS_RANURAS
+	estado.ranura = 0
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta_guardado))
 
 

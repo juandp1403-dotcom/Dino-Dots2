@@ -1,7 +1,7 @@
 extends SceneTree
 ## Herramienta: capturas del Hito 3b (Dino-dots 2).
 ## Equipo de 6 con un dino paralizado contra un rival envenenado: etiquetas PAR / ENV, la pantalla
-## DINOS con 6 filas y la pregunta de AprenderAtaque al subir de nivel con 4 ataques.
+## DINOS con 6 filas y la pregunta de AprenderAtaque al subir de nivel con 4 ataques y la pantalla para elegir cuál olvidar.
 ## Uso: godot --path . -s res://tests/herramientas/captura_efectos.gd -- <carpeta_salida>
 
 var carpeta: String
@@ -58,8 +58,16 @@ func _initialize() -> void:
 	await _cuadros(10)
 	await _captura("03_quiere_aprender")
 	await _tocar(&"aceptar")
-	await _hasta(func() -> bool: return dialogo._menu.activo)
+	await _hasta(func() -> bool: return not get_nodes_in_group(&"pantalla_aprender").is_empty())
+	await _cuadros(20)
 	await _captura("04_cual_olvida")
+	await _tocar(&"mover_abajo")
+	await _cuadros(6)
+	await _captura("05_olvidaria_el_segundo")
+	await _tocar(&"mover_arriba")
+	await _tocar(&"mover_arriba")
+	await _cuadros(6)
+	await _captura("06_el_nuevo")
 	quit()
 
 

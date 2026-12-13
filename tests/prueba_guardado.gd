@@ -32,7 +32,7 @@ func ejecutar() -> void:
 	for id: StringName in estado.equipo_steller:
 		comprobar(id in estado.CANDIDATOS_STELLER, "%s es un candidato de Planta" % id)
 		comprobar(catalogo.obtener_especie(id).tipo == "Planta", "%s es de tipo Planta" % id)
-	comprobar(estado.limpiar_nombre("   ", estado.PERSONAJE_HOMBRE) == "Kum", "Nombre por defecto si se deja vacío")
+	comprobar(estado.limpiar_nombre("   ", estado.PERSONAJE_HOMBRE) == "Finn", "Nombre por defecto si se deja vacío")
 
 	# --- Jugar un poco ---
 	estado.dar_dino_inicial(&"mozza")
@@ -77,7 +77,7 @@ func ejecutar() -> void:
 
 	# --- Base de datos: cada partida tiene su id, aunque se repita el nombre ---
 	var ficha: Dictionary = estado.a_ficha()
-	comprobar(ficha["escenario"] == "1 Steller" and ficha["dinos"] == [3], "La ficha lleva el escenario y los dinos: %s %s" % [ficha["escenario"], ficha["dinos"]])
+	comprobar(ficha["escenario"] == "1 Steller" and ficha["dinos"] == [catalogo.obtener_especie(&"mozza").numero], "La ficha lleva el escenario y los dinos: %s %s" % [ficha["escenario"], ficha["dinos"]])
 	comprobar(ficha["pocion"] == 6 and ficha["superpocion"] == 1 and ficha["dinero"] == 100, "La ficha lleva la mochila y el dinero")
 	var tocayo: Node = (load(SCRIPT_ESTADO) as GDScript).new()
 	tocayo.ruta_guardado = RUTA_PRUEBA
@@ -144,7 +144,39 @@ func ejecutar() -> void:
 
 	_borrar_archivo()
 	comprobar(not estado.cargar(), "Sin archivo, cargar() devuelve false")
+	_ranuras(estado)
 	estado.ruta_guardado = estado.RUTA_GUARDADO_POR_DEFECTO
+
+
+## Dos partidas a la vez: cada una en su ranura, sin pisarse.
+func _ranuras(estado: Node) -> void:
+	comprobar(estado.RUTAS_RANURAS.size() == 2 and estado.RUTAS_RANURAS[0] == estado.RUTA_GUARDADO_POR_DEFECTO, "Hay 2 ranuras y la 1 es el guardado de siempre")
+	var rutas: PackedStringArray = ["user://prueba_ranura_1.json", "user://prueba_ranura_2.json"]
+	for ruta: String in rutas:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+	estado.rutas_ranuras = rutas
+	comprobar(not estado.hay_alguna_partida(), "Sin partidas en ninguna ranura")
+	estado.nueva_partida(estado.PERSONAJE_HOMBRE, "Uno")
+	estado.dar_dino_inicial(&"t_rey")
+	for id: StringName in [&"mozza", &"trice", &"criolophus", &"truenolobo", &"mamuthus"]:
+		estado.agregar_dino(id)
+	estado.usar_ranura(0)
+	comprobar(estado.guardar() == OK and estado.hay_alguna_partida(), "Se guarda en la ranura 1")
+	estado.nueva_partida(estado.PERSONAJE_MUJER, "Dos")
+	estado.dar_dino_inicial(&"mozza")
+	estado.usar_ranura(1)
+	comprobar(estado.guardar() == OK and estado.ruta_guardado == rutas[1], "Y otra en la ranura 2")
+	var primera: Dictionary = estado.partida_guardada(rutas[0])
+	var segunda: Dictionary = estado.partida_guardada(rutas[1])
+	comprobar(primera["nombre"] == "Uno" and primera["dinos"].size() == 6 and segunda["nombre"] == "Dos", "Las dos se leen por separado, con los 6 dinos")
+	estado.usar_ranura(0)
+	comprobar(estado.cargar() and estado.nombre_jugador == "Uno" and estado.equipo.size() == 6, "Se carga la de la ranura 1")
+	estado.usar_ranura(1)
+	comprobar(estado.cargar() and estado.nombre_jugador == "Dos", "Y la de la ranura 2")
+	for ruta: String in rutas:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+	estado.rutas_ranuras = estado.RUTAS_RANURAS
+	estado.ranura = 0
 
 
 func _borrar_archivo() -> void:

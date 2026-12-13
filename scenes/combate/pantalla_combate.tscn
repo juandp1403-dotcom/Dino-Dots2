@@ -22,9 +22,9 @@ mouse_filter = 2
 layout_mode = 3
 anchors_preset = 0
 offset_left = 138.0
-offset_top = -8.0
+offset_top = -16.0
 offset_right = 234.0
-offset_bottom = 76.0
+offset_bottom = 68.0
 mouse_filter = 2
 script = ExtResource("2_sprite")
 
@@ -32,35 +32,35 @@ script = ExtResource("2_sprite")
 layout_mode = 3
 anchors_preset = 0
 offset_left = 10.0
-offset_top = 28.0
+offset_top = 20.0
 offset_right = 106.0
-offset_bottom = 112.0
+offset_bottom = 104.0
 mouse_filter = 2
 script = ExtResource("2_sprite")
 de_espaldas = true
 
 [node name="CajaRival" type="Panel" parent="."]
 offset_left = 4.0
-offset_top = 6.0
-offset_right = 120.0
-offset_bottom = 35.0
+offset_top = 4.0
+offset_right = 112.0
+offset_bottom = 38.0
 mouse_filter = 2
 theme_type_variation = &"Tabla"
 
 [node name="Nombre" type="Label" parent="CajaRival"]
 layout_mode = 0
 offset_left = 7.0
-offset_top = 2.0
-offset_right = 82.0
-offset_bottom = 15.0
+offset_top = 3.0
+offset_right = 77.0
+offset_bottom = 16.0
 theme_type_variation = &"TextoTabla"
 
 [node name="Nivel" type="Label" parent="CajaRival"]
 layout_mode = 0
-offset_left = 84.0
-offset_top = 2.0
-offset_right = 109.0
-offset_bottom = 15.0
+offset_left = 74.0
+offset_top = 3.0
+offset_right = 101.0
+offset_bottom = 16.0
 theme_type_variation = &"NivelTabla"
 text = "Nv5"
 horizontal_alignment = 2
@@ -68,46 +68,46 @@ horizontal_alignment = 2
 [node name="Barra" type="Control" parent="CajaRival"]
 layout_mode = 0
 offset_left = 7.0
-offset_top = 16.0
-offset_right = 87.0
-offset_bottom = 23.0
+offset_top = 17.0
+offset_right = 79.0
+offset_bottom = 24.0
 mouse_filter = 2
 script = ExtResource("3_barra")
 
 [node name="Quemado" type="Label" parent="CajaRival"]
 visible = false
 layout_mode = 0
-offset_left = 89.0
-offset_top = 14.0
-offset_right = 109.0
-offset_bottom = 25.0
+offset_left = 81.0
+offset_top = 15.0
+offset_right = 101.0
+offset_bottom = 26.0
 theme_type_variation = &"TextoTabla"
 text = "QUE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CajaJugador" type="Panel" parent="."]
-offset_left = 122.0
+offset_left = 124.0
 offset_top = 69.0
-offset_right = 238.0
-offset_bottom = 111.0
+offset_right = 236.0
+offset_bottom = 113.0
 mouse_filter = 2
 theme_type_variation = &"Tabla"
 
 [node name="Nombre" type="Label" parent="CajaJugador"]
 layout_mode = 0
 offset_left = 7.0
-offset_top = 2.0
-offset_right = 82.0
-offset_bottom = 15.0
+offset_top = 3.0
+offset_right = 79.0
+offset_bottom = 16.0
 theme_type_variation = &"TextoTabla"
 
 [node name="Nivel" type="Label" parent="CajaJugador"]
 layout_mode = 0
-offset_left = 84.0
-offset_top = 2.0
-offset_right = 109.0
-offset_bottom = 15.0
+offset_left = 76.0
+offset_top = 3.0
+offset_right = 105.0
+offset_bottom = 16.0
 theme_type_variation = &"NivelTabla"
 text = "Nv5"
 horizontal_alignment = 2
@@ -115,17 +115,17 @@ horizontal_alignment = 2
 [node name="Barra" type="Control" parent="CajaJugador"]
 layout_mode = 0
 offset_left = 7.0
-offset_top = 16.0
-offset_right = 87.0
-offset_bottom = 23.0
+offset_top = 17.0
+offset_right = 79.0
+offset_bottom = 24.0
 mouse_filter = 2
 script = ExtResource("3_barra")
 
 [node name="PS" type="Label" parent="CajaJugador"]
 layout_mode = 0
-offset_left = 49.0
+offset_left = 45.0
 offset_top = 22.0
-offset_right = 109.0
+offset_right = 105.0
 offset_bottom = 35.0
 theme_type_variation = &"TextoTabla"
 text = "0/0"
@@ -135,7 +135,7 @@ horizontal_alignment = 2
 layout_mode = 0
 offset_left = 7.0
 offset_top = 33.0
-offset_right = 109.0
+offset_right = 105.0
 offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("6_exp")
@@ -143,17 +143,17 @@ script = ExtResource("6_exp")
 [node name="Quemado" type="Label" parent="CajaJugador"]
 visible = false
 layout_mode = 0
-offset_left = 89.0
-offset_top = 14.0
-offset_right = 109.0
-offset_bottom = 25.0
+offset_left = 81.0
+offset_top = 15.0
+offset_right = 105.0
+offset_bottom = 26.0
 theme_type_variation = &"TextoTabla"
 text = "QUE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CajaTexto" type="Panel" parent="."]
-offset_top = 112.0
+offset_top = 113.0
 offset_right = 240.0
 offset_bottom = 160.0
 mouse_filter = 2
@@ -162,7 +162,7 @@ script = ExtResource("4_caja")
 [node name="PanelAcciones" type="Panel" parent="."]
 visible = false
 offset_left = 116.0
-offset_top = 112.0
+offset_top = 113.0
 offset_right = 240.0
 offset_bottom = 160.0
 mouse_filter = 2
@@ -183,26 +183,26 @@ variacion_texto = &"TextoTabla"
 
 [node name="PanelMovimientos" type="Panel" parent="."]
 visible = false
-offset_top = 109.0
+offset_top = 113.0
 offset_right = 164.0
 offset_bottom = 160.0
 mouse_filter = 2
 
 [node name="Menu" type="Control" parent="PanelMovimientos"]
 anchors_preset = 0
-offset_left = 6.0
-offset_top = 3.0
-offset_right = 158.0
-offset_bottom = 47.0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 160.0
+offset_bottom = 44.0
 mouse_filter = 2
 script = ExtResource("5_menu")
-ancho_columna = 150.0
-alto_fila = 11.0
+ancho_columna = 140.0
+alto_fila = 10.0
 
 [node name="PanelInfoMovimiento" type="Panel" parent="."]
 visible = false
 offset_left = 164.0
-offset_top = 109.0
+offset_top = 113.0
 offset_right = 240.0
 offset_bottom = 160.0
 mouse_filter = 2
@@ -210,41 +210,16 @@ mouse_filter = 2
 [node name="PA" type="Label" parent="PanelInfoMovimiento"]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 9.0
+offset_top = 8.0
 offset_right = 70.0
-offset_bottom = 22.0
+offset_bottom = 21.0
 
 [node name="Tipo" type="Label" parent="PanelInfoMovimiento"]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 25.0
+offset_top = 23.0
 offset_right = 70.0
-offset_bottom = 38.0
-
-[node name="PanelMochila" type="Panel" parent="."]
-visible = false
-offset_top = 99.0
-offset_right = 240.0
-offset_bottom = 160.0
-mouse_filter = 2
-
-[node name="Menu" type="Control" parent="PanelMochila"]
-anchors_preset = 0
-offset_left = 6.0
-offset_top = 4.0
-offset_right = 126.0
-offset_bottom = 44.0
-mouse_filter = 2
-script = ExtResource("5_menu")
-ancho_columna = 120.0
-
-[node name="Descripcion" type="Label" parent="PanelMochila"]
-layout_mode = 0
-offset_left = 134.0
-offset_top = 9.0
-offset_right = 234.0
-offset_bottom = 39.0
-autowrap_mode = 2
+offset_bottom = 36.0
 
 [node name="Fundido" type="ColorRect" parent="."]
 offset_right = 240.0

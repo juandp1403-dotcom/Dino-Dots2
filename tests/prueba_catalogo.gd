@@ -129,7 +129,7 @@ func _prueba_especies(dinos: Array[Dictionary], ataques: Array[Dictionary]) -> v
 			comprobar(id in usuarios.get(mov, []), "%s usa %s, pero no está en su columna 'Lo usan'" % [id, mov])
 		comprobar(esp.es_legendario == datos["legendario"], "%s: legendario %s" % [id, esp.es_legendario])
 		comprobar(esp.nivel_evolucion == datos["nivel_evolucion"], "%s: evoluciona al %d (DiseñoDinos.md dice %d)" % [id, esp.nivel_evolucion, datos["nivel_evolucion"]])
-		comprobar(esp.sprite_frente != null or esp.numero > catalogo.ULTIMO_NUMERO_DINO_DOTS_1, "%s: los de Dino-dots 1 conservan su sprite" % id)
+		comprobar(esp.sprite_frente != null or not catalogo.es_de_dino_dots_1(esp), "%s: los de Dino-dots 1 conservan su sprite" % id)
 		if esp.es_legendario:
 			legendarios += 1
 			comprobar(not esp.evoluciona() and esp.aprendizaje.is_empty(), "%s: los legendarios no evolucionan ni aprenden ataques" % id)
@@ -144,12 +144,21 @@ func _prueba_especies(dinos: Array[Dictionary], ataques: Array[Dictionary]) -> v
 			if comprobar(catalogo.existe_especie(StringName(usuario)), "%s: 'Lo usan' nombra a '%s', que no existe" % [mov_id, usuario]):
 				var suyos: Array = catalogo.obtener_especie(StringName(usuario)).movimientos.map(func(m: Movimiento) -> String: return String(m.id))
 				comprobar(mov_id in suyos, "%s está en la columna 'Lo usan' de %s, pero no entre sus ataques" % [usuario, mov_id])
-	# Números únicos: 1–15 los de Dino-dots 1 (no cambian) y 16–55 los nuevos.
+	# Números únicos del 1 al 55 (la Dinorecorder): cada evolución detrás de su dino, los iniciales
+	# primero, luego los legendarios y Elasmodraco el último.
 	var numeros: Array[int] = []
 	for id: StringName in catalogo.ids_especies():
 		numeros.append(catalogo.obtener_especie(id).numero)
 	numeros.sort()
 	comprobar(numeros == Array(range(1, TOTAL_ESPECIES + 1), TYPE_INT, "", null), "Los números de las especies van del 1 al %d sin repetir" % TOTAL_ESPECIES)
+	for id: StringName in catalogo.ids_especies():
+		var esp: DinoEspecie = catalogo.obtener_especie(id)
+		if catalogo.existe_especie(esp.evoluciona_a):
+			comprobar(catalogo.obtener_especie(esp.evoluciona_a).numero == esp.numero + 1, "%s: su evolución va justo detrás en la Dinorecorder" % id)
+	comprobar(catalogo.obtener_especie(&"t_rey").numero == 1 and catalogo.obtener_especie(&"elasmodraco").numero == TOTAL_ESPECIES, "Empieza T-Rey y termina Elasmodraco")
+	for id: StringName in catalogo.ids_especies():
+		if catalogo.obtener_especie(id).es_legendario:
+			comprobar(catalogo.obtener_especie(id).numero >= TOTAL_ESPECIES - 4, "%s: los legendarios van al final" % id)
 	# El contenido heredado sigue viendo las 15 de Dino-dots 1 (4 Fuego, 4 Agua, 4 Planta, 3 Tierra).
 	var por_tipo: Dictionary = {"Fuego": 4, "Agua": 4, "Planta": 4, "Tierra": 3}
 	for tipo: String in por_tipo:

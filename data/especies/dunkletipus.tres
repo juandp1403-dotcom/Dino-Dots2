@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_d1l4s")
 id = &"dunkletipus"
-numero = 8
+numero = 15
 nombre = "Dunkletipus"
 tipo = "Agua"
 total_stats = 300
@@ -35,16 +35,16 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"meneo",
 "nivel": 5
 }, {
-"movimiento": &"coletazo_marino",
+"movimiento": &"agua_control",
 "nivel": 6
 }, {
-"movimiento": &"agua_control",
+"movimiento": &"coletazo_marino",
 "nivel": 8
 }, {
 "movimiento": &"pulsochorro",
 "nivel": 10
 }, {
-"movimiento": &"cola_ferroza",
+"movimiento": &"giro_torpedo",
 "nivel": 12
 }, {
 "movimiento": &"guillotina",

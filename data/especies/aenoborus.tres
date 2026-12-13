@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/ventisca.tres" id="4_vwii4"]
 [ext_resource type="Resource" path="res://data/movimientos/aullido_boreal.tres" id="5_iss6p"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_qwkva"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/aenoborus.png" id="sprite_aenoborus"]
 
 [resource]
 script = ExtResource("6_qwkva")
 id = &"aenoborus"
-numero = 47
+numero = 46
 nombre = "Aenoborus"
-sprite_frente = ExtResource("sprite_aenoborus")
 tipo = "Eléctrico"
 tipo_secundario = "Hielo"
 total_stats = 480
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_0d6ru")]([ExtResource("2_rfsao"), ExtResource("3_sg2iw"), ExtResource("4_vwii4"), ExtResource("5_iss6p")])
 color_principal = Color(0.9098039, 0.9411765, 0.972549, 1)
+sprite_frente = ExtResource("sprite_aenoborus")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"aullido_boreal",
 "nivel": 18
@@ -38,18 +37,18 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"desgarro_electrico",
 "nivel": 21
 }, {
-"movimiento": &"carga_aleta",
+"movimiento": &"aliento_gelido",
 "nivel": 23
 }, {
 "movimiento": &"ventisca",
 "nivel": 25
 }, {
-"movimiento": &"ventarron",
+"movimiento": &"choque_estatico",
 "nivel": 26
 }, {
 "movimiento": &"colmillo_de_escarcha",
 "nivel": 28
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"mordisco",
 "nivel": 30
 }])

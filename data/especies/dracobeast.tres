@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_4x1bn")
 id = &"dracobeast"
-numero = 6
+numero = 11
 nombre = "Dracobeast"
 tipo = "Fuego"
 total_stats = 360
@@ -32,19 +32,19 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"garrazo",
 "nivel": 5
 }, {
-"movimiento": &"grito_dragon",
+"movimiento": &"lanzallamas",
 "nivel": 5
 }, {
 "movimiento": &"mordisco",
 "nivel": 6
 }, {
-"movimiento": &"bola_de_fuego",
+"movimiento": &"mordisco_pirico",
 "nivel": 10
 }, {
-"movimiento": &"lanzallamas",
+"movimiento": &"grito_dragon",
 "nivel": 12
 }, {
-"movimiento": &"aleteo",
+"movimiento": &"meneo",
 "nivel": 14
 }, {
 "movimiento": &"fragua_viva",

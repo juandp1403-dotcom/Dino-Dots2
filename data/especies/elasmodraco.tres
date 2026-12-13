@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/grito_dragon.tres" id="4_5nx3u"]
 [ext_resource type="Resource" path="res://data/movimientos/furia_abisal.tres" id="5_oqukq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_8l5hh"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/elasmodraco.png" id="sprite_elasmodraco"]
 
 [resource]
 script = ExtResource("6_8l5hh")
 id = &"elasmodraco"
-numero = 45
+numero = 55
 nombre = "Elasmodraco"
-sprite_frente = ExtResource("sprite_elasmodraco")
 tipo = "Dragón"
 tipo_secundario = "Agua"
 total_stats = 500
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_05ycb")]([ExtResource("2_pbn7g"), ExtResource("3_ygpyo"), ExtResource("4_5nx3u"), ExtResource("5_oqukq")])
 color_principal = Color(0.11764706, 0.30980393, 0.47843137, 1)
+sprite_frente = ExtResource("sprite_elasmodraco")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"tornado_dragon",
 "nivel": 5

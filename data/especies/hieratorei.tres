@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/aleteo.tres" id="4_m4bi2"]
 [ext_resource type="Resource" path="res://data/movimientos/emboscada_voladora.tres" id="5_xfxy1"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_gbumm"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/hieratorei.png" id="sprite_hieratorei"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_gbumm")
 id = &"hieratorei"
 numero = 35
 nombre = "Hieratorei"
-sprite_frente = ExtResource("sprite_hieratorei")
 tipo = "Volador"
 total_stats = 360
 perfil = Dictionary[String, String]({
@@ -27,6 +25,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_mlvwx")]([ExtResource("2_agpce"), ExtResource("3_ge03e"), ExtResource("4_m4bi2"), ExtResource("5_xfxy1")])
 color_principal = Color(0.47843137, 0.33333334, 0.1882353, 1)
+sprite_frente = ExtResource("sprite_hieratorei")
 evoluciona_a = &"argelenken"
 nivel_evolucion = 20
 aprendizaje = Array[Dictionary]([{

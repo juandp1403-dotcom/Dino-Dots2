@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/llave_polar.tres" id="4_dxx5j"]
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_nha35"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_p0ee4"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/glacitaurus.png" id="sprite_glacitaurus"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_p0ee4")
 id = &"glacitaurus"
 numero = 40
 nombre = "Glacitaurus"
-sprite_frente = ExtResource("sprite_glacitaurus")
 tipo = "Hielo"
 tipo_secundario = "Lucha"
 total_stats = 480
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_5dinv")]([ExtResource("2_crss4"), ExtResource("3_hjj8y"), ExtResource("4_dxx5j"), ExtResource("5_nha35")])
 color_principal = Color(0.78431374, 0.89411765, 0.9411765, 1)
+sprite_frente = ExtResource("sprite_glacitaurus")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"llave_polar",
 "nivel": 18
@@ -38,12 +37,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"aurora_boreal",
 "nivel": 22
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"ecorracido",
 "nivel": 26
 }, {
 "movimiento": &"avalancha",
 "nivel": 28
 }, {
-"movimiento": &"patadon_terrestre",
+"movimiento": &"aliento_gelido",
 "nivel": 30
 }])

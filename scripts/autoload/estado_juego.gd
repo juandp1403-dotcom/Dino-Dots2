@@ -35,7 +35,7 @@ const ULTIMO_NIVEL: int = 5
 
 const PERSONAJE_HOMBRE: String = "hombre"
 const PERSONAJE_MUJER: String = "mujer"
-const NOMBRE_POR_DEFECTO: Dictionary[String, String] = {PERSONAJE_HOMBRE: "Kum", PERSONAJE_MUJER: "Ara"}
+const NOMBRE_POR_DEFECTO: Dictionary[String, String] = {PERSONAJE_HOMBRE: "Finn", PERSONAJE_MUJER: "Luz"}
 const LARGO_MAX_NOMBRE: int = 8
 
 ## Banderas de progreso (GDD 12.1).
@@ -83,8 +83,8 @@ const LIDERES: Dictionary[StringName, String] = {
 const ESCENA_POSTGAME: String = "res://scenes/cinematicas/postgame.tscn"
 const ESCENA_CIMA_POSTGAME: String = "res://scenes/niveles/nivel_5_postgame.tscn"
 
-## La contraparte: el personaje que el jugador no eligió.
-const NOMBRES_CONTRAPARTE: Dictionary[String, String] = {PERSONAJE_HOMBRE: "Rasputia", PERSONAJE_MUJER: "Genaro"}
+## La contraparte (el rival): el personaje que el jugador no eligió, con su nombre de siempre (Finn o Luz).
+const NOMBRES_CONTRAPARTE: Dictionary[String, String] = {PERSONAJE_HOMBRE: NOMBRE_POR_DEFECTO[PERSONAJE_MUJER], PERSONAJE_MUJER: NOMBRE_POR_DEFECTO[PERSONAJE_HOMBRE]}
 const ESPECIE_ARCTODUS: StringName = &"arctodus"
 const BESTIAS: Array[StringName] = [&"saberbeast", &"mamuthus"]
 ## Los más fuertes de Fuego, Planta y Agua según la historia.
@@ -101,8 +101,15 @@ const TIPOS_SUBORDINADO: Array[String] = [Movimiento.TIPO_FUEGO, Movimiento.TIPO
 const MAX_REPETIDOS: Dictionary[String, int] = {"equipo_steller": 0, "equipo_rosendo": 1, "equipo_kelvin": 1, "equipo_sekita": 1}
 const MAX_SORTEOS: int = 100
 
-## Se puede cambiar en las pruebas para no tocar la partida real.
+## Dos partidas guardadas, una por ranura (el autor, 2026-12-12). La 1 es el save.json de siempre.
+const RUTAS_RANURAS: PackedStringArray = [RUTA_GUARDADO_POR_DEFECTO, "user://save_2.json"]
+
+## Donde se guarda y se carga ahora (la de la ranura en uso). Se puede cambiar en las pruebas para no tocar la
+## partida real.
 var ruta_guardado: String = RUTA_GUARDADO_POR_DEFECTO
+## Los archivos de cada ranura (las pruebas los cambian) y la ranura en uso.
+var rutas_ranuras: PackedStringArray = RUTAS_RANURAS
+var ranura: int = 0
 
 ## Distinto en cada partida nueva: dos jugadores con el mismo nombre nunca se mezclan.
 var id_partida: String = ""
@@ -111,8 +118,9 @@ var nombre_jugador: String = ""
 var monedas: int = 0
 var mochila: Dictionary[StringName, int] = {}
 var equipo: Array[DinoInstancia] = []
-## Corral de Rufina (objetos.md, Redes): los dinos que no caben en el equipo.
-var corral: Array[DinoInstancia] = []
+## Corral de Rufina (objetos.md, Redes): los dinos que no caben en el equipo. Siempre mide
+## Balance.ESPACIOS_CORRAL: el espacio `i` es el `i % 15` del corral `i / 15`; null = vacío.
+var corral: Array[DinoInstancia] = corral_vacio()
 ## Dinorecorder (GDD 6.3.3): especies vistas (boceto) y capturadas (todos los datos), en el orden
 ## en que se anotaron.
 var dinos_vistos: Array[StringName] = []
@@ -179,7 +187,7 @@ func reiniciar() -> void:
 	monedas = 0
 	mochila = {}
 	equipo = []
-	corral = []
+	corral = corral_vacio()
 	dinos_vistos = []
 	dinos_capturados = []
 	lugar_curacion = CURACION_INICIAL.duplicate()
@@ -202,7 +210,7 @@ func reiniciar() -> void:
 
 static func limpiar_nombre(texto: String, p_personaje: String) -> String:
 	var limpio: String = texto.strip_edges().left(LARGO_MAX_NOMBRE)
-	return limpio if not limpio.is_empty() else NOMBRE_POR_DEFECTO.get(p_personaje, "Kum")
+	return limpio if not limpio.is_empty() else NOMBRE_POR_DEFECTO.get(p_personaje, "Finn")
 
 
 # --- Contraparte ---
@@ -307,29 +315,106 @@ func dino_capturado(id_especie: StringName) -> bool:
 	return id_especie in dinos_capturados
 
 
-## Guarda un dino atrapado: al equipo si cabe; si no, al corral de Rufina. Devuelve true si fue al equipo.
+## Guarda un dino atrapado: al equipo si cabe; si no, al primer espacio libre del corral de Rufina.
+## Devuelve true si fue al equipo. (Con todo lleno no se puede lanzar una red: `hay_sitio_para_atrapar`.)
 func guardar_capturado(dino: DinoInstancia) -> bool:
 	anotar_capturado(dino.especie.id)
 	if equipo_lleno():
-		corral.append(dino)
+		guardar_en_corral(dino)
 		return false
 	equipo.append(dino)
 	return true
 
 
-## En la tienda de Rufina: el dino `indice` del equipo pasa al corral (siempre queda uno en el equipo).
-func dejar_en_corral(indice: int) -> bool:
+func hay_sitio_para_atrapar() -> bool:
+	return not equipo_lleno() or not corral_lleno()
+
+
+static func corral_vacio() -> Array[DinoInstancia]:
+	var espacios: Array[DinoInstancia] = []
+	espacios.resize(Balance.ESPACIOS_CORRAL)
+	return espacios
+
+
+## Cuántos dinos hay en el corral (en uno solo, si se da `numero_corral`).
+func dinos_en_corral(numero_corral: int = -1) -> int:
+	var total: int = 0
+	for i: int in corral.size():
+		if corral[i] != null and (numero_corral < 0 or i / Balance.ESPACIOS_POR_CORRAL == numero_corral):
+			total += 1
+	return total
+
+
+func corral_lleno() -> bool:
+	return dinos_en_corral() >= Balance.ESPACIOS_CORRAL
+
+
+## El primer espacio libre del corral (-1 si está lleno), empezando a buscar en `desde`.
+func espacio_libre(desde: int = 0) -> int:
+	for k: int in corral.size():
+		var i: int = (desde + k) % corral.size()
+		if corral[i] == null:
+			return i
+	return -1
+
+
+## Pone un dino en el primer espacio libre del corral. Devuelve el espacio (-1 si no cabía).
+func guardar_en_corral(dino: DinoInstancia, desde: int = 0) -> int:
+	var espacio: int = espacio_libre(desde)
+	if espacio >= 0:
+		corral[espacio] = dino
+	return espacio
+
+
+## En la tienda de Rufina: el dino `indice` del equipo pasa al corral, al `espacio` dado (libre) o al
+## primero libre. Siempre queda uno en el equipo.
+func dejar_en_corral(indice: int, espacio: int = -1) -> bool:
 	if indice < 0 or indice >= equipo.size() or equipo.size() <= 1:
 		return false
-	corral.append(equipo.pop_at(indice))
+	if espacio < 0:
+		espacio = espacio_libre()
+	if espacio < 0 or espacio >= corral.size() or corral[espacio] != null:
+		return false
+	corral[espacio] = equipo.pop_at(indice)
 	return true
 
 
-## En la tienda de Rufina: el dino `indice` del corral pasa al equipo, si cabe.
-func sacar_del_corral(indice: int) -> bool:
-	if indice < 0 or indice >= corral.size() or equipo_lleno():
+## En la tienda de Rufina: el dino del `espacio` del corral pasa al final del equipo, si cabe.
+func sacar_del_corral(espacio: int) -> bool:
+	if espacio < 0 or espacio >= corral.size() or corral[espacio] == null or equipo_lleno():
 		return false
-	equipo.append(corral.pop_at(indice))
+	equipo.append(corral[espacio])
+	corral[espacio] = null
+	return true
+
+
+## Cambia de sitio dos espacios del corral (uno puede estar vacío).
+func mover_en_corral(desde: int, hasta: int) -> bool:
+	if desde < 0 or hasta < 0 or desde >= corral.size() or hasta >= corral.size() or corral[desde] == null:
+		return false
+	var otro: DinoInstancia = corral[hasta]
+	corral[hasta] = corral[desde]
+	corral[desde] = otro
+	return true
+
+
+## El dino `indice` del equipo y el del `espacio` (ocupado) del corral se cambian el sitio.
+func cambiar_con_corral(indice: int, espacio: int) -> bool:
+	if indice < 0 or indice >= equipo.size() or espacio < 0 or espacio >= corral.size() or corral[espacio] == null:
+		return false
+	var del_corral: DinoInstancia = corral[espacio]
+	corral[espacio] = equipo[indice]
+	equipo[indice] = del_corral
+	return true
+
+
+## Cambia el orden de dos dinos del equipo.
+func ordenar_equipo(desde: int, hasta: int) -> bool:
+	if desde < 0 or hasta < 0 or desde >= equipo.size() or hasta >= equipo.size():
+		return false
+	var otro: DinoInstancia = equipo[hasta]
+	equipo[hasta] = equipo[desde]
+	equipo[desde] = otro
 	return true
 
 
@@ -545,17 +630,35 @@ func poner_bandera(nombre: StringName, valor: bool = true) -> void:
 
 # --- Guardado ---
 
-func existe_partida() -> bool:
-	return FileAccess.file_exists(ruta_guardado)
+## Si hay partida guardada en `ruta` (por defecto, la de la ranura en uso).
+func existe_partida(ruta: String = "") -> bool:
+	return FileAccess.file_exists(ruta if not ruta.is_empty() else ruta_guardado)
+
+
+## Guarda y carga en adelante en la ranura `numero` (0 o 1).
+func usar_ranura(numero: int) -> void:
+	ranura = clampi(numero, 0, rutas_ranuras.size() - 1)
+	ruta_guardado = rutas_ranuras[ranura]
+
+
+func hay_alguna_partida() -> bool:
+	for ruta: String in rutas_ranuras:
+		if existe_partida(ruta):
+			return true
+	return false
 
 
 func a_diccionario() -> Dictionary:
 	var equipo_datos: Array = []
 	for dino: DinoInstancia in equipo:
 		equipo_datos.append(dino.a_diccionario())
+	# Cada dino del corral con su espacio (los vacíos no se guardan).
 	var corral_datos: Array = []
-	for dino: DinoInstancia in corral:
-		corral_datos.append(dino.a_diccionario())
+	for i: int in corral.size():
+		if corral[i] != null:
+			var datos_dino: Dictionary = corral[i].a_diccionario()
+			datos_dino["espacio"] = i
+			corral_datos.append(datos_dino)
 	var mochila_datos: Dictionary = {}
 	for id: StringName in mochila:
 		mochila_datos[String(id)] = mochila[id]
@@ -658,9 +761,10 @@ func cargar() -> bool:
 	return desde_diccionario(datos)
 
 
-## Lo que muestra la lista de "Continuar": {nombre, nivel, dinos (ids)}. Vacío si no hay partida o está dañada.
-func partida_guardada() -> Dictionary:
-	var datos: Dictionary = _leer_guardado()
+## Lo que muestra la lista de "Continuar": {nombre, nivel, dinos (ids), monedas}. Vacío si no hay partida en
+## `ruta` (por defecto, la de la ranura en uso) o está dañada.
+func partida_guardada(ruta: String = "") -> Dictionary:
+	var datos: Dictionary = _leer_guardado(ruta)
 	if datos.is_empty():
 		return {}
 	var escenario: String = _escenario(datos.get("escena_actual", ""))
@@ -668,6 +772,7 @@ func partida_guardada() -> Dictionary:
 		"nombre": datos.get("nombre_jugador", ""),
 		"nivel": escenario.get_slice(" · ", 1) if " · " in escenario else ("Nivel " + escenario[0] if int(escenario[0]) <= ULTIMO_NIVEL else "Postgame"),
 		"dinos": datos.get("equipo", []).map(func(dino: Dictionary) -> String: return dino.get("especie", "")),
+		"monedas": int(datos.get("monedas", 0)),
 	}
 
 
@@ -707,11 +812,13 @@ func _escenario(escena: String) -> String:
 
 
 ## Contenido del archivo guardado, o vacío si no hay o está dañado.
-func _leer_guardado() -> Dictionary:
-	if not existe_partida():
+func _leer_guardado(ruta: String = "") -> Dictionary:
+	if ruta.is_empty():
+		ruta = ruta_guardado
+	if not existe_partida(ruta):
 		return {}
 	var json: JSON = JSON.new()
-	if json.parse(FileAccess.get_file_as_string(ruta_guardado)) != OK or not json.data is Dictionary:
+	if json.parse(FileAccess.get_file_as_string(ruta)) != OK or not json.data is Dictionary:
 		return {}
 	return json.data
 
@@ -732,7 +839,8 @@ func desde_diccionario(datos: Dictionary) -> bool:
 		if not stats_leidas.has(String(id)):
 			stats_leidas[String(id)] = GeneradorStats.generar(Catalogo.obtener_especie(id), _rng_nuevo())
 	var equipo_leido: Array[DinoInstancia] = []
-	var corral_leido: Array[DinoInstancia] = []
+	var corral_leido: Array[DinoInstancia] = corral_vacio()
+	var sin_espacio: Array[DinoInstancia] = []
 	var en_equipo: int = datos.get("equipo", []).size()
 	var todos: Array = datos.get("equipo", []) + datos.get("corral", [])
 	for i: int in todos.size():
@@ -748,8 +856,17 @@ func desde_diccionario(datos: Dictionary) -> bool:
 		# Los que no caben en el equipo pasan al corral.
 		if i < en_equipo and equipo_leido.size() < Balance.MAX_EQUIPO:
 			equipo_leido.append(dino)
+			continue
+		var espacio: int = int(datos_dino.get("espacio", -1))
+		if espacio >= 0 and espacio < corral_leido.size() and corral_leido[espacio] == null:
+			corral_leido[espacio] = dino
 		else:
-			corral_leido.append(dino)
+			sin_espacio.append(dino)
+	# Guardados de antes de los 5 corrales (una lista sin espacios): por orden, en los primeros libres.
+	for dino: DinoInstancia in sin_espacio:
+		var libre: int = corral_leido.find(null)
+		if libre >= 0:
+			corral_leido[libre] = dino
 
 	reiniciar()
 	id_partida = datos.get("id_partida", "")
@@ -774,7 +891,8 @@ func desde_diccionario(datos: Dictionary) -> bool:
 		lugar_curacion = [String(lugar[0]), String(lugar[1])]
 	# Partidas anteriores a la Dinorecorder: lo que ya tenía cuenta como capturado.
 	for dino: DinoInstancia in equipo + corral:
-		anotar_capturado(dino.especie.id)
+		if dino != null:
+			anotar_capturado(dino.especie.id)
 	for id: String in datos.get("equipo_steller", []):
 		equipo_steller.append(StringName(id))
 	for id: String in datos.get("equipo_rosendo", []):

@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_ggst2")
 id = &"spirokraken"
-numero = 9
+numero = 17
 nombre = "Spirokraken"
 tipo = "Agua"
 total_stats = 360
@@ -50,6 +50,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"tintazo",
 "nivel": 18
 }, {
-"movimiento": &"choque_estatico",
+"movimiento": &"giro_torpedo",
 "nivel": 19
 }])

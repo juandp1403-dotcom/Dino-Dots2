@@ -11,10 +11,6 @@ const TOVA: Vector2 = Vector2(146, 60)
 const RIO: Array[Vector2] = [Vector2(186, 89), Vector2(180, 91), Vector2(174, 93), Vector2(168, 95), Vector2(163, 97), Vector2(159, 99)]
 ## Las bocas del chico y de la chica (de espaldas: el vaho sale hacia el valle).
 const BOCAS: Array[Vector2] = [Vector2(68, 49), Vector2(110, 53)]
-## Dónde se sube el Voltardilla: el hombro derecho del chico.
-const HOMBRO: Vector2 = Vector2(68, 61)
-const DETRAS: Vector2 = Vector2(80, 140)
-const ESCALA_VOLTARDILLA: float = 0.3
 const NUBES: Array[Array] = [
 	[30.0, 14.0, 1.4, ["...hhhh.....", ".hhHHHHhh...", "hHHHHHHHHhhh", "sssssssssss."]],
 	[150.0, 26.0, 2.1, ["..hhh....", ".hHHHhh..", "hHHHHHHh.", "ssssssss."]],
@@ -77,7 +73,6 @@ var voladores_solos: bool = true
 
 var tiempo: float = 0.0
 var _fondo: Sprite2D
-var _voltardilla: DinoVivo
 var _caida_logo: float = 0.0   # píxeles que le faltan al logo para llegar
 var _vaiven_extra: float = 0.0
 var _humo: Array[Vector3] = []   # x, y, vida
@@ -104,35 +99,8 @@ func _init() -> void:
 	(_fondo.material as ShaderMaterial).shader = sombreado
 	_fondo.show_behind_parent = true
 	add_child(_fondo)
-	_voltardilla = DinoVivo.new(Catalogo.textura_dino(&"voltardilla"), HOMBRO, true)
-	_voltardilla.scale = Vector2(-ESCALA_VOLTARDILLA, ESCALA_VOLTARDILLA)
-	_voltardilla.respira = 2.0
-	_voltardilla.cuello = 1.0
-	add_child(_voltardilla)
 	for i: int in 70:
 		_nieve.append(Vector4(_rng.randf() * 240, _rng.randf() * 160, 6 + _rng.randf() * 10, _rng.randf() * 6))
-
-
-## El Voltardilla espera escondido detrás de los dos (al principio de la cinemática).
-func esconder_voltardilla() -> void:
-	_voltardilla.position = DETRAS
-	_voltardilla.visible = false
-
-
-## Asoma por detrás y se sube de un salto al hombro del chico.
-func subir_voltardilla() -> void:
-	_voltardilla.visible = true
-	_voltardilla.position = DETRAS + Vector2(0, 10)
-	var tween: Tween = _voltardilla.create_tween()
-	tween.tween_property(_voltardilla, "position", DETRAS, 0.4).set_trans(Tween.TRANS_SINE)
-	tween.tween_interval(0.4)
-	var desde: Vector2 = DETRAS
-	tween.tween_method(func(t: float) -> void:
-		_voltardilla.position = desde.lerp(HOMBRO, t) - Vector2(0, sin(t * PI) * 22.0), 0.0, 1.0, 0.55)
-	tween.tween_callback(func() -> void:
-		Sonido.grito(&"voltardilla")
-		_voltardilla.agacha = 2.0
-		_voltardilla.create_tween().tween_property(_voltardilla, "agacha", 0.0, 0.25))
 
 
 ## El logo cae colgado de sus cuerdas y se balancea hasta quedarse quieto.

@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/desgarro_electrico.tres" id="4_g0xdu"]
 [ext_resource type="Resource" path="res://data/movimientos/lanzallamas.tres" id="5_qhglv"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ljr3y"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/uthabite.png" id="sprite_uthabite"]
 
 [resource]
 script = ExtResource("6_ljr3y")
 id = &"uthabite"
-numero = 17
+numero = 8
 nombre = "Uthabite"
-sprite_frente = ExtResource("sprite_uthabite")
 tipo = "Fuego"
 tipo_secundario = "Eléctrico"
 total_stats = 400
@@ -28,11 +26,12 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_biy6c")]([ExtResource("2_hlxh5"), ExtResource("3_oxgxu"), ExtResource("4_g0xdu"), ExtResource("5_qhglv")])
 color_principal = Color(0.22745098, 0.24705882, 0.27058825, 1)
+sprite_frente = ExtResource("sprite_uthabite")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"choque_estatico",
 "nivel": 14
 }, {
-"movimiento": &"patadon_terrestre",
+"movimiento": &"meneo",
 "nivel": 15
 }, {
 "movimiento": &"ecorracido",
@@ -47,6 +46,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"desgarro_electrico",
 "nivel": 28
 }, {
-"movimiento": &"llave_polar",
+"movimiento": &"bola_de_fuego",
 "nivel": 30
 }])

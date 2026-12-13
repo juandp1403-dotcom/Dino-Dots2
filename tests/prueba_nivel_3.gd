@@ -65,7 +65,7 @@ func _tipos_e_ids(equipo: Array) -> Array:
 
 
 func _prueba_contraparte() -> void:
-	comprobar(nivel.contraparte.sprite.texture.resource_path.ends_with("/jugador.png"), "con la Mujer, la contraparte es Genaro")
+	comprobar(TexturaHD.ruta_de(nivel.contraparte.sprite.texture).ends_with("/jugador.png"), "con la Mujer, la contraparte es Finn")
 	comprobar(not jugador.casilla_libre(CONTRAPARTE) and not jugador.casilla_libre(Vector2i(6, 6)) and not jugador.casilla_libre(Vector2i(8, 6)), "la contraparte cierra el paso")
 	for i: int in 40:
 		for id: StringName in nivel.sortear_regalo([] as Array[StringName]):

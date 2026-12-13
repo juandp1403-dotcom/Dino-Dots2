@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/lanzallamas.tres" id="4_k64mj"]
 [ext_resource type="Resource" path="res://data/movimientos/quemador_de_almas.tres" id="5_5ktkn"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_1ro5k"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/t_doom.png" id="sprite_t_doom"]
 
 [resource]
 script = ExtResource("6_1ro5k")
 id = &"t_doom"
-numero = 16
+numero = 2
 nombre = "T-Doom"
-sprite_frente = ExtResource("sprite_t_doom")
 tipo = "Fuego"
 tipo_secundario = "Hierro"
 total_stats = 460
@@ -28,11 +26,12 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_kki8t")]([ExtResource("2_xb3fw"), ExtResource("3_miw6e"), ExtResource("4_k64mj"), ExtResource("5_5ktkn")])
 color_principal = Color(0.47843137, 0.49803922, 0.54901963, 1)
+sprite_frente = ExtResource("sprite_t_doom")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"lanzallamas",
 "nivel": 16
 }, {
-"movimiento": &"tornado_dragon",
+"movimiento": &"grito_dragon",
 "nivel": 17
 }, {
 "movimiento": &"cola_ferroza",
@@ -44,12 +43,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"rugido_titanico",
 "nivel": 24
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"coletazo",
 "nivel": 26
 }, {
 "movimiento": &"quemador_de_almas",
 "nivel": 28
 }, {
-"movimiento": &"grito_dragon",
+"movimiento": &"mordisco_pirico",
 "nivel": 30
 }])

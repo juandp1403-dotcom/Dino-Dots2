@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/vuelo_veloz.tres" id="4_ihmu1"]
 [ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="5_d2ea5"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_sn8gr"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/quetzalodon.png" id="sprite_quetzalodon"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_sn8gr")
 id = &"quetzalodon"
 numero = 32
 nombre = "Quetzalodon"
-sprite_frente = ExtResource("sprite_quetzalodon")
 tipo = "Volador"
 tipo_secundario = "Agua"
 total_stats = 400
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_cegx5")]([ExtResource("2_7vyu8"), ExtResource("3_lt04m"), ExtResource("4_ihmu1"), ExtResource("5_d2ea5")])
 color_principal = Color(0.18431373, 0.49803922, 0.65882355, 1)
+sprite_frente = ExtResource("sprite_quetzalodon")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"vuelo_veloz",
 "nivel": 14

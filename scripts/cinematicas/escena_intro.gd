@@ -800,7 +800,6 @@ func _mundo_nuevo() -> void:
 	titulo.con_logo = false
 	titulo.con_pulsa = false
 	titulo.voladores_solos = false
-	titulo.esconder_voltardilla()
 	add_child(titulo)
 	# Desde dentro de la cueva: la boca se abre alrededor mientras la cámara sale al risco.
 	_oscuridad = ColorRect.new()
@@ -824,7 +823,6 @@ func _mundo_nuevo() -> void:
 	# El valle se llena de color, del gris al verde.
 	_en(5.0, func() -> void: _cambiar(titulo, "color", 1.0, 3.0))
 	_en(8.0, func() -> void: titulo.lanzar_volador(0))
-	_en(10.0, titulo.subir_voltardilla)
 
 
 ## Salta directamente al final de la escena 6 (si se salta la cinemática).

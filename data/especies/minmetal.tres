@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_d0od3"]
 [ext_resource type="Resource" path="res://data/movimientos/cola_ferroza.tres" id="5_wpl8e"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_yuwva"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/minmetal.png" id="sprite_minmetal"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_yuwva")
 id = &"minmetal"
 numero = 43
 nombre = "Minmetal"
-sprite_frente = ExtResource("sprite_minmetal")
 tipo = "Hierro"
 total_stats = 330
 perfil = Dictionary[String, String]({
@@ -27,6 +25,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_l4piq")]([ExtResource("2_6dp5e"), ExtResource("3_nbn0w"), ExtResource("4_d0od3"), ExtResource("5_wpl8e")])
 color_principal = Color(0.65882355, 0.6666667, 0.6901961, 1)
+sprite_frente = ExtResource("sprite_minmetal")
 evoluciona_a = &"ankylomaza"
 nivel_evolucion = 20
 aprendizaje = Array[Dictionary]([{
@@ -39,7 +38,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"coletazo",
 "nivel": 6
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"mordisco",
 "nivel": 10
 }, {
 "movimiento": &"blindaje",
@@ -51,6 +50,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"contraplaca",
 "nivel": 18
 }, {
-"movimiento": &"grito_de_la_montana",
+"movimiento": &"ecorracido",
 "nivel": 19
 }])

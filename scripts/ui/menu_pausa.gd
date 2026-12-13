@@ -1,16 +1,18 @@
 class_name MenuPausa
 extends CanvasLayer
-## Menú de pausa (GDD 12.7): DINOS · MOCHILA · TIPOS · GUARDAR · SALIR (al título).
+## Menú de pausa (GDD 12.7): DINOS · MOCHILA · DINORECORDER · TIPOS · GUARDAR · SALIR (al título).
+## DINORECORDER sale cuando Farmsworth ya la entregó (con el inicial: BANDERA_BOLSA_ABIERTA).
 ## Se abre con `menu` y se cierra con `cancelar` o `menu`.
 ## Uso:  var menu: MenuPausa = ESCENA.instantiate(); add_child(menu); await menu.abrir()
 
 const ESCENA_TITULO: String = "res://scenes/ui/titulo.tscn"
 
-enum Opcion { DINOS, MOCHILA, TIPOS, GUARDAR, SALIR, CERRAR }
-const OPCIONES: PackedStringArray = ["DINOS", "MOCHILA", "TIPOS", "GUARDAR", "SALIR", "CERRAR"]
+enum Opcion { DINOS, MOCHILA, DINORECORDER, TIPOS, GUARDAR, SALIR, CERRAR }
+const OPCIONES: PackedStringArray = ["DINOS", "MOCHILA", "DINORECORDER", "TIPOS", "GUARDAR", "SALIR", "CERRAR"]
 const AYUDAS: PackedStringArray = [
 	"Mira a tu equipo y cambia su orden.",
 	"Revisa tus objetos y úsalos.",
+	"Los dinos que has visto y capturado.",
 	"Qué tipo vence a cuál.",
 	"Guarda tu avance.",
 	"Vuelve a la pantalla de inicio.",
@@ -34,18 +36,30 @@ var _cuadro_apertura: int = 0
 var _menu_activo: MenuOpciones = null
 ## Para las pruebas: la pantalla del equipo abierta (o null).
 var pantalla_equipo: PantallaEquipo = null
+## Para las pruebas: la mochila abierta (o null).
+var mochila: PantallaMochila = null
+## Para las pruebas: la Dinorecorder abierta (o null).
+var dinorecorder: PantallaDinorecorder = null
+## Las opciones que se ven (Opcion), en orden.
+var _opciones: Array[int] = []
 
 
 func _ready() -> void:
 	layer = 15
-	_panel = _crear_panel(self, Rect2(157, 4, 78, OPCIONES.size() * 13 + 10))
+	var textos: PackedStringArray = []
+	for opcion: int in Opcion.size():
+		if opcion == Opcion.DINORECORDER and not EstadoJuego.bandera(EstadoJuego.BANDERA_BOLSA_ABIERTA):
+			continue
+		_opciones.append(opcion)
+		textos.append(OPCIONES[opcion])
+	_panel = _crear_panel(self, Rect2(141, 4, 95, textos.size() * 13 + 10))
 	_panel.theme_type_variation = &"Marco"
 	_menu = MenuOpciones.new()
 	_menu.position = Vector2(6, 5)
-	_menu.ancho_columna = 66.0
+	_menu.ancho_columna = 83.0
 	_panel.add_child(_menu)
-	_menu.configurar(OPCIONES, 1)
-	_menu.seleccion_cambiada.connect(func(i: int) -> void: _ayuda.text = AYUDAS[i])
+	_menu.configurar(textos, 1)
+	_menu.seleccion_cambiada.connect(func(i: int) -> void: _ayuda.text = AYUDAS[_opciones[i]])
 	_caja_ayuda = _crear_panel(self, Rect2(0, 124, 240, 36))
 	_ayuda = _crear_etiqueta(_caja_ayuda, "", Vector2(8, 6))
 	_ayuda.size = Vector2(224, 26)
@@ -67,11 +81,13 @@ func abrir() -> void:
 		_menu_activo = _menu
 		var eleccion: int = await _menu.elegir()
 		_menu_activo = null
-		match eleccion:
+		match _opciones[eleccion] if eleccion >= 0 else Opcion.CERRAR:
 			Opcion.DINOS:
 				await _ver_dinos()
 			Opcion.MOCHILA:
 				await _ver_mochila()
+			Opcion.DINORECORDER:
+				await _ver_dinorecorder()
 			Opcion.TIPOS:
 				await _ver_tipos()
 			Opcion.GUARDAR:
@@ -129,36 +145,34 @@ func _mover_dino(origen: int) -> void:
 # ------------------------------------------------------------------ MOCHILA
 
 func _ver_mochila() -> void:
-	var hoja: Panel = _crear_panel(self, Rect2(0, 0, 240, 112))
-	_crear_etiqueta(hoja, "MOCHILA", Vector2(8, 5))
-	var monedas: Label = _crear_etiqueta(hoja, "", Vector2(120, 5))
-	var lista: MenuOpciones = MenuOpciones.new()
-	lista.position = Vector2(8, 22)
-	lista.ancho_columna = 200.0
-	hoja.add_child(lista)
-	var descripcion: Panel = _crear_panel(self, Rect2(0, 112, 240, 48))
-	var texto_desc: Label = _crear_etiqueta(descripcion, "", Vector2(8, 9))
-	var ids: Array[StringName] = []
-	lista.seleccion_cambiada.connect(func(i: int) -> void:
-		texto_desc.text = Objetos.descripcion(ids[i]) if i < ids.size() else "Cierra la mochila.")
+	_panel.visible = false
+	_caja_ayuda.visible = false
+	mochila = PantallaMochila.new()
+	add_child(mochila)
 	while true:
-		monedas.text = "Monedas: %d" % EstadoJuego.monedas
-		ids.clear()
-		var opciones: PackedStringArray = []
-		for id: StringName in Objetos.ORDEN:
-			if EstadoJuego.cantidad_objeto(id) > 0:
-				ids.append(id)
-				opciones.append("%s ×%d" % [Objetos.nombre(id), EstadoJuego.cantidad_objeto(id)])
-		opciones.append("CERRAR")
-		lista.configurar(opciones, 1)
-		var eleccion: int = await lista.elegir()
-		if eleccion < 0 or eleccion >= ids.size():
+		var id: StringName = await mochila.elegir()
+		if id == &"":
 			break
-		descripcion.visible = false
-		await _usar_objeto(ids[eleccion])
-		descripcion.visible = true
-	hoja.queue_free()
-	descripcion.queue_free()
+		mochila.visible = false
+		await _usar_objeto(id)
+	mochila.queue_free()
+	mochila = null
+	_panel.visible = true
+	_caja_ayuda.visible = true
+
+
+# ------------------------------------------------------------------ DINORECORDER
+
+func _ver_dinorecorder() -> void:
+	_panel.visible = false
+	_caja_ayuda.visible = false
+	dinorecorder = PantallaDinorecorder.new()
+	add_child(dinorecorder)
+	await dinorecorder.abrir()
+	dinorecorder.queue_free()
+	dinorecorder = null
+	_panel.visible = true
+	_caja_ayuda.visible = true
 
 
 func _usar_objeto(id: StringName) -> void:

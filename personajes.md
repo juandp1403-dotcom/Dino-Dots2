@@ -41,7 +41,7 @@ Dinos que usa: (si lucha)
 
 ### Jugador ✅
 ```
-Nombre: lo escribe el jugador
+Nombre: lo escribe el jugador; por defecto, Finn (chico) o Luz (chica) ✅
 Papel en la historia: protagonista
 Dónde aparece: empieza en su cueva del Pueblo Velecium
 Edad aproximada: 15–16 años
@@ -55,11 +55,11 @@ Detalle clave: 🟡 un colgante con un diente de su inicial (se lo hace al elegi
 Personalidad / cómo habla: no habla (como en Dino-dots 1)
 Dinos que usa: el inicial que elija (T-Rey, Mozza o Trice) y los que atrape
 ```
-- ✅ Se elige chico o chica; el rival es el personaje que no se eligió.
+- ✅ Se elige chico o chica; el rival es el personaje que no se eligió, con su nombre de siempre: si juegas con Finn, tu rival es Luz, y al revés.
 
 ### Rival ✅/🟡
 ```
-Nombre: 🔴
+Nombre: Finn o Luz ✅ (el que el jugador no eligió; su nombre no cambia)
 Papel en la historia: rival
 Dónde aparece: llega gritando a la tienda del profesor Farmsworth; después, en cada zona (mundo.md, 6.3)
 Edad aproximada: la misma del jugador (15–16)
@@ -820,6 +820,6 @@ Hombre y mujer musculosos, con taparrabos de fibra con dibujos geométricos (ver
 | **Guardián de las gemas** | Camino alto de Espejismo | Mujer mayor y fuerte con túnica blanca, una gema en la frente y una lanza con punta de cristal (como la Guardiana del camino alto, en versión hombre y mujer) |
 
 ## Pendiente 🔴
-- [ ] Nombres del rival, del tipo raro y de la madre.
+- [ ] Nombres del tipo raro y de la madre. (El rival ya tiene nombre: Finn o Luz ✅)
 - [ ] Los líderes 2 a 8 y el combate final.
 - [ ] Confirmar los nombres y diseños propuestos (🟡).

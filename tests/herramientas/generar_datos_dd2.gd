@@ -12,7 +12,7 @@ extends SceneTree
 const RUTA_MOVIMIENTOS: String = "res://data/movimientos/%s.tres"
 const RUTA_ESPECIES: String = "res://data/especies/%s.tres"
 ## Las especies nuevas se numeran a partir de aquí, en el orden de DiseñoDinos.md.
-const PRIMER_NUMERO_NUEVO: int = 16
+const PRIMER_NUMERO_NUEVO: int = 56   # los 55 ya tienen su número de la Dinorecorder
 
 ## Color de las cajas provisionales hasta que llegue el arte (Hito 4), según la descripción de cada dino.
 const COLORES: Dictionary[String, String] = {

@@ -27,6 +27,7 @@ static func cargar(ruta: String) -> Texture2D:
 		var hd: ImageTexture = ImageTexture.create_from_image(imagen)
 		hd.set_size_override(imagen.get_size() / ESCALA)
 		hd.set_meta(&"escala", ESCALA)
+		hd.set_meta(&"ruta", ruta)
 		textura = hd
 	elif ResourceLoader.exists(ruta):
 		textura = load(ruta)
@@ -46,6 +47,33 @@ static func filtrar(nodo: CanvasItem) -> void:
 static func _aplicar_filtro(nodo: CanvasItem) -> void:
 	var textura: Texture2D = nodo.get(&"texture")
 	nodo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if escala_de(textura) > 1.0 else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+
+
+## El Sprite2D muestra siempre la versión HD de su textura, si la hay: ahora y cada vez que se la cambien
+## (una escena que le pone otra hoja, las poses). Las hojas HD miden lo mismo en el juego, así que
+## hframes/vframes/frame siguen igual.
+static func usar_hd(sprite: Sprite2D) -> void:
+	_poner_hd(sprite)
+	if not sprite.has_meta(&"usa_hd"):
+		sprite.set_meta(&"usa_hd", true)
+		sprite.texture_changed.connect(_poner_hd.bind(sprite))
+	filtrar(sprite)
+
+
+static func _poner_hd(sprite: Sprite2D) -> void:
+	var textura: Texture2D = sprite.texture
+	if textura == null or escala_de(textura) > 1.0 or textura.resource_path.is_empty():
+		return
+	var hd: Texture2D = cargar(textura.resource_path)
+	if escala_de(hd) > 1.0:
+		sprite.texture = hd
+
+
+## La ruta de la imagen normal de la que salió la textura (la HD no tiene `resource_path`).
+static func ruta_de(textura: Texture2D) -> String:
+	if textura == null:
+		return ""
+	return String(textura.get_meta(&"ruta")) if textura.has_meta(&"ruta") else textura.resource_path
 
 
 ## Píxeles reales por píxel del juego (1 si no es HD).

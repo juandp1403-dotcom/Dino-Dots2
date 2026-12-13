@@ -29,7 +29,8 @@ signal golpe_recibido(lado: int, dano: int, ps_antes: int, ps_despues: int, ps_m
 signal movimiento_usado(lado: int, movimiento: Movimiento)
 ## `estado`: "" (se curó), "quemado", "paralizado", "congelado" o "envenenado" (Luchador.estado()).
 signal estado_cambiado(lado: int, estado: String)
-signal etapa_cambiada(lado: int, stat: String, etapa: float)
+## `cambio` > 0 si subió (la pantalla de combate lo anima antes del mensaje).
+signal etapa_cambiada(lado: int, stat: String, etapa: float, cambio: float)
 signal dino_debilitado(lado: int)
 signal rival_enviado(luchador: Luchador)
 ## El dino del jugador vuelve (cambio voluntario; en el obligado ya estaba debilitado).
@@ -99,6 +100,8 @@ var salvaje: bool = false
 var experiencia_repartida: Array[int] = []
 ## El salvaje atrapado con una red (resultado CAPTURA), o null.
 var dino_capturado: DinoInstancia = null
+## Redes de hierro lanzadas al salvaje en este combate (la décima atrapa seguro).
+var redes_hierro_lanzadas: int = 0
 
 var _rivales_enviados: int = 0
 
@@ -435,11 +438,12 @@ func _huir() -> void:
 	_terminar(Resultado.HUIDA)
 
 
-## objetos.md, Redes: dificultad de la especie × red × vida × estado (máximo 1).
+## objetos.md, Redes: dificultad de la especie × red × vida × estado (máximo 1). La Red de hierro
+## que hace MAXIMO_REDES_HIERRO en este combate atrapa seguro.
 func probabilidad_captura(id: StringName) -> float:
-	var red: float = Objetos.multiplicador_red(id)
-	if red == Objetos.SIEMPRE_ATRAPA:
+	if id == Objetos.RED_METALICA and redes_hierro_lanzadas + 1 >= Objetos.MAXIMO_REDES_HIERRO:
 		return 1.0
+	var red: float = Objetos.multiplicador_red(id)
 	var dino: DinoInstancia = rival.dino
 	var maximo: float = float(dino.ps_max())
 	var vida: float = (3.0 * maximo - 2.0 * dino.ps_actual) / (3.0 * maximo)
@@ -472,6 +476,8 @@ func _lanzar_red(id: StringName) -> void:
 	objeto_usado.emit(id)
 	mensaje.emit("¡Lanzaste una %s!" % Objetos.nombre(id).to_upper())
 	var probabilidad: float = probabilidad_captura(id)
+	if id == Objetos.RED_METALICA:
+		redes_hierro_lanzadas += 1
 	var atrapado: bool = probabilidad >= 1.0 or rng.randf() < probabilidad
 	# Cuanto más cerca estuvo, más aguanta la red antes de romperse.
 	var sacudidas: int = 3 if atrapado else clampi(int(probabilidad * 4.0 + rng.randf()), 0, 2)
@@ -713,7 +719,7 @@ func cambiar_etapa(destino: Luchador, stat: String, cambio: float) -> void:
 		mensaje.emit("¡%s de %s no puede %s más!" % [_primera_mayuscula(nombre_stat), destino.etiqueta, "subir" if cambio > 0 else "bajar"])
 		return
 	destino.etapas[stat] = nueva
-	etapa_cambiada.emit(destino.lado, stat, nueva)
+	etapa_cambiada.emit(destino.lado, stat, nueva, nueva - actual)
 	var verbo: String = "subió" if cambio > 0 else "bajó"
 	if absf(nueva - actual) >= 2.0:
 		verbo += " mucho"

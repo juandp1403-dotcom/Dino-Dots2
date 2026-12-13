@@ -23,6 +23,7 @@ func ejecutar() -> void:
 	_tablas()
 	_huir()
 	_redes_y_captura()
+	_red_de_hierro()
 	_corral_y_guardado()
 	await _mapas()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(_estado.ruta_guardado))
@@ -90,13 +91,14 @@ func _redes_y_captura() -> void:
 	var dificultad: float = MotorCombate.dificultad_captura(motor.rival.dino.especie)
 	# Con la vida llena, el factor de vida es 1/3 (objetos.md).
 	comprobar(is_equal_approx(motor.probabilidad_captura(Objetos.RED), dificultad / 3.0), "Red, vida llena: dificultad × 1/3")
-	comprobar(motor.probabilidad_captura(Objetos.RED_CUERO) > motor.probabilidad_captura(Objetos.RED), "La red de cuero atrapa mejor que la red")
+	var redes: Array[float] = []
+	for id: StringName in Objetos.REDES:
+		redes.append(motor.probabilidad_captura(id))
+	comprobar(redes[0] < redes[1] and redes[1] < redes[2] and redes[2] < redes[3], "Cada red atrapa mejor que la anterior (%s)" % [redes])
 	var antes: float = motor.probabilidad_captura(Objetos.RED)
 	motor.rival.dino.ps_actual = 1
 	comprobar(motor.probabilidad_captura(Objetos.RED) > antes * 2.5, "Con 1 PS es casi el triple de fácil")
-	comprobar(is_equal_approx(motor.probabilidad_captura(Objetos.RED_METALICA), 1.0) or motor.probabilidad_captura(Objetos.RED_METALICA) <= 1.0, "Ninguna probabilidad pasa de 1")
-	if Objetos.multiplicador_red(Objetos.RED_METALICA) == Objetos.SIEMPRE_ATRAPA:
-		comprobar(motor.probabilidad_captura(Objetos.RED_METALICA) == 1.0, "La red que siempre atrapa da 1")
+	comprobar(motor.probabilidad_captura(Objetos.RED_METALICA) <= 1.0, "Ninguna probabilidad pasa de 1")
 
 	# Hasta que atrape (con 1 PS no tarda): el resultado es CAPTURA y el dino queda en dino_capturado.
 	var intentos: int = 0
@@ -110,30 +112,113 @@ func _redes_y_captura() -> void:
 	comprobar(_redes.size() == intentos and _redes[-1][2] and _redes[-1][1] == 3, "Cada red avisa; la que atrapa aguanta 3 sacudidas")
 
 
+## La Red de hierro no asegura, pero un legendario con la vida llena cae a la décima como mucho.
+## La pantalla del corral: tomar con Z y soltar en otro sitio, entre el equipo y los 5 corrales.
+func _corral_pantalla() -> void:
+	_estado.equipo.append(_estado.crear_dino(&"mozza", 5))
+	_estado.corral[15] = null
+	_estado.corral[16] = null
+	var segundo: DinoInstancia = _estado.equipo[1]
+	# Sin tipo PantallaCorral: compilarla antes que los autoloads la rompe.
+	var corral: Node = (load("res://scripts/ui/pantalla_corral.gd") as GDScript).new()
+	root.add_child(corral)
+	corral.abrir()
+	corral.mover(Vector2i.LEFT)
+	corral.mover(Vector2i.DOWN)
+	comprobar(corral.zona == 0 and corral.fila_equipo == 1, "Del corral se pasa al equipo con izquierda")
+	corral.aceptar()
+	corral.mover(Vector2i.RIGHT)
+	corral.mover(Vector2i.UP)
+	corral.mover(Vector2i.RIGHT)
+	comprobar(corral.numero_corral == 1, "En la cabecera, derecha pasa al corral 2")
+	corral.mover(Vector2i.DOWN)
+	corral.aceptar()
+	comprobar(_estado.corral[15] == segundo and _estado.equipo.size() == 1 and corral.en_mano.is_empty(), "El dino del equipo queda en el primer espacio del corral 2")
+	corral.mover(Vector2i.LEFT)
+	corral.aceptar()
+	corral.mover(Vector2i.RIGHT)
+	corral.mover(Vector2i.RIGHT)
+	corral.aceptar()
+	comprobar(_estado.equipo.size() == 1 and _estado.corral[16] == null and not corral.en_mano.is_empty(), "El último del equipo no se puede dejar")
+	corral.cancelar()
+	comprobar(corral.en_mano.is_empty() and corral.visible, "X devuelve el dino a su sitio sin cerrar")
+	corral.mover(Vector2i.LEFT)
+	corral.aceptar()
+	corral.mover(Vector2i.LEFT)
+	corral.mover(Vector2i.DOWN)
+	corral.aceptar()
+	comprobar(_estado.equipo.size() == 2 and _estado.equipo[1] == segundo and _estado.corral[15] == null, "Y se saca al equipo soltándolo en un hueco vacío")
+	corral.cancelar()
+	comprobar(not corral.visible, "X sin nada en la mano cierra el corral")
+	corral.queue_free()
+
+
+func _red_de_hierro() -> void:
+	for semilla: int in 20:
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.seed = semilla
+		var propio: DinoInstancia = _estado.crear_dino(&"t_rey", 40)
+		var legendario: DinoInstancia = _estado.crear_dino(&"yutyrano", 50)
+		var motor: MotorCombate = MotorCombate.new([propio] as Array[DinoInstancia], [legendario] as Array[DinoInstancia], {"salvaje": true, "criticos": false}, rng)
+		motor.iniciar()
+		if semilla == 0:
+			var p: float = motor.probabilidad_captura(Objetos.RED_METALICA)
+			comprobar(p < 1.0 and p > motor.probabilidad_captura(Objetos.RED_HUESO), "La Red de hierro no asegura al legendario, pero es la mejor (%.2f)" % p)
+		var lanzadas: int = 0
+		while not motor.ha_terminado() and lanzadas < 15:
+			motor.jugador.dino.ps_actual = motor.jugador.dino.ps_max()
+			motor.rival.dino.ps_actual = motor.rival.dino.ps_max()
+			motor.elegir_accion({"tipo": MotorCombate.ACCION_OBJETO, "id": Objetos.RED_METALICA})
+			lanzadas += 1
+		if not comprobar(motor.estado == MotorCombate.Estado.CAPTURA and lanzadas <= Objetos.MAXIMO_REDES_HIERRO,
+				"Semilla %d: el legendario cae con %d redes de hierro (máx. %d)" % [semilla, lanzadas, Objetos.MAXIMO_REDES_HIERRO]):
+			return
+	comprobar(true, "En 20 combates, el legendario siempre cae a la décima Red de hierro como mucho")
+
+
 func _corral_y_guardado() -> void:
 	_estado.equipo.clear()
-	_estado.corral.clear()
+	_estado.corral = _estado.corral_vacio()
+	comprobar(_estado.corral.size() == Balance.ESPACIOS_CORRAL and Balance.ESPACIOS_CORRAL == 75, "5 corrales de 15 espacios: 75")
 	for i: int in Balance.MAX_EQUIPO:
 		comprobar(_estado.guardar_capturado(_estado.crear_dino(&"criolophus", 5)), "Atrapado %d va al equipo" % (i + 1))
 	comprobar(not _estado.guardar_capturado(_estado.crear_dino(&"pterocatcher", 6)), "Con el equipo lleno, el atrapado va al corral")
-	comprobar(_estado.corral.size() == 1 and &"pterocatcher" in _estado.dinos_capturados and &"pterocatcher" in _estado.dinos_vistos, "Queda anotado como visto y atrapado")
+	comprobar(_estado.dinos_en_corral() == 1 and _estado.corral[0] != null, "Al primer espacio libre del corral")
+	comprobar(&"pterocatcher" in _estado.dinos_capturados and &"pterocatcher" in _estado.dinos_vistos, "Queda anotado como visto y atrapado")
 	comprobar(not _estado.sacar_del_corral(0), "No se saca del corral con el equipo lleno")
-	comprobar(_estado.dejar_en_corral(0) and _estado.corral.size() == 2, "Se deja uno en el corral")
-	comprobar(_estado.sacar_del_corral(0) and _estado.equipo.size() == Balance.MAX_EQUIPO, "Y se saca otro")
+	comprobar(_estado.dejar_en_corral(0, 20) and _estado.corral[20] != null and _estado.dinos_en_corral(1) == 1, "Se deja uno en un espacio del corral 2")
+	comprobar(not _estado.dejar_en_corral(0, 20), "No se deja en un espacio ocupado")
+	comprobar(_estado.mover_en_corral(20, 74) and _estado.corral[20] == null and _estado.corral[74] != null, "Se mueve dentro del corral")
+	var del_equipo: DinoInstancia = _estado.equipo[0]
+	var del_corral: DinoInstancia = _estado.corral[74]
+	comprobar(_estado.cambiar_con_corral(0, 74) and _estado.equipo[0] == del_corral and _estado.corral[74] == del_equipo, "Un dino del equipo y uno del corral se cambian el sitio")
+	comprobar(_estado.sacar_del_corral(0) and _estado.equipo.size() == Balance.MAX_EQUIPO and _estado.corral[0] == null, "Y se saca otro")
 	while _estado.equipo.size() > 1:
 		_estado.dejar_en_corral(0)
 	comprobar(not _estado.dejar_en_corral(0), "En el equipo siempre queda uno")
+	comprobar(_estado.hay_sitio_para_atrapar(), "Con sitio en el corral se puede atrapar")
+	var antes: Array[DinoInstancia] = _estado.corral.duplicate()
+	for i: int in _estado.corral.size():
+		if _estado.corral[i] == null:
+			_estado.corral[i] = _estado.crear_dino(&"criolophus", 5)
+	for i: int in Balance.MAX_EQUIPO - _estado.equipo.size():
+		_estado.equipo.append(_estado.crear_dino(&"criolophus", 5))
+	comprobar(_estado.corral_lleno() and not _estado.hay_sitio_para_atrapar(), "Con todo lleno no cabe ni uno más")
+	_estado.corral = antes
+	while _estado.equipo.size() > 1:
+		_estado.equipo.pop_back()
+	_corral_pantalla()
 
 	_estado.lugar_curacion = ["res://scenes/niveles/deshielo.tscn", "JuntoRufina"]
 	_estado.anotar_visto(&"truenolobo")
-	var en_corral: int = _estado.corral.size()
+	var en_corral: Array = _estado.corral.map(func(d: DinoInstancia) -> bool: return d != null)
 	_estado.escena_actual = "res://scenes/niveles/deshielo.tscn"
 	comprobar(_estado.guardar() == OK, "Se guarda la partida")
-	_estado.corral.clear()
+	_estado.corral = _estado.corral_vacio()
 	_estado.dinos_vistos.clear()
 	_estado.lugar_curacion = _estado.CURACION_INICIAL.duplicate()
 	comprobar(_estado.cargar(), "Se carga la partida")
-	comprobar(_estado.corral.size() == en_corral, "El corral se guarda (%d)" % _estado.corral.size())
+	comprobar(_estado.corral.map(func(d: DinoInstancia) -> bool: return d != null) == en_corral, "El corral se guarda con cada dino en su espacio (%d)" % _estado.dinos_en_corral())
 	comprobar(&"truenolobo" in _estado.dinos_vistos and &"pterocatcher" in _estado.dinos_capturados, "Vistos y atrapados se guardan")
 	comprobar(_estado.lugar_curacion == ["res://scenes/niveles/deshielo.tscn", "JuntoRufina"], "El sitio de curación se guarda")
 	comprobar(_estado.partida_guardada().get("nivel", "") == "Deshielo", "En Continuar se lee el lugar (%s)" % _estado.partida_guardada().get("nivel", ""))
@@ -169,5 +254,16 @@ func _mapas() -> void:
 			comprobar(hierba != null and not hierba.visible and hierba.get_used_cells().size() > 0, "El Deshielo tiene hierba alta oculta")
 			comprobar(nivel.en_hierba_alta(Vector2i(18, 14)) and not nivel.en_hierba_alta(Vector2i(14, 2)), "La hierba está donde la marca el mapa")
 			comprobar(not Salvajes.tabla(nivel.nombre_mapa(), Vector2i(18, 14)).is_empty(), "Y tiene salvajes")
+			# Los entrenadores ven al jugador cuando pasa delante (no detrás ni fuera de su alcance).
+			comprobar(nivel.vigias.size() == 3, "Los 3 entrenadores del Deshielo vigilan (%d)" % nivel.vigias.size())
+			var ve_delante: bool = false
+			var ve_detras: bool = false
+			var ve_lejos: bool = false
+			for npc: Node in nivel.vigias:  # sin tipo Npc: compilarlo antes que los autoloads lo rompe
+				var alcance: int = nivel.vigias[npc][1]
+				ve_delante = ve_delante or nivel.distancia_de_vista(npc, npc.casilla + npc.direccion, alcance) == 1
+				ve_detras = ve_detras or nivel.distancia_de_vista(npc, npc.casilla - npc.direccion, alcance) > 0
+				ve_lejos = ve_lejos or nivel.distancia_de_vista(npc, npc.casilla + npc.direccion * (alcance + 1), alcance) > 0
+			comprobar(ve_delante and not ve_detras and not ve_lejos, "Un entrenador ve la casilla de delante, no la de detrás ni más allá de su alcance")
 		nivel.queue_free()
 		await process_frame

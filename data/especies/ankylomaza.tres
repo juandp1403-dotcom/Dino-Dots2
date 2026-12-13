@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_i715n"]
 [ext_resource type="Resource" path="res://data/movimientos/carga_pesada.tres" id="5_quotw"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_f5acp"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/ankylomaza.png" id="sprite_ankylomaza"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_f5acp")
 id = &"ankylomaza"
 numero = 44
 nombre = "Ankylomaza"
-sprite_frente = ExtResource("sprite_ankylomaza")
 tipo = "Hierro"
 tipo_secundario = "Tierra"
 total_stats = 520
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_yify8")]([ExtResource("2_ky0g1"), ExtResource("3_hm264"), ExtResource("4_i715n"), ExtResource("5_quotw")])
 color_principal = Color(0.54901963, 0.5176471, 0.47058824, 1)
+sprite_frente = ExtResource("sprite_ankylomaza")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"sismo",
 "nivel": 20
@@ -35,7 +34,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"patadon_terrestre",
 "nivel": 21
 }, {
-"movimiento": &"escudo_hoja",
+"movimiento": &"plancha_terrestre",
 "nivel": 23
 }, {
 "movimiento": &"carga_pesada",
@@ -47,6 +46,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"maza_de_hierro",
 "nivel": 28
 }, {
-"movimiento": &"mordisco",
+"movimiento": &"grito_de_la_montana",
 "nivel": 30
 }])

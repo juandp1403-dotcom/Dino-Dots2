@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/hojas_vibrantes.tres" id="4_jqoss"]
 [ext_resource type="Resource" path="res://data/movimientos/pesca_submarina.tres" id="5_gg5v5"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_0gl6e"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/manglespino.png" id="sprite_manglespino"]
 
 [resource]
 script = ExtResource("6_0gl6e")
 id = &"manglespino"
-numero = 48
+numero = 47
 nombre = "Manglespino"
-sprite_frente = ExtResource("sprite_manglespino")
 tipo = "Planta"
 tipo_secundario = "Agua"
 total_stats = 330
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_iujqv")]([ExtResource("2_ium3f"), ExtResource("3_p521y"), ExtResource("4_jqoss"), ExtResource("5_gg5v5")])
 color_principal = Color(0.18039216, 0.3529412, 0.22745098, 1)
+sprite_frente = ExtResource("sprite_manglespino")
 evoluciona_a = &"deltaspino"
 nivel_evolucion = 18
 aprendizaje = Array[Dictionary]([{

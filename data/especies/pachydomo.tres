@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/coletazo.tres" id="4_7oalc"]
 [ext_resource type="Resource" path="res://data/movimientos/ecorracido.tres" id="5_rx3jq"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_as182"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/pachydomo.png" id="sprite_pachydomo"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_as182")
 id = &"pachydomo"
 numero = 41
 nombre = "Pachydomo"
-sprite_frente = ExtResource("sprite_pachydomo")
 tipo = "Lucha"
 total_stats = 320
 perfil = Dictionary[String, String]({
@@ -27,6 +25,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_5qa58")]([ExtResource("2_ptfcj"), ExtResource("3_l4ynn"), ExtResource("4_7oalc"), ExtResource("5_rx3jq")])
 color_principal = Color(0.5411765, 0.3529412, 0.22745098, 1)
+sprite_frente = ExtResource("sprite_pachydomo")
 evoluciona_a = &"stygiferro"
 nivel_evolucion = 17
 aprendizaje = Array[Dictionary]([{
@@ -51,6 +50,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"cabezazo",
 "nivel": 15
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"mordisco",
 "nivel": 16
 }])

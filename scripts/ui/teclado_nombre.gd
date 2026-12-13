@@ -2,7 +2,7 @@ class_name TecladoNombre
 extends Panel
 ## Teclado en pantalla para escribir el nombre, como en los RPG de GBA.
 ## `aceptar` escribe la letra, `cancelar` borra (con el nombre vacío, vuelve atrás).
-## Uso:  var nombre: String = await teclado.escribir("Kum", textura)   # "" si se vuelve atrás
+## Uso:  var nombre: String = await teclado.escribir("Finn", textura)   # "" si se vuelve atrás
 
 signal terminado(nombre: String)
 
@@ -14,6 +14,8 @@ const ORIGEN: Vector2 = Vector2(16, 40)
 const PASO: Vector2 = Vector2(20, 13)
 const ANCHO_LETRA_NOMBRE: float = 9.0
 const SEGUNDOS_PASO: float = 0.22
+## Las letras van a 20 px: la flecha, más pequeña, cabe entre una y otra.
+const ESCALA_CURSOR: float = 0.7
 
 var nombre: String = ""
 ## Lo que pregunta arriba (cámbialo antes de añadirlo al árbol; p. ej. el mote de un dino atrapado).
@@ -41,7 +43,7 @@ func _ready() -> void:
 			_etiqueta(FILAS[y][x], _posicion(x, y))
 	_etiqueta(BORRAR, _posicion(0, FILAS.size()))
 	_etiqueta(LISTO, _posicion(1, FILAS.size()))
-	_cursor = MenuOpciones.crear_cursor()
+	_cursor = MenuOpciones.crear_cursor(ESCALA_CURSOR)
 	add_child(_cursor)
 	_personaje = Sprite2D.new()
 	_personaje.hframes = 3
@@ -136,7 +138,7 @@ func _terminar(resultado: String) -> void:
 func _actualizar() -> void:
 	for i: int in _letras.size():
 		_letras[i].text = nombre[i] if i < nombre.length() else "_"
-	_cursor.position = _posicion(columna, fila) - Vector2(MenuOpciones.ANCHO_CURSOR, 0) + MenuOpciones.DESPLAZAMIENTO_CURSOR
+	_cursor.position = _posicion(columna, fila) - Vector2(_cursor.size.x + 1.0, -3.0)
 
 
 func _columnas(p_fila: int) -> int:

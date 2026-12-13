@@ -71,25 +71,50 @@ MEZCLA = {"bombo": 1.0, "grave": 0.8, "medio": 0.65, "agudo": 0.5, "palos": 0.3,
 
 
 def titulo() -> Cancion:
-	"""Título y cinemática inicial: la tribu alrededor del fuego."""
-	c = Cancion(98, 24)
-	lento = dict(bombo="x.....x...x.....", grave="......o.....x.x.", palos="....x.......x...")
+	"""Título de Dino-dots 2: los que sobrevivieron al invierno volcánico. Empieza frío (piedras que cantan y la llamada
+	del cuerno a lo lejos), la flauta canta el tema en re menor, el cuerno y la tribu suben a la esperanza (si bemol, fa)
+	y el tema vuelve con todos. 32 compases en bucle."""
+	c = Cancion(92, 32)
+	acordes = {"Dm": ("D", "F", "A"), "Bb": ("A#", "D", "F"), "F": ("F", "A", "C"), "C": ("C", "E", "G"),
+			   "Gm": ("G", "A#", "D"), "A": ("A", "C#", "E")}
+	parte_a = ["Dm", "Bb", "F", "C", "Dm", "Bb", "Gm", "A"]
+	parte_b = ["Bb", "F", "C", "Dm", "Bb", "F", "Gm", "A"]
+	entrada = ["Dm", "Dm", "Bb", "A"]
+	cierre = ["Dm", "Bb", "C", "A"]
+	orden = entrada + parte_a + parte_b + parte_a + cierre
+	# Tambores: casi nada al empezar, un latido con el tema, la tribu entera en la esperanza.
+	latido = dict(bombo="x.....x...x.....", grave="........o.......", palos="....x.......x...")
 	lleno = dict(bombo="x..x..x...x.....", grave="......o.x...x.xo", medio="..............ox", palos="....x.......x..o", sonajero="o.x.o.x.o.x.o.x.")
-	c.ritmo(0, 4, **lento)
-	c.ritmo(4, 8, **lleno)
-	c.ritmo(12, 4, bombo="x...x...x...x...", grave="..x...x...x...xx", palmas="....x.......x...", uh="............x...")
-	c.ritmo(16, 7, **lleno)
-	c.ritmo(23, 1, bombo="x...............", grave="..x.x.x.x.x.....", medio="...........xxxxx")
-	tema = """A4:4 C5:2 D5:6 C5:2 A4:2 | G4:4 A4:8 .:4 | F4:4 G4:2 A4:6 G4:2 F4:2 | D4:12 .:4 |
-		A4:4 C5:2 D5:6 F5:2 D5:2 | C5:4 D5:8 .:4 | A4:2 C5:2 A4:2 G4:2 F4:4 G4:4 | D4:12 .:4"""
+	c.ritmo(0, 4, 0.5, bombo="x...............", sonajero="........o.......")
+	c.ritmo(4, 7, **latido)
+	c.ritmo(11, 1, bombo="x...x...x...x...", grave="..x...x...xxxxxx")
+	c.ritmo(12, 7, **lleno)
+	c.ritmo(15, 1, 0.8, uh="............x...")
+	c.ritmo(19, 1, bombo="x...x...x...x...", grave="x.x.x.x.........", medio="........xxxxxxxx", uh="............x...")
+	c.ritmo(20, 8, palmas="....x.......x...", **lleno)
+	c.ritmo(28, 3, 0.7, bombo="x.......x.......", grave="........o.......")
+	c.ritmo(31, 1, 0.7, bombo="x...............", medio="..........o.o.oo")
+	# Bajo y piedras que cantan, todo el rato.
+	c.voz(chip.tronco, 0.42, 0, "".join("%s:14 .:2 |" % _nota(acordes[a][0], 2) for a in orden))
+	c.voz(chip.litofono, 0.26, 0, "".join(_arpegio(acordes[a], 4) for a in entrada), 0.4)
+	c.voz(chip.litofono, 0.18, 28, "".join(_arpegio(acordes[a], 4) for a in cierre), 0.4)
+	c.voz(chip.hueso, 0.24, 4, "".join(_arpegio(acordes[a], 4) for a in parte_a + parte_b + parte_a))
+	# La llamada del cuerno a lo lejos.
+	c.voz(chip.cuerno, 0.34, 0, "D4:4 .:2 A4:2 D5:8 | .:16 | A#3:4 .:2 F4:2 A#4:8 | A4:12 .:4", 0.45)
+	# El tema, en la flauta.
+	tema = """D5:4 F5:2 A5:6 G5:2 F5:2 | F5:4 D5:4 A#4:8 | C5:4 F5:2 A5:6 C6:2 A5:2 | G5:12 .:4 |
+		A5:4 G5:2 F5:6 E5:2 D5:2 | F5:4 D5:2 A#4:2 D5:8 | A#4:4 D5:4 G5:4 F5:2 E5:2 | E5:4 C#5:4 A4:8 |"""
 	c.voz(chip.flauta, 0.5, 4, tema, 0.35)
-	c.voz(chip.flauta, 0.5, 16, tema, 0.35)
-	c.voz(chip.coro, 0.5, 12, """D3:3 .:1 D3:3 .:1 F3:6 .:2 | G3:3 .:1 F3:3 .:1 D3:6 .:2 |
-		D3:3 .:1 D3:3 .:1 F3:6 .:2 | G3:3 .:1 A3:3 .:1 D3:6 .:2""")
-	c.voz(chip.grunido, 0.36, 16, "D3:14 .:2 | C3:14 .:2 | F3:14 .:2 | D3:14 .:2 | D3:14 .:2 | C3:14 .:2 | F3:8 G3:8 | D3:14 .:2")
-	c.voz(chip.tronco, 0.42, 0, "D2:14 .:2 | D2:8 C2:8 |" * 2 + "D2:14 .:2 | C2:14 .:2 | F2:14 .:2 | D2:14 .:2 |" * 2
-		+ "D2:14 .:2 | G2:8 D2:8 |" * 2 + "D2:14 .:2 | C2:14 .:2 | F2:14 .:2 | D2:14 .:2 |" * 2)
-	c.voz(chip.hueso, 0.3, 4, "D4:4 A4:2 D4:4 A4:2 F4:4 | C4:4 G4:2 C4:4 G4:2 E4:4 | F4:4 C5:2 F4:4 C5:2 A4:4 | D4:4 A4:2 D4:4 A4:2 F4:4 |" * 2)
+	# La esperanza: el cuerno lleva la melodía y la tribu canta debajo.
+	c.voz(chip.cuerno, 0.42, 12, """D5:6 F5:2 A#5:8 | A5:4 F5:4 C5:8 | E5:6 G5:2 C6:4 A#5:4 | A5:12 .:4 |
+		A#5:4 A5:2 G5:2 F5:4 D5:4 | C6:6 A5:2 F5:8 | G5:4 A#5:4 D6:4 C6:2 A#5:2 | C#5:4 E5:4 A5:8 |""", 0.25, -1)
+	c.voz(chip.coro, 0.45, 12, "".join(_canto(acordes[a], i % 2 == 1) for i, a in enumerate(parte_b)))
+	# El tema otra vez, con el cuerno doblándolo una octava abajo.
+	c.voz(chip.flauta, 0.5, 20, tema, 0.35)
+	c.voz(chip.cuerno, 0.2, 20, tema, 0, -1)
+	c.voz(chip.grunido, 0.3, 20, "".join("%s:14 .:2 |" % _nota(acordes[a][0], 3) for a in parte_a))
+	# Se apaga y vuelve a empezar.
+	c.voz(chip.flauta, 0.42, 28, "D5:8 F5:8 | D5:8 A#4:8 | C5:8 E5:8 | A4:12 .:4", 0.5)
 	return c
 
 

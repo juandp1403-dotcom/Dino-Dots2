@@ -8,14 +8,18 @@ const SUPERPOCION: StringName = &"superpocion"
 const HIERBA: StringName = &"hierba_med"
 ## Hace evolucionar a un dino que ya tiene el nivel (objetos.md, GDD 6.2). Solo fuera de combate.
 const AMBAR: StringName = &"ambar"
-## Redes (objetos.md, Redes; GDD 6.3.1): atrapan dinos salvajes. Cada una mejor que la anterior.
+## Redes (objetos.md, Redes; GDD 6.3.1): atrapan dinos salvajes. Cada una más potente que la anterior
+## (imagen de referencia del autor, arte/ui/referencias/3.png). Los id son los de antes, por las partidas
+## guardadas: red = Red básica (cuero), red_cuero = Red resistente (madera), red_hueso = Red potente
+## (piedra), red_metalica = Red de hierro.
 const RED: StringName = &"red"
 const RED_CUERO: StringName = &"red_cuero"
 const RED_HUESO: StringName = &"red_hueso"
 const RED_METALICA: StringName = &"red_metalica"
 const REDES: Array[StringName] = [RED, RED_CUERO, RED_HUESO, RED_METALICA]
-## La Red metálica siempre atrapa.
-const SIEMPRE_ATRAPA: float = -1.0
+## La Red de hierro no asegura la captura, pero ningún dino (ni un legendario) aguanta más: la
+## décima que se le lanza en el mismo combate lo atrapa seguro.
+const MAXIMO_REDES_HIERRO: int = 10
 
 ## Orden en que se muestran en la mochila.
 const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR]
@@ -27,10 +31,10 @@ const DATOS: Dictionary = {
 	SUPERPOCION: {"nombre": "Superpoción", "cura": Balance.CURA_SUPERPOCION, "descripcion": "Cura 40 PS."},
 	HIERBA: {"nombre": "Hierba Med.", "cura": 0, "descripcion": "Restaura los PA de un ataque."},
 	AMBAR: {"nombre": "Ámbar", "cura": 0, "descripcion": "Hace evolucionar a un dino que ya tiene el nivel."},
-	RED: {"nombre": "Red", "cura": 0, "red": 1.0, "descripcion": "Fibra trenzada. Atrapa dinos salvajes."},
-	RED_CUERO: {"nombre": "Red de cuero", "cura": 0, "red": 1.5, "descripcion": "Atrapa mejor que la Red."},
-	RED_HUESO: {"nombre": "Red de hueso", "cura": 0, "red": 2.0, "descripcion": "Pesada, con anillas de hueso. Atrapa el doble."},
-	RED_METALICA: {"nombre": "Red metálica", "cura": 0, "red": SIEMPRE_ATRAPA, "descripcion": "Hierro forjado. Siempre atrapa."},
+	RED: {"nombre": "Red básica", "cura": 0, "red": 1.0, "descripcion": "Red simple de cuero. Atrapa dinos salvajes."},
+	RED_CUERO: {"nombre": "Red resistente", "cura": 0, "red": 1.75, "descripcion": "Reforzada con palos. Atrapa mejor que la básica."},
+	RED_HUESO: {"nombre": "Red potente", "cura": 0, "red": 2.5, "descripcion": "Con acabados de piedra. Atrapa mucho mejor."},
+	RED_METALICA: {"nombre": "Red de hierro", "cura": 0, "red": 4.0, "descripcion": "La más potente. Ningún dino aguanta diez."},
 }
 
 
@@ -50,7 +54,7 @@ static func es_red(id: StringName) -> bool:
 	return id in REDES
 
 
-## Cuánto multiplica la red la probabilidad de atrapar (SIEMPRE_ATRAPA = la metálica).
+## Cuánto multiplica la red la probabilidad de atrapar.
 static func multiplicador_red(id: StringName) -> float:
 	return float(DATOS[id].get("red", 0.0))
 

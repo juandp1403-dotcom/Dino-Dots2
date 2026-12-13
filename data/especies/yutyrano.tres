@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/ira_del_rey.tres" id="4_c2urh"]
 [ext_resource type="Resource" path="res://data/movimientos/garra_helada.tres" id="5_k8r10"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_0x1bp"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/yutyrano.png" id="sprite_yutyrano"]
 
 [resource]
 script = ExtResource("6_0x1bp")
 id = &"yutyrano"
-numero = 52
+numero = 51
 nombre = "Yutyrano"
-sprite_frente = ExtResource("sprite_yutyrano")
 tipo = "Dragón"
 tipo_secundario = "Hielo"
 total_stats = 600
@@ -29,3 +27,4 @@ perfil = Dictionary[String, String]({
 movimientos = Array[ExtResource("1_0dle8")]([ExtResource("2_n2cth"), ExtResource("3_yug1t"), ExtResource("4_c2urh"), ExtResource("5_k8r10")])
 es_legendario = true
 color_principal = Color(0.9098039, 0.93333334, 0.9490196, 1)
+sprite_frente = ExtResource("sprite_yutyrano")

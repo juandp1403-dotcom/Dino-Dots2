@@ -64,8 +64,16 @@ const ENTRADA_RIVAL: Vector2i = Vector2i(7, 9)
 const RUTA_RIVAL: Array[Vector2i] = [Vector2i.UP, Vector2i.UP, Vector2i.UP, Vector2i.RIGHT, Vector2i.RIGHT]
 const RUTA_RIVAL_SALIDA: Array[Vector2i] = [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN]
 
+## Las tres redes de la mesa, cerradas con su inicial dentro (en el orden de INICIALES): el fondo HD trae la
+## mesa vacía (mapas_hd_dd2.py) y aquí se ponen encima, cada una con el brillo de su tipo y algo que se mueve.
+const RED_MESA: String = "res://assets/sprites/ui/redes/red.png"
+const POSICIONES_REDES: Array[Vector2] = [Vector2(110, 67), Vector2(124, 67), Vector2(138, 67)]
+const ANCHO_RED_MESA: float = 14.0
+
 ## Para las pruebas: los resultados del combate con el rival, en orden.
 var resultados_rival: Array[int] = []
+## Inicial → su red de la mesa.
+var redes_mesa: Dictionary[StringName, Node2D] = {}
 
 @onready var farmsworth: Npc = $Entidades/Farmsworth
 @onready var rival: Npc = $Entidades/Rival
@@ -77,6 +85,96 @@ func _ready() -> void:
 	farmsworth.accion = _hablar_farmsworth
 	rival.visible = false
 	rival.process_mode = Node.PROCESS_MODE_DISABLED
+	_poner_redes_mesa()
+
+
+func _poner_redes_mesa() -> void:
+	var textura: Texture2D = TexturaHD.cargar(RED_MESA)
+	if textura == null:
+		return
+	var propio: StringName = _inicial_del_jugador()
+	var del_rival: StringName = INICIAL_RIVAL.get(propio, &"")
+	var fondo: Node = get_node_or_null("Fondo")
+	for i: int in INICIALES.size():
+		var id: StringName = INICIALES[i]
+		var red: Node2D = _red_mesa(id, textura, i)
+		red.position = POSICIONES_REDES[i]
+		add_child(red)
+		if fondo != null:
+			move_child(red, fondo.get_index() + 1)
+		redes_mesa[id] = red
+		red.visible = not (id == propio or (id == del_rival and EstadoJuego.bandera(EstadoJuego.BANDERA_TUTORIAL_HECHO)))
+
+
+## El inicial que se llevó el jugador ("" si aún no ha escogido).
+func _inicial_del_jugador() -> StringName:
+	if not EstadoJuego.bandera(EstadoJuego.BANDERA_BOLSA_ABIERTA):
+		return &""
+	var mejor: StringName = &""
+	for id: StringName in INICIALES:
+		var orden: int = EstadoJuego.dinos_capturados.find(id)
+		if orden >= 0 and (mejor == &"" or orden < EstadoJuego.dinos_capturados.find(mejor)):
+			mejor = id
+	return mejor
+
+
+## Una red cerrada sobre la mesa: un halo del color del tipo de su dino que late y la red que "respira" y a
+## ratos da un tirón, como si el dino se moviera dentro.
+func _red_mesa(id: StringName, textura: Texture2D, orden: int) -> Node2D:
+	var especie: DinoEspecie = Catalogo.obtener_especie(id)
+	var color: Color = CartaDino.color_de_tipo(especie.tipo if especie != null else "Normal")
+	var raiz: Node2D = Node2D.new()
+	raiz.name = "Red_%s" % id
+	var halo: Sprite2D = Sprite2D.new()
+	var degradado: GradientTexture2D = GradientTexture2D.new()
+	degradado.fill = GradientTexture2D.FILL_RADIAL
+	degradado.fill_from = Vector2(0.5, 0.5)
+	degradado.fill_to = Vector2(0.5, 0.0)
+	degradado.width = 64
+	degradado.height = 32
+	degradado.gradient = Gradient.new()
+	degradado.gradient.set_color(0, Color(color, 0.85))
+	degradado.gradient.set_color(1, Color(color, 0.0))
+	halo.texture = degradado
+	halo.scale = Vector2(0.42, 0.5)
+	halo.position = Vector2(0, -2)
+	raiz.add_child(halo)
+	var red: Sprite2D = Sprite2D.new()
+	red.texture = textura
+	red.modulate = Color.WHITE.lerp(color, 0.22)
+	TexturaHD.filtrar(red)
+	var escala: float = ANCHO_RED_MESA / textura.get_size().x
+	red.scale = Vector2(escala, escala)
+	red.offset = Vector2(0, -textura.get_size().y / 2.0)  # apoyada por abajo: respira desde la mesa
+	red.position = Vector2(0, 5)
+	raiz.add_child(red)
+	var latido: Tween = raiz.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	latido.tween_interval(0.35 * orden + 0.01)
+	latido.tween_property(halo, "modulate:a", 0.45, 0.9)
+	latido.tween_property(halo, "modulate:a", 1.0, 0.9)
+	var respira: Tween = raiz.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	respira.tween_interval(0.5 * orden + 0.2)
+	respira.tween_property(red, "scale", Vector2(escala * 0.97, escala * 1.05), 0.8)
+	respira.tween_property(red, "scale", Vector2(escala, escala), 0.8)
+	respira.tween_interval(1.2 + 0.7 * orden)
+	respira.tween_property(red, "rotation", 0.12, 0.07)
+	respira.tween_property(red, "rotation", -0.1, 0.09)
+	respira.tween_property(red, "rotation", 0.0, 0.08)
+	return raiz
+
+
+## La red de la mesa se queda vacía: se encoge y se va (cuando alguien se lleva su inicial).
+func _vaciar_red(id: StringName) -> void:
+	var red: Node2D = redes_mesa.get(id)
+	if red == null or not red.visible:
+		return
+	var tween: Tween = red.create_tween().set_parallel()
+	tween.tween_property(red, "scale", Vector2(0.4, 0.4), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tween.tween_property(red, "modulate:a", 0.0, 0.25)
+	await tween.finished
+	red.visible = false
+	red.scale = Vector2.ONE
+	red.modulate.a = 1.0
 
 
 func _hablar_farmsworth(_jugador: Node) -> void:
@@ -101,6 +199,7 @@ func _dar_inicial() -> void:
 	add_child(pantalla)
 	var id: StringName = await pantalla.elegir(INICIALES)
 	EstadoJuego.dar_dino_inicial(id)
+	_vaciar_red(id)
 	EstadoJuego.poner_bandera(EstadoJuego.BANDERA_BOLSA_ABIERTA)
 	Sonido.efecto(&"se_une")
 	await Dialogo.decir(TEXTO_SE_UNE % EstadoJuego.dino_principal().nombre_mayusculas())
@@ -119,6 +218,7 @@ func _llega_el_rival() -> void:
 	await rival.mostrar_emote(&"!", 0.6)
 	await rival.decir(TEXTOS_RIVAL_LLEGA)
 	var id_rival: StringName = INICIAL_RIVAL.get(EstadoJuego.dino_principal().especie.id, &"trice")
+	await _vaciar_red(id_rival)
 	await Dialogo.decir(TEXTO_RIVAL_ELIGE % [rival.nombre, Catalogo.obtener_especie(id_rival).nombre.to_upper()])
 	await rival.decir(TEXTO_RIVAL_RETA % EstadoJuego.nombre_visible())
 	await _combate_con_el_rival(id_rival)

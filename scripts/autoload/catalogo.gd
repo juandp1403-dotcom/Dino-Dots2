@@ -4,9 +4,12 @@ extends Node
 const RUTA_ESPECIES: String = "res://data/especies/"
 const RUTA_MOVIMIENTOS: String = "res://data/movimientos/"
 const ID_FORCEJEO: StringName = &"forcejeo"
-## Las especies 1–15 son las de Dino-dots 1. El contenido heredado (niveles, líderes y regalos de la
-## primera parte) solo sortea entre ellas hasta que lo reemplacen los niveles nuevos (GDD 15.1, hito 0).
-const ULTIMO_NUMERO_DINO_DOTS_1: int = 15
+## Las 15 especies de Dino-dots 1. El contenido heredado (niveles, líderes y regalos de la primera
+## parte) solo sortea entre ellas hasta que lo reemplacen los niveles nuevos (GDD 15.1, hito 0).
+## Ya no se sabe por el número: la Dinorecorder pone cada evolución detrás de su dino.
+const IDS_DINO_DOTS_1: Array[StringName] = [&"t_rey", &"trice", &"mozza", &"veloraz", &"carnivex", &"dracobeast",
+		&"ictiorey", &"dunkletipus", &"spirokraken", &"parasiphon", &"brontopress", &"estegostrius", &"saberbeast",
+		&"mamuthus", &"arctodus"]
 ## Imagen de cada dino; si hay versión en alta resolución, la carga TexturaHD.
 const RUTA_DINOS: String = "res://assets/sprites/dinos/%s.png"
 
@@ -87,7 +90,7 @@ func especies_de_tipo(tipo: String, solo_dino_dots_1: bool = false) -> Array[Din
 
 
 static func es_de_dino_dots_1(especie: DinoEspecie) -> bool:
-	return especie.numero >= 1 and especie.numero <= ULTIMO_NUMERO_DINO_DOTS_1
+	return especie.id in IDS_DINO_DOTS_1
 
 
 func movimiento_forcejeo() -> Movimiento:

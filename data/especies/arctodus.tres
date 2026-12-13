@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_8d3g1")
 id = &"arctodus"
-numero = 15
+numero = 29
 nombre = "Arctodus"
 tipo = "Tierra"
 total_stats = 360
@@ -50,6 +50,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"abrazo_de_oso",
 "nivel": 18
 }, {
-"movimiento": &"salto_agil",
+"movimiento": &"ecorracido",
 "nivel": 19
 }])

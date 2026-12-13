@@ -1,6 +1,6 @@
 class_name MenuOpciones
 extends Control
-## Menú de opciones en cuadrícula con cursor de hueso (interfaz.md: cursores de hueso) (acciones de combate, tienda, Sí/No…).
+## Menú de opciones en cuadrícula con el cursor de flecha de hueso (acciones de combate, tienda, Sí/No…).
 ## Uso:  menu.configurar(["LUCHAR", "MOCHILA", "HUIR"], 2)
 ##       var i: int = await menu.elegir()   # -1 si se cancela
 
@@ -8,10 +8,15 @@ signal elegido(indice: int)
 signal cancelado
 signal seleccion_cambiada(indice: int)
 
-const TEXTURA_CURSOR: Texture2D = preload("res://assets/sprites/ui/cursor_menu.png")
+## La flecha de hueso y cuerda del autor, en alta resolución (14×9 en el juego): TexturaHD.
+const RUTA_CURSOR: String = "res://assets/sprites/ui/cursor_menu.png"
 const ANCHO_CURSOR: float = 9.0
-## El hueso (8×6) sobresale 2 px a la izquierda y queda centrado en la letra.
-const DESPLAZAMIENTO_CURSOR: Vector2 = Vector2(-2, 3)
+## La flecha sobresale a la izquierda de la opción (como en las imágenes del autor) y queda
+## centrada en la letra.
+const DESPLAZAMIENTO_CURSOR: Vector2 = Vector2(-9, 2)
+## Cuánto avanza la flecha al señalar y cuánto tarda en ir y volver (suave, sin saltos).
+const VAIVEN_CURSOR: float = 1.5
+const PERIODO_CURSOR: float = 0.9
 const SIN_RESULTADO: int = -2
 const COLOR_DESHABILITADO: Color = Color(1, 1, 1, 0.45)
 
@@ -23,6 +28,8 @@ const COLOR_DESHABILITADO: Color = Color(1, 1, 1, 0.45)
 @export var variacion_texto: StringName = &""
 ## Filas que caben a la vista (0 = todas). Con más opciones, la lista se desplaza con el cursor.
 @export var filas_visibles: int = 0
+## Espacio extra entre el cursor y el texto (p. ej. para un icono, en la mochila).
+@export var sangria: float = 0.0
 
 var indice: int = 0
 var activo: bool = false
@@ -136,19 +143,29 @@ func _process(_delta: float) -> void:
 		seleccion_cambiada.emit(indice)
 
 
-## El cursor de hueso, para quien dibuja su propia cuadrícula (teclado de nombre).
-static func crear_cursor() -> TextureRect:
+## El cursor de flecha, para quien dibuja su propia cuadrícula (teclado de nombre, pantallas).
+## `escala` < 1 lo achica (teclas pequeñas).
+static func crear_cursor(escala: float = 1.0) -> TextureRect:
 	var cursor: TextureRect = TextureRect.new()
-	cursor.texture = TEXTURA_CURSOR
+	cursor.texture = TexturaHD.cargar(RUTA_CURSOR)
+	cursor.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if escala != 1.0:
+		cursor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		cursor.size = cursor.texture.get_size() * escala
 	return cursor
 
 
-## Mueve el cursor un píxel adelante y atrás, como si señalara.
+## Lo que avanza la flecha ahora: va y vuelve despacio, como si señalara.
+static func vaiven_cursor() -> float:
+	var t: float = Time.get_ticks_msec() / 1000.0
+	return VAIVEN_CURSOR * (0.5 - 0.5 * cos(t * TAU / PERIODO_CURSOR))
+
+
+## Mueve el cursor adelante y atrás, como si señalara.
 func _process_cursor() -> void:
 	if _cursor != null and _cursor.visible:
-		var paso: float = 1.0 if (Time.get_ticks_msec() / 400) % 2 == 0 else 0.0
-		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR + Vector2(paso if activo else 0.0, 0)
+		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR + Vector2(vaiven_cursor() if activo else 0.0, 0)
 
 
 func _posicion(i: int) -> Vector2:
@@ -166,7 +183,7 @@ func _actualizar_cursor() -> void:
 		var fila: int = indice / columnas
 		_primera_fila = clampi(_primera_fila, fila - filas_visibles + 1, fila)
 	for i: int in _etiquetas.size():
-		_etiquetas[i].position = _posicion(i) + Vector2(ANCHO_CURSOR, 0)
+		_etiquetas[i].position = _posicion(i) + Vector2(ANCHO_CURSOR + sangria, 0)
 		_etiquetas[i].visible = _a_la_vista(i)
 	if _cursor != null:
 		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR

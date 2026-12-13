@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_hix2q")
 id = &"saberbeast"
-numero = 13
+numero = 25
 nombre = "Saberbeast"
 tipo = "Tierra"
 total_stats = 320
@@ -32,7 +32,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"garrazo",
 "nivel": 5
 }, {
-"movimiento": &"salto_agil",
+"movimiento": &"sables_de_historia",
 "nivel": 5
 }, {
 "movimiento": &"aranazo",
@@ -41,10 +41,10 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"plancha_terrestre",
 "nivel": 9
 }, {
-"movimiento": &"sables_de_historia",
+"movimiento": &"salto_agil",
 "nivel": 11
 }, {
-"movimiento": &"mordisco_pirico",
+"movimiento": &"grito_de_la_montana",
 "nivel": 13
 }, {
 "movimiento": &"mordida_certera",

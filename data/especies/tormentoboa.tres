@@ -6,15 +6,13 @@
 [ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_g8hus"]
 [ext_resource type="Resource" path="res://data/movimientos/rayo_de_tormenta.tres" id="5_dsqyc"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_6etkk"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/tormentoboa.png" id="sprite_tormentoboa"]
 
 [resource]
 script = ExtResource("6_6etkk")
 id = &"tormentoboa"
-numero = 51
+numero = 50
 nombre = "Tormentoboa"
-sprite_frente = ExtResource("sprite_tormentoboa")
 tipo = "Eléctrico"
 tipo_secundario = "Hierro"
 total_stats = 500
@@ -28,25 +26,26 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_58w5j")]([ExtResource("2_bwvc7"), ExtResource("3_twpoi"), ExtResource("4_g8hus"), ExtResource("5_dsqyc")])
 color_principal = Color(0.3529412, 0.3764706, 0.40784314, 1)
+sprite_frente = ExtResource("sprite_tormentoboa")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"abrazo_voltaico",
 "nivel": 20
 }, {
-"movimiento": &"carga_aleta",
+"movimiento": &"choque_estatico",
 "nivel": 21
 }, {
-"movimiento": &"enredo",
+"movimiento": &"coletazo",
 "nivel": 23
 }, {
 "movimiento": &"rayo_de_tormenta",
 "nivel": 24
 }, {
-"movimiento": &"llave_polar",
+"movimiento": &"atadura",
 "nivel": 27
 }, {
 "movimiento": &"constrictor_de_acero",
 "nivel": 28
 }, {
-"movimiento": &"zambullida",
+"movimiento": &"mordisco",
 "nivel": 30
 }])

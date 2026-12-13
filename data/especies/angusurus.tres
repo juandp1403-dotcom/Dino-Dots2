@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/rompehuesos.tres" id="4_ty4xg"]
 [ext_resource type="Resource" path="res://data/movimientos/grito_de_la_montana.tres" id="5_slwmg"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_s2a3y"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/angusurus.png" id="sprite_angusurus"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_s2a3y")
 id = &"angusurus"
 numero = 30
 nombre = "Angusurus"
-sprite_frente = ExtResource("sprite_angusurus")
 tipo = "Tierra"
 tipo_secundario = "Lucha"
 total_stats = 540
@@ -28,6 +26,7 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_w65o1")]([ExtResource("2_5fw4l"), ExtResource("3_d4x0q"), ExtResource("4_ty4xg"), ExtResource("5_slwmg")])
 color_principal = Color(0.43137255, 0.41568628, 0.4, 1)
+sprite_frente = ExtResource("sprite_angusurus")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"grito_de_la_montana",
 "nivel": 20
@@ -44,6 +43,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"azote_osuno",
 "nivel": 28
 }, {
-"movimiento": &"ecorracido",
+"movimiento": &"meneo",
 "nivel": 30
 }])

@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_5vhql")
 id = &"trice"
-numero = 2
+numero = 3
 nombre = "Trice"
 tipo = "Planta"
 total_stats = 300
@@ -45,12 +45,12 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"fotosintesis",
 "nivel": 10
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"mordisco",
 "nivel": 12
 }, {
 "movimiento": &"embestida",
 "nivel": 14
 }, {
-"movimiento": &"salto_agil",
+"movimiento": &"escudo_hoja",
 "nivel": 15
 }])

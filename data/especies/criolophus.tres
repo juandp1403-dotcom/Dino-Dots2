@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://data/movimientos/cresta_helada.tres" id="4_alkwg"]
 [ext_resource type="Resource" path="res://data/movimientos/aliento_gelido.tres" id="5_5okar"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_mww6f"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/criolophus.png" id="sprite_criolophus"]
 
 [resource]
@@ -14,7 +13,6 @@ script = ExtResource("6_mww6f")
 id = &"criolophus"
 numero = 39
 nombre = "Criolophus"
-sprite_frente = ExtResource("sprite_criolophus")
 tipo = "Hielo"
 total_stats = 320
 perfil = Dictionary[String, String]({
@@ -27,13 +25,14 @@ perfil = Dictionary[String, String]({
 })
 movimientos = Array[ExtResource("1_hwr57")]([ExtResource("2_gaph4"), ExtResource("3_4vmb0"), ExtResource("4_alkwg"), ExtResource("5_5okar")])
 color_principal = Color(0.62352943, 0.8392157, 0.9411765, 1)
+sprite_frente = ExtResource("sprite_criolophus")
 evoluciona_a = &"glacitaurus"
 nivel_evolucion = 18
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"garrazo",
 "nivel": 5
 }, {
-"movimiento": &"meneo",
+"movimiento": &"aliento_gelido",
 "nivel": 5
 }, {
 "movimiento": &"mordisco",
@@ -42,7 +41,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"coletazo",
 "nivel": 9
 }, {
-"movimiento": &"aliento_gelido",
+"movimiento": &"meneo",
 "nivel": 11
 }, {
 "movimiento": &"salto_agil",

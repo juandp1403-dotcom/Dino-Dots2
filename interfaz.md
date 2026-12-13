@@ -114,6 +114,8 @@ Sale de la imagen `Inspiracion HUD de combate`.
 ### 3.1 Animación al subir o bajar una estadística ✅/🟡
 ✅ **Lo que pidió el autor:** cuando una estadística cambia (sube la Defensa, baja el Ataque…), no solo se anima el dino que usa el ataque. **El dino que recibe el cambio tiene su propia animación**, que se entiende de un vistazo si **sube** o **baja**, **sea cual sea la estadística**.
 
+✅ **Como quedó en el juego:** todo cambio de estadística se anima igual que el "sube" de Ecorracido: destellos teñidos con el color de la estadística, que suben si sube y caen si baja. La tabla de abajo era la propuesta inicial.
+
 🟡 **Dos animaciones, siempre iguales para cualquier estadística:**
 
 | | **Sube** | **Baja** |

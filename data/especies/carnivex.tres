@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_6ogre")
 id = &"carnivex"
-numero = 5
+numero = 9
 nombre = "Carnivex"
 tipo = "Fuego"
 total_stats = 320
@@ -32,24 +32,24 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"garrazo",
 "nivel": 5
 }, {
-"movimiento": &"meneo",
+"movimiento": &"mordisco_pirico",
 "nivel": 5
 }, {
 "movimiento": &"mordisco",
 "nivel": 6
 }, {
-"movimiento": &"aranazo",
+"movimiento": &"bola_de_fuego",
 "nivel": 9
 }, {
-"movimiento": &"mordisco_pirico",
+"movimiento": &"meneo",
 "nivel": 11
 }, {
-"movimiento": &"bola_de_fuego",
+"movimiento": &"aranazo",
 "nivel": 13
 }, {
 "movimiento": &"embestida_de_calor",
 "nivel": 16
 }, {
-"movimiento": &"cornada",
+"movimiento": &"salto_agil",
 "nivel": 17
 }])
