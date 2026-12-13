@@ -9,7 +9,7 @@ const RUTA_PRUEBA: String = "user://prueba_colmillo.json"
 const NEVRA: Vector2i = Vector2i(11, 11)
 const CIRCULO: Vector2i = Vector2i(18, 11)
 const GUERRERO: Vector2i = Vector2i(14, 10)
-const GUARDIAN: Vector2i = Vector2i(22, 4)
+const GUARDIAN: Vector2i = Vector2i(21, 5)  # ya apartado (al volver, tras vencer a Nevra)
 
 
 func ejecutar() -> void:
@@ -132,6 +132,7 @@ func _nevra() -> void:
 	comprobar(estado.ultimo_rival == "Nevra" and estado.ultima_visita().contains("derrotó a Nevra"), "Continuar cuenta que venció a Nevra")
 	for nombre: String in ["SalidaGlaciar", "SalidaGlaciar2"]:
 		comprobar(nivel.get_node("Salidas/" + nombre).activa, "%s: el Paso del Glaciar se abre" % nombre)
+	comprobar(nivel.get_node("Entidades/Guardian").casilla == nivel.CASILLA_GUARDIAN_APARTADO, "El guardián se aparta de la boca de la cueva")
 
 	await _hablar_con(CIRCULO)
 	await _hasta_ultimo_texto()
@@ -144,6 +145,7 @@ func _al_volver() -> void:
 	await _cargar_nivel(ESCENA)
 	comprobar(nivel.fuego != null and nivel._humo_activo, "Al volver, la hoguera sigue ardiendo")
 	comprobar(nevra().casilla == CIRCULO, "…y Nevra está en el círculo de hielo")
+	comprobar(nivel.get_node("Entidades/Guardian").casilla == GUARDIAN, "…y el guardián sigue apartado")
 	await _hablar_con(GUARDIAN)
 	await _hasta_ultimo_texto()
 	comprobar(_texto_dialogo().contains("pasa"), "El guardián deja pasar (%s)" % _texto_dialogo())

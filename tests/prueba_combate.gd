@@ -337,6 +337,19 @@ func _prueba_objetos() -> void:
 	comprobar(motor.puede_usar_objeto(Objetos.HIERBA), "La Hierba Med. sirve si faltan PA")
 	motor.elegir_accion({"tipo": "objeto", "id": Objetos.HIERBA, "ataque": 0})
 	comprobar(j.pa_actuales[0] == j.movimientos()[0].pa_max, "La Hierba Med. recupera los PA del ataque elegido")
+	# Curas de estado (Paso del Glaciar): cada una quita solo su estado.
+	comprobar(not motor.puede_usar_objeto(Objetos.ANTIDOTO), "Sin veneno, el Antídoto no sirve")
+	j.estado = DinoInstancia.ESTADO_ENVENENADO
+	comprobar(motor.puede_usar_objeto(Objetos.ANTIDOTO) and not motor.puede_usar_objeto(Objetos.HOJA_CALMANTE), "Con veneno sirve el Antídoto, no la Hoja calmante")
+	motor.elegir_accion({"tipo": "objeto", "id": Objetos.ANTIDOTO})
+	comprobar(j.estado == "" and _hay_mensaje("ya no está envenenado"), "El Antídoto quita el veneno")
+	j.estado = DinoInstancia.ESTADO_PARALIZADO
+	motor.elegir_accion({"tipo": "objeto", "id": Objetos.HOJA_CALMANTE})
+	comprobar(j.estado == "" and _hay_mensaje("ya no está paralizado"), "La Hoja calmante quita la parálisis")
+	motor.jugador.congelado_turnos = 2
+	comprobar(motor.puede_usar_objeto(Objetos.UNGUENTO), "Congelado, sirve el Ungüento caliente")
+	motor.elegir_accion({"tipo": "objeto", "id": Objetos.UNGUENTO})
+	comprobar(not motor.jugador.esta_congelado() and _hay_mensaje("ya no está congelado"), "El Ungüento caliente descongela")
 	comprobar(MotorCombate.Resultado.has("HUIDA"), "En Dino-dots 2 vuelve Huir (solo contra salvajes)")
 
 

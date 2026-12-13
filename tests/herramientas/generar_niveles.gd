@@ -26,6 +26,9 @@ const RUTA_VELECIUM_TIENDA: String = "res://scenes/niveles/velecium_tienda.tscn"
 const RUTA_DESHIELO: String = "res://scenes/niveles/deshielo.tscn"
 const RUTA_BARRANCO: String = "res://scenes/niveles/barranco.tscn"
 const RUTA_COLMILLO: String = "res://scenes/niveles/colmillo_blanco.tscn"
+const RUTA_GLACIAR_1: String = "res://scenes/niveles/glaciar_1.tscn"
+const RUTA_GLACIAR_2: String = "res://scenes/niveles/glaciar_2.tscn"
+const RUTA_GLACIAR_3: String = "res://scenes/niveles/glaciar_3.tscn"
 const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
@@ -66,6 +69,7 @@ const VECINOS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Ve
 ##   N U S  camino con salida o inicio (las salidas y los puntos se definen en NIVELES)
 ## Dino-dots 2 (el dibujo es el fondo de Gemini; las letras solo dicen por dónde se camina):
 ##   M no se pasa (roca, árbol, tienda, mueble…)   . se camina   w hierba alta (salen dinos salvajes)
+##   i hielo resbaladizo (el jugador patina hasta chocar o pisar suelo firme; capa Hielo)
 const CAMINO: String = "=NSU"
 const SUELO: Dictionary = {",": Casilla.FLORES}
 const OBSTACULOS: Dictionary = {
@@ -502,8 +506,8 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaOeste": [Vector2i(0, 10), RUTA_BARRANCO, "Este"],
 			"SalidaOeste2": [Vector2i(0, 11), RUTA_BARRANCO, "Este"],
-			"SalidaGlaciar": [Vector2i(23, 3), "", ""],
-			"SalidaGlaciar2": [Vector2i(24, 3), "", ""],
+			"SalidaGlaciar": [Vector2i(23, 3), RUTA_GLACIAR_1, "Sur"],
+			"SalidaGlaciar2": [Vector2i(24, 3), RUTA_GLACIAR_1, "Sur"],
 		},
 		"npcs": {
 			"NinaDelHielo": [Vector2i(5, 11), "nina_del_hielo", Vector2i.LEFT, "Niña de la tribu"],
@@ -511,6 +515,143 @@ const NIVELES: Array[Dictionary] = [
 			"Guerrero": [Vector2i(14, 10), "guerrero_del_hielo", Vector2i.LEFT, "Guerrero de la tribu"],
 			"Guerrera": [Vector2i(14, 13), "guerrera_del_hielo", Vector2i.LEFT, "Guerrera de la tribu"],
 			"Guardian": [Vector2i(22, 4), "guardian_del_glaciar", Vector2i.DOWN, "Guardián del glaciar"],
+		},
+	},
+	{
+		"nombre": "Glaciar1",
+		"escena": RUTA_GLACIAR_1,
+		"script": "res://scripts/niveles/glaciar_1.gd",
+		# Paso del Glaciar 1 · Entrada: se entra por abajo (13-15,19, desde Colmillo Blanco) a un suelo de roca y
+		# arriba se abre un lago de hielo azul (`i`, resbaladizo: el jugador patina hasta chocar o pisar suelo
+		# firme) con rocas que frenan (8-9,7; 18-19,6; 20-21,9; 12-13,11; 6-7,13) y huesos (5-7,5; 24-26,6-7).
+		# Arriba, el túnel hacia la Sala de los cráneos (14-15,2). Escarcha: junto a la pared izquierda (3-7,9-13)
+		# y abajo a la derecha (21-26,12-15).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMMMMiiiii....iiiiiiiiMMMMM",
+			"MMMiiiiiiiiiiiiiiiMMiiiiMMMMMM",
+			"MMMiiiiiMMiiiiiiiiiiiiiiMMMMMM",
+			"MMMiiiiiiiiiiiiiiiiiiiiiiiiiMM",
+			"MMMwwwwwiiiiiiiiiiiiMMiiiiiMMM",
+			"MMMMwwwwiiiiiiiiiiiiiiiiiiiMMM",
+			"MMMMwwwwiiiiMMiiiiiiiiiiiiiMMM",
+			"MMMMwwiiiiiiiiiiiiiiiiiwwwwMMM",
+			"MMMMiiMMiiiiiiiiiiiiiwwwwwwMMM",
+			"MMMM..iiiiii......iiiwwwwwwMMM",
+			"MMM...................wwwwMMMM",
+			"MM.........................MMM",
+			"MMMM.......................MMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.UP],
+			"Sur": [Vector2i(14, 17), Vector2i.UP],
+			"Norte": [Vector2i(14, 4), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(13, 19), RUTA_COLMILLO, "Glaciar"],
+			"SalidaSur2": [Vector2i(14, 19), RUTA_COLMILLO, "Glaciar"],
+			"SalidaSur3": [Vector2i(15, 19), RUTA_COLMILLO, "Glaciar"],
+			"SalidaNorte": [Vector2i(14, 2), RUTA_GLACIAR_2, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 2), RUTA_GLACIAR_2, "Sur"],
+		},
+		"npcs": {},
+	},
+	{
+		"nombre": "Glaciar2",
+		"escena": RUTA_GLACIAR_2,
+		"script": "res://scripts/niveles/glaciar_2.gd",
+		# Paso del Glaciar 2 · Sala de los cráneos: suelo de roca, las ruinas de piedra de un refugio de la época
+		# volcánica (4-11,5-10) y, en la pared, pinturas de humanos y dinos huyendo de la lava (sin texto). Los
+		# 4 cráneos del dibujo (4,11; 13,9; 19,6; 25,13) guardan objetos. Escarcha abajo a la izquierda, junto a
+		# la pared (5-10,12-15), y arriba a la derecha (17-24,7-11). Túnel al norte (14-15,2).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMM.MMMMM................MMMM",
+			"MMM.MMMMMMMM...............MMM",
+			"MM..MMMMMMMM.......wwwww....MM",
+			"MM..MMMMMMMM.....wwwwwwww..MMM",
+			"MMM.MMMMMMMM.....wwwwwwww..MMM",
+			"MMM..MMMMMMM.....wwwwwwww..MMM",
+			"MMM.................www....MMM",
+			"MMM..wwwwww................MMM",
+			"MMM..wwwwww................MMM",
+			"MMM..wwwwww................MMM",
+			"MM...wwwwww................MMM",
+			"MM........................MMMM",
+			"MMMM......................MMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.UP],
+			"Sur": [Vector2i(14, 17), Vector2i.UP],
+			"Norte": [Vector2i(14, 4), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(13, 19), RUTA_GLACIAR_1, "Norte"],
+			"SalidaSur2": [Vector2i(14, 19), RUTA_GLACIAR_1, "Norte"],
+			"SalidaSur3": [Vector2i(15, 19), RUTA_GLACIAR_1, "Norte"],
+			"SalidaNorte": [Vector2i(14, 2), RUTA_GLACIAR_3, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 2), RUTA_GLACIAR_3, "Sur"],
+		},
+		"npcs": {
+			"Explorador": [Vector2i(18, 12), "explorador", Vector2i.LEFT, "Explorador"],
+		},
+	},
+	{
+		"nombre": "Glaciar3",
+		"escena": RUTA_GLACIAR_3,
+		"script": "res://scripts/niveles/glaciar_3.gd",
+		# Paso del Glaciar 3 · Salida: el hielo se derrite en placas y charcos; un camino de tierra sube del sur
+		# (13-15,19) al bosque, que se ve al fondo entre dos árboles (13-15,0). Escarcha a la izquierda, junto a
+		# las rocas (6-13,7-10), y a la derecha (16-24,10-12). El rival espera a la salida (14,3).
+		"mapa": [
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMM......MMMMMMMMMMMM",
+			"MMMMMMMMMMM........MMMMMMMMMMM",
+			"MMMMMMMMMMM........MMMMMMMMMMM",
+			"MMMMMMMMMMMM.......MMMMMMMMMMM",
+			"MMMMMMMwwwww.....MMMMMMMMMMMMM",
+			"MMMMMMwwwwwww....MMMMMMMMMMMMM",
+			"MMMMMMwwwwwwww.......MMMMMMMMM",
+			"MMMMMMwwwwwwww....wwwwwwMMMMMM",
+			"MMMMMMMMMM......wwwwwwwwwMMMMM",
+			"MMMMMMMMMM.......wwwwwwwMMMMMM",
+			"MMMMMMMMMM............MMMMMMMM",
+			"MMMMMMMMMMM..........MMMMMMMMM",
+			"MMMMMMMMMMM..........MMMMMMMMM",
+			"MMMMMMMMMM...........MMMMMMMMM",
+			"MMMMMMMMMM........MMMMMMMMMMMM",
+			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.UP],
+			"Sur": [Vector2i(14, 17), Vector2i.UP],
+			"Norte": [Vector2i(14, 1), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(13, 19), RUTA_GLACIAR_2, "Norte"],
+			"SalidaSur2": [Vector2i(14, 19), RUTA_GLACIAR_2, "Norte"],
+			"SalidaSur3": [Vector2i(15, 19), RUTA_GLACIAR_2, "Norte"],
+			"SalidaNorte": [Vector2i(13, 0), "", ""],
+			"SalidaNorte2": [Vector2i(14, 0), "", ""],
+			"SalidaNorte3": [Vector2i(15, 0), "", ""],
+		},
+		"npcs": {
+			"Rival": [Vector2i(14, 3), "rival_chico", Vector2i.DOWN, "Rival"],
 		},
 	},
 ]
@@ -620,6 +761,7 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 	var suelo: TileMapLayer = _capa(raiz, "Suelo", tileset)
 	var obstaculos: TileMapLayer = _capa(raiz, "Obstaculos", tileset)
 	var hierba: TileMapLayer = _capa(raiz, "HierbaAlta", tileset) if "w" in "".join(mapa) else null
+	var hielo: TileMapLayer = _capa(raiz, "Hielo", tileset) if "i" in "".join(mapa) else null
 	var entidades: Node2D = _hijo(raiz, Node2D.new(), "Entidades", raiz)
 	entidades.y_sort_enabled = true
 	var primer_plano: Node2D = _hijo(raiz, Node2D.new(), "PrimerPlano", raiz)
@@ -636,6 +778,8 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 				obstaculos.set_cell(celda, 0, _coords_atlas(OBSTACULOS[c]))
 			if c == "w":
 				hierba.set_cell(celda, 0, _coords_atlas(Casilla.PASTO_2))
+			if c == "i":
+				hielo.set_cell(celda, 0, _coords_atlas(Casilla.PASTO_2))
 
 	var jugador: Node2D = (load(ESCENA_JUGADOR) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_hijo(entidades, jugador, "Jugador", raiz)

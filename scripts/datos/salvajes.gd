@@ -10,6 +10,21 @@ extends RefCounted
 
 const COMUN: String = "comun"
 
+## La cueva helada: la misma tabla en sus 3 mapas.
+const TABLA_GLACIAR: Dictionary = {
+	COMUN: [
+		{"especie": &"criolophus", "peso": 35, "min": 8, "max": 10},
+		{"especie": &"pachydomo", "peso": 35, "min": 8, "max": 10},
+		{"especie": &"mamuthus", "peso": 30, "min": 8, "max": 10},
+	],
+	"pared": [
+		{"especie": &"criolophus", "peso": 35, "min": 8, "max": 10},
+		{"especie": &"pachydomo", "peso": 35, "min": 8, "max": 10},
+		{"especie": &"mamuthus", "peso": 25, "min": 8, "max": 10},
+		{"especie": &"minmetal", "peso": 5, "min": 9, "max": 10},
+	],
+}
+
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -40,12 +55,20 @@ const TABLAS: Dictionary = {
 			{"especie": &"voltardilla", "peso": 15, "min": 6, "max": 8},
 		],
 	},
+	# Paso del Glaciar (8–10, mundo.md 4): en la escarcha junto a las paredes de roca sale, rara vez, Minmetal.
+	"glaciar_1": TABLA_GLACIAR,
+	"glaciar_2": TABLA_GLACIAR,
+	"glaciar_3": TABLA_GLACIAR,
 }
 
 const PARCHES: Dictionary = {
 	"deshielo": {"orilla": Rect2i(16, 12, 6, 6)},
 	# El parche grande, junto a las rocas de abajo: ahí pastan los Mamuthus (mundo.md 8).
 	"barranco": {"rocas": Rect2i(17, 12, 8, 4)},
+	# La escarcha pegada a la pared de roca de cada mapa de la cueva.
+	"glaciar_1": {"pared": Rect2i(3, 9, 5, 5)},
+	"glaciar_2": {"pared": Rect2i(5, 12, 6, 4)},
+	"glaciar_3": {"pared": Rect2i(6, 7, 8, 4)},
 }
 
 

@@ -11,6 +11,10 @@ const TEXTO_VUELVE_DERROTADO: String = "Tus dinos estaban agotados. Ya descansar
 const RUTA_RETRATO: String = "res://assets/sprites/personajes/retratos/%s.png"
 ## La nieve que salta al pisar la hierba alta.
 const COLOR_SOPLO: Color = Color("#F4FAFF")
+## Los objetos del suelo salen dentro de un cráneo humano (mundo.md 8.3; craneo_suelo_dd2.py).
+const RUTA_CRANEO: String = "res://assets/sprites/mapas/objetos/craneo_suelo.png"
+const TEXTO_ENCUENTRA: String = "¡Encontraste %s %s dentro del cráneo!"
+const TEXTO_CRANEO_VACIO: String = "Un cráneo muy viejo. Ya está vacío."
 
 ## Para las pruebas: probabilidad de encuentro por paso (%) y el último salvaje que salió.
 var prob_encuentro: int = Balance.PROB_ENCUENTRO
@@ -22,12 +26,17 @@ var vigias: Dictionary[Npc, Array] = {}
 var resultados_entrenadores: Array[int] = []
 
 @onready var hierba_alta: TileMapLayer = get_node_or_null("HierbaAlta") as TileMapLayer
+## Casillas de hielo resbaladizo (letra `i`): el jugador patina sobre ellas (Jugador.resbala).
+@onready var hielo: TileMapLayer = get_node_or_null("Hielo") as TileMapLayer
 
 
 func _ready() -> void:
 	rng.randomize()
 	_fondo_hd()
 	super()
+	if hielo != null:
+		jugador.resbala = en_hielo
+		jugador.patinando.connect(_raspar_hielo)
 
 
 ## Si el dibujo del mapa tiene versión HD (assets/sprites_hd/mapas/, 4 píxeles reales por píxel del
@@ -54,6 +63,30 @@ func _escenario_combate() -> String:
 ## Nombre del mapa para la tabla de salvajes.
 func nombre_mapa() -> String:
 	return scene_file_path.get_file().get_basename()
+
+
+func en_hielo(casilla: Vector2i) -> bool:
+	return hielo != null and hielo.get_cell_source_id(casilla) != -1
+
+
+## Escarcha que salta de los pies al patinar.
+func _raspar_hielo(casilla: Vector2i) -> void:
+	var escarcha: CPUParticles2D = CPUParticles2D.new()
+	escarcha.position = Jugador.a_posicion(casilla) + Vector2(0, 7)
+	escarcha.z_index = 1
+	escarcha.emitting = true
+	escarcha.one_shot = true
+	escarcha.amount = 4
+	escarcha.lifetime = 0.3
+	escarcha.explosiveness = 1.0
+	escarcha.direction = Vector2(-jugador.direccion)
+	escarcha.spread = 40.0
+	escarcha.initial_velocity_min = 10.0
+	escarcha.initial_velocity_max = 22.0
+	escarcha.gravity = Vector2(0, 40)
+	escarcha.color = COLOR_SOPLO
+	add_child(escarcha)
+	get_tree().create_timer(0.5).timeout.connect(escarcha.queue_free)
 
 
 func en_hierba_alta(casilla: Vector2i) -> bool:
@@ -205,6 +238,52 @@ static func retrato_de(npc: Npc) -> Texture2D:
 		return null
 	var ruta: String = RUTA_RETRATO % npc.textura.resource_path.get_file().get_basename()
 	return TexturaHD.cargar(ruta)
+
+
+## Un objeto en el suelo dentro de un cráneo: se recoge al pulsar aceptar delante y no vuelve (`bandera`).
+## `dibujado`: el cráneo ya está en el dibujo del mapa (Sala de los cráneos): solo se pone su colisión y,
+## vacío, se queda. Si no, se pone el cráneo y desaparece al recogerlo. Devuelve el cráneo (o null).
+func poner_craneo(casilla: Vector2i, objeto: StringName, bandera: StringName, dibujado: bool = false) -> Interactuable:
+	if EstadoJuego.bandera(bandera) and not dibujado:
+		return null
+	var craneo: Interactuable = Interactuable.new()
+	craneo.name = "Craneo_%d_%d" % [casilla.x, casilla.y]
+	craneo.collision_layer = Jugador.CAPA_INTERACTUABLES
+	craneo.collision_mask = 0
+	craneo.position = Jugador.a_posicion(casilla)
+	var forma: CollisionShape2D = CollisionShape2D.new()
+	var rect: RectangleShape2D = RectangleShape2D.new()
+	rect.size = Vector2(14, 14)
+	forma.shape = rect
+	craneo.add_child(forma)
+	if not dibujado:
+		var sprite: Sprite2D = Sprite2D.new()
+		sprite.name = "Sprite"
+		sprite.texture = TexturaHD.cargar(RUTA_CRANEO)
+		sprite.offset = Vector2(0, -2)
+		TexturaHD.filtrar(sprite)
+		craneo.add_child(sprite)
+	craneo.set_meta(&"objeto", objeto)
+	craneo.accion = _recoger_craneo.bind(craneo, objeto, bandera, dibujado)
+	$Entidades.add_child(craneo)
+	return craneo
+
+
+func _recoger_craneo(_j: Node, craneo: Interactuable, objeto: StringName, bandera: StringName, dibujado: bool) -> void:
+	if EstadoJuego.bandera(bandera):
+		await Dialogo.decir(TEXTO_CRANEO_VACIO)
+		return
+	EstadoJuego.agregar_objeto(objeto)
+	EstadoJuego.poner_bandera(bandera)
+	Sonido.efecto(&"objeto")
+	var sprite: Sprite2D = craneo.get_node_or_null(^"Sprite") as Sprite2D
+	if sprite != null:
+		var tween: Tween = create_tween()
+		tween.tween_property(sprite, "position:y", -6.0, 0.15).set_ease(Tween.EASE_OUT)
+		tween.tween_property(sprite, "modulate:a", 0.0, 0.25)
+	await Dialogo.decir(TEXTO_ENCUENTRA % [Objetos.articulo(objeto), Objetos.nombre(objeto).to_upper()])
+	if not dibujado:
+		craneo.queue_free()
 
 
 ## Quien cura al equipo (la madre, Rufina) apunta aquí su sitio: al perder, el jugador vuelve a él.

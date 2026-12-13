@@ -108,6 +108,21 @@ func esta_atrapado() -> bool:
 	return atrapado_turnos > 0
 
 
+## Le quita `que` si lo tiene (curas de estado). True si estaba así.
+func curar_estado(que: String) -> bool:
+	if que.is_empty() or estado() != que:
+		return false
+	match que:
+		ESTADO_QUEMADO:
+			quemadura_turnos = 0
+		ESTADO_CONGELADO:
+			congelado_turnos = 0
+		_:
+			dino.estado = ""
+			veneno_turnos = 0
+	return true
+
+
 ## El estado que tiene ("" = ninguno).
 func estado() -> String:
 	if esta_quemado():

@@ -31,6 +31,9 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"deshielo": "Tundra · Deshielo",
 	"barranco": "Tundra · Barranco Humeante",
 	"colmillo_blanco": "Tundra · Colmillo Blanco",
+	"glaciar_1": "Tundra · Paso del Glaciar",
+	"glaciar_2": "Tundra · Paso del Glaciar",
+	"glaciar_3": "Tundra · Paso del Glaciar",
 }
 
 const ULTIMO_NIVEL: int = 5
@@ -87,6 +90,9 @@ const ESCENA_CIMA_POSTGAME: String = "res://scenes/niveles/nivel_5_postgame.tscn
 
 ## La contraparte (el rival): el personaje que el jugador no eligió, con su nombre de siempre (Finn o Luz).
 const NOMBRES_CONTRAPARTE: Dictionary[String, String] = {PERSONAJE_HOMBRE: NOMBRE_POR_DEFECTO[PERSONAJE_MUJER], PERSONAJE_MUJER: NOMBRE_POR_DEFECTO[PERSONAJE_HOMBRE]}
+## El rival se queda con el inicial débil contra el del jugador (historia.md, escena 3).
+const INICIAL_RIVAL: Dictionary[StringName, StringName] = {&"t_rey": &"trice", &"mozza": &"t_rey", &"trice": &"mozza"}
+const INICIALES_DD2: Array[StringName] = [&"t_rey", &"mozza", &"trice"]
 const ESPECIE_ARCTODUS: StringName = &"arctodus"
 const BESTIAS: Array[StringName] = [&"saberbeast", &"mamuthus"]
 ## Los más fuertes de Fuego, Planta y Agua según la historia.
@@ -275,6 +281,20 @@ func dar_dino_inicial(id_especie: StringName) -> void:
 	if dino != null:
 		equipo = [dino]
 		anotar_capturado(id_especie)
+
+
+## El inicial que eligió el jugador: el primero de los iniciales que anotó como capturado (lo anota al
+## elegirlo, antes que ningún otro dino). T-Rey si no hay ninguno (partidas de prueba).
+func inicial_del_jugador() -> StringName:
+	for id: StringName in dinos_capturados:
+		if id in INICIALES_DD2:
+			return id
+	return INICIALES_DD2[0]
+
+
+## El inicial del rival: el débil contra el del jugador.
+func inicial_del_rival() -> StringName:
+	return INICIAL_RIVAL[inicial_del_jugador()]
 
 
 func dino_principal() -> DinoInstancia:

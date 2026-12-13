@@ -202,6 +202,8 @@ func puede_usar_objeto(id: StringName, indice: int = -1) -> bool:
 		return salvaje
 	if indice >= equipo.size():
 		return false
+	if not Objetos.cura_estado(id).is_empty():   # congelado y quemado viven en el Luchador
+		return not equipo[indice].esta_debilitado() and equipo[indice].estado() == Objetos.cura_estado(id)
 	return id in Objetos.EN_COMBATE and Objetos.sirve(id, equipo[indice].dino)
 
 
@@ -419,6 +421,11 @@ func _usar_objeto(id: StringName, indice: int, ataque: int) -> void:
 	var destino: Luchador = equipo[clampi(indice, 0, equipo.size() - 1)]
 	objeto_usado.emit(id)
 	mensaje.emit("¡Usaste %s!" % Objetos.nombre(id))
+	if destino.curar_estado(Objetos.cura_estado(id)):
+		if destino == jugador:
+			estado_cambiado.emit(destino.lado, destino.estado())
+		mensaje.emit("¡%s ya no está %s!" % [destino.etiqueta, Objetos.cura_estado(id)])
+		return
 	if Objetos.restaura_pa(id):
 		destino.dino.restaurar_pa(ataque)
 		mensaje.emit("¡%s recuperó los PA de %s!" % [destino.etiqueta, destino.dino.movimientos()[ataque].nombre])

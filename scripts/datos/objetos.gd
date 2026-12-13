@@ -6,6 +6,11 @@ const POCION: StringName = &"pocion"
 const SUPERPOCION: StringName = &"superpocion"
 ## Restaura los PA de un ataque.
 const HIERBA: StringName = &"hierba_med"
+## Curas de estado (objetos.md): cada una quita un estado. Paralizado y envenenado duran hasta curarlos;
+## congelado solo existe en combate (allí se usa el Ungüento caliente).
+const HOJA_CALMANTE: StringName = &"hoja_calmante"
+const UNGUENTO: StringName = &"unguento_caliente"
+const ANTIDOTO: StringName = &"antidoto"
 ## Hace evolucionar a un dino que ya tiene el nivel (objetos.md, GDD 6.2). Solo fuera de combate.
 const AMBAR: StringName = &"ambar"
 ## Redes (objetos.md, Redes; GDD 6.3.1): atrapan dinos salvajes. Cada una más potente que la anterior
@@ -27,14 +32,20 @@ const LENA_TRIBU: StringName = &"lena_tribu"
 const COLMILLO_HIELO: StringName = &"colmillo_hielo"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
-const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA]
+const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
 const DATOS: Dictionary = {
 	POCION: {"nombre": "Poción", "cura": Balance.CURA_POCION, "descripcion": "Cura 20 PS."},
 	SUPERPOCION: {"nombre": "Superpoción", "cura": Balance.CURA_SUPERPOCION, "descripcion": "Cura 40 PS."},
 	HIERBA: {"nombre": "Hierba Med.", "cura": 0, "descripcion": "Restaura los PA de un ataque."},
+	HOJA_CALMANTE: {"nombre": "Hoja calmante", "cura": 0, "estado": "paralizado", "articulo": "una",
+			"descripcion": "Hoja fresca que relaja los músculos. Cura la parálisis."},
+	UNGUENTO: {"nombre": "Ungüento caliente", "cura": 0, "estado": "congelado", "articulo": "un",
+			"descripcion": "Grasa tibia con especias. Descongela a un dino en combate."},
+	ANTIDOTO: {"nombre": "Antídoto", "cura": 0, "estado": "envenenado", "articulo": "un",
+			"descripcion": "Raíces amargas machacadas. Cura el veneno."},
 	AMBAR: {"nombre": "Ámbar", "cura": 0, "descripcion": "Hace evolucionar a un dino que ya tiene el nivel."},
 	RED: {"nombre": "Red básica", "cura": 0, "red": 1.0, "descripcion": "Red simple de cuero. Atrapa dinos salvajes."},
 	RED_CUERO: {"nombre": "Red resistente", "cura": 0, "red": 1.75, "descripcion": "Reforzada con palos. Atrapa mejor que la básica."},
@@ -55,6 +66,16 @@ static func nombre(id: StringName) -> String:
 
 static func restaura_pa(id: StringName) -> bool:
 	return id == HIERBA
+
+
+## El estado que cura ("" si no es una cura de estado).
+static func cura_estado(id: StringName) -> String:
+	return DATOS[id].get("estado", "")
+
+
+## "un" o "una", para "¡Encontraste un ANTÍDOTO!" (por defecto, "una": poción, red, hierba…).
+static func articulo(id: StringName) -> String:
+	return DATOS[id].get("articulo", "un" if id == AMBAR else "una")
 
 
 static func hace_evolucionar(id: StringName) -> bool:
@@ -86,6 +107,8 @@ static func sirve(id: StringName, dino: DinoInstancia) -> bool:
 		return false
 	if hace_evolucionar(id):
 		return dino.puede_evolucionar()
+	if not cura_estado(id).is_empty():
+		return dino.estado == cura_estado(id)   # fuera de combate solo duran parálisis y veneno
 	return dino.faltan_pa() if restaura_pa(id) else dino.ps_actual < dino.ps_max()
 
 

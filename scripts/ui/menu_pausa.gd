@@ -204,6 +204,14 @@ func _usar_objeto(id: StringName) -> void:
 			evolucion.queue_free()
 			pantalla_equipo.visible = true
 			break
+		elif not Objetos.cura_estado(id).is_empty():
+			if EstadoJuego.quitar_objeto(id):
+				dino.estado = ""
+				Sonido.efecto(&"curar")
+				pantalla_equipo.configurar(EstadoJuego.equipo)
+				pantalla_equipo.lista.indice = indice
+				await pantalla_equipo.avisar("¡%s ya no está %s!" % [dino.nombre_mayusculas(), Objetos.cura_estado(id)])
+			break
 		elif Objetos.restaura_pa(id):
 			var ataque: int = await pantalla_equipo.elegir_ataque(indice)
 			if ataque >= 0 and EstadoJuego.quitar_objeto(id):

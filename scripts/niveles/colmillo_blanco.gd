@@ -57,6 +57,10 @@ const NOMBRE_NEVRA: String = "Nevra"
 const BANDERA_HOGUERA: StringName = &"colmillo_hoguera_encendida"
 const BANDERA_TROFEO: StringName = &"trofeo_colmillo_hielo"
 
+## El guardián cierra la boca de la cueva (en el generador, 22,4); vencida Nevra se aparta a un lado del
+## camino, bajo el arco de colmillo, mirando a quien pasa.
+const CASILLA_GUARDIAN_APARTADO: Vector2i = Vector2i(21, 5)
+
 ## Donde lucha Nevra: el centro del círculo de hielo del lago, mirando a quien llega por el oeste.
 const CASILLA_CIRCULO: Vector2i = Vector2i(18, 11)
 
@@ -128,6 +132,8 @@ func _abrir_glaciar() -> void:
 		var salida: Salida = get_node("Salidas/" + nombre) as Salida
 		salida.activa = nevra_vencida()
 		salida.mensaje_bloqueada = TEXTO_SALIDA_BLOQUEADA
+	if nevra_vencida():
+		guardian.colocar(CASILLA_GUARDIAN_APARTADO, Vector2i.RIGHT)
 
 
 func _vigilar_guerreros() -> void:

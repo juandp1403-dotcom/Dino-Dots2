@@ -10,12 +10,16 @@ signal paso_terminado(casilla: Vector2i)
 signal interaccion_pedida(objeto: Node)
 signal salida_pisada(salida: Node)
 signal menu_pedido
+## Cada casilla que recorre patinando (para la escarcha que salta, el sonido…).
+signal patinando(casilla: Vector2i)
 
 const TAM_CASILLA: int = 16
 const SEGUNDOS_POR_CASILLA: float = 0.2
 ## Si la tecla se suelta antes de este tiempo, el jugador solo gira.
 const SEGUNDOS_GIRO: float = 0.09
 const SEGUNDOS_CHOQUE: float = 0.25
+## Patinando sobre hielo: más rápido que andando y sin mover las piernas.
+const SEGUNDOS_PATINANDO: float = 0.11
 
 const CAPA_MUROS: int = 1 << 0
 const CAPA_NPC: int = 1 << 2
@@ -42,6 +46,9 @@ var direccion: Vector2i = Vector2i.DOWN
 var moviendo: bool = false
 ## Lo pone el nivel durante diálogos, menús y combates.
 var bloqueado: bool = false
+## Si se da, dice si una casilla es de hielo: al pisarla, el jugador sigue de largo en la misma dirección
+## hasta chocar con algo o llegar a suelo firme (lo pone NivelDD2 con su capa Hielo).
+var resbala: Callable
 ## Casillas del mapa; fuera de ellas no se puede caminar (vacío = sin límite).
 var limites: Rect2i = Rect2i()
 
@@ -246,6 +253,8 @@ func _avanzar(revisar_salidas: bool) -> void:
 	tween.parallel().tween_callback(_mostrar_cuadro.bind(0)).set_delay(SEGUNDOS_POR_CASILLA * 0.5)
 	await tween.finished
 	position = a_posicion(casilla).round()
+	if resbala.is_valid() and resbala.call(casilla):
+		await _patinar()
 	moviendo = false
 	_seguir_caminando = revisar_salidas
 	paso_terminado.emit(casilla)
@@ -255,6 +264,21 @@ func _avanzar(revisar_salidas: bool) -> void:
 	if salida != null:
 		_seguir_caminando = false
 		salida_pisada.emit(salida)
+
+
+## Sobre el hielo: sigue de largo, quieto y con los pies juntos, mientras la casilla de delante esté libre.
+## Para al chocar o al entrar en una casilla que no es de hielo.
+func _patinar() -> void:
+	_mostrar_cuadro(0)
+	while casilla_libre(casilla + direccion):
+		casilla += direccion
+		var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		tween.tween_property(self, "position", a_posicion(casilla), SEGUNDOS_PATINANDO)
+		await tween.finished
+		position = a_posicion(casilla).round()
+		patinando.emit(casilla)
+		if not resbala.call(casilla):
+			break
 
 
 ## Choque contra un obstáculo: anda en el sitio un momento (sin moverse de casilla).

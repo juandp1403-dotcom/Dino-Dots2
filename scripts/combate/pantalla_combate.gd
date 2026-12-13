@@ -751,7 +751,7 @@ func _mostrar_final() -> void:
 					var id: StringName = StringName(paso["objeto"])
 					EstadoJuego.agregar_objeto(id)
 					Sonido.efecto(&"objeto")
-					await caja_texto.mostrar("¡Recibiste una %s!" % Objetos.nombre(id).to_upper())
+					await caja_texto.mostrar("¡Recibiste %s %s!" % [Objetos.articulo(id), Objetos.nombre(id).to_upper()])
 		MotorCombate.Resultado.HUIDA:
 			Sonido.efecto(&"huir")
 		MotorCombate.Resultado.CAPTURA:

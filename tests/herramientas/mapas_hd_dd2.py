@@ -27,7 +27,8 @@ ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites_hd" / "mapas"
 INTERIORES = {"velecium_cueva": "Mapas tundra", "velecium_tienda": "Mapas tundra"}
 EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco": "Mapas tundra",
-              "colmillo_blanco": "Mapas tundra"}
+              "colmillo_blanco": "Mapas tundra", "glaciar_1": "Mapas tundra", "glaciar_2": "Mapas tundra",
+              "glaciar_3": "Mapas tundra"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).
