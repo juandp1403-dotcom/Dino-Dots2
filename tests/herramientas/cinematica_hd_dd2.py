@@ -7,6 +7,7 @@
   Con el de la escena 5 sale también `dd2_5_cueva.png`: solo la roca, que se abre al salir en la escena 6.
 - Piezas de `objetos.jpg` (refugios, troncos, piedra, pez, hoguera) y `sekita_mamuthus.png`: cada mancha se reduce con su máscara
   (el magenta no se mezcla en el borde) a 4 × el tamaño de su versión normal.
+- El rayo de sol de la escena 5 (`rayo.png`, sobre negro, para sumarlo con mezcla aditiva) → `dd2_rayo.png`.
 
 TexturaHD las carga en lugar de las normales (misma ruta en `assets/sprites_hd/`); miden lo mismo en el juego.
 """
@@ -84,6 +85,20 @@ def sekita_mamuthus() -> Image.Image:
 
 
 ALTO_SEKITA_MAMUTHUS = 70
+## El rayo de sol de la escena 5 (`arte/intro/rayo.png`, del autor, sobre negro): mide esto de alto en el juego.
+ALTO_RAYO = 100
+
+
+def rayo() -> Image.Image:
+    """Luz para sumar (mezcla aditiva): el negro no suma nada. Sin el ruido casi negro del fondo y recortado al haz.
+    También guarda la versión normal."""
+    pix = np.asarray(Image.open(fondos.FUENTE / "rayo.png").convert("RGB")).astype(float)
+    pix = np.clip((pix - 12.0) * 255.0 / 243.0, 0, 255)   # el fondo, negro puro
+    ys, xs = np.nonzero(pix.max(axis=2) > 28)
+    imagen = Image.fromarray(pix[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.uint8))
+    tamano = (round(imagen.width * ALTO_RAYO / imagen.height), ALTO_RAYO)
+    imagen.resize(tamano, Image.Resampling.BOX).save(NORMAL / "dd2_rayo.png")
+    return imagen.resize((tamano[0] * E, tamano[1] * E), Image.Resampling.LANCZOS).convert("RGBA")
 
 
 def main() -> None:
@@ -107,6 +122,7 @@ def main() -> None:
         tamano = Image.open(NORMAL / f"{nombre}.png").size
         salidas[nombre] = pieza_hd(pix[caja], etiquetas[caja] == etiqueta, tamano)
     salidas["dd2_sekita_mamuthus"] = sekita_mamuthus()
+    salidas["dd2_rayo"] = rayo()
     for nombre, imagen in salidas.items():
         normal = Image.open(NORMAL / f"{nombre}.png").size
         if imagen.size != (normal[0] * E, normal[1] * E):

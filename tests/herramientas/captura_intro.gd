@@ -50,8 +50,7 @@ func _initialize() -> void:
 
 func _guardar(foto: Image, ruta: String) -> void:
 	foto.convert(Image.FORMAT_RGBA8)
-	foto.resize(480, 320, Image.INTERPOLATE_NEAREST)
-	foto.save_png(ruta)
+	foto.save_png(ruta)   # a tamaño real (960×640), para ver el detalle HD
 
 
 func _hoja(fotos: Array[Image], ruta: String) -> void:

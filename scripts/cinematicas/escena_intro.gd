@@ -37,6 +37,9 @@ const ALTO_GENTE: Dictionary = {
 	"fig_arthur": 21.0, "fig_alfi": 21.0, "fig_lucia": 19.0,
 	"gente_jugador": 24.0, "gente_jugadora": 23.0, "gente_pastor_de_mamuts": 25.0, "gente_cazadora_de_paso": 24.0,
 }
+## En la imagen del rayo de sol (píxeles del juego): el centro de la entrada, arriba, y el del charco de luz.
+const ENTRADA_RAYO: Vector2 = Vector2(74, 2)
+const CHARCO_RAYO: Vector2 = Vector2(25, 94)
 ## Cada cuánto rebota una figura al caminar (segundos por paso).
 const SEGUNDOS_PASO: float = 0.16
 
@@ -801,13 +804,43 @@ func _invierno() -> void:
 	# La nevada se aclara y entra el primer rayo de sol.
 	_en(14.5, func() -> void:
 		nevada.amount = 20
-		var rayo: Polygon2D = Polygon2D.new()
-		rayo.polygon = [Vector2(150, 40), Vector2(176, 40), Vector2(150, 132), Vector2(96, 132)]
-		rayo.color = Color(1.0, 0.86, 0.6, 0.0)
-		cueva.add_child(rayo)
-		cueva.move_child(rayo, 1)
-		_cambiar(rayo, "color:a", 0.22, 2.0)
+		_rayo_de_sol(cueva, fogata + Vector2(0, 4))
 		_cambiar(cueva, "modulate", Color(1.12, 1.05, 0.96), 2.5))
+
+
+## El primer rayo de sol (`dd2_rayo`, del autor): entra por la boca de la cueva y cae en `charco`, sobre la gente.
+## Es luz: se suma a lo que hay debajo (el negro de la imagen no suma nada). Late un poco y lleva polvo dorado que flota.
+func _rayo_de_sol(capa: Sprite2D, charco: Vector2) -> void:
+	var rayo: Sprite2D = Sprite2D.new()
+	rayo.texture = TexturaHD.cargar(RUTA % "dd2_rayo")
+	TexturaHD.filtrar(rayo)
+	rayo.centered = false
+	rayo.position = charco - CHARCO_RAYO
+	var suma: CanvasItemMaterial = CanvasItemMaterial.new()
+	suma.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	rayo.material = suma
+	rayo.modulate.a = 0.0
+	capa.add_child(rayo)
+	var tween: Tween = rayo.create_tween()
+	tween.tween_property(rayo, "modulate:a", 0.46, 2.5).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func() -> void:
+		var latido: Tween = rayo.create_tween().set_loops()
+		latido.tween_property(rayo, "modulate:a", 0.36, 1.6).set_trans(Tween.TRANS_SINE)
+		latido.tween_property(rayo, "modulate:a", 0.46, 1.6).set_trans(Tween.TRANS_SINE))
+	# Motas de polvo a lo largo del haz, de la boca de la cueva al charco.
+	var polvo: CPUParticles2D = _particulas(capa, Vector2.ZERO, 26, 4.0, Vector2(0.5, 2.5), Vector2(0, 1.5))
+	polvo.material = suma
+	polvo.emission_shape = CPUParticles2D.EMISSION_SHAPE_POINTS
+	var puntos: PackedVector2Array = []
+	for i: int in 40:
+		var t: float = randf()
+		puntos.append(rayo.position + ENTRADA_RAYO.lerp(CHARCO_RAYO, t) + Vector2(randf_range(-1, 1) * (4.0 + 18.0 * t), randf_range(-2, 2)))
+	polvo.emission_points = puntos
+	polvo.spread = 180.0
+	var brillo: Gradient = Gradient.new()
+	brillo.offsets = [0.0, 0.3, 0.7, 1.0]
+	brillo.colors = [Color(1.0, 0.9, 0.6, 0.0), Color(1.0, 0.92, 0.66, 0.9), Color(1.0, 0.86, 0.55, 0.7), Color(1.0, 0.8, 0.5, 0.0)]
+	polvo.color_ramp = brillo
 
 
 ## La gente de Dino-dots 2 releva a la de Dino-dots 1: se desvanece entre chispas y aparece la nueva, de frente.

@@ -5,12 +5,14 @@ extends Control
 ## el vaho, la nieve y el logo colgado de sus cuerdas. La usa la pantalla de título y el final de la cinemática inicial,
 ## que termina exactamente en esta imagen.
 
-const FONDO: Texture2D = preload("res://assets/sprites/ui/titulo_dd2.png")
+## El fondo y el logo del autor, en alta resolución (`titulo_hd_dd2.py`).
+const RUTA_FONDO: String = "res://assets/sprites/ui/titulo_dd2.png"
+const RUTA_LOGO: String = "res://assets/sprites/ui/logo_dd2.png"
 const SOL: Vector2 = Vector2(178, 51)
 const TOVA: Vector2 = Vector2(146, 60)
 const RIO: Array[Vector2] = [Vector2(186, 89), Vector2(180, 91), Vector2(174, 93), Vector2(168, 95), Vector2(163, 97), Vector2(159, 99)]
 ## Las bocas del chico y de la chica (de espaldas: el vaho sale hacia el valle).
-const BOCAS: Array[Vector2] = [Vector2(68, 49), Vector2(110, 53)]
+const BOCAS: Array[Vector2] = [Vector2(66, 51), Vector2(108, 56)]
 const NUBES: Array[Array] = [
 	[30.0, 14.0, 1.4, ["...hhhh.....", ".hhHHHHhh...", "hHHHHHHHHhhh", "sssssssssss."]],
 	[150.0, 26.0, 2.1, ["..hhh....", ".hHHHhh..", "hHHHHHHh.", "ssssssss."]],
@@ -25,20 +27,14 @@ const QUETZ: Array = [
 const HIERA: Array = [["W.....W", "WW...WW", ".WWBWW.", "..BBB..", "...B..."], ["...B...", "..WBW..", ".WWBWW.", ".W.B.W.", "...B..."]]
 const COLORES_VOLADOR: Dictionary = {"W": Color("#3b3129"), "B": Color("#2c241e"), "b": Color("#2c241e")}
 const MAMUT: Array = [["..TTTT..", ".TTTTTTT", "TTTTTTTT", "TTTTTTT.", "T.T..T.T"], ["..TTTT..", ".TTTTTTT", "TTTTTTTT", "TTTTTTT.", ".T.TT.T."]]
-## Madera, hueso, cuerda y pergamino (guía de pixel art, paleta de la interfaz).
-const BORDE: Color = Color("#2c1b10")
-const MADERA: Color = Color("#7a4f2c")
-const VENA: Color = Color("#5e3a1f")
-const LUZ_MADERA: Color = Color("#9b6a3d")
-const HUESO: Color = Color("#efe3c4")
-const HUESO_SOMBRA: Color = Color("#b8a982")
-const CUERDA: Color = Color("#c9a96b")
-const CUERDA_SOMBRA: Color = Color("#7d6238")
+## Pergamino del cartel "PULSA ACEPTAR" (guía de pixel art, paleta de la interfaz).
 const PERGAMINO: Color = Color("#efe2c2")
 const PERGAMINO_SOMBRA: Color = Color("#cdb98f")
 const TEXTO_PERGAMINO: Color = Color("#4a2f1a")
-const DORADO: Color = Color("#f6d58a")
-const LOGO: Rect2 = Rect2(80, 2, 154, 36)
+## Dónde queda la tabla del logo (su esquina de arriba a la izquierda, con los huesos) y a qué altura de su imagen
+## empieza: encima van las cuerdas, que suben hasta fuera de la pantalla.
+const LOGO: Vector2 = Vector2(84, 2)
+const ALTO_CUERDAS: float = 31.0
 ## Segundos entre un volador y el siguiente, y sin tocar nada hasta que pasa la manada.
 const CADA_VOLADOR: Vector2 = Vector2(10, 14)
 const QUIETO_PARA_MANADA: float = 60.0
@@ -73,6 +69,7 @@ var voladores_solos: bool = true
 
 var tiempo: float = 0.0
 var _fondo: Sprite2D
+var _logo: Sprite2D
 var _caida_logo: float = 0.0   # píxeles que le faltan al logo para llegar
 var _vaiven_extra: float = 0.0
 var _humo: Array[Vector3] = []   # x, y, vida
@@ -91,7 +88,8 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rng.seed = 2026
 	_fondo = Sprite2D.new()
-	_fondo.texture = FONDO
+	_fondo.texture = TexturaHD.cargar(RUTA_FONDO)
+	TexturaHD.filtrar(_fondo)
 	_fondo.centered = false
 	var sombreado: Shader = Shader.new()
 	sombreado.code = SHADER
@@ -99,6 +97,13 @@ func _init() -> void:
 	(_fondo.material as ShaderMaterial).shader = sombreado
 	_fondo.show_behind_parent = true
 	add_child(_fondo)
+	# El logo, encima de todo lo que se dibuja aquí (nubes, voladores, nieve).
+	_logo = Sprite2D.new()
+	_logo.texture = TexturaHD.cargar(RUTA_LOGO)
+	TexturaHD.filtrar(_logo)
+	_logo.centered = false
+	_logo.visible = false
+	add_child(_logo)
 	for i: int in 70:
 		_nieve.append(Vector4(_rng.randf() * 240, _rng.randf() * 160, 6 + _rng.randf() * 10, _rng.randf() * 6))
 
@@ -196,8 +201,7 @@ func _draw() -> void:
 	for n: Vector4 in _nieve:
 		var grande: bool = fmod(n.w * 10.0, 7.0) < 1.0
 		draw_rect(Rect2(roundf(n.x), roundf(n.y), 2 if grande else 1, 2 if grande else 1), Color(1, 1, 1, 0.85))
-	if con_logo:
-		_dibujar_logo()
+	_colocar_logo()
 	if con_pulsa and int(tiempo) % 2 == 0:
 		_dibujar_pulsa()
 
@@ -268,28 +272,12 @@ func _dibujar_manada() -> void:
 			_mapa(MAMUT[int(e * 3.0 + i) % 2], Vector2(x, 104 + i % 2), {"T": Color("#4a3f30")}, alfa)
 
 
-func _dibujar_logo() -> void:
-	var vaiven: float = roundf(sin(tiempo * 1.1) * (1.4 + _vaiven_extra))
-	var caja: Rect2 = Rect2(LOGO.position + Vector2(vaiven, -roundf(_caida_logo)), LOGO.size)
-	for cx: float in [96.0, 218.0]:   # las dos cuerdas
-		for y: int in int(caja.position.y) + 2:
-			draw_rect(Rect2(cx + roundf(vaiven * y / (caja.position.y + 2.0)), y, 1, 1), CUERDA if y % 2 else CUERDA_SOMBRA)
-	_tabla(caja)
-	var fuente: Font = get_theme_default_font()
-	var titulo: String = "DINO-DOTS 2"
-	var ancho: float = fuente.get_string_size(titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x * 2.0
-	var arriba: Vector2 = caja.position + Vector2(roundf((caja.size.x - ancho) / 2.0), 1)
-	draw_set_transform(arriba + Vector2(1, 1), 0.0, Vector2(2, 2))
-	draw_string(fuente, Vector2(0, fuente.get_ascent(11)), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, BORDE)
-	draw_set_transform(arriba, 0.0, Vector2(2, 2))
-	draw_string(fuente, Vector2(0, fuente.get_ascent(11)), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, HUESO)
-	draw_set_transform(Vector2.ZERO)
-	draw_rect(Rect2(caja.position + Vector2(8, 23), Vector2(caja.size.x - 16, 1)), VENA)
-	var subtitulo: String = "LA EVOLUCIÓN INMINENTE"
-	var ancho_sub: float = fuente.get_string_size(subtitulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-	var abajo: Vector2 = caja.position + Vector2(roundf((caja.size.x - ancho_sub) / 2.0), 24 + fuente.get_ascent(11))
-	draw_string(fuente, abajo + Vector2(1, 1), subtitulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, BORDE)
-	draw_string(fuente, abajo, subtitulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, DORADO)
+## El logo colgado de sus cuerdas: se balancea y, al caer, baja desde arriba.
+func _colocar_logo() -> void:
+	_logo.visible = con_logo
+	var vaiven: float = sin(tiempo * 1.1) * (1.4 + _vaiven_extra)
+	_logo.position = LOGO + Vector2(vaiven, -_caida_logo - ALTO_CUERDAS)
+	_logo.rotation = deg_to_rad(vaiven * 0.25)
 
 
 func _dibujar_pulsa() -> void:
@@ -301,25 +289,6 @@ func _dibujar_pulsa() -> void:
 	draw_rect(caja.grow(-1), PERGAMINO)
 	draw_rect(Rect2(caja.position + Vector2(0, 12), Vector2(3, 1)), PERGAMINO_SOMBRA)
 	draw_string(fuente, caja.position + Vector2(7, 1 + fuente.get_ascent(11)), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, TEXTO_PERGAMINO)
-
-
-## Una tabla de madera con vetas y dos huesos cruzados en cada esquina.
-func _tabla(caja: Rect2) -> void:
-	draw_rect(caja, BORDE)
-	draw_rect(caja.grow(-1), MADERA)
-	draw_rect(Rect2(caja.position + Vector2(1, 1), Vector2(caja.size.x - 2, 1)), LUZ_MADERA)
-	for k: int in 3:
-		var vy: float = caja.position.y + 4 + roundf((caja.size.y - 8) * (k + 0.5) / 3.0)
-		for i: int in range(int(caja.position.x) + 3, int(caja.end.x) - 3):
-			if (i * 7 + k * 13) % 11 < 7:
-				draw_rect(Rect2(i, vy + (1 if (i + k) % 9 < 2 else 0), 1, 1), VENA)
-	for esquina: Vector2 in [caja.position - Vector2(2, 2), Vector2(caja.end.x - 5, caja.position.y - 2),
-			Vector2(caja.position.x - 2, caja.end.y - 5), caja.end - Vector2(5, 5)]:
-		for i: int in 7:
-			draw_rect(Rect2(esquina + Vector2(i, i), Vector2.ONE), HUESO)
-			draw_rect(Rect2(esquina + Vector2(6 - i, i), Vector2.ONE), HUESO)
-		draw_rect(Rect2(esquina + Vector2(0, 6), Vector2.ONE), HUESO_SOMBRA)
-		draw_rect(Rect2(esquina + Vector2(6, 6), Vector2.ONE), HUESO_SOMBRA)
 
 
 ## Dibuja un mapa de letras: cada letra es un color de `colores`; "." es vacío.
