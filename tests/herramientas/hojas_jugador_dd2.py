@@ -15,6 +15,7 @@ Gemini llena cada celda igual sea niño o adulto: la estatura de cada uno en el 
 
 Personajes del bosque (carpeta `Pj bosque/caminar`), igual:
     python tests/herramientas/hojas_jugador_dd2.py --bosque [--vista carpeta]
+    python tests/herramientas/hojas_jugador_dd2.py --ladera [--vista carpeta]
 """
 
 import sys
@@ -84,6 +85,15 @@ BOSQUE: dict[str, int] = {
 }
 ## Hoja → hojas que la usan mientras no tengan la suya (ahora ninguna).
 COPIAS_BOSQUE: dict[str, list[str]] = {}
+
+## Refugio del Risco (Hito 11). Rufina y Harry usan sus hojas del bosque (misma ropa en bosque y ladera).
+CARPETA_LADERA = CARPETA_TUNDRA.parent.parent / "Pj ladera" / "caminar"
+LADERA: dict[str, int] = {
+    # Aira es menuda; Terrón, bajo y ancho; la tejedora, anciana encorvada; el niño lleva la corona de plumas.
+    "aira": 29, "terron": 28, "terraza_hombre": 31, "terraza_mujer": 30, "vigia_del_risco": 30,
+    "nino_con_plumas": 22, "tejedora_de_cuerdas": 26, "guerrero_del_cielo": 33, "guerrera_del_cielo": 31,
+    "pastor_de_cabras": 33,
+}
 
 
 ## Personajes cuyo rojo es fino y se pierde al reducir (las franjas del abrigo de Rufina): se refuerza.
@@ -170,6 +180,9 @@ def main() -> None:
         return
     if "--bosque" in sys.argv:
         tundra(vista, CARPETA_BOSQUE, BOSQUE, COPIAS_BOSQUE, "hojas_bosque_x3.png")
+        return
+    if "--ladera" in sys.argv:
+        tundra(vista, CARPETA_LADERA, LADERA, {}, "hojas_ladera_x3.png")
         return
     for nombre in ("jugador", "jugadora"):
         imagen = hoja(FUENTE / f"{nombre}_caminar.jpg")

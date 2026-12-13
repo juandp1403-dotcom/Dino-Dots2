@@ -70,6 +70,22 @@ const TABLAS: Dictionary = {
 			{"especie": &"pachydomo", "peso": 5, "min": 10, "max": 11},
 		],
 	},
+	# Sendero del Risco (11–13, mundo.md 3.2): Minmetal (Hierro) resiste a Aira, para quien eligió a Trice. En el
+	# parche escondido detrás de las rocas grandes sale Mamuthus, raro.
+	"risco_sendero": {
+		COMUN: [
+			{"especie": &"brontopress", "peso": 35, "min": 11, "max": 13},
+			{"especie": &"pterocatcher", "peso": 35, "min": 11, "max": 13},
+			{"especie": &"minmetal", "peso": 15, "min": 11, "max": 13},
+			{"especie": &"saberbeast", "peso": 15, "min": 11, "max": 13},
+		],
+		"rocas": [
+			{"especie": &"minmetal", "peso": 35, "min": 11, "max": 13},
+			{"especie": &"pterocatcher", "peso": 30, "min": 11, "max": 13},
+			{"especie": &"brontopress", "peso": 25, "min": 11, "max": 13},
+			{"especie": &"mamuthus", "peso": 10, "min": 12, "max": 13},
+		],
+	},
 }
 
 const PARCHES: Dictionary = {
@@ -80,6 +96,8 @@ const PARCHES: Dictionary = {
 	"glaciar_1": {"pared": Rect2i(3, 9, 5, 5)},
 	"glaciar_2": {"pared": Rect2i(5, 12, 6, 4)},
 	"glaciar_3": {"pared": Rect2i(6, 7, 8, 4)},
+	# Los helechos escondidos detrás de las rocas grandes, arriba a la derecha.
+	"risco_sendero": {"rocas": Rect2i(22, 2, 2, 2)},
 }
 
 

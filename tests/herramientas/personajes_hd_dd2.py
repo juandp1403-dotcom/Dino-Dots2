@@ -159,6 +159,7 @@ def hoja_hd(ruta: Path, alto_figura: int) -> np.ndarray:
 def hacer_hojas(vistos: list) -> None:
     fuentes = {n: (hojas.CARPETA_TUNDRA / f"{n}_caminar.png", alto) for n, alto in hojas.TUNDRA.items()}
     fuentes.update({n: (hojas.CARPETA_BOSQUE / f"{n}_caminar.png", alto) for n, alto in hojas.BOSQUE.items()})
+    fuentes.update({n: (hojas.CARPETA_LADERA / f"{n}_caminar.png", alto) for n, alto in hojas.LADERA.items()})
     for nombre in ("jugador", "jugadora"):
         fuentes[nombre] = (hojas.FUENTE / f"{nombre}_caminar.jpg", hojas.ALTO_FIGURA)
     for nombre, (ruta, alto) in fuentes.items():

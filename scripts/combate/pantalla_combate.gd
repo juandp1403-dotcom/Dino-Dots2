@@ -281,8 +281,8 @@ func _mostrar_dino_jugador(luchador: Luchador, ps: int = -1) -> void:
 	sprite_jugador.mostrar_especie(dino.especie)
 	$CajaJugador.visible = true
 	puntos_jugador.visible = true
-	nombre_jugador.text = dino.nombre_mayusculas()
 	nivel_jugador.text = texto_nivel(dino.nivel)
+	poner_nombre(nombre_jugador, nivel_jugador, dino.nombre_mayusculas())
 	_indice_mostrado = motor.equipo.find(luchador)
 	barra_jugador.fijar(dino.ps_actual if ps < 0 else ps, dino.ps_max())
 	barra_exp.fijar_dino(dino)
@@ -298,8 +298,8 @@ func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	sprite_rival.mostrar_especie(dino.especie)
 	$CajaRival.visible = true
 	puntos_rival.visible = true
-	nombre_rival.text = dino.nombre_mayusculas()
 	nivel_rival.text = texto_nivel(dino.nivel)
+	poner_nombre(nombre_rival, nivel_rival, dino.nombre_mayusculas())
 	barra_rival.fijar(dino.ps_actual, dino.ps_max())
 	_mostrar_estado(quemado_rival, dino.estado)
 	EstadoJuego.anotar_visto(dino.especie.id)   # la Dinorecorder lo dibuja (GDD 6.3.3)
@@ -599,6 +599,24 @@ static func evolucionar_pendientes(equipo: Array[DinoInstancia], padre: Node) ->
 		padre.add_child(pantalla)
 		await pantalla.evolucionar(dino)
 		pantalla.queue_free()
+
+
+## El nombre del recuadro; si choca con el nivel (PTEROCATCHER Nv13), va en letra chica, un poco más abajo para
+## quedar alineado por la base con el nivel.
+static func poner_nombre(etiqueta: Label, nivel: Label, texto: String) -> void:
+	if not etiqueta.has_meta(&"y_base"):
+		etiqueta.set_meta(&"y_base", etiqueta.position.y)
+	etiqueta.text = texto
+	etiqueta.remove_theme_font_override(&"font")
+	etiqueta.remove_theme_font_size_override(&"font_size")
+	var fuente: Font = etiqueta.get_theme_font(&"font")
+	var ancho: float = fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, etiqueta.get_theme_font_size(&"font_size")).x
+	var fuente_nivel: Font = nivel.get_theme_font(&"font")
+	var ancho_nivel: float = fuente_nivel.get_string_size(nivel.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nivel.get_theme_font_size(&"font_size")).x
+	var cabe: bool = etiqueta.position.x + ancho + 2.0 <= nivel.position.x + nivel.size.x - ancho_nivel
+	if not cabe:
+		LetraChica.aplicar(etiqueta)
+	etiqueta.position.y = float(etiqueta.get_meta(&"y_base")) + (0.0 if cabe else 2.0)
 
 
 ## "Nv5": el nivel en los recuadros del combate.

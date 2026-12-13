@@ -12,6 +12,7 @@ enum Bioma {
 	BOSQUE,
 	RIO,
 	CIMA,
+	LADERA,
 }
 
 const SHADER_ONDAS_CALOR: String = """
@@ -272,6 +273,24 @@ func _crear_particulas() -> void:
 			nieve.scale_amount_min = 1.0
 			nieve.scale_amount_max = 2.0
 			nieve.color_ramp = _degradado(Color("#F4FAFF"), Color(0.88, 0.95, 1.0, 0.0))
+
+		Bioma.LADERA:
+			# Rachas de viento de montaña: polvo ocre que cruza rápido de lado a lado…
+			var polvo: CPUParticles2D = _nueva_particula(centro, extension, int(16 * factor_area), 3.0, Vector2(34.0, 58.0), Vector2(6.0, 1.0))
+			polvo.direction = Vector2(1.0, 0.08)
+			polvo.spread = 10.0
+			polvo.scale_amount_min = 1.0
+			polvo.scale_amount_max = 1.6
+			polvo.color_ramp = _degradado(Color(0.93, 0.74, 0.48, 0.75), Color(0.85, 0.62, 0.38, 0.0))
+			# …y plumas sueltas de los nidos que bajan meciéndose con el viento.
+			var plumas: CPUParticles2D = _nueva_particula(centro, extension, int(4 * factor_area), 7.0, Vector2(10.0, 20.0), Vector2(1.5, 2.5))
+			plumas.direction = Vector2(1.0, 0.3)
+			plumas.spread = 25.0
+			plumas.angular_velocity_min = -90.0
+			plumas.angular_velocity_max = 90.0
+			plumas.scale_amount_min = 1.5
+			plumas.scale_amount_max = 2.5
+			plumas.color_ramp = _degradado(Color("#FFFFFF"), Color(0.86, 0.92, 1.0, 0.0))
 
 
 func _crear_luces_configuradas() -> void:

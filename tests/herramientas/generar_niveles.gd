@@ -32,6 +32,9 @@ const RUTA_GLACIAR_3: String = "res://scenes/niveles/glaciar_3.tscn"
 const RUTA_RAIZ_AFUERAS: String = "res://scenes/niveles/raiz_afueras.tscn"
 const RUTA_ALDEA_RAIZ: String = "res://scenes/niveles/aldea_raiz.tscn"
 const RUTA_GRAN_ARBOL: String = "res://scenes/niveles/gran_arbol_copa.tscn"
+const RUTA_RISCO_SENDERO: String = "res://scenes/niveles/risco_sendero.tscn"
+const RUTA_REFUGIO_RISCO: String = "res://scenes/niveles/refugio_risco.tscn"
+const RUTA_RISCO_CIMA: String = "res://scenes/niveles/risco_cima.tscn"
 const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
@@ -709,28 +712,29 @@ const NIVELES: Array[Dictionary] = [
 		"script": "res://scripts/niveles/aldea_raiz.gd",
 		# Aldea Raíz (mundo.md 9; historia.md, escenas 1-3): el camino (14-15) sube de las afueras (abajo) al
 		# Gran Árbol, cuya escalera (14-15,5) lleva a la copa; cruza el huerto de las Raíces (10-13 y 16-19,6-9).
-		# A la derecha (fila 9) sigue hacia la ladera (aún cerrada). Tienda de Rufina (2-6,9-13), de Harry
-		# (22-27,10-13), hamacas, hogueras y el huerto de abajo (16-22,15-19). Sin hierba alta.
+		# A la derecha (fila 9) sigue hacia la ladera: el Sendero del Risco. Tienda de Rufina (2-6,9-13), de Harry
+		# (22-26,10-14), hogueras, rocas, troncos y el huerto de abajo (16-22,16-18). Las hamacas se cruzan
+		# por debajo: solo sus postes tapan el paso. Sin hierba alta.
 		"mapa": [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
 			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
 			"MM........MMMM..MMMM........MM",
-			"MMMMMMM...MMMM..MMMM..........",
-			"MMMMMMM.MMMMM.........MMMMMMMM",
-			"MMMMMMM.MMMMM...MMMMMMMMMMMMMM",
-			"MMMMMMM.MMMMM...MMMMMMMMMMMMMM",
-			"MMMMMMM..MM.....MMMMMMMMMMMMMM",
-			"MMMMM....MM.MM..MMMMMM....MMMM",
-			"MMMMMMMMMMM.MM..MMMMMMM...MMMM",
-			"MMMMMMMMMMMMM...MMMMMMM.MMMMMM",
-			"MMMMMMMMMMMMM...MMMMMMM.MMMMMM",
-			"MMMMMM...MMM....MMMMMMM.MMMMMM",
+			"MM........MMMM..MMMM........MM",
+			"MM.MMM....MMMM..MMMM..........",
+			"MMMMMMM................MMM..MM",
+			"MMMMMMM................MMMM.MM",
+			"MMMMMMM.M...M.........MMMMM.MM",
+			"MMMMMMM..MM...........MMMMM.MM",
+			"MM.MM....MM.MM..M....MMMMMMM..",
+			"MMM.........MM............MMMM",
+			"MMM........MM...MMMMMMM...MMMM",
+			"MMM........MM...MMMMMMM.MMMMMM",
+			"MMM..M....M.....MMMMMMM.MMMMMM",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 		],
 		"puntos": {
@@ -745,17 +749,17 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaSur2": [Vector2i(15, 19), RUTA_RAIZ_AFUERAS, "Norte"],
 			"SalidaArbol": [Vector2i(14, 5), RUTA_GRAN_ARBOL, "Escalera"],
 			"SalidaArbol2": [Vector2i(15, 5), RUTA_GRAN_ARBOL, "Escalera"],
-			"SalidaEste": [Vector2i(29, 9), "", ""],
+			"SalidaEste": [Vector2i(29, 9), RUTA_RISCO_SENDERO, "Oeste"],
 		},
 		"npcs": {
 			"Rufina": [Vector2i(6, 14), "rufina_bosque", Vector2i.DOWN, "Rufina"],
-			"Harry": [Vector2i(24, 14), "harry_bosque", Vector2i.DOWN, "Harry"],
+			"Harry": [Vector2i(24, 15), "harry_bosque", Vector2i.DOWN, "Harry"],
 			"RaizHombre": [Vector2i(13, 10), "raiz_hombre", Vector2i.RIGHT, "Raíz"],
 			"RaizMujer": [Vector2i(16, 8), "raiz_mujer", Vector2i.LEFT, "Raíz"],
 			"Bellota": [Vector2i(13, 7), "bellota", Vector2i.RIGHT, "Bellota"],
 			"Vecino": [Vector2i(7, 10), "vecino_de_la_hamaca", Vector2i.DOWN, "Vecino"],
 			"Nina": [Vector2i(18, 10), "nina_con_parasiphon", Vector2i.DOWN, "Niña"],
-			"Abuelo": [Vector2i(23, 15), "abuelo_de_las_plantas", Vector2i.LEFT, "Abuelo"],
+			"Abuelo": [Vector2i(23, 17), "abuelo_de_las_plantas", Vector2i.LEFT, "Abuelo"],
 			"Musico": [Vector2i(6, 8), "musico", Vector2i.DOWN, "Músico"],
 		},
 	},
@@ -800,6 +804,158 @@ const NIVELES: Array[Dictionary] = [
 			"Olmo": [Vector2i(15, 6), "olmo", Vector2i.DOWN, "Olmo"],
 			"Guerrero": [Vector2i(11, 9), "guerrero_del_bosque", Vector2i.RIGHT, "Guerrero"],
 			"Guerrera": [Vector2i(19, 8), "guerrera_del_bosque", Vector2i.LEFT, "Guerrera"],
+		},
+	},
+	{
+		"nombre": "RiscoSendero",
+		"escena": RUTA_RISCO_SENDERO,
+		"script": "res://scripts/niveles/risco_sendero.gd",
+		# Sendero del Risco (mundo.md 9, mapa 2): entra de Aldea Raíz por la izquierda (0,14-15), sigue el camino
+		# de abajo y sube por los escalones de piedra (14-15,11-13 y 14-16,6-8) hasta salir por arriba (16-17,0)
+		# hacia el Refugio. La meseta de la izquierda (escalones 5-7,10-12) tiene el parche grande de helechos
+		# (2-9,4-9); el de la derecha (18-27,10-17) está junto al camino. El escondido (22-23,2-3) está detrás de
+		# las rocas grandes de arriba (18-21,2-4): se llega rodeándolas por la fila 5. Paredes de roca, árboles,
+		# rocas y el cielo de la derecha tapan el paso.
+		"mapa": [
+			"MMMMMMMMMMMMMMMM..MMMMMMMMMMMM",
+			"...M..............MMMMMMMMMMMM",
+			"..MM........MM....MMMMwwMMMMMM",
+			"MMMMMMMMMMM..M....MMMMww....MM",
+			"MM..wwww..MMMM....MMMM......MM",
+			"MM.wwwwwwwMMMM..............MM",
+			"MMwwwwwwwwMMMM...MMMMMMMMMMMMM",
+			"MMwwwwwwwwMMMM...MMMMMMMMMMMMM",
+			"MMwwwwwwwwMMMM...MMMMMMMMMMMMM",
+			"....wwwwww.......MMM.........M",
+			"MMMMM...MMMMM....MMM..wwww...M",
+			"MMMMM...MMMMMM...MMM..wwww...M",
+			"MMMMM...MMMMMM..MMMMwwwwwwww.M",
+			"MM........MM....MMMMwwwwwwwwMM",
+			"..................wwwwwwwwMMMM",
+			"..................wwwwwwwwMMMM",
+			"..................wwwwwwMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 14), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 14), Vector2i.RIGHT],
+			"Norte": [Vector2i(16, 1), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 14), RUTA_ALDEA_RAIZ, "Este"],
+			"SalidaOeste2": [Vector2i(0, 15), RUTA_ALDEA_RAIZ, "Este"],
+			"SalidaNorte": [Vector2i(16, 0), RUTA_REFUGIO_RISCO, "Sur"],
+			"SalidaNorte2": [Vector2i(17, 0), RUTA_REFUGIO_RISCO, "Sur"],
+		},
+		"npcs": {
+			"Pastor": [Vector2i(11, 14), "pastor_de_cabras", Vector2i.LEFT, "Pastor"],
+			"Vigia": [Vector2i(25, 5), "vigia_del_risco", Vector2i.LEFT, "Vigía"],
+		},
+	},
+	{
+		"nombre": "RefugioRisco",
+		"escena": RUTA_REFUGIO_RISCO,
+		"script": "res://scripts/niveles/refugio_risco.gd",
+		# Refugio del Risco (mundo.md 9, mapa 2): el camino entra del sendero por abajo (14-15,19) y sube a la
+		# plaza (8-26,8-10), al pie de la pared con las tres cuevas (10-12, 16-18 y 22-24, filas 5-7) y, encima,
+		# las repisas de los nidos con los huertos (cerradas). Tienda roja y blanca de Rufina (2-7,9-13) y verde y
+		# blanca de Harry (9-13,9-13), con su hoguera, tendederos, vasijas y un árbol abajo. Arriba a la
+		# izquierda, la escalera de la pared (4-7,0-8) sube a lo alto del Risco. A la derecha, los escalones
+		# (22-25,11-13) bajan hacia el Bosque Hondo (aún cerrado); más allá, el barranco y la vista de la montaña
+		# de la cima helada. Sin helechos: es un pueblo.
+		"mapa": [
+			"MMMMM...MMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMM..MMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMM..MMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMM..MMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMM..MMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMM..MMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMM...MMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMM..MMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM..MM.................MMM",
+			"MMMMMM....MM...............MMM",
+			"MMMMMMMMM.MMM..............MMM",
+			"MMMMMMMMMMMMM............MMMMM",
+			"MMMMMMMMMMMMMM....M......MMMMM",
+			"MMMMMMMM.MMMMM..M.........MMMM",
+			"MM.MM.......MM...MMMMMMMMMMMMM",
+			"MM...MMMM........MMMMMMMMMMMMM",
+			"MM...MM..........MMMMMMMMMMMMM",
+			"MMMM...MMMMM.....MMMMMMMMMMMMM",
+			"MMMMM...MMMMMM...MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 18), Vector2i.UP],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+			"Escalera": [Vector2i(6, 1), Vector2i.DOWN],
+			"Este": [Vector2i(24, 13), Vector2i.LEFT],
+			"JuntoRufina": [Vector2i(6, 14), Vector2i.LEFT],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(14, 19), RUTA_RISCO_SENDERO, "Norte"],
+			"SalidaSur2": [Vector2i(15, 19), RUTA_RISCO_SENDERO, "Norte"],
+			"SalidaEscalera": [Vector2i(5, 0), RUTA_RISCO_CIMA, "Sur"],
+			"SalidaEscalera2": [Vector2i(6, 0), RUTA_RISCO_CIMA, "Sur"],
+			"SalidaEscalera3": [Vector2i(7, 0), RUTA_RISCO_CIMA, "Sur"],
+			"SalidaEste": [Vector2i(25, 13), "", ""],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(5, 14), "rufina_bosque", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(10, 14), "harry_bosque", Vector2i.DOWN, "Harry"],
+			"Nino": [Vector2i(18, 9), "nino_con_plumas", Vector2i.UP, "Niño"],
+			"Tejedora": [Vector2i(20, 12), "tejedora_de_cuerdas", Vector2i.LEFT, "Tejedora"],
+		},
+	},
+	{
+		"nombre": "RiscoCima",
+		"escena": RUTA_RISCO_CIMA,
+		"script": "res://scripts/niveles/risco_cima.gd",
+		# Lo alto del Risco (historia.md, escenas 5 y 6): la escalera llega del Refugio abajo a la izquierda
+		# (6-7,16-19) a la explanada de abajo (1-24,14-16). Entre los bancales de huertos (tapan el paso) suben
+		# los escalones (8-9,12-13 y 9-11,6-11) hasta la terraza más alta (7-14,3-5) con la Semilla Madre (9-12,2-4).
+		# Por la fila 8 se va a la derecha, a la repisa de Aira (17-27,6-9), abierta al vacío, con el nido grande
+		# (24-28,4-7). Las rocas de la pared, el cielo y el vacío tapan el paso.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMM..MMMM..MMMMMMMMMMMMMMM",
+			"MMMMMMM.MMMMMM.MMMMMMMMMMMMMMM",
+			"MMMMMMM........MMMMMMMMMMMMMMM",
+			"MMMMMMMMM...MMMMM.......MMMMMM",
+			"MMMMMMMMM...MMMMM.......MMMMMM",
+			"MMMMMMMMM...................MM",
+			"MMMMMMMMM........MMM........MM",
+			"MMMMMMMMM...MMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMM...MMMMMMMMMMMMMMMMMM",
+			"MMMMMMMM..MMMMMMMMMMM...MMMMMM",
+			"MMMMMMMM..MMMMMMMM......MMMMMM",
+			"M.........MMMMMMMM.......MMMMM",
+			"MM.......................MMMMM",
+			"MMMM...........MM.....MMMMMMMM",
+			"MMMMMM..MMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM..MMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM..MMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(6, 17), Vector2i.UP],
+			"Sur": [Vector2i(6, 17), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(6, 19), RUTA_REFUGIO_RISCO, "Escalera"],
+			"SalidaSur2": [Vector2i(7, 19), RUTA_REFUGIO_RISCO, "Escalera"],
+		},
+		"npcs": {
+			"TerrazaHombre": [Vector2i(3, 14), "terraza_hombre", Vector2i.RIGHT, "Terrazas"],
+			"TerrazaMujer": [Vector2i(12, 15), "terraza_mujer", Vector2i.LEFT, "Terrazas"],
+			"Terron": [Vector2i(10, 5), "terron", Vector2i.DOWN, "Terrón"],
+			"Bellota": [Vector2i(9, 6), "bellota", Vector2i.RIGHT, "Bellota"],
+			"Guerrero": [Vector2i(17, 8), "guerrero_del_cielo", Vector2i.LEFT, "Guerrero"],
+			"Guerrera": [Vector2i(21, 7), "guerrera_del_cielo", Vector2i.DOWN, "Guerrera"],
+			"Aira": [Vector2i(26, 8), "aira", Vector2i.LEFT, "Aira"],
 		},
 	},
 ]

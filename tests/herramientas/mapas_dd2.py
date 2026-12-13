@@ -33,13 +33,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
 
 RAIZ = Path(__file__).resolve().parents[2]
 UI = RAIZ / "assets" / "sprites" / "ui"
 TAMANO_COMBATE = (240, 160)
 COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra", "combate_colmillo": "Mapas tundra",
-            "combate_glaciar": "Mapas tundra", "combate_bosque": "Mapas bosque", "combate_olmo": "Mapas bosque"}
+            "combate_glaciar": "Mapas tundra", "combate_bosque": "Mapas bosque", "combate_olmo": "Mapas bosque",
+            "combate_risco": "Mapas bosque", "combate_aira": "Mapas bosque"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -62,10 +63,16 @@ MAPAS = {
     "raiz_afueras": "Mapas bosque",
     "aldea_raiz": "Mapas bosque",
     "gran_arbol_copa": "Mapas bosque",
+    "risco_sendero": "Mapas bosque",
+    "refugio_risco": "Mapas bosque",
+    "risco_cima": "Mapas bosque",
 }
 ## Mapas que no van al tamaño normal: nombre → (ancho, alto) en px, múltiplos de 16 y en 3:2.
 ## Interiores: 240×160 (una pantalla fija). Exteriores grandes: hasta 720×480.
 TAMANOS: dict[str, tuple] = {"velecium_cueva": (240, 160), "velecium_tienda": (240, 160)}
+## Dibujos con mucho detalle fino (líneas de 1-2 px de juego): votar por mayoría borra esas líneas y deja manchas;
+## se reducen con Lanczos, un poco de nitidez y la paleta corta sin tramado (los anillos y tablones siguen nítidos).
+DETALLADOS = {"combate_olmo"}
 
 
 def a_mayoria(pix: np.ndarray, ancho: int, alto: int) -> np.ndarray:
@@ -150,6 +157,9 @@ def reducir(nombre: str, tamano: tuple = TAMANO) -> Image.Image:
     proporcion = pix.shape[1] / pix.shape[0]
     if abs(proporcion - 1.5) > 0.02:
         print("  ojo: %s no es 3:2 (%d×%d); se estira" % (nombre, pix.shape[1], pix.shape[0]))
+    if nombre in DETALLADOS:
+        fino = ImageEnhance.Sharpness(Image.fromarray(pix).resize(tamano, Image.LANCZOS)).enhance(1.6)
+        return fino.quantize(COLORES, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
     reducido = Image.fromarray(a_mayoria(pix, *tamano))
     return reducido.quantize(COLORES, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
 

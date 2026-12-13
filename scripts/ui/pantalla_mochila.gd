@@ -15,7 +15,7 @@ const ICONOS_BOLSILLO: PackedStringArray = ["hoja", "red", "colmillo"]
 const CONTENIDO: Array[Array] = [
 	[Objetos.POCION, Objetos.SUPERPOCION, Objetos.HIERBA, Objetos.HOJA_CALMANTE, Objetos.UNGUENTO, Objetos.ANTIDOTO],
 	[Objetos.RED, Objetos.RED_CUERO, Objetos.RED_HUESO, Objetos.RED_METALICA],
-	[Objetos.AMBAR, Objetos.LENA_TRIBU, Objetos.COLMILLO_HIELO, Objetos.HOJA_ROBLE],
+	[Objetos.AMBAR, Objetos.LENA_TRIBU, Objetos.COLMILLO_HIELO, Objetos.HOJA_ROBLE, Objetos.PLUMA_VIENTO],
 ]
 const RUTA_ICONO: String = "res://assets/sprites/ui/objetos/%s.png"
 const RUTA_MOCHILA: String = "res://assets/sprites/ui/mochila.png"

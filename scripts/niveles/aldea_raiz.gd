@@ -5,12 +5,10 @@ extends NivelBosque
 ## vencidos los dos, su jefa Bellota sale de entre las tomateras y lucha. La escalera del Gran Árbol sube a
 ## la copa, donde dormita Olmo. A la derecha, el sendero a la ladera (aún cerrado).
 
-const ESCENA_TIENDA: PackedScene = preload("res://scenes/ui/tienda.tscn")
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
 const PRESENTACION_RUFINA: String = "Túmbate un rato, criatura. Tus dinos estarán como nuevos."
 const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
-const OPCIONES_RUFINA: PackedStringArray = ["CURAR", "CORRAL", "SALIR"]
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Unas hojas frescas, un poco de agua…",
 	"¡Listo! Aquí todo cura más despacio, pero cura igual.",
@@ -18,7 +16,6 @@ const TEXTOS_RUFINA_CURA: Array[String] = [
 const TEXTO_RUFINA_ADIOS: String = "Tranqui, que aquí nadie corre."
 const PRESENTACION_HARRY: String = "Hojas, raíces, remedios… el bosque da de todo."
 const TEXTO_HARRY_PREGUNTA: String = "¿Qué te llevas?"
-const OPCIONES_HARRY: PackedStringArray = ["COMPRAR", "SALIR"]
 const TEXTO_HARRY_ADIOS: String = "Que las raíces te guíen."
 ## objetos.md, la tienda de Harry antes del 2.º líder (lo que ya existe en el juego).
 const ARTICULOS_HARRY: Array[Dictionary] = [
@@ -191,42 +188,8 @@ func _poner_parasiphon() -> void:
 # ------------------------------------------------------------------ RUFINA Y HARRY
 
 func _hablar_rufina(_jugador: Node) -> void:
-	var nueva: bool = await rufina.presentarse()
-	EstadoJuego.poner_bandera(EstadoJuego.BANDERA_RUFINA_CONOCIDA)
-	if nueva:
-		await _curar()
-	while true:
-		var eleccion: int = await rufina.preguntar(TEXTO_RUFINA_PREGUNTA, OPCIONES_RUFINA)
-		match eleccion:
-			0:
-				await _curar()
-			1:
-				var corral: PantallaCorral = PantallaCorral.new()
-				add_child(corral)
-				await corral.abrir()
-				corral.queue_free()
-			_:
-				await rufina.decir(TEXTO_RUFINA_ADIOS)
-				return
-
-
-func _curar() -> void:
-	await rufina.decir(TEXTOS_RUFINA_CURA[0])
-	var curacion: Curacion = Curacion.new()
-	add_child(curacion)
-	await curacion.curar()
-	curacion.queue_free()
-	apuntar_curacion(PUNTO_JUNTO_RUFINA)
-	await rufina.decir(TEXTOS_RUFINA_CURA[1])
+	await atender_rufina(rufina, TEXTO_RUFINA_PREGUNTA, TEXTOS_RUFINA_CURA, TEXTO_RUFINA_ADIOS, PUNTO_JUNTO_RUFINA)
 
 
 func _hablar_harry(_jugador: Node) -> void:
-	await harry.presentarse()
-	EstadoJuego.poner_bandera(EstadoJuego.BANDERA_HARRY_CONOCIDO)
-	if await harry.preguntar(TEXTO_HARRY_PREGUNTA, OPCIONES_HARRY) == 0:
-		var tienda: Tienda = ESCENA_TIENDA.instantiate()
-		tienda.vendedor = harry.nombre
-		add_child(tienda)
-		await tienda.abrir(ARTICULOS_HARRY)
-		tienda.queue_free()
-	await harry.decir(TEXTO_HARRY_ADIOS)
+	await atender_harry(harry, TEXTO_HARRY_PREGUNTA, TEXTO_HARRY_ADIOS, ARTICULOS_HARRY)

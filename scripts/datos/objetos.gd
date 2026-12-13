@@ -31,9 +31,10 @@ const LENA_TRIBU: StringName = &"lena_tribu"
 ## Trofeos de tribu (objetos.md): uno por líder, como las medallas. El del Hielo lo da Nevra.
 const COLMILLO_HIELO: StringName = &"colmillo_hielo"
 const HOJA_ROBLE: StringName = &"hoja_roble"
+const PLUMA_VIENTO: StringName = &"pluma_viento"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
 const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
@@ -61,6 +62,9 @@ const DATOS: Dictionary = {
 	HOJA_ROBLE: {"nombre": "Hoja de roble", "cura": 0, "clave": true,
 			"descripcion": "Trofeo de la tribu del Bosque. Olmo la da a quien lo vence en lo alto del Gran Árbol.",
 			"al_usar": "Huele a tierra mojada. Sin prisa, pero sin parar."},
+	PLUMA_VIENTO: {"nombre": "Pluma de viento", "cura": 0, "clave": true,
+			"descripcion": "Trofeo de la tribu del Cielo. Aira la da a quien la vence en la repisa más alta del Risco.",
+			"al_usar": "Se mueve sola, como si siempre soplara el viento. Caes bien."},
 }
 
 

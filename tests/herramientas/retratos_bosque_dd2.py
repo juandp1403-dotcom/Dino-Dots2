@@ -1,7 +1,7 @@
 """Retratos de combate de la gente del bosque que lucha, desde los diseños del autor
 (`arte/referencias/personajes/bosque/`, de `referencias_bosque_dd2.py`; los guerreros, de su diseño de Gemini): 88 px de alto en el juego.
 
-    python tests/herramientas/retratos_bosque_dd2.py
+    python tests/herramientas/retratos_bosque_dd2.py [--ladera]
 
 - assets/sprites/personajes/retratos/<hoja>.png: por mayoría de color, paleta corta y contorno (como la tundra).
 - assets/sprites_hd/personajes/retratos/<hoja>.png: ×4, Lanczos con el borde duro.
@@ -26,12 +26,22 @@ CON_DISENO = {"guerrero_del_bosque", "guerrera_del_bosque", "cazador_del_bosque"
 ## Los que luchan en el Hito 10 (hoja → alto en px del juego).
 LUCHAN = {"olmo": 88, "bellota": 88, "raiz_hombre": 88, "raiz_mujer": 88, "guerrero_del_bosque": 88,
           "guerrera_del_bosque": 88, "recolectora": 88, "cazador_del_bosque": 88}
+## Refugio del Risco (Hito 11): la gente de la hoja del autor sale de REFERENCIAS; los guerreros del Cielo y el
+## pastor, de su diseño de Gemini en «Pj ladera».
+DISENOS_LADERA = DISENOS.parent.parent / "Pj ladera" / "caminar"
+CON_DISENO_LADERA = {"guerrero_del_cielo", "guerrera_del_cielo", "pastor_de_cabras"}
+LUCHAN_LADERA = {"aira": 88, "terron": 88, "terraza_hombre": 88, "terraza_mujer": 88, "vigia_del_risco": 88,
+                 "guerrero_del_cielo": 88, "guerrera_del_cielo": 88, "pastor_de_cabras": 88}
 
 
 def main() -> None:
-    for hoja, alto in LUCHAN.items():
-        if hoja in CON_DISENO:
-            fig = limpia(sin_magenta(DISENOS / f"{hoja}.png"))
+    todos = {**LUCHAN, **LUCHAN_LADERA}
+    if "--ladera" in sys.argv:
+        todos = LUCHAN_LADERA
+    for hoja, alto in todos.items():
+        if hoja in CON_DISENO | CON_DISENO_LADERA:
+            carpeta_diseno = DISENOS_LADERA if hoja in CON_DISENO_LADERA else DISENOS
+            fig = limpia(sin_magenta(carpeta_diseno / f"{hoja}.png"))
         else:
             fig = limpia(np.asarray(Image.open(REFERENCIAS / f"{hoja}.png").convert("RGBA")))
         normal = contorno(paleta_corta(a_mayoria(fig, alto)))

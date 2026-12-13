@@ -37,6 +37,9 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"raiz_afueras": "Bosque · Afueras de Aldea Raíz",
 	"aldea_raiz": "Bosque · Aldea Raíz",
 	"gran_arbol_copa": "Bosque · El Gran Árbol",
+	"risco_sendero": "Ladera · Sendero del Risco",
+	"refugio_risco": "Ladera · Refugio del Risco",
+	"risco_cima": "Ladera · Lo alto del Risco",
 }
 
 const ULTIMO_NIVEL: int = 5
