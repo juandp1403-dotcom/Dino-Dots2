@@ -118,7 +118,10 @@ func ejecutar() -> void:
 	await _tocar(&"aceptar")
 	await _cuadros(6)
 	comprobar(_menu.get_children().any(func(n: Node) -> bool: return n.has_method("resaltar")), "TIPOS muestra la tabla")
-	await _hasta(func() -> bool: return _toca_hasta_cerrar())
+	await _tocar(&"aceptar")   # cambia a la tabla completa
+	await _cuadros(4)
+	await _tocar(&"cancelar")  # cierra la tabla
+	await _hasta(func() -> bool: return not _menu.get_children().any(func(n: Node) -> bool: return n.has_method("resaltar")))
 	await _cuadros(4)
 	await _tocar(&"cancelar")
 	await _hasta(func() -> bool: return _terminado[0])
@@ -134,15 +137,6 @@ func _abrir_menu() -> void:
 
 func _equipo() -> Node:
 	return _menu.pantalla_equipo
-
-
-func _toca_hasta_cerrar() -> bool:
-	var dialogo: Node = autoload("Dialogo")
-	if dialogo.activo:
-		_enviar(&"aceptar", Engine.get_process_frames() % 4 < 2)
-		return false
-	_enviar(&"aceptar", false)
-	return true
 
 
 func _hoja() -> Node:

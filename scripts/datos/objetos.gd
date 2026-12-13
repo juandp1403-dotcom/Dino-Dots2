@@ -23,9 +23,11 @@ const MAXIMO_REDES_HIERRO: int = 10
 ## Objetos clave (objetos.md): no se venden ni se gastan; se llevan a alguien. La Leña de la tribu
 ## la dan los Tizones en el Barranco Humeante y se entrega en Colmillo Blanco.
 const LENA_TRIBU: StringName = &"lena_tribu"
+## Trofeos de tribu (objetos.md): uno por líder, como las medallas. El del Hielo lo da Nevra.
+const COLMILLO_HIELO: StringName = &"colmillo_hielo"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
 const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
@@ -41,6 +43,9 @@ const DATOS: Dictionary = {
 	LENA_TRIBU: {"nombre": "Leña de la tribu", "cura": 0, "clave": true,
 			"descripcion": "Leña seca de los Tizones. Para el fuego del campamento de Colmillo Blanco.",
 			"al_usar": "Hay que llevarla al campamento de Colmillo Blanco. Allí la esperan."},
+	COLMILLO_HIELO: {"nombre": "Colmillo de hielo", "cura": 0, "clave": true,
+			"descripcion": "Trofeo de la tribu del Hielo. Nevra lo da a quien la vence en el círculo de hielo.",
+			"al_usar": "Frío como el lago y duro como Nevra. Lo llevas con orgullo."},
 }
 
 

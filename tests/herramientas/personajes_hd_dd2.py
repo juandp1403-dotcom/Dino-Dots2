@@ -68,10 +68,36 @@ def guardar(imagen: np.ndarray, relativa: str, vistos: list) -> None:
 
 
 def leer_referencia(ruta: Path) -> np.ndarray:
+    if ruta.stem in retratos.CON_DAMERO:
+        return retratos.sin_damero(ruta)
     imagen = Image.open(ruta)
     if imagen.mode == "RGBA" and (np.asarray(imagen)[..., 3] < 128).mean() > 0.05:
         return np.asarray(imagen.convert("RGBA"))
     return retratos.sin_magenta(ruta)
+
+
+## Vaho (respiración visible) que lleva contorno oscuro para que no se pierda contra fondos claros:
+## retrato → zona del vaho en el HD (x0, y0, x1, y1), a la izquierda de la boca.
+VAHO = {"nevra": (0, 64, 46, 110)}
+COLOR_BORDE_VAHO = (24, 22, 30, 255)
+GROSOR_BORDE_VAHO = 3
+
+
+def borde_al_vaho(rgba: np.ndarray, zona: tuple[int, int, int, int]) -> np.ndarray:
+    """Una línea oscura por fuera del vaho: lo blanco azulado (azul > rojo) de `zona`, no el pelo gris."""
+    x0, y0, x1, y1 = zona
+    # El vaho llega al filo izquierdo: margen para que la línea también lo cierre por ese lado (múltiplo de E).
+    rgba = np.pad(rgba, ((0, 0), (E, 0), (0, 0)))
+    x0, x1 = x0 + E, x1 + E
+    pix = rgba.astype(int)
+    vaho = np.zeros(rgba.shape[:2], bool)
+    caja = pix[y0:y1, x0:x1]
+    vaho[y0:y1, x0:x1] = (caja[..., 3] > 0) & (caja[..., 2] - caja[..., 0] >= 4) & (caja[..., :3].mean(-1) > 150)
+    vaho = ndimage.binary_closing(vaho, iterations=2) & (rgba[..., 3] > 0)
+    borde = ndimage.binary_dilation(vaho, iterations=GROSOR_BORDE_VAHO) & (rgba[..., 3] == 0)
+    salida = rgba.copy()
+    salida[borde] = COLOR_BORDE_VAHO
+    return salida
 
 
 def hacer_retratos(vistos: list) -> None:
@@ -80,7 +106,10 @@ def hacer_retratos(vistos: list) -> None:
     for nombre, ruta in fuentes.items():
         relativa = f"personajes/retratos/{nombre}.png"
         alto = Image.open(NORMAL / relativa).height
-        guardar(a_alto(leer_referencia(ruta), alto), relativa, vistos)
+        retrato = a_alto(leer_referencia(ruta), alto)
+        if nombre in VAHO:
+            retrato = borde_al_vaho(retrato, VAHO[nombre])
+        guardar(retrato, relativa, vistos)
 
 
 def hacer_figuras(vistos: list) -> None:

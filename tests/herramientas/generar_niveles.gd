@@ -25,6 +25,7 @@ const RUTA_VELECIUM_CUEVA: String = "res://scenes/niveles/velecium_cueva.tscn"
 const RUTA_VELECIUM_TIENDA: String = "res://scenes/niveles/velecium_tienda.tscn"
 const RUTA_DESHIELO: String = "res://scenes/niveles/deshielo.tscn"
 const RUTA_BARRANCO: String = "res://scenes/niveles/barranco.tscn"
+const RUTA_COLMILLO: String = "res://scenes/niveles/colmillo_blanco.tscn"
 const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
@@ -452,14 +453,64 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaOeste": [Vector2i(0, 10), RUTA_DESHIELO, "Este"],
 			"SalidaOeste2": [Vector2i(0, 11), RUTA_DESHIELO, "Este"],
-			"SalidaEste": [Vector2i(29, 10), "", ""],
-			"SalidaEste2": [Vector2i(29, 11), "", ""],
+			"SalidaEste": [Vector2i(29, 10), RUTA_COLMILLO, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 11), RUTA_COLMILLO, "Oeste"],
 		},
 		"npcs": {
 			"PastorDeMamuts": [Vector2i(8, 13), "pastor_de_mamuts", Vector2i.UP, "Pastor de mamuts"],
 			"Chispa": [Vector2i(12, 7), "chispa", Vector2i.DOWN, "Chispa"],
 			"Hollin": [Vector2i(19, 8), "hollin", Vector2i.DOWN, "Hollín"],
 			"Brasa": [Vector2i(15, 9), "brasa", Vector2i.DOWN, "Brasa"],
+		},
+	},
+	{
+		"nombre": "ColmilloBlanco",
+		"escena": RUTA_COLMILLO,
+		"script": "res://scripts/niveles/colmillo_blanco.gd",
+		# Campamento Colmillo Blanco: se llega por el oeste (0,10-11, desde el Barranco). Tiendas de pieles en
+		# las esquinas (3-7,4-7; 4-8,13-16; 23-27,5-8; 23-27,12-14), arcos de colmillo de mamut (2-3,8-11 y
+		# 19-21,4-7), la hoguera de piedras apagada (7-10,10-11) y el lago helado con el círculo de hielo en
+		# el centro (13-22,9-14), que se pisa. Arriba a la derecha, la boca de la cueva del Paso del Glaciar
+		# (23-24,3). Sin hierba alta: aquí no salen salvajes.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMM..MMMMM",
+			"MMMM.MMMMMMMM...MMMMMM...MMMMM",
+			"MM.MMMMMMMM.............MMMMMM",
+			"MM.MMMMMMM.........M...MMMMMMM",
+			"MM.MMMMM.............M.MMMMMMM",
+			"MM.....................MMMMMMM",
+			"MMM........................MMM",
+			".......MMMM...............MMMM",
+			"...M...MMMM...............MMMM",
+			"M.MM....................MMM.MM",
+			"MMMM.MM................MMMMMMM",
+			"MMMMMMMMM..............MMMMMMM",
+			"MMMMMMMMM...................MM",
+			"MMMMMMMMM...M...........MMMMMM",
+			"MMMMMMM...MM.MM.MMMMM...MMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Glaciar": [Vector2i(23, 4), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 10), RUTA_BARRANCO, "Este"],
+			"SalidaOeste2": [Vector2i(0, 11), RUTA_BARRANCO, "Este"],
+			"SalidaGlaciar": [Vector2i(23, 3), "", ""],
+			"SalidaGlaciar2": [Vector2i(24, 3), "", ""],
+		},
+		"npcs": {
+			"NinaDelHielo": [Vector2i(5, 11), "nina_del_hielo", Vector2i.LEFT, "Niña de la tribu"],
+			"Nevra": [Vector2i(11, 11), "nevra", Vector2i.LEFT, "Nevra"],
+			"Guerrero": [Vector2i(14, 10), "guerrero_del_hielo", Vector2i.LEFT, "Guerrero de la tribu"],
+			"Guerrera": [Vector2i(14, 13), "guerrera_del_hielo", Vector2i.LEFT, "Guerrera de la tribu"],
+			"Guardian": [Vector2i(22, 4), "guardian_del_glaciar", Vector2i.DOWN, "Guardián del glaciar"],
 		},
 	},
 ]

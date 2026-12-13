@@ -49,7 +49,7 @@ func _mapa() -> void:
 	comprobar(nivel.get_node("Puntos").has_node("Oeste") and nivel.get_node("Puntos").has_node("Este"), "Tiene entradas por el oeste y el este")
 	var oeste: Node = nivel.get_node("Salidas/SalidaOeste")
 	comprobar(oeste.destino == ESCENA_DESHIELO and oeste.punto_destino == &"Este", "Por el oeste se vuelve al Deshielo")
-	comprobar(nivel.get_node("Salidas/SalidaEste").destino.is_empty(), "El este (Colmillo Blanco) aún no está")
+	comprobar(nivel.get_node("Salidas/SalidaEste").destino == "res://scenes/niveles/colmillo_blanco.tscn", "Por el este se va a Colmillo Blanco")
 	var deshielo: Node = (load(ESCENA_DESHIELO) as PackedScene).instantiate()
 	var este: Node = deshielo.get_node("Salidas/SalidaEste")
 	comprobar(este.destino == ESCENA and este.punto_destino == &"Oeste", "Desde el Deshielo, el este lleva al Barranco")

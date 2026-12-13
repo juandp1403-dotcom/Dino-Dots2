@@ -30,9 +30,9 @@ ALTO = 88
 CELDA = 8.0
 
 
-def nativa_rgba(ruta: Path) -> np.ndarray:
-    """Un píxel por celda de la cuadrícula del autor, con su transparencia."""
-    a = np.asarray(Image.open(ruta).convert("RGBA")).astype(float)
+def nativa_rgba(ruta: Path, rgba: np.ndarray | None = None) -> np.ndarray:
+    """Un píxel por celda de la cuadrícula del autor, con su transparencia (o la de `rgba`, si se da)."""
+    a = (rgba if rgba is not None else np.asarray(Image.open(ruta).convert("RGBA"))).astype(float)
     centros = []
     for eje, largo in ((0, a.shape[0]), (1, a.shape[1])):
         periodo, inicio = _cuadricula(a[..., :3], eje, CELDA)
@@ -106,6 +106,29 @@ NUEVOS_TUNDRA = {"rival_chica": 88, "cazador": 88, "pescadora_del_hielo": 88, "g
                  "guerrera_del_hielo": 88, "explorador": 88, "nino_de_la_tribu": 72}
 
 
+## Referencias cuya transparencia guardada se comió partes blancas de la figura (la piel de lobo y el pelo
+## de Nevra se confundían con el damero gris y blanco del fondo): se rehace desde el damero (`sin_damero`).
+CON_DAMERO = {"nevra"}
+
+
+def sin_damero(ruta: Path) -> np.ndarray:
+    """La referencia con transparencia nueva: fondo es solo el damero (grises neutros 228-242 y casi blancos
+    ≥ 249) que toca el borde de la imagen; lo blanco con algo de tono (piel, pelo, vaho) es figura. Sin motas."""
+    from scipy import ndimage
+    pix = np.asarray(Image.open(ruta).convert("RGB")).astype(int)
+    alto, bajo = pix.max(axis=-1), pix.min(axis=-1)
+    damero = (alto - bajo <= 4) & (((bajo >= 228) & (alto <= 242)) | (bajo >= 249))
+    etiquetas, _ = ndimage.label(damero)
+    borde = np.unique(np.concatenate([etiquetas[0], etiquetas[-1], etiquetas[:, 0], etiquetas[:, -1]]))
+    figura = ~np.isin(etiquetas, borde[borde > 0])
+    figura = ndimage.binary_opening(figura, iterations=1)
+    etiquetas, _ = ndimage.label(figura)
+    tamanos = np.bincount(etiquetas.ravel())
+    tamanos[0] = 0
+    figura = tamanos[etiquetas] >= 300
+    return np.dstack([pix, np.where(figura, 255, 0)]).astype(np.uint8)
+
+
 def sin_magenta(ruta: Path) -> np.ndarray:
     """El diseño con el fondo magenta transparente (sin las manchitas sueltas del borde)."""
     from scipy import ndimage
@@ -117,7 +140,8 @@ def sin_magenta(ruta: Path) -> np.ndarray:
 
 def tundra(vista: Path | None) -> None:
     hechos = []
-    fuentes = [(n, a, lambda n: nativa_rgba(FUENTE / f"{n}.png")) for n, a in NPC_TUNDRA.items()]
+    fuentes = [(n, a, lambda n: nativa_rgba(FUENTE / f"{n}.png", sin_damero(FUENTE / f"{n}.png") if n in CON_DAMERO else None))
+               for n, a in NPC_TUNDRA.items()]
     fuentes += [(n, a, lambda n: sin_magenta(DISENOS / f"{n}.png")) for n, a in NUEVOS_TUNDRA.items()]
     for nombre, alto, leer in fuentes:
         retrato = contorno(paleta_corta(a_mayoria(leer(nombre), alto)))

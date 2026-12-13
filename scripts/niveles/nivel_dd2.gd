@@ -155,7 +155,9 @@ func _retar_al_verte(npc: Npc, distancia: int) -> void:
 ## otra vez), "gana" (si el jugador pierde), "ultimo" (lo que dice antes de sacar su último dino).
 ## Devuelve true si el jugador ya le ganó.
 ## `monedas`: lo que paga; si no se da, 10 × el nivel de su as (Balance.monedas_por_equipo).
-func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dictionary, monedas: int = -1) -> bool:
+## `modo_ia`: cómo elige sus ataques (los líderes, IaRival.MODO_LIDER).
+func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dictionary, monedas: int = -1,
+		modo_ia: String = IaRival.MODO_ENTRENADOR) -> bool:
 	if EstadoJuego.bandera(bandera):
 		await npc.decir(textos.get("despues", "…"))
 		return true
@@ -172,7 +174,7 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 		monedas = Balance.monedas_por_equipo(equipo.map(func(par: Array) -> int: return par[1]))
 	premios.append({"monedas": monedas})
 	var opciones: Dictionary = {
-		"modo_ia": IaRival.MODO_ENTRENADOR,
+		"modo_ia": modo_ia,
 		"nombre_entrenador": npc.nombre,
 		"quien": npc.nombre,
 		"escenario": _escenario_combate(),

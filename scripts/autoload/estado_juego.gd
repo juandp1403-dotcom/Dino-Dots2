@@ -30,6 +30,7 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"velecium": "Tundra · Velecium",
 	"deshielo": "Tundra · Deshielo",
 	"barranco": "Tundra · Barranco Humeante",
+	"colmillo_blanco": "Tundra · Colmillo Blanco",
 }
 
 const ULTIMO_NIVEL: int = 5
