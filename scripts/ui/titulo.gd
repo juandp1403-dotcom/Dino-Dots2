@@ -28,7 +28,9 @@ const TECLAS: Array = [
 ## Las 2 ranuras de partida, una tarjeta debajo de otra: nombre, lugar y los 6 dinos del equipo.
 const RECT_RANURA: Rect2 = Rect2(4, 41, 232, 35)
 const SEPARACION_RANURAS: float = 36.0
-const ANCHO_DINO: float = 22.0
+const ANCHO_DINO: float = 20.0
+## El lugar de la partida, bajo el nombre: marrón más claro que el nombre, pero bien legible.
+const COLOR_LUGAR: Color = Color("#6B4A2E")
 const CAJA_DINO: Vector2 = Vector2(21, 27)
 const TEXTO_SOBRESCRIBIR: String = "Al guardar se borrará la partida de %s. ¿Empezar en esta ranura?"
 const SI_NO: PackedStringArray = ["Sí", "No"]
@@ -105,18 +107,21 @@ func _al_cambiar_seleccion(indice: int) -> void:
 
 
 func _crear_guia_teclas() -> void:
+	# Las teclas van sobre un tablón: sueltas sobre la nieve, sus nombres se perdían.
+	_panel(RECT_TECLAS.grow_individual(0, 1, 0, 1), &"Tablon")
 	var ancho: float = RECT_TECLAS.size.x / TECLAS.size()
 	for i: int in TECLAS.size():
 		var tecla: String = Movil.tecla(TECLAS[i][0])
 		var x: float = RECT_TECLAS.position.x + i * ancho
 		var ancho_tecla: float = 12.0 + tecla.length() * 5.0
-		var caja: Panel = _panel(Rect2(x + (ancho - ancho_tecla) / 2.0, RECT_TECLAS.position.y, ancho_tecla, 14), &"Tecla")
+		var caja: Panel = _panel(Rect2(x + (ancho - ancho_tecla) / 2.0, RECT_TECLAS.position.y + 1.0, ancho_tecla, 13), &"Tecla")
 		var letra: Label = _etiqueta(tecla, Vector2(0, 0), caja)
 		letra.size = caja.size
 		letra.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		letra.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_teclas.append(caja)
-		var uso: Label = _etiqueta(TECLAS[i][1], Vector2(x, RECT_TECLAS.position.y + 14))
+		var uso: Label = _etiqueta(TECLAS[i][1], Vector2(x, RECT_TECLAS.position.y + 13))
+		uso.theme_type_variation = &"TextoTabla"
 		uso.size = Vector2(ancho, 13)
 		uso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -232,9 +237,12 @@ func _tarjeta(padre: Control, numero: int, partida: Dictionary) -> void:
 	tarjeta.size = rect.size
 	tarjeta.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	padre.add_child(tarjeta)
-	var lugar: Label = _etiqueta("Sin partida guardada" if partida.is_empty() else partida["nivel"], Vector2(19, 19), tarjeta)
-	lugar.scale = Vector2(0.75, 0.75)
-	lugar.modulate.a = 0.75
+	# El lugar a tamaño real: la letra pixel encogida (×0.75) se deformaba y no se leía.
+	var lugar: Label = _etiqueta("Sin partida guardada" if partida.is_empty() else partida["nivel"], Vector2(19, 18), tarjeta)
+	lugar.size = Vector2(rect.size.x - 25.0 - Balance.MAX_EQUIPO * ANCHO_DINO, 13)
+	lugar.clip_text = true
+	lugar.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	lugar.add_theme_color_override(&"font_color", COLOR_LUGAR)
 	if partida.is_empty():
 		tarjeta.modulate = Color(1, 1, 1, 0.8)
 		return

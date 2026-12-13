@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ycykr81ae15i"
+path="res://.godot/imported/dino_pixel_chica.fnt-3622f638a0092fec6100e4bbc8ec2655.fontdata"
+
+[deps]
+
+source_file="res://assets/fuentes/dino_pixel_chica.fnt"
+dest_files=["res://.godot/imported/dino_pixel_chica.fnt-3622f638a0092fec6100e4bbc8ec2655.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

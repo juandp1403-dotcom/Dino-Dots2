@@ -190,9 +190,10 @@ func _construir() -> void:
 	_info_cuenta = _etiqueta(pergamino, "", Vector2(168, 3))
 	_info_cuenta.size = Vector2(64, 13)
 	_info_cuenta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_ayuda = _etiqueta(pergamino, "", Vector2(150, 19))
-	_ayuda.scale = Vector2(0.75, 0.75)
-	_ayuda.size = Vector2(108, 13)
+	# La ayuda en letra chica, a su tamaño (la normal encogida al 75 % se deformaba en pantalla completa).
+	_ayuda = _etiqueta(pergamino, "", Vector2(150, 20))
+	LetraChica.aplicar(_ayuda)
+	_ayuda.size = Vector2(81, 10)
 	_ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_ayuda.modulate.a = 0.65
 

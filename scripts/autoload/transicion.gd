@@ -50,7 +50,12 @@ func desde_negro(duracion: float = DURACION) -> void:
 	await _fundir(0.0, duracion)
 
 
-## Cierra la pantalla, cambia de escena y la vuelve a abrir. `resumen` (opcional) se lee sobre la escena nueva.
+## El título del letrero que resume la partida al continuarla.
+const TITULO_RESUMEN: String = "LA ÚLTIMA VISITA"
+
+
+## Cierra la pantalla, cambia de escena y la vuelve a abrir. `resumen` (opcional) se lee sobre la escena nueva,
+## en el letrero de "LA ÚLTIMA VISITA".
 func cambiar_escena(ruta: String, resumen: String = "") -> void:
 	if ocupada:
 		return
@@ -66,7 +71,7 @@ func cambiar_escena(ruta: String, resumen: String = "") -> void:
 	escena_cambiada.emit(ruta)
 	await _cerrar_o_abrir(true)
 	if not resumen.is_empty():
-		await Dialogo.subtitulo(resumen)
+		await Dialogo.subtitulo(resumen, TITULO_RESUMEN)
 	ocupada = false
 
 

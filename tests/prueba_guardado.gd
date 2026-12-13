@@ -62,7 +62,7 @@ func ejecutar() -> void:
 	nuevo.ruta_guardado = RUTA_PRUEBA
 	comprobar(nuevo.monedas == 0 and nuevo.equipo.is_empty(), "La instancia nueva empieza vacía")
 	comprobar(nuevo.cargar(), "cargar() devuelve true")
-	comprobar(nuevo.ultima_visita() == "En la última visita, Nombrela derrotó al Jefe Rosendo con ayuda de su Mozza.", nuevo.ultima_visita())
+	comprobar(nuevo.ultima_visita() == "Nombrela derrotó al Jefe Rosendo con ayuda de su Mozza.", nuevo.ultima_visita())
 	var despues: String = JSON.stringify(nuevo.a_diccionario())
 	comprobar(antes == despues, "El estado cargado es idéntico al guardado")
 	comprobar(nuevo.monedas == 100, "Monedas tras cargar = 100")

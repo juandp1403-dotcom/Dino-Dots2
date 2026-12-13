@@ -69,6 +69,49 @@ func ejecutar() -> void:
 
 	# --- En combate: ×0 no hace daño y los dos tipos cuentan ---
 	_prueba_combate(catalogo)
+	await _prueba_panel()
+
+
+## La tabla que ve el jugador (menú TIPOS): los 11 tipos que atacan y los 10 que reciben, en el orden de
+## tipos.md, con cada casilla de TablaTipos y su frase.
+func _prueba_panel() -> void:
+	var script: GDScript = load("res://scripts/ui/panel_tipos.gd")  # sin el tipo: compilarlo antes que los autoloads lo rompe
+	var atacan: Array = script.ATACAN
+	var reciben: Array = script.RECIBEN
+	comprobar(atacan.size() == 11 and reciben.size() == 10 and "Normal" not in reciben, "La tabla del jugador tiene los 11 tipos que atacan y los 10 que reciben (sin Normal)")
+	var todos: bool = true
+	for tipo: String in Movimiento.TIPOS:
+		todos = todos and tipo in atacan and (tipo == Movimiento.TIPO_NORMAL or tipo in reciben)
+	comprobar(todos, "No falta ningún tipo")
+	var todos_con_marca: bool = true
+	for ataque: String in atacan:
+		for recibe: String in reciben:
+			todos_con_marca = todos_con_marca and script.MARCAS.has(TablaTipos.efectividad(ataque, recibe))
+	comprobar(todos_con_marca, "Cada casilla tiene su marca (×2, ×½, ×0 o nada)")
+	comprobar(script.frase("Fuego", "Planta") == "FUEGO contra PLANTA: ¡muy eficaz! ×2", "La frase de una casilla ×2")
+	comprobar(script.frase("Eléctrico", "Tierra") == "ELÉCTRICO contra TIERRA: no le afecta ×0", "La frase de una casilla ×0")
+	comprobar(script.frase("Agua", "Lucha") == "AGUA contra LUCHA: normal", "Una casilla ×1 no lleva número")
+	# La ficha agrupa lo de cada tipo (tipos.md 2.1).
+	var hierro: Dictionary = script.grupos("Hierro")
+	comprobar(hierro["recibe"][2.0] == ["Fuego", "Lucha", "Tierra"], "Ficha de Hierro: débil a Fuego, Lucha y Tierra")
+	comprobar(hierro["recibe"][0.5] == ["Normal", "Planta", "Hielo", "Volador", "Dragón", "Hierro"], "Ficha de Hierro: resiste lo de tipos.md 2.1")
+	comprobar(hierro["ataca"][2.0] == ["Hielo"] and hierro["ataca"][0.0].is_empty(), "Ficha de Hierro: sus ataques ×2 solo contra Hielo")
+	comprobar(script.grupos("Volador")["recibe"][0.0] == ["Tierra"], "Ficha de Volador: Tierra no le afecta")
+	comprobar(script.grupos("Eléctrico")["ataca"][0.0] == ["Tierra"], "Ficha de Eléctrico: no afecta a Tierra")
+	var normal: Dictionary = script.grupos("Normal")
+	comprobar(normal["recibe"][2.0].is_empty() and normal["recibe"][0.5].is_empty() and normal["ataca"][0.5] == ["Hierro"], "Normal solo ataca: su ficha no tiene defensa")
+	var panel: Node = script.new()
+	root.add_child(panel)
+	await process_frame
+	panel.mover_cursor(Vector2i(-1, -2))
+	comprobar(panel.columna == reciben.size() - 1 and panel.fila == atacan.size() - 1, "El cursor da la vuelta en los bordes")
+	comprobar(String(panel._texto.text) == script.frase(atacan[-1], reciben[-1]), "El pergamino dice la casilla del cursor")
+	comprobar(panel.vista == script.Vista.FICHA and panel._vista_ficha.visible and not panel._vista_tabla.visible, "Se abre en la ficha")
+	panel.cambiar_vista()
+	comprobar(panel.vista == script.Vista.TABLA and panel._vista_tabla.visible and not panel._vista_ficha.visible, "Z pasa a la tabla completa")
+	panel.resaltar("Agua")
+	comprobar(panel.vista == script.Vista.FICHA and atacan[panel.fila] == "Agua", "El tutorial enseña la ficha del tipo que explica")
+	panel.free()
 
 
 func _prueba_combate(catalogo: Node) -> void:

@@ -22,7 +22,6 @@ const SI_NO: PackedStringArray = ["SÍ", "NO"]
 const OPCIONES_DINO: PackedStringArray = ["DATOS", "MOVER", "VOLVER"]
 const TEXTO_EQUIPO: String = "Elige un dino. El primero sale primero al combate."
 const TEXTO_MOVER: String = "¿Con qué dino cambias de lugar a %s?"
-const TEXTO_TIPOS: String = "Ataca con el tipo que es fuerte contra el de tu rival."
 const TEXTO_UN_SOLO_DINO: String = "Solo tienes un dino."
 const TEXTO_ELEGIR_OBJETIVO: String = "¿En qué dino usarás %s?"
 ## Cuadros en que se ignora `menu` tras abrir (la misma pulsación lo abrió).
@@ -225,11 +224,13 @@ func _usar_objeto(id: StringName) -> void:
 
 func _ver_tipos() -> void:
 	_panel.visible = false
+	_caja_ayuda.visible = false
 	var tabla: PanelTipos = PanelTipos.new()
 	add_child(tabla)
-	await Dialogo.decir(TEXTO_TIPOS)
+	await tabla.explorar()
 	tabla.queue_free()
 	_panel.visible = true
+	_caja_ayuda.visible = true
 
 
 # ------------------------------------------------------------------ GUARDAR / SALIR

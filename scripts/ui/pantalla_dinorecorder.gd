@@ -37,17 +37,18 @@ const COLOR_CUERDA_OSCURA: Color = Color("#4E3420")
 const PAGINA_IZQUIERDA: Rect2 = Rect2(9, 22, 108, 128)
 const PAGINA_DERECHA: Rect2 = Rect2(123, 22, 108, 128)
 const RECT_MARCO: Rect2 = Rect2(12, 59, 102, 58)
-## Hasta este ancho, el nombre va a 1,5.
+## Hasta este ancho, el nombre va al doble (escala entera: a 1,5 la letra pixel se deformaba).
 const ANCHO_NOMBRE_GRANDE: float = 98.0
 ## Hasta dónde puede bajar el texto de la página derecha.
 const FONDO_NOTAS: float = 148.5
-const ALTO_LINEA: float = 13.0 * 0.75
-## Letra pequeña (3 píxeles reales por píxel de la fuente a ×4: sigue nítida).
+const ALTO_LINEA: float = LetraChica.ALTO_LINEA
+## `_texto(…, LETRA_PEQUENA)`: la letra chica (LetraChica), dibujada a su tamaño. Antes era la normal al 75 %,
+## que solo era nítida a ×4: en pantalla completa (×6) se deformaba.
 const LETRA_PEQUENA: float = 0.75
 const SALTO_RAPIDO: int = 10
 const TEXTO_SIN_NOTAS: String = "Sin anotar. Captúralo para saber más."
 const TEXTO_NO_VISTO: String = "Todavía no has visto este dino."
-const AYUDA: String = "Z: grito   X: volver   Flechas: página"
+const AYUDA: String = "Z: grito  X: volver  Flechas: página"
 
 ## Para las pruebas: el número de la hoja abierta (1…).
 var numero: int = 1
@@ -175,12 +176,12 @@ func _construir_libro() -> void:
 	_contador.size = Vector2(48, 13)
 	_contador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Abajo, en la madera: cuántos se han visto y capturado, y las teclas.
-	var cuenta: Label = _texto(self, "Vistos %d   Capturados %d" % [EstadoJuego.dinos_vistos.size(), EstadoJuego.dinos_capturados.size()],
+	var cuenta: Label = _texto(self, "Vistos %d  Capturados %d" % [EstadoJuego.dinos_vistos.size(), EstadoJuego.dinos_capturados.size()],
 			Vector2(10, 149), &"TextoTabla", LETRA_PEQUENA)
 	cuenta.name = &"Cuenta"
 	var ayuda: Label = _texto(self, Movil.ayuda(AYUDA), Vector2(232, 149), &"TextoTabla", LETRA_PEQUENA)
 	ayuda.size.x = 160
-	ayuda.position.x = 232 - 160 * LETRA_PEQUENA
+	ayuda.position.x = 232 - 160
 	ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hoja = Control.new()
 	_hoja.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -235,10 +236,11 @@ func _mostrar_hoja() -> void:
 		caja.content_margin_left = 3
 		caja.content_margin_right = 2
 		sello.add_theme_stylebox_override(&"normal", caja)
-		sello.position = Vector2(PAGINA_IZQUIERDA.end.x - 5 - sello.get_combined_minimum_size().x * LETRA_PEQUENA, 23)
-	var nombre: Label = _texto(_hoja, especie.nombre.to_upper() if visto else "???", Vector2(x, 31), &"", 1.0, COLOR_TINTA)
-	if _ancho(nombre) * 1.5 <= ANCHO_NOMBRE_GRANDE:
-		nombre.scale = Vector2(1.5, 1.5)
+		sello.position = Vector2(PAGINA_IZQUIERDA.end.x - 5 - sello.get_combined_minimum_size().x, 23)
+	var nombre: Label = _texto(_hoja, especie.nombre.to_upper() if visto else "???", Vector2(x, 33), &"", 1.0, COLOR_TINTA)
+	if _ancho(nombre) * 2.0 <= ANCHO_NOMBRE_GRANDE:
+		nombre.scale = Vector2(2, 2)   # debajo del sello de CAPTURADO y encima de la frase
+		nombre.position.y -= 1.0
 	var frase: String = String(notas.get("frase", "")) if capturado else ""
 	_texto(_hoja, frase, Vector2(x, 50), &"", LETRA_PEQUENA, COLOR_TINTA_SUAVE)
 	_dibujo(especie, visto, capturado, notas)
@@ -322,7 +324,7 @@ func _notas(especie: DinoEspecie, visto: bool, capturado: bool, notas: Dictionar
 	var y: float = 40.0
 	for apartado: Array in [["HÁBITAT", "habitat", 2], ["DIETA", "dieta", 2], ["BIOLOGÍA", "biologia", 0]]:
 		_texto(_hoja, apartado[0], Vector2(x, y), &"", LETRA_PEQUENA, COLOR_TITULO_NOTA)
-		y += 8.5
+		y += 9.0
 		# La biología usa todo lo que quede de página.
 		var maximo: int = apartado[2] if apartado[2] > 0 else int((FONDO_NOTAS - y) / ALTO_LINEA)
 		var lineas: int = _parrafo(String(notas.get(apartado[1], "")), Vector2(x, y), ancho, maximo)
@@ -335,7 +337,7 @@ func _parrafo(texto: String, posicion: Vector2, ancho: float, maximo: int) -> in
 	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	etiqueta.clip_text = true
 	etiqueta.max_lines_visible = maximo
-	etiqueta.size = Vector2(ancho / LETRA_PEQUENA, 13.0 * maximo)
+	etiqueta.size = Vector2(ancho, ALTO_LINEA * maximo)
 	etiqueta.text = texto
 	return clampi(etiqueta.get_line_count(), 1, maximo)
 
@@ -366,7 +368,10 @@ func _texto(padre: Node, texto: String, posicion: Vector2, variacion: StringName
 	if color.a > 0.0:
 		etiqueta.add_theme_color_override(&"font_color", color)
 		etiqueta.add_theme_color_override(&"font_shadow_color", Color(0, 0, 0, 0))
-	etiqueta.scale = Vector2(escala, escala)
+	if escala == LETRA_PEQUENA:
+		LetraChica.aplicar(etiqueta)
+	else:
+		etiqueta.scale = Vector2(escala, escala)
 	padre.add_child(etiqueta)
 	return etiqueta
 
@@ -392,12 +397,12 @@ class HuesoTipo:
 		var texto: Label = Label.new()
 		texto.text = tipo
 		texto.theme_type_variation = &"TextoTabla"
-		texto.scale = Vector2(0.75, 0.75)
+		LetraChica.aplicar(texto)
 		add_child(texto)
 		# La placa a la medida del nombre del tipo, con 3 píxeles de aire a cada lado.
-		var ancho: float = ceilf(PantallaDinorecorder._ancho(texto) * 0.75) + 6.0
+		var ancho: float = LetraChica.ancho(tipo) + 6.0
 		size = Vector2(maxf(ancho, 26.0) + 12.0, 12)
-		texto.size = Vector2((size.x - 12.0) / 0.75, 13)
+		texto.size = Vector2(size.x - 12.0, 10)
 		texto.position = Vector2(6, 1)
 		texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 

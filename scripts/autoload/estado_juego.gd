@@ -780,16 +780,17 @@ func partida_guardada(ruta: String = "") -> Dictionary:
 ## Lo que se lee al volver a una partida.
 func ultima_visita() -> String:
 	if equipo.is_empty():
-		return "En la última visita, %s empezó su aventura." % nombre_jugador
-	var dino: String = equipo.pick_random().especie.nombre
+		return "%s empezó su aventura." % nombre_jugador
+	# Con guion que no parte la línea: el letrero no corta "T-" / "Rey".
+	var dino: String = equipo.pick_random().especie.nombre.replace("-", "‑")
 	if ultimo_rival.is_empty():
-		return "En la última visita, %s llegó hasta aquí con ayuda de su %s." % [nombre_jugador, dino]
+		return "%s llegó hasta aquí con ayuda de su %s." % [nombre_jugador, dino]
 	var rival: String = "a " + ultimo_rival
 	if ultimo_rival.begins_with("El "):
 		rival = "al " + ultimo_rival.trim_prefix("El ")
 	elif ultimo_rival.begins_with("Profesor "):
 		rival = "al " + ultimo_rival
-	return "En la última visita, %s derrotó %s con ayuda de su %s." % [nombre_jugador, rival, dino]
+	return "%s derrotó %s con ayuda de su %s." % [nombre_jugador, rival, dino]
 
 
 static func es_escena_dd1(ruta: String) -> bool:
