@@ -15,6 +15,7 @@ const COLOR_SOPLO: Color = Color("#F4FAFF")
 const RUTA_CRANEO: String = "res://assets/sprites/mapas/objetos/craneo_suelo.png"
 const TEXTO_ENCUENTRA: String = "¡Encontraste %s %s dentro del cráneo!"
 const TEXTO_CRANEO_VACIO: String = "Un cráneo muy viejo. Ya está vacío."
+const TEXTO_RECIBE: String = "¡Encontraste %s %s!"
 
 ## Para las pruebas: probabilidad de encuentro por paso (%) y el último salvaje que salió.
 var prob_encuentro: int = Balance.PROB_ENCUENTRO
@@ -49,6 +50,13 @@ func _fondo_hd() -> void:
 	if TexturaHD.escala_de(hd) > 1.0:
 		fondo.texture = hd
 		TexturaHD.filtrar(fondo)
+	# Los techos del primer plano son recortes del mismo dibujo: también en HD (la textura HD mide lo mismo en
+	# píxeles del juego, así que su región no cambia).
+	var primer_plano: Node = get_node_or_null(^"PrimerPlano")
+	if primer_plano != null:
+		for techo: Node in primer_plano.get_children():
+			if techo is Sprite2D:
+				TexturaHD.usar_hd(techo as Sprite2D)
 
 
 func _zona() -> String:
@@ -247,6 +255,45 @@ static func retrato_de(npc: Npc) -> Texture2D:
 		return null
 	var ruta: String = RUTA_RETRATO % npc.textura.resource_path.get_file().get_basename()
 	return TexturaHD.cargar(ruta)
+
+
+## Algo del dibujo del mapa que se mira al pulsar aceptar delante (una cama, un estante, un caldero…).
+func poner_examinable(casilla: Vector2i, texto: String) -> Interactuable:
+	var cosa: Interactuable = _interactuable_en(casilla, "Cosa_%d_%d" % [casilla.x, casilla.y])
+	cosa.accion = func(_j: Node) -> void: await Dialogo.decir(texto)
+	return cosa
+
+
+## Una vasija (o un paquete) del dibujo con un regalo dentro: la primera vez da `objeto` (bandera `bandera`);
+## después, solo se mira. `texto`: lo que se ve al abrirla.
+func poner_regalo(casilla: Vector2i, objeto: StringName, bandera: StringName, texto: String, texto_vacio: String) -> Interactuable:
+	var cosa: Interactuable = _interactuable_en(casilla, "Regalo_%d_%d" % [casilla.x, casilla.y])
+	cosa.set_meta(&"objeto", objeto)
+	cosa.accion = func(_j: Node) -> void:
+		if EstadoJuego.bandera(bandera):
+			await Dialogo.decir(texto_vacio)
+			return
+		await Dialogo.decir(texto)
+		EstadoJuego.agregar_objeto(objeto)
+		EstadoJuego.poner_bandera(bandera)
+		Sonido.efecto(&"objeto")
+		await Dialogo.decir(TEXTO_RECIBE % [Objetos.articulo(objeto), Objetos.nombre(objeto).to_upper()])
+	return cosa
+
+
+func _interactuable_en(casilla: Vector2i, nombre: String) -> Interactuable:
+	var cosa: Interactuable = Interactuable.new()
+	cosa.name = nombre
+	cosa.collision_layer = Jugador.CAPA_INTERACTUABLES
+	cosa.collision_mask = 0
+	cosa.position = Jugador.a_posicion(casilla)
+	var forma: CollisionShape2D = CollisionShape2D.new()
+	var rect: RectangleShape2D = RectangleShape2D.new()
+	rect.size = Vector2(14, 14)
+	forma.shape = rect
+	cosa.add_child(forma)
+	$Entidades.add_child(cosa)
+	return cosa
 
 
 ## Un objeto en el suelo dentro de un cráneo: se recoge al pulsar aceptar delante y no vuelve (`bandera`).

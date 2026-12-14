@@ -13,6 +13,7 @@ enum Bioma {
 	RIO,
 	CIMA,
 	LADERA,
+	HONDO,
 }
 
 const SHADER_ONDAS_CALOR: String = """
@@ -155,6 +156,8 @@ func _crear_modulador() -> void:
 			tinte = Color(0.68, 0.72, 0.86)
 		Bioma.CIMA:
 			tinte = Color(0.88, 0.78, 0.82)
+		Bioma.HONDO:
+			tinte = Color(0.84, 0.92, 0.86)   # bajo las copas casi no entra el sol
 	if tinte == Color.WHITE:
 		return
 	_modulador = CanvasModulate.new()
@@ -181,7 +184,7 @@ func _crear_ondas_calor() -> void:
 
 
 func _crear_capa_nubes() -> void:
-	if not sombras_nubes or bioma == Bioma.CUEVA:
+	if not sombras_nubes or bioma == Bioma.CUEVA or bioma == Bioma.HONDO:
 		return
 	_capa_nubes = Node2D.new()
 	_capa_nubes.name = "SombrasNubes"
@@ -273,6 +276,33 @@ func _crear_particulas() -> void:
 			nieve.scale_amount_min = 1.0
 			nieve.scale_amount_max = 2.0
 			nieve.color_ramp = _degradado(Color("#F4FAFF"), Color(0.88, 0.95, 1.0, 0.0))
+
+		Bioma.HONDO:
+			# Luciérnagas que se encienden y se apagan mientras vagan despacio entre los helechos…
+			var luciernagas: CPUParticles2D = _nueva_particula(centro, extension, int(7 * factor_area), 6.0, Vector2(3.0, 8.0), Vector2(0.0, -0.6))
+			luciernagas.direction = Vector2(0.3, -1.0)
+			luciernagas.spread = 180.0
+			luciernagas.scale_amount_min = 1.0
+			luciernagas.scale_amount_max = 1.8
+			var brillo: Gradient = Gradient.new()
+			brillo.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+			brillo.colors = PackedColorArray([Color(0.85, 1.0, 0.45, 0.0), Color(0.9, 1.0, 0.5, 1.0),
+				Color(0.7, 0.9, 0.35, 0.2), Color(0.95, 1.0, 0.55, 1.0), Color(0.8, 1.0, 0.4, 0.0)])
+			luciernagas.color_ramp = brillo
+			# …esporas pálidas que flotan en el aire quieto…
+			var esporas: CPUParticles2D = _nueva_particula(centro, extension, int(10 * factor_area), 7.0, Vector2(1.5, 4.0), Vector2(0.4, 0.3))
+			esporas.direction = Vector2(1.0, 0.4)
+			esporas.spread = 120.0
+			esporas.color_ramp = _degradado(Color(0.92, 0.96, 0.82, 0.6), Color(0.85, 0.92, 0.78, 0.0))
+			# …y alguna hoja oscura que cae sin viento.
+			var hojas_hondo: CPUParticles2D = _nueva_particula(centro, extension, int(3 * factor_area), 6.0, Vector2(6.0, 12.0), Vector2(0.5, 4.0))
+			hojas_hondo.direction = Vector2(0.3, 1.0)
+			hojas_hondo.spread = 30.0
+			hojas_hondo.angular_velocity_min = -80.0
+			hojas_hondo.angular_velocity_max = 80.0
+			hojas_hondo.scale_amount_min = 1.5
+			hojas_hondo.scale_amount_max = 2.2
+			hojas_hondo.color_ramp = _degradado(Color("#4E8A3A"), Color(0.3, 0.5, 0.22, 0.0))
 
 		Bioma.LADERA:
 			# Rachas de viento de montaña: polvo ocre que cruza rápido de lado a lado…

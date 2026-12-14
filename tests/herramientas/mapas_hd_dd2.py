@@ -25,11 +25,14 @@ from scipy.spatial import ConvexHull
 RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites_hd" / "mapas"
-INTERIORES = {"velecium_cueva": "Mapas tundra", "velecium_tienda": "Mapas tundra"}
+INTERIORES = {"velecium_cueva": "Mapas tundra", "velecium_tienda": "Mapas tundra", "tienda_bosque": "Mapas interiores",
+              "almacen_bosque": "Mapas interiores", "tienda_risco": "Mapas interiores", "cueva_risco": "Mapas interiores",
+              "cueva_risco_2": "Mapas interiores"}
 EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco": "Mapas tundra",
               "colmillo_blanco": "Mapas tundra", "glaciar_1": "Mapas tundra", "glaciar_2": "Mapas tundra",
               "glaciar_3": "Mapas tundra", "raiz_afueras": "Mapas bosque", "aldea_raiz": "Mapas bosque", "gran_arbol_copa": "Mapas bosque",
-              "risco_sendero": "Mapas bosque", "refugio_risco": "Mapas bosque", "risco_cima": "Mapas bosque"}
+              "risco_sendero": "Mapas bosque", "refugio_risco": "Mapas bosque", "risco_cima": "Mapas bosque",
+              "bosque_hondo_1": "Mapas bosque", "bosque_hondo_2": "Mapas bosque"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).

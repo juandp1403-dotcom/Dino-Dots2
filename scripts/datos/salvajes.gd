@@ -25,6 +25,15 @@ const TABLA_GLACIAR: Dictionary = {
 	],
 }
 
+const TABLA_HONDO: Dictionary = {
+	COMUN: [
+		{"especie": &"parasiphon", "peso": 34, "min": 12, "max": 14},
+		{"especie": &"brontopress", "peso": 28, "min": 12, "max": 14},
+		{"especie": &"saberbeast", "peso": 28, "min": 12, "max": 14},
+		{"especie": &"uthabite", "peso": 5, "min": 14, "max": 14},
+		{"especie": &"quetzalodon", "peso": 5, "min": 14, "max": 14},
+	],
+}
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -86,6 +95,9 @@ const TABLAS: Dictionary = {
 			{"especie": &"mamuthus", "peso": 10, "min": 12, "max": 13},
 		],
 	},
+	# Bosque Hondo (12–14, mundo.md 9): helechos hasta la cintura. Uthabite y Quetzalodon, raros y solo a 14.
+	"bosque_hondo_1": TABLA_HONDO,
+	"bosque_hondo_2": TABLA_HONDO,
 }
 
 const PARCHES: Dictionary = {

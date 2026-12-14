@@ -38,8 +38,17 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"aldea_raiz": "Bosque · Aldea Raíz",
 	"gran_arbol_copa": "Bosque · El Gran Árbol",
 	"risco_sendero": "Ladera · Sendero del Risco",
+	"bosque_hondo_1": "Bosque Hondo · La entrada",
+	"bosque_hondo_2": "Bosque Hondo · La niebla",
 	"refugio_risco": "Ladera · Refugio del Risco",
 	"risco_cima": "Ladera · Lo alto del Risco",
+	"aldea_carpa_rufina": "Bosque · Carpa de Rufina",
+	"aldea_carpa_harry": "Bosque · Carpa de Harry",
+	"refugio_carpa_rufina": "Ladera · Carpa de Rufina",
+	"refugio_carpa_harry": "Ladera · Carpa de Harry",
+	"refugio_cueva_1": "Ladera · Cueva del refugio",
+	"refugio_cueva_2": "Ladera · Cueva de la plumera",
+	"refugio_cueva_3": "Ladera · Cueva del refugio",
 }
 
 const ULTIMO_NIVEL: int = 5

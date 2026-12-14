@@ -107,7 +107,10 @@ func _ready() -> void:
 		if semilla_juntos():
 			vigilar(npc, entrenador[0])
 	aira.accion = _hablar_aira
-	if semilla_juntos():
+	if EstadoJuego.bandera(&"semilla_plantada"):
+		_ocultar(bellota)   # bajaron al Bosque Hondo a plantar la Semilla
+		_ocultar(terron)
+	elif semilla_juntos():
 		bellota.colocar(CASILLA_BELLOTA, Vector2i.DOWN)
 		bellota.textos = PackedStringArray([TEXTO_BELLOTA_DESPUES])
 	else:

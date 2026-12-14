@@ -35,6 +35,17 @@ const RUTA_GRAN_ARBOL: String = "res://scenes/niveles/gran_arbol_copa.tscn"
 const RUTA_RISCO_SENDERO: String = "res://scenes/niveles/risco_sendero.tscn"
 const RUTA_REFUGIO_RISCO: String = "res://scenes/niveles/refugio_risco.tscn"
 const RUTA_RISCO_CIMA: String = "res://scenes/niveles/risco_cima.tscn"
+const RUTA_BOSQUE_HONDO_1: String = "res://scenes/niveles/bosque_hondo_1.tscn"
+const RUTA_BOSQUE_HONDO_2: String = "res://scenes/niveles/bosque_hondo_2.tscn"
+## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
+const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
+const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
+const RUTA_REFUGIO_CARPA_RUFINA: String = "res://scenes/niveles/refugio_carpa_rufina.tscn"
+const RUTA_REFUGIO_CARPA_HARRY: String = "res://scenes/niveles/refugio_carpa_harry.tscn"
+const RUTA_REFUGIO_CUEVA_1: String = "res://scenes/niveles/refugio_cueva_1.tscn"
+const RUTA_REFUGIO_CUEVA_2: String = "res://scenes/niveles/refugio_cueva_2.tscn"
+const RUTA_REFUGIO_CUEVA_3: String = "res://scenes/niveles/refugio_cueva_3.tscn"
+const SCRIPT_CASA: String = "res://scripts/niveles/casa_dd2.gd"
 const RUTA_PERSONAJES: String = "res://assets/sprites/personajes/%s.png"
 const ESCENA_JUGADOR: String = "res://scenes/entidades/jugador.tscn"
 const ESCENA_NPC: String = "res://scenes/entidades/npc.tscn"
@@ -725,12 +736,12 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
 			"MM........MMMM..MMMM........MM",
 			"MM........MMMM..MMMM........MM",
-			"MM.MMM....MMMM..MMMM..........",
-			"MMMMMMM................MMM..MM",
-			"MMMMMMM................MMMM.MM",
+			"MM.M......MMMM..MMMM..........",
+			"MMM.........................MM",
+			"MMM.........................MM",
 			"MMMMMMM.M...M.........MMMMM.MM",
-			"MMMMMMM..MM...........MMMMM.MM",
-			"MM.MM....MM.MM..M....MMMMMMM..",
+			"MMMMM.M..MM...........MM.MM.MM",
+			"MM.MM....MM.MM..M....MMM.MMM..",
 			"MMM.........MM............MMMM",
 			"MMM........MM...MMMMMMM...MMMM",
 			"MMM........MM...MMMMMMM.MMMMMM",
@@ -743,6 +754,8 @@ const NIVELES: Array[Dictionary] = [
 			"Escalera": [Vector2i(14, 6), Vector2i.DOWN],
 			"Este": [Vector2i(28, 9), Vector2i.LEFT],
 			"JuntoRufina": [Vector2i(7, 14), Vector2i.LEFT],
+			"CarpaRufina": [Vector2i(5, 14), Vector2i.DOWN],
+			"CarpaHarry": [Vector2i(24, 14), Vector2i.DOWN],
 		},
 		"salidas": {
 			"SalidaSur": [Vector2i(14, 19), RUTA_RAIZ_AFUERAS, "Norte"],
@@ -750,10 +763,12 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaArbol": [Vector2i(14, 5), RUTA_GRAN_ARBOL, "Escalera"],
 			"SalidaArbol2": [Vector2i(15, 5), RUTA_GRAN_ARBOL, "Escalera"],
 			"SalidaEste": [Vector2i(29, 9), RUTA_RISCO_SENDERO, "Oeste"],
+			"PuertaRufina": [Vector2i(5, 13), RUTA_ALDEA_CARPA_RUFINA, "Sur"],
+			"PuertaHarry": [Vector2i(24, 13), RUTA_ALDEA_CARPA_HARRY, "Sur"],
 		},
 		"npcs": {
 			"Rufina": [Vector2i(6, 14), "rufina_bosque", Vector2i.DOWN, "Rufina"],
-			"Harry": [Vector2i(24, 15), "harry_bosque", Vector2i.DOWN, "Harry"],
+			"Harry": [Vector2i(25, 15), "harry_bosque", Vector2i.DOWN, "Harry"],
 			"RaizHombre": [Vector2i(13, 10), "raiz_hombre", Vector2i.RIGHT, "Raíz"],
 			"RaizMujer": [Vector2i(16, 8), "raiz_mujer", Vector2i.LEFT, "Raíz"],
 			"Bellota": [Vector2i(13, 7), "bellota", Vector2i.RIGHT, "Bellota"],
@@ -762,6 +777,8 @@ const NIVELES: Array[Dictionary] = [
 			"Abuelo": [Vector2i(23, 17), "abuelo_de_las_plantas", Vector2i.LEFT, "Abuelo"],
 			"Musico": [Vector2i(6, 8), "musico", Vector2i.DOWN, "Músico"],
 		},
+		# Las puntas de las dos carpas (tests/herramientas/techos_dd2.py): encima del jugador.
+		"techos": [Rect2i(3, 10, 4, 2), Rect2i(22, 10, 6, 2)],
 	},
 	{
 		"nombre": "GranArbolCopa",
@@ -864,7 +881,8 @@ const NIVELES: Array[Dictionary] = [
 		# blanca de Harry (9-13,9-13), con su hoguera, tendederos, vasijas y un árbol abajo. Arriba a la
 		# izquierda, la escalera de la pared (4-7,0-8) sube a lo alto del Risco. A la derecha, los escalones
 		# (22-25,11-13) bajan hacia el Bosque Hondo (aún cerrado); más allá, el barranco y la vista de la montaña
-		# de la cima helada. Sin helechos: es un pueblo.
+		# de la cima helada. Sin helechos: es un pueblo. Las puntas de las carpas son techos (se pasa por detrás);
+		# las tres cuevas y las dos carpas están abiertas y tienen interior.
 		"mapa": [
 			"MMMMM...MMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMM..MMMMMMMMMMMMMMMMMMMMMMM",
@@ -873,14 +891,14 @@ const NIVELES: Array[Dictionary] = [
 			"MMMM..MMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMM..MMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMM...MMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMM..MMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMM..MM.................MMM",
-			"MMMMMM....MM...............MMM",
-			"MMMMMMMMM.MMM..............MMM",
+			"MMMMM..MMMM.MMMMM.MMMMM.MMMMMM",
+			"MMMMMM.....................MMM",
+			"MMMM.......................MMM",
+			"MMMM.......................MMM",
 			"MMMMMMMMMMMMM............MMMMM",
 			"MMMMMMMMMMMMMM....M......MMMMM",
-			"MMMMMMMM.MMMMM..M.........MMMM",
-			"MM.MM.......MM...MMMMMMMMMMMMM",
+			"MMMM..M..M.MMM..M.........MMMM",
+			"MM.M........MM...MMMMMMMMMMMMM",
 			"MM...MMMM........MMMMMMMMMMMMM",
 			"MM...MM..........MMMMMMMMMMMMM",
 			"MMMM...MMMMM.....MMMMMMMMMMMMM",
@@ -892,7 +910,12 @@ const NIVELES: Array[Dictionary] = [
 			"Sur": [Vector2i(14, 18), Vector2i.UP],
 			"Escalera": [Vector2i(6, 1), Vector2i.DOWN],
 			"Este": [Vector2i(24, 13), Vector2i.LEFT],
-			"JuntoRufina": [Vector2i(6, 14), Vector2i.LEFT],
+			"JuntoRufina": [Vector2i(7, 14), Vector2i.UP],
+			"Cueva1": [Vector2i(11, 8), Vector2i.DOWN],
+			"Cueva2": [Vector2i(17, 8), Vector2i.DOWN],
+			"Cueva3": [Vector2i(23, 8), Vector2i.DOWN],
+			"CarpaRufina": [Vector2i(4, 14), Vector2i.DOWN],
+			"CarpaHarry": [Vector2i(10, 14), Vector2i.DOWN],
 		},
 		"salidas": {
 			"SalidaSur": [Vector2i(14, 19), RUTA_RISCO_SENDERO, "Norte"],
@@ -900,13 +923,207 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaEscalera": [Vector2i(5, 0), RUTA_RISCO_CIMA, "Sur"],
 			"SalidaEscalera2": [Vector2i(6, 0), RUTA_RISCO_CIMA, "Sur"],
 			"SalidaEscalera3": [Vector2i(7, 0), RUTA_RISCO_CIMA, "Sur"],
-			"SalidaEste": [Vector2i(25, 13), "", ""],
+			"SalidaEste": [Vector2i(25, 13), RUTA_BOSQUE_HONDO_1, "Oeste"],
+			"PuertaCueva1": [Vector2i(11, 7), RUTA_REFUGIO_CUEVA_1, "Sur"],
+			"PuertaCueva2": [Vector2i(17, 7), RUTA_REFUGIO_CUEVA_2, "Sur"],
+			"PuertaCueva3": [Vector2i(23, 7), RUTA_REFUGIO_CUEVA_3, "Sur"],
+			"PuertaRufina": [Vector2i(4, 13), RUTA_REFUGIO_CARPA_RUFINA, "Sur"],
+			"PuertaRufina2": [Vector2i(5, 13), RUTA_REFUGIO_CARPA_RUFINA, "Sur"],
+			"PuertaHarry": [Vector2i(10, 13), RUTA_REFUGIO_CARPA_HARRY, "Sur"],
 		},
 		"npcs": {
-			"Rufina": [Vector2i(5, 14), "rufina_bosque", Vector2i.DOWN, "Rufina"],
-			"Harry": [Vector2i(10, 14), "harry_bosque", Vector2i.DOWN, "Harry"],
+			"Rufina": [Vector2i(7, 13), "rufina_bosque", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(11, 14), "harry_bosque", Vector2i.DOWN, "Harry"],
 			"Nino": [Vector2i(18, 9), "nino_con_plumas", Vector2i.UP, "Niño"],
 			"Tejedora": [Vector2i(20, 12), "tejedora_de_cuerdas", Vector2i.LEFT, "Tejedora"],
+		},
+		# Las puntas de las carpas (tests/herramientas/techos_dd2.py): encima del jugador.
+		"techos": [Rect2i(3, 9, 4, 2), Rect2i(9, 9, 4, 2)],
+	},
+	{
+		"nombre": "AldeaCarpaRufina",
+		"escena": RUTA_ALDEA_CARPA_RUFINA,
+		"script": SCRIPT_CASA,
+		"fondo": "tienda_bosque",
+		# Carpa de Rufina en la aldea (interior 240×160): camas de hojas (1-4,4-7), estantes y caldero (10-12,3-6), vasijas; la puerta en el marco (6-8,9).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMM......MMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_ALDEA_RAIZ, "CarpaRufina", 3],
+		},
+	},
+	{
+		"nombre": "AldeaCarpaHarry",
+		"escena": RUTA_ALDEA_CARPA_HARRY,
+		"script": SCRIPT_CASA,
+		"fondo": "almacen_bosque",
+		# Carpa-almacén de Harry: hamaca (2-4,4-5), cama de hojas, cajas, sacos y mostrador (10-13,3-7); la puerta en el marco (6-8,9).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_ALDEA_RAIZ, "CarpaHarry", 3],
+		},
+	},
+	{
+		"nombre": "RefugioCarpaRufina",
+		"escena": RUTA_REFUGIO_CARPA_RUFINA,
+		"script": SCRIPT_CASA,
+		"fondo": "tienda_risco",
+		# Carpa de pieles de Rufina en el refugio: camas de pieles (1-4,4-7), mesa con mortero (10-12,4), tendedero de pieles (12-13,5-6); la cortina abajo (9-10,9).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMM........MMM",
+			"MMMMM.....MMMMM",
+			"MM..........MMM",
+			"MMMMM.......MMM",
+			"MMMMM........MM",
+			"MMMMMMMMM..MMMM",
+			"MMMMMMMMM..MMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(9, 8), Vector2i.UP],
+			"Sur": [Vector2i(9, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(9, 9), RUTA_REFUGIO_RISCO, "CarpaRufina"],
+			"Salida2": [Vector2i(10, 9), RUTA_REFUGIO_RISCO, "CarpaRufina"],
+		},
+	},
+	{
+		"nombre": "RefugioCarpaHarry",
+		"escena": RUTA_REFUGIO_CARPA_HARRY,
+		"script": SCRIPT_CASA,
+		"fondo": "almacen_bosque",
+		# La carpa verde de Harry en el refugio: la misma carpa-almacén que trajo del bosque.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_REFUGIO_RISCO, "CarpaHarry", 3],
+		},
+	},
+	{
+		"nombre": "RefugioCueva1",
+		"escena": RUTA_REFUGIO_CUEVA_1,
+		"script": SCRIPT_CASA,
+		"fondo": "cueva_risco",
+		# Primera cueva del refugio: camas de pieles (1-4,4-7), fogata con olla (10-11,4), telar (12-13,5-6), un paquete en la repisa (9,3); la cortina abajo (9-10,9).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMM....MMMMMMM",
+			"MMMMM.....MMMMM",
+			"MM..........MMM",
+			"MMMMM.......MMM",
+			"MMMMM........MM",
+			"MMMMMMMMM..MMMM",
+			"MMMMMMMMM..MMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(9, 8), Vector2i.UP],
+			"Sur": [Vector2i(9, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(9, 9), RUTA_REFUGIO_RISCO, "Cueva1"],
+			"Salida2": [Vector2i(10, 9), RUTA_REFUGIO_RISCO, "Cueva1"],
+		},
+	},
+	{
+		"nombre": "RefugioCueva2",
+		"escena": RUTA_REFUGIO_CUEVA_2,
+		"script": SCRIPT_CASA,
+		"fondo": "cueva_risco_2",
+		# Cueva de la plumera y sus hijos: camas (1-4,4-7), mesa de plumas y flechas (10-12,4-6), nidos en la pared, un paquete junto a la vasija (12,6).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMM....MMMMMMM",
+			"MMMMM.....MMMMM",
+			"MM........MMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMM........MM",
+			"MMMMMMMMM..MMMM",
+			"MMMMMMMMM..MMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(9, 8), Vector2i.UP],
+			"Sur": [Vector2i(9, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(9, 9), RUTA_REFUGIO_RISCO, "Cueva2"],
+			"Salida2": [Vector2i(10, 9), RUTA_REFUGIO_RISCO, "Cueva2"],
+		},
+	},
+	{
+		"nombre": "RefugioCueva3",
+		"escena": RUTA_REFUGIO_CUEVA_3,
+		"script": SCRIPT_CASA,
+		"fondo": "cueva_risco",
+		# Tercera cueva del refugio (el mismo dibujo que la primera, otra familia).
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMM....MMMMMMM",
+			"MMMMM.....MMMMM",
+			"MM..........MMM",
+			"MMMMM.......MMM",
+			"MMMMM........MM",
+			"MMMMMMMMM..MMMM",
+			"MMMMMMMMM..MMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(9, 8), Vector2i.UP],
+			"Sur": [Vector2i(9, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(9, 9), RUTA_REFUGIO_RISCO, "Cueva3"],
+			"Salida2": [Vector2i(10, 9), RUTA_REFUGIO_RISCO, "Cueva3"],
 		},
 	},
 	{
@@ -953,9 +1170,106 @@ const NIVELES: Array[Dictionary] = [
 			"TerrazaMujer": [Vector2i(12, 15), "terraza_mujer", Vector2i.LEFT, "Terrazas"],
 			"Terron": [Vector2i(10, 5), "terron", Vector2i.DOWN, "Terrón"],
 			"Bellota": [Vector2i(9, 6), "bellota", Vector2i.RIGHT, "Bellota"],
-			"Guerrero": [Vector2i(17, 8), "guerrero_del_cielo", Vector2i.LEFT, "Guerrero"],
+			"Guerrero": [Vector2i(17, 7), "guerrero_del_cielo", Vector2i.DOWN, "Guerrero"],
 			"Guerrera": [Vector2i(21, 7), "guerrera_del_cielo", Vector2i.DOWN, "Guerrera"],
 			"Aira": [Vector2i(26, 8), "aira", Vector2i.LEFT, "Aira"],
+		},
+	},
+	{
+		"nombre": "BosqueHondo1",
+		"escena": RUTA_BOSQUE_HONDO_1,
+		"script": "res://scripts/niveles/bosque_hondo_1.gd",
+		# Entrada del Bosque Hondo (mundo.md 9, mapa 3; historia.md, escena 7): el camino baja del Refugio por la
+		# izquierda (0,6-7), entre las rocas rojizas de la ladera (arriba a la izquierda, cerradas), y gira hacia
+		# abajo (14-15,9-19) hasta el bosque de la niebla. En el claro del rayo de luz (18-22,6-9), el hoyo
+		# (19-21,7-8) donde Bellota y Terrón plantan la Semilla Madre. El parche grande de helechos (4-13,10-16)
+		# está junto al camino. Los troncos y raíces de los árboles gigantes, el tronco caído (20-26,10-13), las
+		# rocas y los arbustos tapan el paso.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMM..MMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMM....MMMMMMMMM",
+			"MMMMMMMMMMMMMMM......MMM.MMMMM",
+			"MMMMMMMMMMMMMMM.....MMM..MMMMM",
+			".........MMMMMM.............MM",
+			"...................MMM......MM",
+			"MMMM...............MMM....MMMM",
+			"MMMM......................MMMM",
+			"MMMMwwwwwwww...........MMM.MMM",
+			"MMMMwwwwwwwwww.......MMMMMMMMM",
+			"MMM.wwwwwwwwww......MMMMM...MM",
+			"MMM.wwwwwwwwww......MM......MM",
+			"MMM.wwwwwwwwww...........MMMMM",
+			"MMMMwwwwwwwwww...........MMMMM",
+			"MMMMM.wwwwwwww..........MMMMMM",
+			"MMMM..wwwwww........MMMMMMMMMM",
+			"MMMMMMMMMMM........MMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 7), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 7), Vector2i.RIGHT],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 6), RUTA_REFUGIO_RISCO, "Este"],
+			"SalidaOeste2": [Vector2i(0, 7), RUTA_REFUGIO_RISCO, "Este"],
+			"SalidaSur": [Vector2i(14, 19), RUTA_BOSQUE_HONDO_2, "Norte"],
+			"SalidaSur2": [Vector2i(15, 19), RUTA_BOSQUE_HONDO_2, "Norte"],
+		},
+		"npcs": {
+			"Bellota": [Vector2i(18, 8), "bellota", Vector2i.RIGHT, "Bellota"],
+			"Terron": [Vector2i(20, 6), "terron", Vector2i.DOWN, "Terrón"],
+			"Explorador": [Vector2i(7, 6), "explorador_del_bosque", Vector2i.DOWN, "Explorador"],
+			"Cazador": [Vector2i(17, 13), "cazador_del_bosque", Vector2i.LEFT, "Cazador"],
+		},
+	},
+	{
+		"nombre": "BosqueHondo2",
+		"escena": RUTA_BOSQUE_HONDO_2,
+		"script": "res://scripts/niveles/bosque_hondo_2.gd",
+		# El Bosque Hondo y la niebla (mundo.md 9, mapa 3): el camino entra por arriba (13-14,0) y baja
+		# serpenteando hasta los ríos (13-14,19; cerrado hasta el capítulo 3). Dos parches grandes de helechos: a
+		# la izquierda del camino (4-13,4-13) y a la derecha (14-23,10-17), más uno chico junto al río (16-17,6-7).
+		# El río (18-24,3-12) se pierde en la niebla blanca del Bosque encantado (24-29,5-13): no se pasa. Los
+		# árboles gigantes, sus raíces, las rocas y el tronco caído de abajo tapan el paso.
+		"mapa": [
+			"MMMMMMMMMMMMM..MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM....MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMMM.MMMM.......MMMMMMMMMMM",
+			"MMMM....www...MMMMMMMMMMMMMMMM",
+			"MMMMM...wwww..MMMMMMMMMMMMMMMM",
+			"MMMMM.wwwwww....wwMMMMMMMMMMMM",
+			"MMM...wwwwww....wwMMMMMMMMMMMM",
+			"MM..wwwwwwwwww.....MMMMMMMMMMM",
+			"MM..wwwwwwwwww......MMMMMMMMMM",
+			"MMMMwwwwwwww....wwwwwMMMMMMMMM",
+			"MMMMwwwwwwww....wwwwwMMMMMMMMM",
+			"MMMM..wwwwww..wwwwwwww..MMMMMM",
+			"MMMM..wwwwww..wwwwwwww..MMMMMM",
+			"MMMMMM....MM..wwwwwwwwww.MMMMM",
+			"MMMMMM....MM..wwwwwwwww..MMMMM",
+			"MMMM............wwwwww..MMMMMM",
+			"MMMMMMMMMMMM....wwwwww..MMMMMM",
+			"MMMMMMMMMMMM...........MMMMMMM",
+			"MMMMMMMMMMMMM..MMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(13, 1), Vector2i.DOWN],
+			"Norte": [Vector2i(13, 1), Vector2i.DOWN],
+			"Sur": [Vector2i(13, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(13, 0), RUTA_BOSQUE_HONDO_1, "Sur"],
+			"SalidaNorte2": [Vector2i(14, 0), RUTA_BOSQUE_HONDO_1, "Sur"],
+			"SalidaSur": [Vector2i(13, 19), "", ""],
+			"SalidaSur2": [Vector2i(14, 19), "", ""],
+		},
+		"npcs": {
+			"Nina": [Vector2i(15, 7), "nina_del_bosque", Vector2i.LEFT, "Niña del bosque"],
+			"Recolectora": [Vector2i(22, 13), "recolectora", Vector2i.LEFT, "Recolectora"],
 		},
 	},
 ]
@@ -1116,6 +1430,19 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 		var nodo: Node = entidades.get_node(nombre)
 		nodo.set(&"direccion", npc[2])
 		nodo.set(&"nombre", npc[3])
+
+	# Techos (Hito 11): la parte alta de carpas y casas, recortada del dibujo (tests/herramientas/techos_dd2.py), va
+	# encima del jugador; sus casillas son transitables y así se pasa por detrás.
+	var techos: Array = datos.get("techos", [])
+	for i: int in techos.size():
+		var zona: Rect2i = techos[i]
+		var techo: Sprite2D = Sprite2D.new()
+		techo.texture = load(RUTA_FONDOS % (dibujo + "_techos"))
+		techo.centered = false
+		techo.region_enabled = true
+		techo.region_rect = Rect2(zona.position * T, zona.size * T)
+		techo.position = Vector2(zona.position * T)
+		_hijo(primer_plano, techo, "Techo%d" % (i + 1), raiz)
 
 	match datos["nombre"]:
 		"Nivel0Prado":

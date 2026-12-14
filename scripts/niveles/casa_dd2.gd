@@ -1,0 +1,80 @@
+class_name CasaDD2
+extends NivelDD2
+## Interiores de las casas abiertas (Hito 11): las carpas de Rufina y Harry en la Aldea Raíz y en el Refugio del
+## Risco y las tres cuevas del refugio. Solo se entra en las casas abiertas (las de puerta cerrada no tienen
+## interior). Cada una tiene su regalo (una vasija o un paquete con algo dentro, una sola vez) y cosas del dibujo
+## que se miran: camas de su zona, estantes, el caldero, el telar…
+## Una escena por puerta; varias comparten dibujo (generar_niveles.gd, "fondo").
+
+const TEXTO_VASIJA: String = "Hay algo dentro de la vasija…"
+const TEXTO_VASIJA_VACIA: String = "Una vasija de barro. Ya está vacía."
+const TEXTO_PAQUETE: String = "Un paquete envuelto en piel, atado con una pluma. Es para quien lo encuentre."
+const TEXTO_PAQUETE_VACIO: String = "Solo queda la piel que lo envolvía."
+## Cosas de cada dibujo: [casilla, texto]. Se miran desde la casilla de al lado.
+const COSAS_CARPA_BOSQUE: Array = [
+	[Vector2i(4, 5), "Una cama de hojas y musgo. Huele a bosque."],
+	[Vector2i(11, 5), "Frascos de hierbas y semillas, cada uno con su dibujito para no confundirlos."],
+	[Vector2i(10, 6), "El caldero de Rufina. Huele a sopa de raíces."],
+	[Vector2i(9, 3), "Una cesta de bayas y setas recién cogidas."],
+]
+const COSAS_ALMACEN: Array = [
+	[Vector2i(4, 5), "Una hamaca de lianas. Harry dice que colgado duerme mejor."],
+	[Vector2i(10, 5), "Ámbar y frascos de Harry. Mejor no tocar la mercancía."],
+	[Vector2i(9, 3), "Una cesta de fruta del bosque."],
+	[Vector2i(10, 4), "Una vasija llena de semillas para vender."],
+]
+const COSAS_CARPA_RISCO: Array = [
+	[Vector2i(4, 4), "Una cama de pieles gruesas. Aquí arriba las noches son frías."],
+	[Vector2i(10, 4), "Cuencos de barro y un mortero con hierbas machacadas."],
+	[Vector2i(12, 6), "Pieles secándose al viento de la montaña."],
+	[Vector2i(3, 3), "Una vasija pintada con zigzags rojos."],
+]
+const COSAS_CUEVA: Array = [
+	[Vector2i(4, 4), "Una cama de pieles sobre la roca. Se ve calientita."],
+	[Vector2i(10, 4), "Algo hierve en la olla. Huele a raíces y a humo."],
+	[Vector2i(12, 6), "Un telar de cuerdas a medio tejer."],
+]
+const COSAS_CUEVA_PLUMERA: Array = [
+	[Vector2i(4, 4), "Una cama grande y dos chiquitas. Hay un pajarito de madera."],
+	[Vector2i(10, 5), "Plumas, flechas y un cesto lleno de plumas de colores."],
+	[Vector2i(9, 3), "Un nido con huevos. Mejor no tocarlos."],
+]
+## Por escena: [cosas, casilla del regalo, objeto, bandera, es paquete, luz del fuego (px, o ZERO)].
+const CASAS: Dictionary = {
+	"aldea_carpa_rufina": [COSAS_CARPA_BOSQUE, Vector2i(5, 3), Objetos.HOJA_CALMANTE, &"casa_aldea_rufina", false, Vector2(176, 100)],
+	"aldea_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.AMBAR, &"casa_aldea_harry", false, Vector2.ZERO],
+	"refugio_carpa_rufina": [COSAS_CARPA_RISCO, Vector2i(13, 7), Objetos.UNGUENTO, &"casa_refugio_rufina", false, Vector2.ZERO],
+	"refugio_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.ANTIDOTO, &"casa_refugio_harry", false, Vector2.ZERO],
+	"refugio_cueva_1": [COSAS_CUEVA, Vector2i(9, 3), Objetos.SUPERPOCION, &"casa_refugio_cueva_1", true, Vector2(175, 70)],
+	"refugio_cueva_2": [COSAS_CUEVA_PLUMERA, Vector2i(12, 6), Objetos.RED_CUERO, &"casa_refugio_cueva_2", true, Vector2.ZERO],
+	"refugio_cueva_3": [COSAS_CUEVA, Vector2i(9, 3), Objetos.HIERBA, &"casa_refugio_cueva_3", true, Vector2(175, 70)],
+}
+
+
+func _ready() -> void:
+	super()
+	Sonido.ambiente(&"")   # dentro no se oye el viento
+	var casa: Array = CASAS.get(scene_file_path.get_file().get_basename(), [])
+	if casa.is_empty():
+		return
+	for cosa: Array in casa[0]:
+		poner_examinable(cosa[0], cosa[1])
+	var paquete: bool = casa[4]
+	poner_regalo(casa[1], casa[2], casa[3], TEXTO_PAQUETE if paquete else TEXTO_VASIJA,
+		TEXTO_PAQUETE_VACIO if paquete else TEXTO_VASIJA_VACIA)
+	var atmosfera: AtmosferaNivel = AtmosferaNivel.new()
+	atmosfera.sombras_nubes = false
+	atmosfera.particulas_activas = false
+	add_child(atmosfera)
+	atmosfera.configurar(AtmosferaNivel.Bioma.CUEVA, Rect2(Vector2.ZERO, Vector2(240, 160)))
+	if casa[5] != Vector2.ZERO:
+		atmosfera.agregar_luz_fuego(casa[5], 18.0)
+
+
+func _zona() -> String:
+	return "bosque"
+
+
+## Las casas del Refugio están en la ladera.
+func _escenario_combate() -> String:
+	return "risco" if scene_file_path.get_file().begins_with("refugio_") else "bosque"

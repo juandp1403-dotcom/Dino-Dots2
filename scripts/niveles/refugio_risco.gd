@@ -3,7 +3,7 @@ extends NivelLadera
 ## de la montaña. Cuevas con cortinas de lana, puentes de cuerda y, arriba, las repisas de los nidos tapadas por
 ## los huertos de las Terrazas. Rufina y Harry (versión ladera) en sus tiendas de lana. A la derecha se ve por
 ## primera vez la montaña de la cima helada. La escalera de la pared sube a lo alto del Risco (Terrón y Aira);
-## la de la derecha baja hacia el Bosque Hondo (aún cerrado).
+## la de la derecha baja hacia el Bosque Hondo (se abre al vencer a Aira).
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
@@ -41,6 +41,9 @@ const TEXTOS_TEJEDORA: Array[String] = [
 @onready var harry: Npc = $Entidades/Harry
 
 
+const TEXTO_HONDO_CERRADO: String = "Los escalones bajan hacia un bosque muy oscuro. Primero, la tribu del Cielo: Aira espera arriba."
+
+
 func _ready() -> void:
 	super()
 	rufina.presentacion = PRESENTACION_RUFINA
@@ -52,4 +55,8 @@ func _ready() -> void:
 	var libres: bool = EstadoJuego.bandera(BANDERA_SEMILLA_JUNTOS)
 	($Entidades/Nino as Npc).textos = PackedStringArray([TEXTO_NINO_LIBRES if libres else TEXTO_NINO_NIDOS])
 	($Entidades/Tejedora as Npc).textos = PackedStringArray(TEXTOS_TEJEDORA)
+	# Al Bosque Hondo se baja después de vencer a Aira (ella misma lo señala al dar la Pluma de viento).
+	var hondo: Salida = $Salidas/SalidaEste
+	hondo.activa = EstadoJuego.bandera(&"lider_aira_vencida")
+	hondo.mensaje_bloqueada = TEXTO_HONDO_CERRADO
 	recibir_derrotado(rufina)

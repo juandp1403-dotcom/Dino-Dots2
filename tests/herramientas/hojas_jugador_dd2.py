@@ -82,6 +82,8 @@ BOSQUE: dict[str, int] = {
     "recolectora": 29, "musico": 27, "abuelo_de_las_plantas": 25, "nina_con_parasiphon": 21,
     "rufina_bosque": 28, "harry_bosque": 32, "guerrero_del_bosque": 32, "guerrera_del_bosque": 31,
     "cazador_del_bosque": 32,
+    # Bosque Hondo (Hito 12): el Explorador con su mochila enorme y la Niña del bosque, de unos 10 años.
+    "explorador_del_bosque": 31, "nina_del_bosque": 24,
 }
 ## Hoja → hojas que la usan mientras no tengan la suya (ahora ninguna).
 COPIAS_BOSQUE: dict[str, list[str]] = {}

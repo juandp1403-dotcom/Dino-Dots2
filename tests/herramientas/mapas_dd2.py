@@ -40,7 +40,8 @@ UI = RAIZ / "assets" / "sprites" / "ui"
 TAMANO_COMBATE = (240, 160)
 COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra", "combate_colmillo": "Mapas tundra",
             "combate_glaciar": "Mapas tundra", "combate_bosque": "Mapas bosque", "combate_olmo": "Mapas bosque",
-            "combate_risco": "Mapas bosque", "combate_aira": "Mapas bosque"}
+            "combate_risco": "Mapas bosque", "combate_aira": "Mapas bosque",
+            "combate_hondo": "Mapas bosque"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -66,10 +67,20 @@ MAPAS = {
     "risco_sendero": "Mapas bosque",
     "refugio_risco": "Mapas bosque",
     "risco_cima": "Mapas bosque",
+    "bosque_hondo_1": "Mapas bosque",
+    "bosque_hondo_2": "Mapas bosque",
+    # Interiores de las casas abiertas (Hito 11): el mismo dibujo sirve a varias puertas.
+    "tienda_bosque": "Mapas interiores",
+    "almacen_bosque": "Mapas interiores",
+    "tienda_risco": "Mapas interiores",
+    "cueva_risco": "Mapas interiores",
+    "cueva_risco_2": "Mapas interiores",
 }
 ## Mapas que no van al tamaño normal: nombre → (ancho, alto) en px, múltiplos de 16 y en 3:2.
 ## Interiores: 240×160 (una pantalla fija). Exteriores grandes: hasta 720×480.
-TAMANOS: dict[str, tuple] = {"velecium_cueva": (240, 160), "velecium_tienda": (240, 160)}
+TAMANOS: dict[str, tuple] = {"velecium_cueva": (240, 160), "velecium_tienda": (240, 160), "tienda_bosque": (240, 160),
+                             "almacen_bosque": (240, 160), "tienda_risco": (240, 160), "cueva_risco": (240, 160),
+                             "cueva_risco_2": (240, 160)}
 ## Dibujos con mucho detalle fino (líneas de 1-2 px de juego): votar por mayoría borra esas líneas y deja manchas;
 ## se reducen con Lanczos, un poco de nitidez y la paleta corta sin tramado (los anillos y tablones siguen nítidos).
 DETALLADOS = {"combate_olmo"}

@@ -22,10 +22,11 @@ REFERENCIAS = RAIZ / "arte" / "referencias" / "personajes" / "bosque"
 ALTO = 88
 ## Los que no están en la hoja del autor: su diseño de Gemini (fondo magenta).
 DISENOS = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj bosque" / "caminar"
-CON_DISENO = {"guerrero_del_bosque", "guerrera_del_bosque", "cazador_del_bosque"}
+CON_DISENO = {"guerrero_del_bosque", "guerrera_del_bosque", "cazador_del_bosque", "explorador_del_bosque", "nina_del_bosque"}
 ## Los que luchan en el Hito 10 (hoja → alto en px del juego).
 LUCHAN = {"olmo": 88, "bellota": 88, "raiz_hombre": 88, "raiz_mujer": 88, "guerrero_del_bosque": 88,
-          "guerrera_del_bosque": 88, "recolectora": 88, "cazador_del_bosque": 88}
+          "guerrera_del_bosque": 88, "recolectora": 88, "cazador_del_bosque": 88,
+          "explorador_del_bosque": 88, "nina_del_bosque": 80}
 ## Refugio del Risco (Hito 11): la gente de la hoja del autor sale de REFERENCIAS; los guerreros del Cielo y el
 ## pastor, de su diseño de Gemini en «Pj ladera».
 DISENOS_LADERA = DISENOS.parent.parent / "Pj ladera" / "caminar"

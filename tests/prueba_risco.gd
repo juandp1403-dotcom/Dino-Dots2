@@ -11,13 +11,13 @@ const ESCENA_CIMA: String = "res://scenes/niveles/risco_cima.tscn"
 const RUTA_PRUEBA: String = "user://prueba_risco.json"
 const PASTOR: Vector2i = Vector2i(11, 14)
 const VIGIA: Vector2i = Vector2i(25, 5)
-const RUFINA: Vector2i = Vector2i(5, 14)
-const HARRY: Vector2i = Vector2i(10, 14)
+const RUFINA: Vector2i = Vector2i(7, 13)
+const HARRY: Vector2i = Vector2i(11, 14)
 const NINO: Vector2i = Vector2i(18, 9)
 const TERRAZA_HOMBRE: Vector2i = Vector2i(3, 14)
 const TERRAZA_MUJER: Vector2i = Vector2i(12, 15)
 const TERRON: Vector2i = Vector2i(10, 5)
-const GUERRERO: Vector2i = Vector2i(17, 8)
+const GUERRERO: Vector2i = Vector2i(17, 7)
 const GUERRERA: Vector2i = Vector2i(21, 7)
 const AIRA: Vector2i = Vector2i(26, 8)
 
@@ -93,7 +93,8 @@ func _refugio() -> void:
 	for s: Node in nivel.get_node("Salidas").get_children():
 		salidas[s.name] = [s.destino, s.punto_destino]
 	comprobar(salidas.values().has([ESCENA_SENDERO, &"Norte"]) and salidas.values().has([ESCENA_CIMA, &"Sur"]), "Baja al sendero y sube a lo alto")
-	comprobar(nivel.get_node("Salidas/SalidaEste").destino.is_empty(), "El paso al Bosque Hondo aún no está")
+	var hondo: Node = nivel.get_node("Salidas/SalidaEste")
+	comprobar(hondo.destino.ends_with("bosque_hondo_1.tscn") and not hondo.activa, "El paso al Bosque Hondo se abre al vencer a Aira")
 	comprobar(nivel.rufina.accion.is_valid() and nivel.get_node_or_null("Puntos/JuntoRufina") != null, "Rufina cura y apunta su sitio")
 	var vende: Array = nivel.ARTICULOS_HARRY.map(func(a: Dictionary) -> StringName: return a["id"])
 	comprobar(Objetos.ANTIDOTO in vende and Objetos.AMBAR in vende, "Harry subió Ámbar y Antídotos")
