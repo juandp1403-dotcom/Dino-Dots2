@@ -115,7 +115,8 @@ static func leer_ataques() -> Array[Dictionary]:
 		var precision: RegExMatch = numero.search(celdas[5])
 		var usuarios: Array[String] = []
 		for usuario: String in celdas[7].split(","):
-			usuarios.append(id_de(usuario))
+			if usuario.strip_edges() not in ["", "—"]:  # "—": solo se aprende por nivel
+				usuarios.append(id_de(usuario))
 		ataques.append({
 			"nombre": nombre, "id": id_de(nombre), "tipo": tipo,
 			"categoria": CATEGORIAS.get(id_de(celdas[2]), ""),

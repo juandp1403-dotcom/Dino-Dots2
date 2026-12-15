@@ -57,13 +57,13 @@ const DATOS: Dictionary = {
 			"descripcion": "Leña seca de los Tizones. Para el fuego del campamento de Colmillo Blanco.",
 			"al_usar": "Hay que llevarla al campamento de Colmillo Blanco. Allí la esperan."},
 	COLMILLO_HIELO: {"nombre": "Colmillo de hielo", "cura": 0, "clave": true,
-			"descripcion": "Trofeo de la tribu del Hielo. Nevra lo da a quien la vence en el círculo de hielo.",
+			"descripcion": "Trofeo de la tribu del Hielo. Nevra lo da a quien la vence en el círculo de hielo. En la base lleva una piedrita roja.",
 			"al_usar": "Frío como el lago y duro como Nevra. Lo llevas con orgullo."},
 	HOJA_ROBLE: {"nombre": "Hoja de roble", "cura": 0, "clave": true,
-			"descripcion": "Trofeo de la tribu del Bosque. Olmo la da a quien lo vence en lo alto del Gran Árbol.",
+			"descripcion": "Trofeo de la tribu del Bosque. Olmo la da a quien lo vence en lo alto del Gran Árbol. En el tallo lleva una piedrita roja.",
 			"al_usar": "Huele a tierra mojada. Sin prisa, pero sin parar."},
 	PLUMA_VIENTO: {"nombre": "Pluma de viento", "cura": 0, "clave": true,
-			"descripcion": "Trofeo de la tribu del Cielo. Aira la da a quien la vence en la repisa más alta del Risco.",
+			"descripcion": "Trofeo de la tribu del Cielo. Aira la da a quien la vence en la repisa más alta del Risco. En el cañón lleva una piedrita roja.",
 			"al_usar": "Se mueve sola, como si siempre soplara el viento. Caes bien."},
 }
 

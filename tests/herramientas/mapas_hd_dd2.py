@@ -27,12 +27,16 @@ ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites_hd" / "mapas"
 INTERIORES = {"velecium_cueva": "Mapas tundra", "velecium_tienda": "Mapas tundra", "tienda_bosque": "Mapas interiores",
               "almacen_bosque": "Mapas interiores", "tienda_risco": "Mapas interiores", "cueva_risco": "Mapas interiores",
-              "cueva_risco_2": "Mapas interiores"}
+              "cueva_risco_2": "Mapas interiores", "tienda_rio": "Mapas interiores",
+              "cabana_remo": "Mapas interiores"}
 EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco": "Mapas tundra",
               "colmillo_blanco": "Mapas tundra", "glaciar_1": "Mapas tundra", "glaciar_2": "Mapas tundra",
               "glaciar_3": "Mapas tundra", "raiz_afueras": "Mapas bosque", "aldea_raiz": "Mapas bosque", "gran_arbol_copa": "Mapas bosque",
               "risco_sendero": "Mapas bosque", "refugio_risco": "Mapas bosque", "risco_cima": "Mapas bosque",
-              "bosque_hondo_1": "Mapas bosque", "bosque_hondo_2": "Mapas bosque"}
+              "bosque_hondo_1": "Mapas bosque", "bosque_hondo_2": "Mapas bosque",
+              "puerto_junco": "Mapas rios", "aldea_tres_rios": "Mapas rios", "rio_grande": "Mapas rios",
+              "pantano_relampago": "Mapas rios",
+              "pantano_relampago_luz": "Mapas rios"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).

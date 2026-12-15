@@ -1,6 +1,6 @@
 extends PruebaBase
 ## Hito 10 (y Hito 5 de Dino-dots 2): título → PULSA ACEPTAR → menú → cinemática (6 escenas que terminan en el título)
-## → elegir personaje y nombre → Nivel 0, con teclas simuladas.
+## → elegir personaje y nombre → cueva de la madre, con teclas simuladas.
 
 const TITULO: String = "res://scenes/ui/titulo.tscn"
 const INTRO: String = "res://scenes/cinematicas/intro.tscn"
@@ -110,7 +110,7 @@ func ejecutar() -> void:
 	comprobar(teclado.nombre == "Ñeeeeeee" and teclado.fila == 3, "Máximo 8 letras, y el cursor salta a LISTO")
 	await _tocar(&"aceptar")
 	await _en_escena(NIVEL_0)
-	comprobar(_estado.personaje == _estado.PERSONAJE_MUJER and _estado.nombre_jugador == "Ñeeeeeee", "El Nivel 0 empieza con la Mujer y su nombre")
+	comprobar(_estado.personaje == _estado.PERSONAJE_MUJER and _estado.nombre_jugador == "Ñeeeeeee", "La partida empieza con la Mujer y su nombre")
 	comprobar(_estado.partida_iniciada and _estado.equipo.is_empty(), "La partida es nueva")
 	current_scene.queue_free()
 	_estado.ruta_guardado = _estado.RUTA_GUARDADO_POR_DEFECTO

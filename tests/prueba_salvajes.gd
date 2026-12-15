@@ -225,10 +225,10 @@ func _corral_y_guardado() -> void:
 	comprobar(_estado.partida_guardada().get("nivel", "") == "Deshielo", "En Continuar se lee el lugar (%s)" % _estado.partida_guardada().get("nivel", ""))
 	_estado.escena_actual = "res://scenes/niveles/deshielo.tscn"
 	comprobar(_estado.escena_para_continuar() == "res://scenes/niveles/deshielo.tscn", "Continuar sigue en el mapa de Dino-dots 2 donde se guardó")
-	_estado.escena_actual = "res://scenes/niveles/nivel_0_prado.tscn"
-	comprobar(_estado.escena_para_continuar() == "res://scenes/niveles/deshielo.tscn" and _estado.punto_entrada == &"JuntoRufina", "Una partida guardada en un mapa de Dino-dots 1 sigue donde se curó")
-	_estado.lugar_curacion = ["res://scenes/niveles/nivel_4_cueva.tscn", "Inicio"]
-	comprobar(_estado.escena_para_continuar() == _estado.ESCENA_INICIO, "…y si se curó en Dino-dots 1, en la cueva de la madre")
+	_estado.escena_actual = "res://scenes/niveles/no_existe.tscn"
+	comprobar(_estado.escena_para_continuar() == "res://scenes/niveles/deshielo.tscn" and _estado.punto_entrada == &"JuntoRufina", "Una partida guardada en un mapa que ya no existe sigue donde se curó")
+	_estado.lugar_curacion = ["res://scenes/niveles/no_existe.tscn", "Inicio"]
+	comprobar(_estado.escena_para_continuar() == _estado.ESCENA_INICIO, "…y si se curó en un mapa que ya no existe, en la cueva de la madre")
 	_estado.punto_entrada = &""
 
 

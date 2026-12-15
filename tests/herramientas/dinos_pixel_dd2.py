@@ -75,6 +75,24 @@ TANDAS = {
 }
 
 
+## Dinos con rayos finos que, al reducirlos, se mezclan con el magenta y salen morados.
+RAYOS = {"meganflow"}
+RAYO = (255, 226, 80)
+GARRA = (62, 42, 30)
+
+
+def pintar_rayos(sprite: np.ndarray) -> np.ndarray:
+    """Los píxeles morados vuelven a ser rayos amarillos; en la franja de los pies, borde de garra."""
+    s = sprite.copy()
+    r, g, b, a = (s[..., i].astype(int) for i in range(4))
+    morado = (a > 0) & (b - g > 25) & (r - g > 10) & (r < 200)
+    pies = np.zeros_like(morado)
+    pies[int(s.shape[0] * 0.86):] = True
+    s[morado & ~pies, :3] = RAYO
+    s[morado & pies, :3] = GARRA
+    return s
+
+
 def es_magenta(rgb: np.ndarray) -> np.ndarray:
     r, g, b = (rgb[..., i].astype(int) for i in range(3))
     return (r - g > 90) & (b - g > 90) & (np.abs(r - b) < 90)
@@ -276,6 +294,8 @@ def main() -> None:
                 print("  ojo: falta %s en la tanda %d" % (id_dino, n))
                 continue
             sprite = hechos[id_dino]
+            if id_dino in RAYOS:
+                sprite = pintar_rayos(sprite)
             Image.fromarray(sprite).save(SALIDA / ("%s.png" % id_dino))
             print("%s %d×%d, lado %.0f" % (id_dino, sprite.shape[1], sprite.shape[0], lado(sprite)))
             vistos.append(Image.fromarray(sprite))

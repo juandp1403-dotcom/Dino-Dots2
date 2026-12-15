@@ -683,7 +683,7 @@ Aspecto: Mujer alta y elegante, muy morena, con una melena roja ondulada que cui
 Detalle clave: el abanico de plumas de fuego y la melena roja
 Personalidad / cómo habla: coqueta y segura, pero lucha en serio. "¿Luchar sin mi baño? Ni hablar. No estoy
          presentable." / Al perder: "Me has hecho sudar. Y eso, en mí, es mucho decir."
-Dinos que usa: Uthabite 27, Meganflow 28, T-Doom 28, Carnopress 29, Angusurus 29, Pyrobeast 30 (mundo.md, 4.1)
+Dinos que usa: Uthabite 27, Dracobeast 28, T-Doom 28, Carnopress 29, Angusurus 29, Pyrobeast 30 (mundo.md, 4.1)
 ```
 
 ### Banda de los volcanes: los Vapores 🟡

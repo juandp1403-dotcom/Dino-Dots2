@@ -349,7 +349,7 @@ func _abrazo_de_oso() -> void:
 
 
 func _atadura() -> void:
-	# Los tentáculos lo rodean de abajo arriba y aprietan.
+	# Sus anillos (cuerpo o tentáculos) lo rodean de abajo arriba y aprietan.
 	var lazos: Array[Sprite2D] = []
 	for i: int in 3:
 		var lazo: Sprite2D = _pieza("lazo", _rival + Vector2(_dir * -40, 18 - i * 15))
@@ -664,7 +664,11 @@ func _rugido_titanico() -> void:
 
 
 func _enredo() -> void:
-	# Cuatro tentáculos salen del suelo y lo envuelven.
+	# Lo enreda con lo que tenga: el pulpo con tentáculos que salen del suelo; los demás
+	# (Ferroboa, una serpiente) se le enroscan con el cuerpo y aprietan.
+	if String(_usuario.especie.id) != "gigactopus":
+		await _enroscar()
+		return
 	var brazos: Array[Sprite2D] = []
 	for i: int in 4:
 		var x: float = (i - 1.5) * 16.0
@@ -680,6 +684,28 @@ func _enredo() -> void:
 		if paso % 2 == 0:
 			_sacudir(_objetivo, 0.12)
 		await _espera(0.09)
+
+
+func _enroscar() -> void:
+	# Se lanza, sus anillos rodean al rival de abajo arriba y aprietan dos veces.
+	await _ir(_usuario, (_rival - _yo) * 0.3, 0.12)
+	var lazos: Array[Sprite2D] = []
+	for i: int in 3:
+		var lazo: Sprite2D = _pieza("lazo", _rival + Vector2(_dir * -40, 16 - i * 14))
+		_volar(lazo, _rival + Vector2(0, 16 - i * 14), 0.12)
+		lazos.append(lazo)
+		await _espera(0.1)
+	for apreton: int in 2:
+		for lazo: Sprite2D in lazos:
+			lazo.scale.x = 0.8
+		_sacudir(_objetivo, 0.12)
+		await _espera(0.14)
+		for lazo: Sprite2D in lazos:
+			lazo.scale.x = 1.0
+		await _espera(0.08)
+	for lazo: Sprite2D in lazos:
+		lazo.visible = false
+	await _volver(0.15)
 
 
 func _ecorracido() -> void:
@@ -721,18 +747,19 @@ func _quemador_de_almas() -> void:
 	noche.visible = false
 
 
-func _colmillo_volcanico() -> void:
-	# Los sables al rojo se clavan y la vida vuelve al usuario.
-	_tenir(_usuario, FUEGO, 0.6)
+func _sables_relampago() -> void:
+	# Los sables cargados de estática se clavan, salta la descarga y la vida vuelve al usuario.
+	_tenir(_usuario, AMARILLO, 0.6)
+	await _chispear(_usuario, 3)
 	for lado: float in [-1.0, 1.0]:
 		var sable: Sprite2D = _pieza("sable", _rival + Vector2(lado * 20, -40))
 		sable.flip_h = lado > 0.0
-		sable.modulate = FUEGO
+		sable.modulate = AMARILLO
 		_volar(sable, _rival + Vector2(-lado * 4, 4), 0.2)
 	await _espera(0.2)
 	_sacudir(_objetivo, 0.3)
-	_saltan("lava", _rival, 6, 40.0, 60.0)
-	await _espera(0.3)
+	_estallar("explosion_rayo", _rival)
+	await _chispear(_objetivo, 5)
 	await _absorber()
 
 

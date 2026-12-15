@@ -44,7 +44,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"rompehuesos",
 "nivel": 12
 }, {
-"movimiento": &"plancha_terrestre",
+"movimiento": &"alquitran",
 "nivel": 14
 }, {
 "movimiento": &"abrazo_de_oso",

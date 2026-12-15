@@ -130,7 +130,7 @@ func _niebla() -> void:
 	comprobar(dialogo.activo and _texto_dialogo().contains("niebla"), "La niebla se mira desde la orilla")
 	await _cerrar_dialogo()
 	var sur: Node = nivel.get_node("Salidas/SalidaSur")
-	comprobar(sur.destino == "", "Abajo, los ríos: próximamente")
+	comprobar(sur.destino == "res://scenes/niveles/puerto_junco.tscn", "Abajo, los ríos: Puerto Junco")
 	jugador.colocar(Vector2i(13, 1), Vector2i.UP)
 	await _fisica(2)
 	await _salir_hacia(&"mover_arriba")

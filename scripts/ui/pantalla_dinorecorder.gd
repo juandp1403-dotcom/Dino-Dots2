@@ -18,8 +18,7 @@ const RUTA_FONDO: String = "res://assets/sprites/ui/combate_%s.png"
 ## El paisaje detrás del dibujo, por la zona que dice su hábitat (el primero que aparezca).
 const FONDOS_POR_ZONA: Array[Array] = [
 	["glaciar", "glaciar"], ["colmillo", "colmillo"], ["barranco", "barranco"], ["tundra", "tundra"],
-	["volc", "nivel_3_ladera"], ["desiert", "nivel_2_tesos"], ["bosque", "nivel_1_guanaco"],
-	["río", "colmillo"], ["rio", "colmillo"], ["pantano", "nivel_1_guanaco"],
+	["bosque", "bosque"], ["ladera", "risco"], ["risco", "risco"], ["río", "rio"], ["rio", "rio"], ["pantano", "pantano"],
 ]
 const FONDO_POR_DEFECTO: String = "tundra"
 ## La parte del fondo de combate que se ve en el marco: alrededor de la plataforma del rival.

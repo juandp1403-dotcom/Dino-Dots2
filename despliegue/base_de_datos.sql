@@ -36,7 +36,7 @@ INSERT INTO dinos (id_dino, dino, tipo, tipo_secundario) VALUES
 	(23, 'Estegostrius', 'Planta', NULL),
 	(24, 'Mirambique', 'Planta', 'Eléctrico'),
 	(25, 'Saberbeast', 'Tierra', NULL),
-	(26, 'Meganflow', 'Tierra', 'Fuego'),
+	(26, 'Meganflow', 'Tierra', 'Eléctrico'),
 	(27, 'Mamuthus', 'Tierra', NULL),
 	(28, 'Tundruthus', 'Tierra', 'Hielo'),
 	(29, 'Arctodus', 'Tierra', NULL),

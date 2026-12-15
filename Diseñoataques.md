@@ -115,7 +115,6 @@ Nombre — tipo — categoría — PA — potencia — precisión — efecto —
 | **Lanzallamas** | Daño | 10 | 40 | 100 % | Potente ataque de fuego. 20 % de quemar al rival | Dracobeast, T-Doom, Uthabite |
 | **Fragua viva** | Daño | 3 | 90 | 75 % | ★ **Emblema de Dracobeast.** El usuario descansa un turno después de usarlo | Dracobeast, Pyrobeast |
 | **Quemador de almas** | Daño | 5 | 90 | 90 % | ★ **Emblema de T-Doom.** Quema siempre al rival. Si el rival ya estaba quemado, la potencia sube a 120 | T-Doom |
-| **Colmillo volcánico** | Daño | 10 | 65 | 95 % | ★ **Emblema de Meganflow.** Clava los sables al rojo vivo: roba el 25 % del daño y tiene un 20 % de quemar | Meganflow |
 | **Embite solar** | Daño | 5 | 120 | 100 % | ★ **Emblema de Pyrobeast.** El primer turno absorbe el calor del sol (**carga**) y ataca en el segundo. 30 % de quemar | Pyrobeast |
 | **Mandíbula volcánica** | Daño | 10 | 70 | 100 % | Muerde con sus mandíbulas al rojo vivo. 30 % de quemar al rival | Lavasuchus |
 | **Giro de lava** | Daño | 5 | 100 | 85 % | ★ **Emblema Fuego de Lavasuchus.** Atrapa al rival y gira con él dentro de la lava, como hacen los cocodrilos. 50 % de quemar. No se puede usar dos turnos seguidos | Lavasuchus |
@@ -183,6 +182,7 @@ Nombre — tipo — categoría — PA — potencia — precisión — efecto —
 | **Escamas de obsidiana** | Estado | 10 | — | 100 % | Sus placas se endurecen como roca volcánica: sube la Defensa y la Defensa Especial del usuario 1 punto | Lavasuchus |
 | **Pisotón colosal** | Daño | 10 | 70 | 90 % | Pisa con todo su peso. 20 % de aturdir al rival | Silvatherium |
 | **Bloque de pirámide** | Daño | 10 | 75 | 90 % | Arranca un bloque de piedra de la pirámide y lo lanza. 20 % de hacer retroceder al rival | Gigantopitlán |
+| **Alquitrán** | Daño | 10 | 60 | 90 % | Lanza un chorro de alquitrán pegajoso, como los pozos donde quedaban atrapados mamuts y smilodones: baja la Velocidad del rival 1 punto | — |
 
 ---
 
@@ -212,12 +212,14 @@ Nombre — tipo — categoría — PA — potencia — precisión — efecto —
 | Ataque | Categoría | PA | Potencia | Precisión | Efecto | Lo usan |
 |---|---|---|---|---|---|---|
 | **Choque estático** | Daño | 15 | 40 | 100 % | 20 % de **paralizar** al rival | Uthabite, Voltardilla, Truenolobo |
+| **Sables relámpago** | Daño | 10 | 65 | 95 % | ★ **Emblema de Meganflow.** Clava los sables cargados de estática: roba el 25 % del daño y tiene un 20 % de paralizar | Meganflow |
 | **Desgarro eléctrico** | Daño | 10 | 20 por golpe | 95 % | ★ **Emblema de Uthabite.** Da entre 2 y 4 zarpazos eléctricos; cada uno tiene un 10 % de paralizar | Uthabite, Aenoborus |
 | **Octopunzada** | Daño | 10 | 55 | 100 % | ★ **Emblema de Gigactopus.** Pincha con los ocho tentáculos cargados: 30 % de paralizar | Gigactopus |
 | **Carga aleta** | Daño | 10 | 60 | 95 % | Embiste con las placas cargadas de electricidad: 20 % de paralizar | Mirambique |
 | **Chispazo** | Daño | 20 | 35 | 100 % | ★ **Emblema de Voltardilla.** Chispa rápida de la cola: tiene prioridad y un 10 % de paralizar | Voltardilla, Fulgopetauro |
 | **Rayo de tormenta** | Daño | 5 | 90 | 80 % | ★ **Emblema de Fulgopetauro.** Llama a un rayo de las tormentas de ceniza: 30 % de paralizar | Fulgopetauro, Tormentoboa |
-| **Abrazo voltaico** | Daño | 10 | 70 | 90 % | Se enrosca y descarga: 30 % de paralizar | Tormentoboa |
+| **Abrazo voltaico** | Daño | 10 | 70 | 90 % | Se enrosca y descarga: 30 % de paralizar | — |
+| **Constricción de corriente** | Daño | 10 | 30 | 75 % | Exclusivo de Tormentoboa. Se enrosca con las escamas cargadas: tiene prioridad (actúa primero aunque el rival sea más rápido), no le deja moverse ese turno y no se puede usar seguido, como Abrazo de oso. 10 % de paralizar | Tormentoboa |
 
 ---
 
@@ -287,7 +289,23 @@ Nombre — tipo — categoría — PA — potencia — precisión — efecto —
 | **Furia abisal** | Daño | 5 | 60 | 100 % | ★ **Emblema de Elasmodraco.** Si el usuario tiene menos de la mitad de sus PS, la potencia sube a 120 | Elasmodraco |
 | **Grito terrible** | Estado | 5 | — | 100 % | Baja el Ataque, el Ataque Especial y la Velocidad del rival 1 punto | Yutyrano |
 | **Ira del Rey** | Daño | 5 | 110 | 90 % | ★ **Emblema Dragón de Yutyrano.** La ira del rey de los tiranos: nunca es poco eficaz; si el tipo del rival lo resiste, hace ×1 | Yutyrano |
+| **Aliento ancestral** | Daño | 10 | 65 | 100 % | El aliento de los dinos más antiguos hace temblar al rival: 20 % de bajarle el Ataque 1 punto | — |
+| **Despertar ancestral** | Estado | 10 | — | 100 % | Despierta la fuerza de los dinos más antiguos: sube la Velocidad y la Defensa del usuario 1 punto | — |
 
 > 🟡 Los valores de los ataques nuevos de Dino-dots 2 (PA, potencia, precisión y efecto) son una **propuesta de balance**. Los nombres, los tipos y algunos efectos son del autor. El autor cambia lo que quiera.
 
 > 🟡 Sugerencia: ahora que existe el tipo Dragón, **Grito dragón** podría pasar a ser de este tipo. Como no hace daño, el cambio no afecta a la tabla de tipos; solo a cómo se ve y se clasifica.
+
+---
+
+## Ataques nuevos por meter 🟡 (diseño del 2026-12-14)
+
+> Diseñados con el autor. Van aquí, fuera de las tablas, hasta meterlos en el juego junto con los dinos nuevos (Komodo, Megalania, Beipiaosaurus y Therizinosaurus); entonces pasan a la tabla de su tipo con su columna "Lo usan". Nombres, tipos e idea son del autor; los números son propuesta de balance.
+
+
+Ataques emblema de los dinos nuevos (nombres provisionales; el autor aprobó los números):
+
+- **Mordida tóxica** — Planta — Daño — 10 PA — potencia 65 — 95 % — ★ **Emblema del Komodo.** Muerde con la baba de las glándulas de veneno de su mandíbula: 30 % de envenenar.
+- **Fauces de dragón** — Dragón — Daño — 5 PA — potencia 85 — 85 % — ★ **Emblema de Megalania.** La mordida venenosa del varano gigante: 30 % de envenenar.
+- **Guadañas de dragón** — Dragón — Daño — 5 PA — potencia 95 — 90 % — ★ **Emblema Dragón del Therizinosaurus.** Cruza sus garras de un metro como guadañas: el turno siguiente el usuario descansa.
+- **Garras de tormenta** — Eléctrico — Daño — 10 PA — potencia 60 — 100 % — ★ **Emblema Eléctrico del Therizinosaurus.** Las garras cargadas descargan un rayo al cortar: 20 % de paralizar.

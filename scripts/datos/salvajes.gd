@@ -34,6 +34,15 @@ const TABLA_HONDO: Dictionary = {
 		{"especie": &"quetzalodon", "peso": 5, "min": 14, "max": 14},
 	],
 }
+## Puerto Junco (mundo.md 10, mapa 1): los juncos de la orilla, al llegar del Bosque Hondo (14–16).
+const TABLA_PUERTO: Dictionary = {
+	COMUN: [
+		{"especie": &"manglespino", "peso": 35, "min": 14, "max": 16},
+		{"especie": &"dunkletipus", "peso": 35, "min": 14, "max": 16},
+		{"especie": &"ferroboa", "peso": 15, "min": 14, "max": 16},
+		{"especie": &"estegostrius", "peso": 15, "min": 14, "max": 16},
+	],
+}
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -98,6 +107,7 @@ const TABLAS: Dictionary = {
 	# Bosque Hondo (12–14, mundo.md 9): helechos hasta la cintura. Uthabite y Quetzalodon, raros y solo a 14.
 	"bosque_hondo_1": TABLA_HONDO,
 	"bosque_hondo_2": TABLA_HONDO,
+	"puerto_junco": TABLA_PUERTO,
 }
 
 const PARCHES: Dictionary = {

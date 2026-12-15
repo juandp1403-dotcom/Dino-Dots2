@@ -4,18 +4,10 @@ extends Node2D
 ## movimientos y los efectos. Todo va con tweens de sus propios nodos: al borrar la escena, se detiene.
 
 const RUTA: String = "res://assets/sprites/cinematica/%s.png"
-const RUTA_PERSONA: String = "res://assets/sprites/personajes/%s.png"
-const RUTA_OBJETO: String = "res://assets/sprites/mapas/objetos/%s.png"
 const RUTA_EFECTO: String = "res://assets/sprites/ui/ataques/%s.png"
 ## Tamaño de la franja de las cinemáticas.
 const VENTANA: Vector2 = Vector2(240, 112)
-## Filas de las hojas de personajes.
-const ABAJO: int = 0
-const ESPALDA: int = 1
-const IZQUIERDA: int = 2
-const DERECHA: int = 3
 const PIES: Vector2 = Vector2(-12, -32)
-const SEGUNDOS_CUADRO: float = 0.14
 
 ## Cada capa es el dibujo de su paisaje; los dinos y la gente son hijos suyos.
 var capas: Array[Sprite2D] = []
@@ -24,11 +16,6 @@ var capas: Array[Sprite2D] = []
 func _init(nombres: Array) -> void:
 	for nombre: String in nombres:
 		_capa(nombre)
-
-
-func con_ceniza() -> EscenaViva:
-	_ceniza()
-	return self
 
 
 ## `t` de 0 a 1: la cámara va de un lado al otro.
@@ -57,10 +44,6 @@ func _dino(capa: Sprite2D, id: String, pies: Vector2, a_la_derecha: bool = false
 	return _con_sombra(capa, DinoVivo.new(Catalogo.textura_dino(StringName(id)), pies, a_la_derecha))
 
 
-func _lejano(capa: Sprite2D, id: String, pies: Vector2, a_la_derecha: bool = false) -> DinoVivo:
-	return _con_sombra(capa, DinoVivo.new(load(RUTA % ("intro_lejos_" + id)), pies, a_la_derecha))
-
-
 func _con_sombra(capa: Sprite2D, dino: DinoVivo) -> DinoVivo:
 	var ancho: float = dino.texture.get_width()
 	var sombra: Polygon2D = _elipse(Vector2(0, -1), Vector2(ancho * 0.45, maxf(2.0, ancho / 18.0)), Color(0.09, 0.17, 0.1, 0.42))
@@ -78,33 +61,6 @@ func _elipse(centro: Vector2, radios: Vector2, color: Color) -> Polygon2D:
 	elipse.polygon = puntos
 	elipse.color = color
 	return elipse
-
-
-func _persona(capa: Sprite2D, nombre: String, pies: Vector2, fila: int) -> Sprite2D:
-	var persona: Sprite2D = Sprite2D.new()
-	persona.texture = TexturaHD.cargar(RUTA_PERSONA % nombre)
-	TexturaHD.filtrar(persona)
-	persona.set_meta(&"textura_normal", persona.texture)
-	var poses: Texture2D = TexturaHD.cargar(RUTA_PERSONA % (nombre + "_poses"))
-	if poses != null:
-		persona.set_meta(&"textura_poses", poses)
-	persona.hframes = 3
-	persona.vframes = 4
-	persona.frame = fila * 3
-	persona.centered = false
-	persona.offset = PIES
-	persona.position = pies
-	capa.add_child(persona)
-	return persona
-
-
-func _objeto(capa: Sprite2D, nombre: String, pies: Vector2) -> Sprite2D:
-	var objeto: Sprite2D = Sprite2D.new()
-	objeto.texture = load(RUTA_OBJETO % nombre)
-	objeto.centered = false
-	objeto.position = pies - Vector2(floorf(objeto.texture.get_width() / 2.0), objeto.texture.get_height())
-	capa.add_child(objeto)
-	return objeto
 
 
 func _nubes(capa: Sprite2D, color: Color) -> void:
@@ -149,76 +105,11 @@ func _caminar(dino: DinoVivo, hasta: float, segundos: float) -> void:
 	tween.tween_callback(func() -> void: dino.pasos = 0.0)
 
 
-## Al llegar mira al centro de la escena, o hacia `mira`.
-func _andar(persona: Sprite2D, hasta: Vector2, segundos: float, mira: int = -1) -> void:
-	_poner_pose(persona, -1)
-	var desde: Vector2 = persona.position
-	var fila: int = DERECHA if hasta.x > desde.x else IZQUIERDA
-	if mira < 0:
-		mira = DERECHA if hasta.x < capas[-1].texture.get_width() / 2.0 else IZQUIERDA
-	var paso: Callable = func(t: float) -> void:
-		persona.position = desde.lerp(hasta, t / segundos)
-		persona.frame = fila * 3 + 1 + int(t / SEGUNDOS_CUADRO) % 2
-	var tween: Tween = persona.create_tween()
-	tween.tween_method(paso, 0.0, segundos, segundos)
-	tween.tween_callback(func() -> void: persona.frame = mira * 3)
-
-
 func _saltar(nodo: Node2D, hasta: Vector2, altura: float, segundos: float) -> Tween:
 	var desde: Vector2 = nodo.position
 	var tween: Tween = nodo.create_tween()
 	tween.tween_method(func(t: float) -> void: nodo.position = desde.lerp(hasta, t) - Vector2(0, sin(t * PI) * altura), 0.0, 1.0, segundos)
 	return tween
-
-
-## Aplica una pose de la hoja 4x2 si el personaje tiene `textura_poses`; con índice < 0 vuelve a 3x4.
-func _poner_pose(persona: Sprite2D, indice: int, voltear_h: bool = false) -> void:
-	var poses: Texture2D = (persona.get_meta(&"textura_poses") if persona.has_meta(&"textura_poses") else null) as Texture2D
-	if indice < 0 or poses == null:
-		var normal: Texture2D = (persona.get_meta(&"textura_normal") if persona.has_meta(&"textura_normal") else null) as Texture2D
-		if normal != null and persona.texture != normal:
-			persona.texture = normal
-		persona.hframes = 3
-		persona.vframes = 4
-		persona.flip_h = false
-		return
-	if not persona.has_meta(&"textura_normal"):
-		persona.set_meta(&"textura_normal", persona.texture)
-	persona.texture = poses
-	persona.hframes = 4
-	persona.vframes = 2
-	persona.frame = clampi(indice, 0, 7)
-	persona.flip_h = voltear_h
-
-
-## Sale despedido y cae tendido. Usa pose dedicada (2: caído) si hay hoja de poses; si no, recorte/rotación.
-func _tumbar(capa: Sprite2D, persona: Sprite2D, hasta: Vector2, altura: float) -> void:
-	if persona.has_meta(&"textura_poses"):
-		_poner_pose(persona, 2, hasta.x < persona.position.x)
-		persona.rotation = 0.0
-		persona.offset = PIES
-		_saltar(persona, hasta, altura, 0.5).tween_callback(_polvo.bind(capa, hasta))
-		return
-	persona.frame = ABAJO * 3
-	persona.offset = Vector2(-12, -16)
-	_cambiar(persona, "rotation", signf(hasta.x - persona.position.x) * PI / 2.0, 0.3)
-	_saltar(persona, hasta - Vector2(0, 8), altura, 0.5).tween_callback(_polvo.bind(capa, hasta))
-
-
-func _levantar(persona: Sprite2D, suelo: float) -> void:
-	if persona.has_meta(&"textura_poses"):
-		_poner_pose(persona, -1)
-		persona.frame = ABAJO * 3
-	persona.rotation = 0.0
-	persona.offset = PIES
-	persona.position.y = suelo
-
-
-func _festejar(persona: Sprite2D, saltos: int) -> void:
-	var retraso: float = randf() * 0.2
-	var suelo: Vector2 = persona.position
-	for i: int in saltos:
-		_en(retraso + i * 0.45, _saltar.bind(persona, suelo, 7.0, 0.35))
 
 
 ## Tiembla todo menos el cielo, siempre hacia abajo: así no se ve el borde.
@@ -399,22 +290,6 @@ func _estallido(capa: Sprite2D, sitio: Vector2, cuantas: int, vida: float, veloc
 	return p
 
 
-## Humo que sube del cráter y chispas de lava que saltan.
-func _crater(capa: Sprite2D, sitio: Vector2) -> void:
-	var humo: CPUParticles2D = _particulas(capa, sitio, 20, 3.2, Vector2(8, 13), Vector2(4, 0))
-	humo.scale_amount_min = 4.0
-	humo.scale_amount_max = 9.0
-	humo.color_ramp = _degradado(Color("#7A6258"), Color(0.62, 0.5, 0.45, 0.0))
-	_como_humo(humo)
-	var chispas: CPUParticles2D = _particulas(capa, sitio, 12, 1.1, Vector2(26, 44), Vector2(0, 60))
-	chispas.spread = 32.0
-	chispas.scale_amount_max = 2.0
-	chispas.color_ramp = _degradado(Color("#FFE07A"), Color("#D8401E"))
-	for p: CPUParticles2D in [humo, chispas]:
-		p.preprocess = p.lifetime
-		p.emission_rect_extents = Vector2(5, 1)
-
-
 func _fuego(capa: Node2D, sitio: Vector2) -> void:
 	var p: CPUParticles2D = _particulas(capa, sitio, 24, 1.4, Vector2(10, 30), Vector2(3, -8))
 	p.emission_rect_extents = Vector2(4, 1)
@@ -435,33 +310,6 @@ func _brasas(capa: Sprite2D, sitio: Vector2) -> void:
 	p.spread = 70.0
 	p.scale_amount_max = 3.0
 	p.color_ramp = _degradado(Color("#FFE07A"), Color("#D8401E"))
-
-
-func _fuente_de_lava(capa: Sprite2D) -> void:
-	var p: CPUParticles2D = _particulas(capa, Vector2(136, 106), 46, 1.3, Vector2(80, 150), Vector2(0, 130))
-	capa.move_child(p, 0)
-	p.emission_rect_extents = Vector2(14, 2)
-	p.spread = 16.0
-	p.scale_amount_max = 4.0
-	p.color_ramp = _degradado(Color("#FFF0A0"), Color("#D8401E"))
-
-
-func _ceniza() -> void:
-	var p: CPUParticles2D = _particulas(self, Vector2(140, -4), 26, 5.0, Vector2(16, 34))
-	p.preprocess = p.lifetime
-	p.emission_rect_extents = Vector2(140, 1)
-	p.direction = Vector2(-0.4, 1)
-	p.color = Color("#F08848")
-
-
-func _hojas_al_viento(color: Color) -> void:
-	var p: CPUParticles2D = _particulas(self, Vector2(-6, 50), 14, 6.0, Vector2(30, 52), Vector2(0, 2))
-	p.preprocess = p.lifetime
-	p.emission_rect_extents = Vector2(2, 46)
-	p.direction = Vector2.RIGHT
-	p.spread = 14.0
-	p.scale_amount_max = 2.0
-	p.color = color
 
 
 ## Llamas u hojas (`dibujo`, con sus `cuadros`) que salen de la boca durante unos `segundos`.

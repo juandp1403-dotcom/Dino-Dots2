@@ -40,7 +40,7 @@
 ### Dracobeast → Pyrobeast (al nivel 20)
 
 - **Dracobeast:** 5 Garrazo · 5 Lanzallamas · 6 *Mordisco* · 10 *Mordisco pírico* · 12 Grito dragón · 14 *Meneo* · 18 ★ Fragua viva · 19 *Coletazo*
-- **Pyrobeast:** 20 Tornado dragón · 21 *Bola de fuego* · 24 *Arañazo* · 26 *Mordisco pírico* · 28 ★ Embite solar · 30 *Ecorracido*  (ya trae de Dracobeast: Garrazo, Fragua viva)
+- **Pyrobeast:** 20 Tornado dragón · 21 *Bola de fuego* · 24 *Aliento ancestral* · 26 *Mordisco pírico* · 28 ★ Embite solar · 30 *Despertar ancestral*  (ya trae de Dracobeast: Garrazo, Fragua viva)
 
 ### Mozza → Deprax (al nivel 16)
 
@@ -84,17 +84,17 @@
 
 ### SaberBeast → Meganflow (al nivel 18)
 
-- **SaberBeast:** 5 Garrazo · 5 Sables de historia · 6 *Arañazo* · 9 *Plancha terrestre* · 11 Salto ágil · 13 *Grito de la montaña* · 16 ★ Mordida certera · 17 *Rugido del oso*
-- **Meganflow:** 18 Mordisco · 19 *Lanzallamas* · 22 *Mordisco pírico* · 26 *Bola de fuego* · 28 ★ Colmillo volcánico · 30 *Ecorracido*  (ya trae de SaberBeast: Sables de historia, Salto ágil)
+- **SaberBeast:** 5 Garrazo · 5 Sables de historia · 6 *Arañazo* · 9 *Plancha terrestre* · 11 Salto ágil · 13 *Grito de la montaña* · 16 ★ Mordida certera · 17 *Alquitrán*
+- **Meganflow:** 18 Mordisco · 19 *Choque estático* · 22 *Plancha terrestre* · 26 *Sismo* · 28 ★ Sables relámpago · 30 *Ecorracido*  (ya trae de SaberBeast: Sables de historia, Salto ágil)
 
 ### Mamuthus → Tundruthus (al nivel 18)
 
-- **Mamuthus:** 5 Trompada · 5 Plancha terrestre · 6 *Coletazo* · 9 *Grito de la montaña* · 11 Meneo · 13 *Ecorracido* · 16 ★ Carga pesada · 17 *Patadón terrestre*
+- **Mamuthus:** 5 Trompada · 5 Plancha terrestre · 6 *Coletazo* · 9 *Grito de la montaña* · 11 Meneo · 13 *Ecorracido* · 16 ★ Carga pesada · 17 *Alquitrán*
 - **Tundruthus:** 18 Serenata · 19 *Aullido boreal* · 22 *Sismo* · 26 *Aurora boreal* · 28 ★ Marfil helado · 30 *Aliento gélido*  (ya trae de Mamuthus: Carga pesada, Trompada)
 
 ### Arctodus → Angusurus (al nivel 20)
 
-- **Arctodus:** 5 Garrazo · 5 Rugido del oso · 6 *Mordisco* · 10 *Arañazo* · 12 RompeHuesos · 14 *Plancha terrestre* · 18 ★ Abrazo de oso · 19 *Ecorracido*
+- **Arctodus:** 5 Garrazo · 5 Rugido del oso · 6 *Mordisco* · 10 *Arañazo* · 12 RompeHuesos · 14 *Alquitrán* · 18 ★ Abrazo de oso · 19 *Ecorracido*
 - **Angusurus:** 20 Grito de la montaña · 21 *Llave polar* · 24 *Patadón terrestre* · 26 *Sismo* · 28 ★ Azote osuno · 30 *Meneo*  (ya trae de Arctodus: Abrazo de oso, RompeHuesos)
 
 ### Pterocatcher → Quetzalodon (al nivel 14)
@@ -145,8 +145,8 @@
 ### Ferroboa → Tormentoboa (al nivel 20)
 
 - **Ferroboa:** 5 Atadura · 5 Cola ferroza · 6 *Mordisco* · 10 *Hojas vibrantes* · 12 Blindaje · 14 *Golpe otoñal* · 18 ★ Látigo de lianas · 19 *Enredo*
-- **Tormentoboa:** 20 Abrazo voltaico · 21 *Choque estático* · 23 *Coletazo* · 24 Rayo de tormenta · 27 *Atadura* · 28 ★ Constrictor de acero · 30 *Mordisco*  (ya trae de Ferroboa: Blindaje)
+- **Tormentoboa:** 20 Constricción de corriente · 21 *Choque estático* · 23 *Coletazo* · 24 Rayo de tormenta · 27 *Atadura* · 28 ★ Constrictor de acero · 30 *Mordisco*  (ya trae de Ferroboa: Blindaje)
 
 ### Elasmodraco (no evoluciona)
 
-- **Elasmodraco:** 5 Tornado dragón · 5 Tsunami · 15 Grito dragón · 25 ★ Furia abisal · 27 *Agua control* · 28 *Pulsochorro* · 29 *Mordisco* · 30 *Zambullida*
+- **Elasmodraco:** 5 Tornado dragón · 5 Tsunami · 15 Grito dragón · 25 ★ Furia abisal · 27 *Despertar ancestral* · 28 *Pulsochorro* · 29 *Aliento ancestral* · 30 *Zambullida*

@@ -38,11 +38,11 @@ func ejecutar() -> void:
 	var esperadas: int = Balance.MONEDAS_INICIALES + (Balance.MONEDAS_VICTORIA if r1 == MotorCombate.Resultado.VICTORIA else 0)
 	comprobar(_estado.monedas == esperadas, "Monedas tras el tutorial: %d (esperadas %d)" % [_estado.monedas, esperadas])
 
-	# 2) Líder con 2 dinos y premios de Steller.
+	# 2) Líder con sus premios.
 	_estado.curar_equipo()
 	var monedas_antes: int = _estado.monedas
 	var super_antes: int = _estado.cantidad_objeto(Objetos.SUPERPOCION)
-	var r2: int = await _jugar(_estado.crear_equipo_steller(), {"nombre_entrenador": "Steller", "modo_ia": IaRival.MODO_LIDER,
+	var r2: int = await _jugar([_estado.crear_dino(&"trice")] as Array[DinoInstancia], {"nombre_entrenador": "Nevra", "modo_ia": IaRival.MODO_LIDER,
 		"premios_victoria": ["Texto de victoria.", {"objeto": Objetos.SUPERPOCION}, {"monedas": 100}]}, juego_rng)
 	if r2 == MotorCombate.Resultado.VICTORIA:
 		comprobar(_estado.monedas == monedas_antes + 100, "Victoria contra el líder: +100 monedas (no +25)")

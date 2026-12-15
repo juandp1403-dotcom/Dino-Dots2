@@ -15,16 +15,7 @@ const RUTA_SERVIDOR: String = "/api/partida"
 const ESPERA_SERVIDOR: float = 10.0
 ## Columna `escenario` de la base de datos: el nivel y con quién se encuentra el jugador.
 const ESCENARIOS: Dictionary[String, String] = {
-	"nivel_0_prado": "0 Prado",
-	"nivel_1_guanaco": "1 Steller",
-	"nivel_2_tesos": "2 Jefe Rosendo",
-	"nivel_3_ladera": "3 Kelvin",
-	"nivel_4_cueva": "4 Albeiro",
-	"nivel_5_cima": "5 Profesor Sekita",
-	"final": "6 Final",
-	"postgame": "7 Postgame",
-	"nivel_5_postgame": "7 Arctodus",
-	# Dino-dots 2: "zona · lugar"; en Continuar se muestra el lugar.
+	# "zona · lugar"; en Continuar se muestra el lugar.
 	"velecium_cueva": "Tundra · Velecium",
 	"velecium_tienda": "Tundra · Velecium",
 	"velecium": "Tundra · Velecium",
@@ -49,9 +40,11 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"refugio_cueva_1": "Ladera · Cueva del refugio",
 	"refugio_cueva_2": "Ladera · Cueva de la plumera",
 	"refugio_cueva_3": "Ladera · Cueva del refugio",
+	"puerto_junco": "Ríos · Puerto Junco",
+	"puerto_carpa_rufina": "Ríos · Carpa de Rufina",
+	"puerto_carpa_harry": "Ríos · Carpa de Harry",
+	"puerto_cabana_remo": "Ríos · Cabaña del Abuelo Remo",
 }
-
-const ULTIMO_NIVEL: int = 5
 
 const PERSONAJE_HOMBRE: String = "hombre"
 const PERSONAJE_MUJER: String = "mujer"
@@ -61,23 +54,6 @@ const LARGO_MAX_NOMBRE: int = 8
 ## Banderas de progreso (GDD 12.1).
 const BANDERA_BOLSA_ABIERTA: StringName = &"bolsa_abierta"
 const BANDERA_TUTORIAL_HECHO: StringName = &"tutorial_hecho"
-const BANDERA_STELLER_VENCIDO: StringName = &"steller_vencido"
-const BANDERA_REGALO_NIVEL_2: StringName = &"regalo_nivel_2"
-const BANDERA_SUBORDINADO_VENCIDO: StringName = &"subordinado_vencido"
-const BANDERA_ROSENDO_VENCIDO: StringName = &"rosendo_vencido"
-const BANDERA_REGALO_NIVEL_3: StringName = &"regalo_nivel_3"
-const BANDERA_AMIGOS_VENCIDOS: StringName = &"amigos_vencidos"
-const BANDERA_KELVIN_VENCIDO: StringName = &"kelvin_vencido"
-const BANDERA_ALBEIRO_CUEVA: StringName = &"albeiro_cueva"
-const BANDERA_FINAL_BUENO: StringName = &"final_bueno"
-const BANDERA_FINAL_MALO: StringName = &"final_malo"
-## Postgame (GDD 15.1): empieza al terminar la historia, distinto según el final.
-const BANDERA_REGALO_POSTGAME: StringName = &"regalo_postgame"
-const BANDERA_ALBEIRO_POSTGAME: StringName = &"albeiro_postgame"
-const BANDERA_ARCTODUS: StringName = &"arctodus"
-const BANDERA_POSTGAME_GANADO: StringName = &"postgame_ganado"
-const BANDERA_REVANCHA_PERDIDA: StringName = &"revancha_perdida"
-# Dino-dots 2 · Capítulo 1 (historia.md).
 const BANDERA_TIPO_RARO_VELECIUM: StringName = &"tipo_raro_velecium"
 const BANDERA_MAPA_DE_MADRE: StringName = &"mapa_de_madre"
 const BANDERA_REDES_TIPO_RARO: StringName = &"redes_tipo_raro"
@@ -87,42 +63,11 @@ const BANDERA_HARRY_CONOCIDO: StringName = &"harry_conocido"
 const CURACION_INICIAL: Array = ["res://scenes/niveles/velecium_cueva.tscn", "JuntoMadre"]
 ## Donde empieza Dino-dots 2 (la cueva de la madre, en Velecium).
 const ESCENA_INICIO: String = "res://scenes/niveles/velecium_cueva.tscn"
-## Escenas de Dino-dots 1 que siguen en el proyecto solo como referencia (y para sus pruebas): el
-## juego nunca entra en ellas. Una partida guardada en una de ellas sigue donde se curó por última vez.
-const ESCENAS_DD1: PackedStringArray = [
-	"nivel_0_prado", "nivel_1_guanaco", "nivel_2_tesos", "nivel_3_ladera", "nivel_4_cueva",
-	"nivel_5_cima", "nivel_5_postgame", "final", "postgame",
-]
-## En el orden de la historia.
-const LIDERES: Dictionary[StringName, String] = {
-	BANDERA_STELLER_VENCIDO: "Steller",
-	BANDERA_ROSENDO_VENCIDO: "El Jefe Rosendo",
-	BANDERA_KELVIN_VENCIDO: "Kelvin",
-	BANDERA_FINAL_BUENO: "Profesor Sekita",
-}
-const ESCENA_POSTGAME: String = "res://scenes/cinematicas/postgame.tscn"
-const ESCENA_CIMA_POSTGAME: String = "res://scenes/niveles/nivel_5_postgame.tscn"
-
 ## La contraparte (el rival): el personaje que el jugador no eligió, con su nombre de siempre (Finn o Luz).
 const NOMBRES_CONTRAPARTE: Dictionary[String, String] = {PERSONAJE_HOMBRE: NOMBRE_POR_DEFECTO[PERSONAJE_MUJER], PERSONAJE_MUJER: NOMBRE_POR_DEFECTO[PERSONAJE_HOMBRE]}
 ## El rival se queda con el inicial débil contra el del jugador (historia.md, escena 3).
 const INICIAL_RIVAL: Dictionary[StringName, StringName] = {&"t_rey": &"trice", &"mozza": &"t_rey", &"trice": &"mozza"}
 const INICIALES_DD2: Array[StringName] = [&"t_rey", &"mozza", &"trice"]
-const ESPECIE_ARCTODUS: StringName = &"arctodus"
-const BESTIAS: Array[StringName] = [&"saberbeast", &"mamuthus"]
-## Los más fuertes de Fuego, Planta y Agua según la historia.
-const MAS_FUERTES: Array[StringName] = [&"dracobeast", &"brontopress", &"spirokraken"]
-
-## Candidatos al equipo de Steller (GDD 7.2): 1 de tipo Planta (decisión del autor, 15.1).
-const CANDIDATOS_STELLER: Array[StringName] = [&"trice", &"parasiphon", &"brontopress", &"estegostrius"]
-const TAMANO_EQUIPO_STELLER: int = 1
-## Rosendo: 2 de tipo Agua, sin repetir. Su subordinado: 1 de estos tipos (GDD 7.4).
-const TAMANO_EQUIPO_ROSENDO: int = 2
-const ESPECIE_KELVIN: StringName = &"dracobeast"
-const TIPOS_SUBORDINADO: Array[String] = [Movimiento.TIPO_FUEGO, Movimiento.TIPO_AGUA, Movimiento.TIPO_PLANTA]
-## Cuántos dinos puede repetir cada líder respecto a la partida anterior (Dracobeast es fijo en Kelvin).
-const MAX_REPETIDOS: Dictionary[String, int] = {"equipo_steller": 0, "equipo_rosendo": 1, "equipo_kelvin": 1, "equipo_sekita": 1}
-const MAX_SORTEOS: int = 100
 
 ## Dos partidas guardadas, una por ranura (el autor, 2026-12-12). La 1 es el save.json de siempre.
 const RUTAS_RANURAS: PackedStringArray = [RUTA_GUARDADO_POR_DEFECTO, "user://save_2.json"]
@@ -154,15 +99,6 @@ var lugar_curacion: Array = CURACION_INICIAL.duplicate()
 var vuelve_derrotado: bool = false
 ## {id_especie (String): {stat: valor}}, generado al empezar la partida.
 var stats_especies: Dictionary = {}
-var equipo_steller: Array[StringName] = []
-var equipo_rosendo: Array[StringName] = []
-var equipo_kelvin: Array[StringName] = []
-## Los 3 primeros dinos de Sekita; el cuarto es la bestia que no eligió el jugador.
-var equipo_sekita: Array[StringName] = []
-## Cartas que ya ofreció la contraparte en esta partida: {bandera del regalo: [ids]}.
-var regalos_ofrecidos: Dictionary = {}
-## Lo mismo, en la partida anterior (para que la nueva sea distinta).
-var regalos_anteriores: Dictionary = {}
 var banderas: Dictionary[StringName, bool] = {}
 var escena_actual: String = ""
 var posicion_jugador: Vector2i = Vector2i.ZERO
@@ -175,12 +111,10 @@ var partida_iniciada: bool = false
 var punto_entrada: StringName = &""
 
 
-## Empieza una partida nueva: genera las stats de todas las especies y los equipos de los líderes.
+## Empieza una partida nueva: genera las stats de todas las especies.
 func nueva_partida(p_personaje: String, p_nombre: String, rng: RandomNumberGenerator = null) -> void:
 	if rng == null:
 		rng = _rng_nuevo()
-	# La última que se jugó, aunque no se guardara.
-	var anterior: Dictionary = a_diccionario() if partida_iniciada else _leer_guardado()
 	reiniciar()
 	id_partida = _id_nuevo()
 	personaje = p_personaje
@@ -191,12 +125,6 @@ func nueva_partida(p_personaje: String, p_nombre: String, rng: RandomNumberGener
 	for id: StringName in Catalogo.ids_especies():
 		especies.append(Catalogo.obtener_especie(id))
 	stats_especies = GeneradorStats.generar_todas(especies, rng)
-	equipo_steller = _sortear_distinto(_sortear.bind(CANDIDATOS_STELLER, TAMANO_EQUIPO_STELLER, rng), "equipo_steller", anterior)
-	equipo_rosendo = _sortear_distinto(
-			_sortear.bind(_ids_de_tipo(Movimiento.TIPO_AGUA), TAMANO_EQUIPO_ROSENDO, rng), "equipo_rosendo", anterior)
-	equipo_kelvin = _sortear_distinto(_sortear_kelvin.bind(rng), "equipo_kelvin", anterior)
-	equipo_sekita = _sortear_distinto(_sortear_sekita.bind(rng), "equipo_sekita", anterior)
-	regalos_anteriores = anterior.get("regalos_ofrecidos", {})
 	partida_iniciada = true
 	monedas_cambiadas.emit(monedas)
 	mochila_cambiada.emit()
@@ -216,12 +144,6 @@ func reiniciar() -> void:
 	lugar_curacion = CURACION_INICIAL.duplicate()
 	vuelve_derrotado = false
 	stats_especies = {}
-	equipo_steller = []
-	equipo_rosendo = []
-	equipo_kelvin = []
-	equipo_sekita = []
-	regalos_ofrecidos = {}
-	regalos_anteriores = {}
 	banderas = {}
 	escena_actual = ""
 	posicion_jugador = Vector2i.ZERO
@@ -246,13 +168,13 @@ func nombre_contraparte() -> String:
 	return NOMBRES_CONTRAPARTE.get(personaje, NOMBRES_CONTRAPARTE[PERSONAJE_HOMBRE])
 
 
-## Con quién se juega: después del final malo, la contraparte toma el relevo.
+## Con quién se juega.
 func personaje_visible() -> String:
-	return personaje_contraparte() if bandera(BANDERA_FINAL_MALO) else personaje
+	return personaje
 
 
 func nombre_visible() -> String:
-	return nombre_contraparte() if bandera(BANDERA_FINAL_MALO) else nombre_jugador
+	return nombre_jugador
 
 
 # --- Dinos ---
@@ -459,11 +381,6 @@ func equipo_lleno() -> bool:
 	return equipo.size() >= Balance.MAX_EQUIPO
 
 
-## Las bestias de Tierra dejan el equipo en los dos finales (GDD 7.8).
-func soltar_bestias() -> void:
-	equipo.assign(equipo.filter(func(dino: DinoInstancia) -> bool: return dino.tipo() != Movimiento.TIPO_TIERRA))
-
-
 ## MOVER del menú de pausa: cambia de lugar dos dinos del equipo.
 func intercambiar_dinos(a: int, b: int) -> void:
 	if a < 0 or b < 0 or a >= equipo.size() or b >= equipo.size():
@@ -479,125 +396,6 @@ func equipo_puede_luchar() -> bool:
 		if not dino.esta_debilitado():
 			return true
 	return false
-
-
-func crear_equipo_steller() -> Array[DinoInstancia]:
-	return _crear_dinos(equipo_steller.slice(0, TAMANO_EQUIPO_STELLER))  # las partidas viejas tenían 2
-
-
-func crear_equipo_rosendo() -> Array[DinoInstancia]:
-	if equipo_rosendo.is_empty():  # partidas guardadas antes del Nivel 2
-		equipo_rosendo = _sortear(_ids_de_tipo(Movimiento.TIPO_AGUA), TAMANO_EQUIPO_ROSENDO, _rng_nuevo())
-	return _crear_dinos(equipo_rosendo)
-
-
-## El subordinado saca un dino distinto en cada combate.
-func crear_equipo_subordinado() -> Array[DinoInstancia]:
-	var candidatos: Array[StringName] = []
-	for tipo: String in TIPOS_SUBORDINADO:
-		candidatos.append_array(_ids_de_tipo(tipo))
-	return _crear_dinos(_sortear(candidatos, 1, _rng_nuevo()))
-
-
-## Planta, Fuego y por último Dracobeast, en ese orden (GDD 7.5).
-func crear_equipo_kelvin() -> Array[DinoInstancia]:
-	if equipo_kelvin.is_empty():  # partidas guardadas antes del Nivel 3
-		equipo_kelvin = _sortear_kelvin(_rng_nuevo())
-	return _crear_dinos(equipo_kelvin)
-
-
-func _sortear_kelvin(rng: RandomNumberGenerator) -> Array[StringName]:
-	var ids: Array[StringName] = _sortear(_ids_de_tipo(Movimiento.TIPO_PLANTA), 1, rng)
-	ids.append_array(_sortear(_ids_de_tipo(Movimiento.TIPO_FUEGO, [ESPECIE_KELVIN]), 1, rng))
-	ids.append(ESPECIE_KELVIN)
-	return ids
-
-
-## Un inicial, uno no inicial de otro tipo, otro cualquiera y la bestia, en ese orden (GDD 7.7).
-func crear_equipo_sekita(bestia: StringName) -> Array[DinoInstancia]:
-	if equipo_sekita.is_empty():  # partidas guardadas antes del Nivel 5
-		equipo_sekita = _sortear_sekita(_rng_nuevo())
-	var ids: Array[StringName] = equipo_sekita.duplicate()
-	ids.append(bestia)
-	return _crear_dinos(ids)
-
-
-## Postgame: los mismos 3 dinos y, al final, las dos bestias en orden al azar.
-func crear_equipo_sekita_postgame() -> Array[DinoInstancia]:
-	var ultimas: Array[StringName] = _sortear(BESTIAS, BESTIAS.size(), _rng_nuevo())
-	var lista: Array[DinoInstancia] = crear_equipo_sekita(ultimas[0])
-	lista.append(crear_dino(ultimas[1]))
-	return lista
-
-
-func tiene_dino(id_especie: StringName) -> bool:
-	return equipo.any(func(dino: DinoInstancia) -> bool: return dino.especie.id == id_especie)
-
-
-func _sortear_sekita(rng: RandomNumberGenerator) -> Array[StringName]:
-	var iniciales: Array[StringName] = []
-	var otros: Array[StringName] = []
-	for id: StringName in Catalogo.ids_especies():
-		var especie: DinoEspecie = Catalogo.obtener_especie(id)
-		if not Catalogo.es_de_dino_dots_1(especie):
-			continue
-		if especie.es_inicial:
-			iniciales.append(id)
-		elif especie.tipo != Movimiento.TIPO_TIERRA:
-			otros.append(id)
-	var ids: Array[StringName] = _sortear(iniciales, 1, rng)
-	var tipo: String = Catalogo.obtener_especie(ids[0]).tipo
-	var de_otro_tipo: Array[StringName] = otros.filter(func(id: StringName) -> bool: return Catalogo.obtener_especie(id).tipo != tipo)
-	ids.append_array(_sortear(de_otro_tipo, 1, rng))
-	var resto: Array[StringName] = iniciales + otros
-	for id: StringName in ids:
-		resto.erase(id)
-	ids.append_array(_sortear(resto, 1, rng))
-	return ids
-
-
-## Alfi y Lucía: un dino de cada tipo, sin las especies `excluidas` y en orden al azar.
-func crear_equipo_de_tipos(tipos: Array[String], excluidas: Array[StringName]) -> Array[DinoInstancia]:
-	var rng: RandomNumberGenerator = _rng_nuevo()
-	var ids: Array[StringName] = []
-	for tipo: String in tipos:
-		ids.append_array(_sortear(_ids_de_tipo(tipo, excluidas), 1, rng))
-	return _crear_dinos(_sortear(ids, ids.size(), rng))
-
-
-func _crear_dinos(ids: Array[StringName]) -> Array[DinoInstancia]:
-	var lista: Array[DinoInstancia] = []
-	for id: StringName in ids:
-		lista.append(crear_dino(id))
-	return lista
-
-
-func _ids_de_tipo(tipo: String, excluidas: Array[StringName] = []) -> Array[StringName]:
-	var ids: Array[StringName] = []
-	for especie: DinoEspecie in Catalogo.especies_de_tipo(tipo, true):
-		if especie.id not in excluidas:
-			ids.append(especie.id)
-	return ids
-
-
-## `cantidad` ids al azar, sin repetir.
-func _sortear(ids: Array[StringName], cantidad: int, rng: RandomNumberGenerator) -> Array[StringName]:
-	var candidatos: Array[StringName] = ids.duplicate()
-	var elegidos: Array[StringName] = []
-	for i: int in cantidad:
-		elegidos.append(candidatos.pop_at(rng.randi_range(0, candidatos.size() - 1)))
-	return elegidos
-
-
-## Repite el sorteo hasta que el equipo se parezca poco al de la partida anterior.
-func _sortear_distinto(sorteo: Callable, clave: String, anterior: Dictionary) -> Array[StringName]:
-	var antes: Array = anterior.get(clave, [])
-	var ids: Array[StringName] = []
-	for i: int in MAX_SORTEOS:
-		ids = sorteo.call()
-		if ids.filter(func(id: StringName) -> bool: return String(id) in antes).size() <= MAX_REPETIDOS[clave]:
-			break
-	return ids
 
 
 func _rng_nuevo() -> RandomNumberGenerator:
@@ -715,12 +513,6 @@ func a_diccionario() -> Dictionary:
 		"dinos_capturados": dinos_capturados.map(func(id: StringName) -> String: return String(id)),
 		"lugar_curacion": lugar_curacion.duplicate(),
 		"stats_especies": stats_especies.duplicate(true),
-		"equipo_steller": equipo_steller.map(func(id: StringName) -> String: return String(id)),
-		"equipo_rosendo": equipo_rosendo.map(func(id: StringName) -> String: return String(id)),
-		"equipo_kelvin": equipo_kelvin.map(func(id: StringName) -> String: return String(id)),
-		"equipo_sekita": equipo_sekita.map(func(id: StringName) -> String: return String(id)),
-		"regalos_ofrecidos": regalos_ofrecidos.duplicate(true),
-		"regalos_anteriores": regalos_anteriores.duplicate(true),
 		"banderas": banderas_datos,
 		"escena_actual": escena_actual,
 		"posicion_jugador": [posicion_jugador.x, posicion_jugador.y],
@@ -807,7 +599,7 @@ func partida_guardada(ruta: String = "") -> Dictionary:
 	var escenario: String = _escenario(datos.get("escena_actual", ""))
 	return {
 		"nombre": datos.get("nombre_jugador", ""),
-		"nivel": escenario.get_slice(" · ", 1) if " · " in escenario else ("Nivel " + escenario[0] if int(escenario[0]) <= ULTIMO_NIVEL else "Postgame"),
+		"nivel": escenario.get_slice(" · ", 1),
 		"dinos": datos.get("equipo", []).map(func(dino: Dictionary) -> String: return dino.get("especie", "")),
 		"monedas": int(datos.get("monedas", 0)),
 	}
@@ -829,24 +621,19 @@ func ultima_visita() -> String:
 	return "%s derrotó %s con ayuda de su %s." % [nombre_jugador, rival, dino]
 
 
-static func es_escena_dd1(ruta: String) -> bool:
-	return ruta.get_file().get_basename() in ESCENAS_DD1
-
-
-## La escena con la que sigue la partida cargada. Si se guardó en un mapa de Dino-dots 1 (o en uno que
-## ya no existe), sigue en el último sitio donde se curó, con `punto_entrada` apuntando a él.
+## La escena con la que sigue la partida cargada. Si se guardó en un mapa que ya no existe, sigue en el último sitio donde se curó, con `punto_entrada` apuntando a él.
 func escena_para_continuar() -> String:
-	if not escena_actual.is_empty() and ResourceLoader.exists(escena_actual) and not es_escena_dd1(escena_actual):
+	if not escena_actual.is_empty() and ResourceLoader.exists(escena_actual):
 		return escena_actual
 	var lugar: Array = lugar_curacion if lugar_curacion.size() == 2 else CURACION_INICIAL
-	if es_escena_dd1(lugar[0]) or not ResourceLoader.exists(lugar[0]):
+	if not ResourceLoader.exists(lugar[0]):
 		lugar = CURACION_INICIAL
 	punto_entrada = StringName(lugar[1])
 	return lugar[0]
 
 
 func _escenario(escena: String) -> String:
-	return ESCENARIOS.get(escena.get_file().get_basename(), "0 Prado")
+	return ESCENARIOS.get(escena.get_file().get_basename(), "Tundra · Velecium")
 
 
 ## Contenido del archivo guardado, o vacío si no hay o está dañado.
@@ -931,16 +718,6 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	for dino: DinoInstancia in equipo + corral:
 		if dino != null:
 			anotar_capturado(dino.especie.id)
-	for id: String in datos.get("equipo_steller", []):
-		equipo_steller.append(StringName(id))
-	for id: String in datos.get("equipo_rosendo", []):
-		equipo_rosendo.append(StringName(id))
-	for id: String in datos.get("equipo_kelvin", []):
-		equipo_kelvin.append(StringName(id))
-	for id: String in datos.get("equipo_sekita", []):
-		equipo_sekita.append(StringName(id))
-	regalos_ofrecidos = datos.get("regalos_ofrecidos", {})
-	regalos_anteriores = datos.get("regalos_anteriores", {})
 	for nombre: String in datos.get("banderas", {}):
 		banderas[StringName(nombre)] = bool(datos["banderas"][nombre])
 	escena_actual = datos.get("escena_actual", "")
@@ -949,10 +726,6 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	var dir: Array = datos.get("direccion_jugador", [0, 1])
 	direccion_jugador = Vector2i(int(dir[0]), int(dir[1]))
 	ultimo_rival = datos.get("ultimo_rival", "")
-	if ultimo_rival.is_empty():  # partidas guardadas antes de este dato
-		for lider: StringName in LIDERES:
-			if bandera(lider):
-				ultimo_rival = LIDERES[lider]
 	partida_iniciada = true
 	monedas_cambiadas.emit(monedas)
 	mochila_cambiada.emit()

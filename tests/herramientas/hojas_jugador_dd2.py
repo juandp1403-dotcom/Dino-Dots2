@@ -16,6 +16,7 @@ Gemini llena cada celda igual sea niño o adulto: la estatura de cada uno en el 
 Personajes del bosque (carpeta `Pj bosque/caminar`), igual:
     python tests/herramientas/hojas_jugador_dd2.py --bosque [--vista carpeta]
     python tests/herramientas/hojas_jugador_dd2.py --ladera [--vista carpeta]
+    python tests/herramientas/hojas_jugador_dd2.py --rio [--vista carpeta]   (las que ya estén en `Pj rio/caminar`)
 """
 
 import sys
@@ -36,11 +37,32 @@ CUADRO = (24, 32)
 ALTO_FIGURA = 29
 
 
+## Hojas con hilos de uno o dos píxeles (el sedal de la caña) que la apertura del recorte borraría.
+CON_HILOS: set[str] = {"pescador_del_muelle", "caudal", "tejedor_de_redes"}
+
+
+def con_hilos(figura: np.ndarray, pix: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Devuelve a la figura lo fino que no es magenta y va pegado a ella (sedales, cuerdas) y le quita el rosado
+    que le dejó el fondo: esos píxeles pasan a gris con su misma luz."""
+    r, g, b = pix[..., 0], pix[..., 1], pix[..., 2]
+    crudo = ~((r - g > 60) & (b - g > 60))
+    etiquetas, _ = ndimage.label(crudo, structure=np.ones((3, 3)))
+    pegadas = np.unique(etiquetas[figura & crudo])
+    hilos = np.isin(etiquetas, pegadas[pegadas > 0]) & ~figura
+    pix = pix.copy()
+    rosado = hilos & (r - g > 15) & (b - g > 15)
+    gris = ((r + g + b) // 3)[rosado]
+    pix[rosado] = np.stack([gris, gris, gris], axis=-1)
+    return figura | hilos, pix
+
+
 def celdas(ruta: Path) -> tuple[np.ndarray, list[list[tuple]]]:
     """La hoja sin el magenta y, por celda de la cuadrícula 3×4, la caja de su figura (todas las manchas de la celda)."""
     pix = np.asarray(Image.open(ruta).convert("RGB")).astype(int)
     r, g, b = pix[..., 0], pix[..., 1], pix[..., 2]
     figura = ndimage.binary_opening(~((r - g > 100) & (b - g > 100)), iterations=2)
+    if ruta.stem.removesuffix("_caminar") in CON_HILOS:
+        figura, pix = con_hilos(figura, pix)
     etiquetas, cuantas = ndimage.label(figura)
     alto, ancho = figura.shape
     cajas: list[list] = [[None] * 3 for _ in range(4)]
@@ -95,6 +117,20 @@ LADERA: dict[str, int] = {
     "aira": 29, "terron": 28, "terraza_hombre": 31, "terraza_mujer": 30, "vigia_del_risco": 30,
     "nino_con_plumas": 22, "tejedora_de_cuerdas": 26, "guerrero_del_cielo": 33, "guerrera_del_cielo": 31,
     "pastor_de_cabras": 33,
+}
+
+
+## Ríos (Hito 13). Rufina y Harry con su ropa de río: falda de juncos y chaleco rojo; capa verde de hojas enceradas.
+CARPETA_RIO = CARPETA_TUNDRA.parent.parent / "Pj rio" / "caminar"
+RIO: dict[str, int] = {
+    # El Abuelo Remo va encorvado sobre su remo; Don Cambalache es bajito y redondo; la niña salta de balsa en balsa.
+    "pescador_del_muelle": 32, "vendedora_de_pescado": 30, "nina_de_las_balsas": 23, "abuelo_remo": 27,
+    "don_cambalache": 28, "rufina_rio": 28, "harry_rio": 32,
+    # Los líderes de los ríos: Caudal, el más alto del río; Centella, de la estatura de Harry sin el bastón.
+    "caudal": 33, "centella": 31,
+    # Aldea Tres Ríos, Río Grande y el Pantano. El Tejedor va encorvado; los Estruendo son jóvenes, Bombo grandote.
+    "tejedor_de_redes": 29, "remera": 30, "vecina_perdida": 30, "cazador_de_luciernagas": 31, "nino_de_la_aldea": 22,
+    "bombo": 31, "platillo": 29, "cascabel": 27, "matraca": 26, "guerrero_del_rio": 32, "guerrero_de_la_tormenta": 32,
 }
 
 
@@ -182,6 +218,10 @@ def main() -> None:
         return
     if "--bosque" in sys.argv:
         tundra(vista, CARPETA_BOSQUE, BOSQUE, COPIAS_BOSQUE, "hojas_bosque_x3.png")
+        return
+    if "--rio" in sys.argv:
+        hechos = {n: a for n, a in RIO.items() if (CARPETA_RIO / f"{n}_caminar.png").exists()}
+        tundra(vista, CARPETA_RIO, hechos, {}, "hojas_rio_x3.png")
         return
     if "--ladera" in sys.argv:
         tundra(vista, CARPETA_LADERA, LADERA, {}, "hojas_ladera_x3.png")

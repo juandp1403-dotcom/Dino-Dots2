@@ -1,7 +1,7 @@
 extends Node
 ## Autoload Sonido: música, gritos de los dinos, efectos y ruidos de ambiente (GDD 15.1).
 ## Los volúmenes están en los canales de default_bus_layout.tres (Ambiente, al 75 %).
-##   Sonido.escena("nivel_0_prado")   # su música y su ambiente
+##   Sonido.escena("titulo")          # su música y su ambiente
 ##   Sonido.zona("tundra")            # música, ambiente y combate de una zona de Dino-dots 2
 ##   Sonido.musica(&"combate")        # cambia de canción; si ya suena, sigue (&"" = silencio)
 ##   Sonido.ambiente(&"lava")         # igual, con el ruido de fondo
@@ -21,13 +21,6 @@ const MASTER_WEB_DB: float = -9.0
 ## [música, ambiente] de cada escena.
 const ESCENAS: Dictionary[String, Array] = {
 	"titulo": [&"titulo", &""],
-	"nivel_0_prado": [&"prado", &"pajaros"],
-	"nivel_1_guanaco": [&"aldea", &"pajaros"],
-	"nivel_2_tesos": [&"aldea", &"pajaros"],
-	"nivel_3_ladera": [&"volcan", &"viento"],
-	"nivel_4_cueva": [&"volcan", &"lava"],
-	"nivel_5_cima": [&"volcan", &"lava"],
-	"nivel_5_postgame": [&"volcan", &"lava"],
 }
 
 ## [música del mapa, ambiente, música de combate] de cada zona de Dino-dots 2 (mundo.md), con instrumentos de época.

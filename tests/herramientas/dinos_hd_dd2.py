@@ -49,6 +49,23 @@ def archivo(id_dino: str) -> Path:
     return ORIGEN / (nombre + ".jpeg")
 
 
+def fondo_magenta(rgb: np.ndarray) -> np.ndarray:
+    """El fondo: el magenta que toca el borde de la imagen y, dentro de la figura, solo los huecos de magenta
+    PURO (entre las patas, bajo la cola). Las manchas moradas del dibujo (sombras como las del Parasiphon,
+    160-64-224) tiran a magenta pero están rodeadas por el dino: se quedan, para que no salgan huecos."""
+    magenta = reglas.es_magenta(rgb)
+    etiquetas, _ = ndimage.label(magenta)
+    del_borde = set(np.unique(np.concatenate([etiquetas[0], etiquetas[-1], etiquetas[:, 0], etiquetas[:, -1]]))) - {0}
+    fondo = np.isin(etiquetas, list(del_borde))
+    r, g, b = (rgb[..., i].astype(int) for i in range(3))
+    puro = magenta & (r > 200) & (b > 200) & (g < 60)
+    huecos, n = ndimage.label(puro & ~fondo)
+    for i in range(1, n + 1):
+        if (huecos == i).sum() >= 4:
+            fondo |= huecos == i
+    return fondo
+
+
 def nativo(ruta: Path) -> np.ndarray:
     """El dino a su resolución nativa, RGBA, recortado a la figura."""
     pix = np.asarray(Image.open(ruta).convert("RGB"))
@@ -59,7 +76,7 @@ def nativo(ruta: Path) -> np.ndarray:
         perfil = bordes.mean(1 if eje == 0 else 0)
         periodos.append(_periodo(perfil - perfil.mean(), 3.5, 12.0, 0.02)[0])
     rgb = cuadricula_nativa(pix, sum(periodos) / 2)
-    figura = ~reglas.es_magenta(rgb)
+    figura = ~fondo_magenta(rgb)
     # Fuera las motas sueltas (restos del JPEG en el magenta).
     etiquetas, _ = ndimage.label(figura, structure=np.ones((3, 3)))
     tamanos = np.bincount(etiquetas.ravel())

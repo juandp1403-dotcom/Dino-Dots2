@@ -183,7 +183,7 @@ func _construir() -> void:
 	pergamino.add_child(_info_tipos)
 	_info_ps = Control.new()
 	_info_ps.position = Vector2(104, 19)
-	_info_ps.size = Vector2(56, 9)
+	_info_ps.size = Vector2(46, 9)   # corta: a su derecha va la ayuda, sin pisarla
 	_info_ps.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_info_ps.draw.connect(_dibujar_ps)
 	pergamino.add_child(_info_ps)
@@ -191,9 +191,9 @@ func _construir() -> void:
 	_info_cuenta.size = Vector2(64, 13)
 	_info_cuenta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	# La ayuda en letra chica, a su tamaño (la normal encogida al 75 % se deformaba en pantalla completa).
-	_ayuda = _etiqueta(pergamino, "", Vector2(150, 20))
+	_ayuda = _etiqueta(pergamino, "", Vector2(154, 20))
 	LetraChica.aplicar(_ayuda)
-	_ayuda.size = Vector2(81, 10)
+	_ayuda.size = Vector2(77, 10)
 	_ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_ayuda.modulate.a = 0.65
 

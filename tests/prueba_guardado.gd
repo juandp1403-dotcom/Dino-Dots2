@@ -1,6 +1,6 @@
 extends PruebaBase
 ## Hito 3: guardar, "cerrar" (una instancia nueva y vacía de EstadoJuego) y cargar
-## mantiene monedas, mochila, stats, equipo, equipo de Steller, banderas y posición.
+## mantiene monedas, mochila, stats, equipo, banderas y posición.
 
 const RUTA_PRUEBA: String = "user://prueba_save.json"
 const SCRIPT_ESTADO: String = "res://scripts/autoload/estado_juego.gd"
@@ -28,10 +28,6 @@ func ejecutar() -> void:
 		for stat: String in DinoEspecie.STATS:
 			stats[stat] = estado.stats_especies[id][stat]
 		comprobar(GeneradorStats.es_valido(catalogo.obtener_especie(StringName(id)), stats), "Stats válidas para %s" % id)
-	comprobar(estado.equipo_steller.size() == 1, "Steller tiene 1 dino")
-	for id: StringName in estado.equipo_steller:
-		comprobar(id in estado.CANDIDATOS_STELLER, "%s es un candidato de Planta" % id)
-		comprobar(catalogo.obtener_especie(id).tipo == "Planta", "%s es de tipo Planta" % id)
 	comprobar(estado.limpiar_nombre("   ", estado.PERSONAJE_HOMBRE) == "Finn", "Nombre por defecto si se deja vacío")
 
 	# --- Jugar un poco ---
@@ -46,15 +42,15 @@ func ejecutar() -> void:
 	estado.agregar_objeto(Objetos.SUPERPOCION)
 	estado.poner_bandera(estado.BANDERA_BOLSA_ABIERTA)
 	estado.poner_bandera(estado.BANDERA_TUTORIAL_HECHO)
-	estado.escena_actual = "res://scenes/niveles/nivel_1_guanaco.tscn"
+	estado.escena_actual = "res://scenes/niveles/deshielo.tscn"
 	estado.posicion_jugador = Vector2i(7, 12)
 	estado.direccion_jugador = Vector2i.LEFT
-	estado.ultimo_rival = "El Jefe Rosendo"
+	estado.ultimo_rival = "Nevra"
 	var antes: String = JSON.stringify(estado.a_diccionario())
 
 	comprobar(estado.guardar() == OK, "guardar() devuelve OK")
 	var lista: Dictionary = estado.partida_guardada()
-	comprobar(lista["nombre"] == "Nombrela" and lista["nivel"].begins_with("Nivel ") and lista["dinos"] == ["mozza"], "La lista de Continuar muestra nombre, nivel y dinos: %s" % lista)
+	comprobar(lista["nombre"] == "Nombrela" and lista["nivel"] == "Deshielo" and lista["dinos"] == ["mozza"], "La lista de Continuar muestra nombre, nivel y dinos: %s" % lista)
 	comprobar(estado.existe_partida(), "El archivo de guardado existe")
 
 	# --- "Cerrar" el juego: instancia nueva y vacía que lee el archivo ---
@@ -62,22 +58,20 @@ func ejecutar() -> void:
 	nuevo.ruta_guardado = RUTA_PRUEBA
 	comprobar(nuevo.monedas == 0 and nuevo.equipo.is_empty(), "La instancia nueva empieza vacía")
 	comprobar(nuevo.cargar(), "cargar() devuelve true")
-	comprobar(nuevo.ultima_visita() == "Nombrela derrotó al Jefe Rosendo con ayuda de su Mozza.", nuevo.ultima_visita())
+	comprobar(nuevo.ultima_visita() == "Nombrela derrotó a Nevra con ayuda de su Mozza.", nuevo.ultima_visita())
 	var despues: String = JSON.stringify(nuevo.a_diccionario())
 	comprobar(antes == despues, "El estado cargado es idéntico al guardado")
 	comprobar(nuevo.monedas == 100, "Monedas tras cargar = 100")
 	comprobar(nuevo.bandera(nuevo.BANDERA_TUTORIAL_HECHO), "Bandera tutorial_hecho tras cargar")
-	comprobar(not nuevo.bandera(nuevo.BANDERA_STELLER_VENCIDO), "Bandera steller_vencido sigue en false")
 	comprobar(nuevo.dino_principal().ps_actual == dino.ps_actual, "PS actuales tras cargar")
 	comprobar(nuevo.dino_principal().pa_actuales == dino.pa_actuales, "PA actuales tras cargar")
 	comprobar(nuevo.posicion_jugador == Vector2i(7, 12), "Posición tras cargar")
-	comprobar(nuevo.equipo_steller == estado.equipo_steller, "Equipo de Steller tras cargar")
 	comprobar(JSON.stringify(nuevo.stats_especies) == JSON.stringify(estado.stats_especies), "Stats de especies tras cargar")
 	nuevo.free()
 
 	# --- Base de datos: cada partida tiene su id, aunque se repita el nombre ---
 	var ficha: Dictionary = estado.a_ficha()
-	comprobar(ficha["escenario"] == "1 Steller" and ficha["dinos"] == [catalogo.obtener_especie(&"mozza").numero], "La ficha lleva el escenario y los dinos: %s %s" % [ficha["escenario"], ficha["dinos"]])
+	comprobar(ficha["escenario"] == "Tundra · Deshielo" and ficha["dinos"] == [catalogo.obtener_especie(&"mozza").numero], "La ficha lleva el escenario y los dinos: %s %s" % [ficha["escenario"], ficha["dinos"]])
 	comprobar(ficha["pocion"] == 6 and ficha["superpocion"] == 1 and ficha["dinero"] == 100, "La ficha lleva la mochila y el dinero")
 	var tocayo: Node = (load(SCRIPT_ESTADO) as GDScript).new()
 	tocayo.ruta_guardado = RUTA_PRUEBA
@@ -107,21 +101,6 @@ func ejecutar() -> void:
 	comprobar(orden == [&"veloraz", &"trice", &"t_rey", &"mozza", &"ictiorey", &"voltardilla"], "El orden del equipo se guarda (%s)" % [orden])
 	comprobar(otro.equipo[1].ps_actual == 0, "El dino debilitado sigue debilitado tras cargar")
 	otro.free()
-	estado.equipo = [dino] as Array[DinoInstancia]
-
-	# --- Una partida nueva no repite los rivales de la anterior ---
-	estado.regalos_ofrecidos = {"regalo_nivel_2": ["parasiphon"]}
-	for i: int in 30:
-		estado.guardar()
-		var previos: Dictionary = {}
-		for clave: String in estado.MAX_REPETIDOS:
-			previos[clave] = estado.get(clave).duplicate()
-		estado.nueva_partida(estado.PERSONAJE_HOMBRE, "")
-		for clave: String in previos:
-			var repetidos: int = estado.get(clave).filter(func(id: StringName) -> bool: return id in previos[clave]).size()
-			comprobar(repetidos <= estado.MAX_REPETIDOS[clave], "%s cambia en la partida nueva (%d repetidos)" % [clave, repetidos])
-		if i == 0:
-			comprobar(estado.regalos_anteriores == {"regalo_nivel_2": ["parasiphon"]}, "Se recuerdan los regalos de la partida anterior")
 	estado.equipo = [dino] as Array[DinoInstancia]
 
 	# --- Reglas de monedas ---

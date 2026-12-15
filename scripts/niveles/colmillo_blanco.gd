@@ -24,6 +24,8 @@ const TEXTOS_NEVRA_FUEGO: Array[String] = [
 ]
 const TEXTO_NEVRA_ESPERA: String = "Primero, mis guerreros. Así se lucha en Colmillo Blanco."
 const TEXTO_NEVRA_LEYENDA: String = "Dicen que un oso enfrentó solo al hombre que rompió el mundo. Ni el hielo olvida eso."
+## La piedrita roja del premio: una pista de los cristales de Sekita (historia.md, capítulo 5, escena 7).
+const TEXTO_NEVRA_PIEDRA: String = "¿Ves la piedrita roja de la base? La tribu la guarda desde siempre. Nadie recuerda por qué… solo que no se pierde."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el COLMILLO DE HIELO, el trofeo de la tribu!"
 
 ## Los guerreros, antes de que vuelva el fuego.
@@ -189,6 +191,7 @@ func dar_trofeo() -> void:
 	EstadoJuego.poner_bandera(BANDERA_TROFEO)
 	Sonido.efecto(&"objeto")
 	await Dialogo.decir(TEXTO_RECIBE_TROFEO)
+	await nevra.decir(TEXTO_NEVRA_PIEDRA)
 	jugador.bloqueado = false
 
 

@@ -27,7 +27,7 @@ ALTURA_RECORTE = 0.3
 FUENTES: dict[str, list[Path]] = {
     "tundra": [IMAGENES / "Corrales" / "corral_tundra.png", IMAGENES / "Mapas tundra" / "combate_tundra.png"],
     "bosque": [IMAGENES / "Corrales" / "corral_bosque.png", IMAGENES / "Mapas bosque" / "combate_bosque.png"],
-    "rios": [IMAGENES / "Corrales" / "corral_rios.png", UI / "combate_nivel_1_guanaco.png"],
+    "rios": [IMAGENES / "Corrales" / "corral_rios.png", IMAGENES / "Mapas rios" / "combate_rio.png"],
     "desierto": [IMAGENES / "Corrales" / "corral_desierto.png", UI / "combate_nivel_2_tesos.png"],
     "volcan": [IMAGENES / "Corrales" / "corral_volcan.png", UI / "combate_nivel_5_cima.png"],
 }
@@ -60,7 +60,7 @@ def main() -> None:
         hd = recortar(imagen, ANCHO * ESCALA, ALTO * ESCALA)
         hd.save(UI_HD / f"corral_{region}.png")
         hd.resize((ANCHO, ALTO), Image.LANCZOS).save(UI / f"corral_{region}.png")
-        provisional = "" if fuente.parent.name in ("Corrales", "Mapas tundra", "Mapas bosque") else "  (provisional)"
+        provisional = "" if fuente.parent.name in ("Corrales", "Mapas tundra", "Mapas bosque", "Mapas rios") else "  (provisional)"
         print(f"{region}: {fuente.name}{provisional}")
         hechos.append(hd)
     if vista and hechos:

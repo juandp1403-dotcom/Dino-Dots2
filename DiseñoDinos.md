@@ -229,11 +229,11 @@ Sus estadísticas deben sumar en total 320, donde destacarán su ataque, su ataq
 
 Evoluciona al 18
 
-Meganflow: Basado en el Smilodon con toques del Meganterion, es un felino más delgado pero feroz, con detalles rojos y naranja por su nuevo tipo.
+Meganflow: Basado en el Smilodon con toques del Meganterion, es un felino más delgado pero feroz. ✅ Ahora es de tipo eléctrico: pelaje color arena con franjas como rayos amarillos, sables que chisporrotean y la punta de la cola cargada de estática.
 
-Tipo: Tierra y fuego
+Tipo: Tierra y eléctrico
 
-Ataques: Sables de historia, Mordisco, Colmillo volcánico y salto ágil.
+Ataques: Sables de historia, Mordisco, Sables relámpago y salto ágil.
 
 Sus estadísticas deben sumar en total 480, donde destacarán su ataque, su ataque especial y su velocidad, en normal estarán su vida y defensa especial, en bajo estará su defensa, estos datos deben ser aleatorios por cada partida, cada dino tendrá sus estadísticas siguiendo las pautas dadas, procurando que no mueran de un golpe.
 
@@ -461,7 +461,7 @@ Tormentoboa: Evolución de Ferroboa, la Titanoboa adulta, la serpiente más gran
 
 Tipo: Eléctrico y hierro
 
-Ataques: Abrazo voltaico, Constrictor de acero, Blindaje y Rayo de tormenta.
+Ataques: Constricción de corriente, Constrictor de acero, Blindaje y Rayo de tormenta.
 
 Sus estadísticas deben sumar en total 500, donde destacará su defensa, ataque especial y vida, en normal estarán su ataque y defensa especial y en bajo estarán su velocidad, estos datos deben ser aleatorios por cada partida, cada dino tendrá sus estadísticas siguiendo las pautas dadas y procurando que no mueran de un golpe.
 

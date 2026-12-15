@@ -1,7 +1,7 @@
 """Retratos de combate de la gente del bosque que lucha, desde los diseños del autor
 (`arte/referencias/personajes/bosque/`, de `referencias_bosque_dd2.py`; los guerreros, de su diseño de Gemini): 88 px de alto en el juego.
 
-    python tests/herramientas/retratos_bosque_dd2.py [--ladera]
+    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio]
 
 - assets/sprites/personajes/retratos/<hoja>.png: por mayoría de color, paleta corta y contorno (como la tundra).
 - assets/sprites_hd/personajes/retratos/<hoja>.png: ×4, Lanczos con el borde duro.
@@ -34,17 +34,31 @@ CON_DISENO_LADERA = {"guerrero_del_cielo", "guerrera_del_cielo", "pastor_de_cabr
 LUCHAN_LADERA = {"aira": 88, "terron": 88, "terraza_hombre": 88, "terraza_mujer": 88, "vigia_del_risco": 88,
                  "guerrero_del_cielo": 88, "guerrera_del_cielo": 88, "pastor_de_cabras": 88}
 
+## Puerto Junco (Hito 13): del dibujo del autor en «Pj rio», recortado por referencias_rio_dd2.py.
+REFERENCIAS_RIO = REFERENCIAS.parent / "rio"
+## Diseños de Gemini sobre magenta de la gente de los ríos (si existe el de alguien, el retrato sale de ahí).
+DISENOS_RIO = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj rio" / "disenos"
+LUCHAN_RIO = {"pescador_del_muelle": 88, "nina_de_las_balsas": 80, "caudal": 88, "centella": 88,
+              "tejedor_de_redes": 88, "remera": 88, "cazador_de_luciernagas": 88,
+              "bombo": 88, "platillo": 88, "cascabel": 84, "matraca": 80, "guerrero_del_rio": 88, "guerrero_de_la_tormenta": 88}
+
 
 def main() -> None:
-    todos = {**LUCHAN, **LUCHAN_LADERA}
+    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO}
     if "--ladera" in sys.argv:
         todos = LUCHAN_LADERA
+    if "--rio" in sys.argv:
+        todos = LUCHAN_RIO
     for hoja, alto in todos.items():
-        if hoja in CON_DISENO | CON_DISENO_LADERA:
+        if hoja in LUCHAN_RIO and (DISENOS_RIO / f"{hoja}.png").exists():
+            # Diseño de Gemini sobre magenta: para los que el fondo gris del autor no deja recortar bien.
+            fig = limpia(sin_magenta(DISENOS_RIO / f"{hoja}.png"))
+        elif hoja in CON_DISENO | CON_DISENO_LADERA:
             carpeta_diseno = DISENOS_LADERA if hoja in CON_DISENO_LADERA else DISENOS
             fig = limpia(sin_magenta(carpeta_diseno / f"{hoja}.png"))
         else:
-            fig = limpia(np.asarray(Image.open(REFERENCIAS / f"{hoja}.png").convert("RGBA")))
+            carpeta_ref = REFERENCIAS_RIO if hoja in LUCHAN_RIO else REFERENCIAS
+            fig = limpia(np.asarray(Image.open(carpeta_ref / f"{hoja}.png").convert("RGBA")))
         normal = contorno(paleta_corta(a_mayoria(fig, alto)))
         grande = hd.a_multiplo(hd.escalar(fig, alto * hd.ESCALA / fig.shape[0]))
         for carpeta, imagen in (("sprites", normal), ("sprites_hd", grande)):

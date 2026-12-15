@@ -39,6 +39,17 @@ const COSAS_CUEVA_PLUMERA: Array = [
 	[Vector2i(10, 5), "Plumas, flechas y un cesto lleno de plumas de colores."],
 	[Vector2i(9, 3), "Un nido con huevos. Mejor no tocarlos."],
 ]
+const COSAS_CARPA_RIO: Array = [
+	[Vector2i(5, 5), "Esteras de juncos con mantas rojas. Se oye el río por debajo del piso."],
+	[Vector2i(10, 4), "Un mortero, hierbas secas y conchas llenas de ungüento."],
+	[Vector2i(7, 2), "Una ventana redonda. Por ella se ve pasar el río, despacito."],
+	[Vector2i(12, 6), "Cestas de raíces y hierbas de la orilla."],
+]
+const COSAS_CABANA_REMO: Array = [
+	[Vector2i(10, 5), "Una canoa a medio tallar. Huele a madera fresca."],
+	[Vector2i(6, 5), "Un fogón de piedras, apagado. Las cenizas aún están tibias."],
+	[Vector2i(8, 3), "Remos de hueso con rayitas talladas: una por cada crecida. Hay muchísimas."],
+]
 ## Por escena: [cosas, casilla del regalo, objeto, bandera, es paquete, luz del fuego (px, o ZERO)].
 const CASAS: Dictionary = {
 	"aldea_carpa_rufina": [COSAS_CARPA_BOSQUE, Vector2i(5, 3), Objetos.HOJA_CALMANTE, &"casa_aldea_rufina", false, Vector2(176, 100)],
@@ -48,6 +59,9 @@ const CASAS: Dictionary = {
 	"refugio_cueva_1": [COSAS_CUEVA, Vector2i(9, 3), Objetos.SUPERPOCION, &"casa_refugio_cueva_1", true, Vector2(175, 70)],
 	"refugio_cueva_2": [COSAS_CUEVA_PLUMERA, Vector2i(12, 6), Objetos.RED_CUERO, &"casa_refugio_cueva_2", true, Vector2.ZERO],
 	"refugio_cueva_3": [COSAS_CUEVA, Vector2i(9, 3), Objetos.HIERBA, &"casa_refugio_cueva_3", true, Vector2(175, 70)],
+	"puerto_carpa_rufina": [COSAS_CARPA_RIO, Vector2i(5, 3), Objetos.HIERBA, &"casa_puerto_rufina", false, Vector2.ZERO],
+	"puerto_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.SUPERPOCION, &"casa_puerto_harry", false, Vector2.ZERO],
+	"puerto_cabana_remo": [COSAS_CABANA_REMO, Vector2i(5, 4), Objetos.RED_CUERO, &"casa_puerto_remo", false, Vector2.ZERO],
 }
 
 
@@ -72,9 +86,11 @@ func _ready() -> void:
 
 
 func _zona() -> String:
-	return "bosque"
+	return "rios" if scene_file_path.get_file().begins_with("puerto_") else "bosque"
 
 
 ## Las casas del Refugio están en la ladera.
 func _escenario_combate() -> String:
+	if scene_file_path.get_file().begins_with("puerto_"):
+		return "rio"
 	return "risco" if scene_file_path.get_file().begins_with("refugio_") else "bosque"

@@ -34,7 +34,7 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"bola_de_fuego",
 "nivel": 21
 }, {
-"movimiento": &"aranazo",
+"movimiento": &"aliento_ancestral",
 "nivel": 24
 }, {
 "movimiento": &"mordisco_pirico",
@@ -43,6 +43,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"embite_solar",
 "nivel": 28
 }, {
-"movimiento": &"ecorracido",
+"movimiento": &"despertar_ancestral",
 "nivel": 30
 }])

@@ -1,6 +1,6 @@
 class_name PruebaNivel
 extends PruebaBase
-## Base de las pruebas de los niveles con Josefina: carga el nivel, simula las teclas, pasa
+## Base de las pruebas de los niveles: carga el nivel, simula las teclas, pasa
 ## los diálogos y juega los combates.
 
 const MAX_SEGUNDOS: float = 300.0

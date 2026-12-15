@@ -1,6 +1,6 @@
 extends Control
 ## Pantalla de título (GDD 3, interfaz.md 2): la escena viva del risco (`EscenaTitulo`) con el logo y "PULSA ACEPTAR".
-## Al pulsar suena un tambor, la nieve destella y entra el menú: Nueva partida → cinemática → elegir personaje → Nivel 0,
+## Al pulsar suena un tambor, la nieve destella y entra el menú: Nueva partida → cinemática → elegir personaje → cueva de la madre,
 ## o Continuar → una de las 2 partidas guardadas → el escenario donde quedó. Abajo, la guía de teclas (cada una se ilumina al pulsarla).
 
 const ESCENA_INTRO: String = "res://scenes/cinematicas/intro.tscn"

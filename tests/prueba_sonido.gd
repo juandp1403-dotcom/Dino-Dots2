@@ -72,7 +72,7 @@ func _prueba_archivos() -> void:
 		var cuadros: int = guion.get_script_constant_map()["CUADROS"].get(pieza_id, 1)
 		comprobar(textura != null and textura.get_width() % cuadros == 0, "La pieza %s existe y tiene %d cuadros" % [pieza_id, cuadros])
 	comprobar(piezas.size() > 80, "Se revisaron las piezas de las animaciones (%d)" % piezas.size())
-	for sonidos: Array in _sonido.ESCENAS.values() + load("res://scripts/cinematicas/final.gd").SONIDOS.values() + _sonido.ZONAS.values():
+	for sonidos: Array in _sonido.ESCENAS.values() + _sonido.ZONAS.values():
 		for i: int in sonidos.size():
 			if sonidos[i] != &"":
 				var carpeta: String = ["musica", "ambiente", "musica"][i]
@@ -108,11 +108,11 @@ func _prueba_turnos() -> void:
 
 
 func _prueba_musica() -> void:
-	_sonido.escena("nivel_4_cueva")
-	comprobar(_sonido.musica_actual == &"volcan" and _sonido.ambiente_actual == &"lava", "La cueva tiene su música y la lava")
+	_sonido.zona("tundra")
+	comprobar(_sonido.musica_actual == &"tundra" and _sonido.ambiente_actual == &"viento_helado", "La tundra tiene su música y su viento")
 	await _hasta(func() -> bool: return _sonido._musica.playing and _sonido._ambiente.playing)
-	_sonido.escena("nivel_0_prado")
-	await _hasta(func() -> bool: return _sonido._musica.stream.resource_path.ends_with("prado.wav"))
+	_sonido.escena("titulo")
+	await _hasta(func() -> bool: return _sonido._musica.stream.resource_path.ends_with("titulo.wav"))
 	comprobar(_sonido._musica.playing and is_zero_approx(_sonido._musica.volume_db), "La canción nueva suena a su volumen")
 	_sonido.escena("")
 	await _hasta(func() -> bool: return not _sonido._musica.playing)

@@ -76,6 +76,8 @@ const TEXTO_AIRA_NIDOS: String = "Mis dinos no tienen dónde posarse. Hoy no luc
 const TEXTO_AIRA_GUERREROS: String = "Primero, mis guerreros. Aquí arriba nadie se salta la cola."
 const TEXTO_AIRA_LLEGAS: String = "Mis dinos vuelven a casa. Te lo debo."
 const TEXTO_AIRA_CAMINO: String = "Abajo, el bosque se vuelve hondo y oscuro. Detrás están los ríos."
+## La piedrita roja del premio: una pista de los cristales de Sekita (historia.md, capítulo 5, escena 7).
+const TEXTO_AIRA_PIEDRA: String = "Un consejo: no mires mucho la piedrita. Dicen que, si la miras demasiado, te dan ganas de tener más."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste la PLUMA DE VIENTO, el trofeo de la tribu!"
 
 @onready var terraza_hombre: Npc = $Entidades/TerrazaHombre
@@ -223,4 +225,5 @@ func dar_trofeo() -> void:
 	EstadoJuego.poner_bandera(BANDERA_TROFEO)
 	Sonido.efecto(&"objeto")
 	await Dialogo.decir(TEXTO_RECIBE_TROFEO)
+	await aira.decir(TEXTO_AIRA_PIEDRA)
 	jugador.bloqueado = false

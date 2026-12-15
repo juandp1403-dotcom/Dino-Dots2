@@ -19,7 +19,7 @@ const COLORES: Dictionary[String, String] = {
 	"t_doom": "#7A7F8C", "uthabite": "#3A3F45", "carnopress": "#6B4A2E", "pyrobeast": "#1C2238",
 	"deprax": "#1F3F66", "shastatitan": "#2B4A5E", "xiphaudax": "#5F6B73", "gigactopus": "#5A3F78",
 	"styleaf": "#4F6E3A", "lambeaurorus": "#8FC8E0", "diploquake": "#3B4A2A", "mirambique": "#B08850",
-	"meganflow": "#C0602A", "tundruthus": "#7A5A40", "angusurus": "#6E6A66", "pterocatcher": "#4FA040",
+	"meganflow": "#B8963A", "tundruthus": "#7A5A40", "angusurus": "#6E6A66", "pterocatcher": "#4FA040",
 	"quetzalodon": "#2F7FA8", "phorusrhacos": "#8A6A4A", "titanis": "#5E4A38", "hieratorei": "#7A5530",
 	"argelenken": "#202020", "voltardilla": "#4A4A50", "fulgopetauro": "#55555C", "criolophus": "#9FD6F0",
 	"glacitaurus": "#C8E4F0", "pachydomo": "#8A5A3A", "stygiferro": "#5A4A44", "minmetal": "#A8AAB0",
@@ -42,7 +42,6 @@ static func efectos() -> Dictionary:
 		"bramido_ancestral": [_etapa(rival, "atq", -1), _etapa(rival, "vel", -1)],
 		# Fuego
 		"quemador_de_almas": [_prob("quemar", 100), _si("rival_quemado", 120)],
-		"colmillo_volcanico": [_e("robo_vida", {"porcentaje": 25}), _prob("quemar", 20)],
 		"embite_solar": [_e("carga", {"sumergido": false}), _prob("quemar", 30)],
 		"mandibula_volcanica": [_prob("quemar", 30)],
 		"giro_de_lava": [_prob("quemar", 50), _e("no_consecutivo")],
@@ -83,11 +82,13 @@ static func efectos() -> Dictionary:
 		# Eléctrico
 		"choque_estatico": [_prob("paralizar", 20)],
 		"desgarro_electrico": [_e("multigolpe", {"min": 2, "max": 4}), _prob("paralizar", 10)],
+		"sables_relampago": [_e("robo_vida", {"porcentaje": 25}), _prob("paralizar", 20)],
 		"octopunzada": [_prob("paralizar", 30)],
 		"carga_aleta": [_prob("paralizar", 20)],
 		"chispazo": [_e("prioridad"), _prob("paralizar", 10)],
 		"rayo_de_tormenta": [_prob("paralizar", 30)],
 		"abrazo_voltaico": [_prob("paralizar", 30)],
+		"constriccion_de_corriente": [_e("prioridad"), _e("abrazo"), _e("no_consecutivo"), _prob("paralizar", 10)],
 		# Volador
 		"ventarron": [_etapa(rival, "prec", -1, 20)],
 		"aleteo": [],
@@ -123,6 +124,9 @@ static func efectos() -> Dictionary:
 		# Dragón
 		"tornado_dragon": [_prob("retroceso", 20)],
 		"furia_abisal": [_si("menos_mitad_ps", 120)],
+		"aliento_ancestral": [_etapa(rival, "atq", -1, 20)],
+		"despertar_ancestral": [_etapa(usuario, "vel", 1), _etapa(usuario, "def", 1)],
+		"alquitran": [_etapa(rival, "vel", -1)],
 		"grito_terrible": [_etapa(rival, "atq", -1), _etapa(rival, "atqe", -1), _etapa(rival, "vel", -1)],
 		"ira_del_rey": [_e("nunca_poco_eficaz")],
 	}

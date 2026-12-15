@@ -261,9 +261,9 @@ def mirambique():
 
 
 def meganflow():
-	# Smilodon de lava: rugido enorme que acaba crepitando.
+	# Smilodon del trueno: rugido enorme que acaba en un chisporroteo eléctrico.
 	return juntar((0, voz(0.3, [70, 100], [0.1, 0.6], [(340, 1.0)], 0.7, 22, 0.2), 0.8),
-		(0.26, bramido(1.3, [(0, 160), (0.18, 270), (0.5, 205), (1, 84)], [(600, 1.3), (1200, 1.1), (2200, 0.5)], 0.55, 30, 0.45), 1.15), (1.1, crepitar(0.5, 40), 0.5))
+		(0.26, bramido(1.3, [(0, 160), (0.18, 270), (0.5, 205), (1, 84)], [(600, 1.3), (1200, 1.1), (2200, 0.5)], 0.55, 30, 0.45), 1.15), (1.1, chispazo_electrico(0.5, 50), 0.45))
 
 
 def tundruthus():
@@ -885,7 +885,7 @@ ATAQUES_DD2 = {
 	"bramido_ancestral": lambda: juntar((0, retumbo(0.9), 1), (0, hojarasca(0.9, 0.05, 1900), 0.5), (0.95, bajada(), 0.7)),
 	# Fuego
 	"quemador_de_almas": lambda: juntar(*[(i * 0.06, lamento(0.4, [500 + i * 60, 900 + i * 80, 400]), 0.3) for i in range(6)], (0.66, llamarada(0.3), 0.9), (0.88, explosion(1.0), 1.4), (0.95, lamento(0.6, [900, 260]), 0.4)),
-	"colmillo_volcanico": lambda: juntar((0, silbar(0.2, [500, 1200]), 0.6), (0.2, rasgon(0.2, 1100), 1.1), (0.22, rasgon(0.2, 1400), 1), (0.2, llamarada(0.4, [1, 0.5, 0]), 0.7), (0.6, vida_robada(), 0.5)),
+	"sables_relampago": lambda: juntar((0, chispazo_electrico(0.25, 60), 0.6), (0.2, rasgon(0.2, 1100), 1.1), (0.22, rasgon(0.2, 1400), 1), (0.25, descarga(0.3), 1.1), (0.6, vida_robada(), 0.5)),
 	"embite_solar": lambda: juntar((0, barrido(0.5, [200, 1200], [0.2, 0.8, 1], triangulo), 0.5), (0, chispas("C5:1 G5:1 C6:1 E6:1 G6:1 C7:2", 0.07), 0.4), (0.6, llamarada(0.3, [0.2, 1]), 0.8), (0.75, explosion(1.0), 1.5), (0.78, llamarada(0.5, [1, 0]), 0.7)),
 	"mandibula_volcanica": lambda: juntar((0, llamarada(0.7, [(0, 0.2), (0.3, 1), (1, 0)]), 0.7), *mordida(), (0.5, crepitar(0.4, 40), 0.6)),
 	"giro_de_lava": lambda: juntar(*mordida(), (0.5, burbujas(0.65, 14, 60, 160), 1), (0.5, remolino_de_aire(0.65), 0.5), (0.5, llamarada(0.65, [0.4, 1, 0.6]), 0.5), (1.13, explosion(0.8), 1.3)),

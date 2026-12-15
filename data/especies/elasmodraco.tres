@@ -40,13 +40,13 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"furia_abisal",
 "nivel": 25
 }, {
-"movimiento": &"agua_control",
+"movimiento": &"despertar_ancestral",
 "nivel": 27
 }, {
 "movimiento": &"pulsochorro",
 "nivel": 28
 }, {
-"movimiento": &"mordisco",
+"movimiento": &"aliento_ancestral",
 "nivel": 29
 }, {
 "movimiento": &"zambullida",

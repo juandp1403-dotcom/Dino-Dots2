@@ -76,6 +76,7 @@ const MONEDAS_POR_NIVEL_ENTRENADOR: int = 10
 const MONEDAS_POR_NIVEL_JEFE: int = 20
 const MONEDAS_POR_NIVEL_LIDER: int = 40
 const PRECIO_POCION: int = 50
+const PRECIO_SUPERPOCION: int = 150
 const PRECIO_HIERBA: int = 75
 ## Curas de estado y Ámbar (objetos.md).
 const PRECIO_HOJA_CALMANTE: int = 60

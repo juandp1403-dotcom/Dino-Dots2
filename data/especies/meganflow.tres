@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_5kwvo"]
 [ext_resource type="Resource" path="res://data/movimientos/sables_de_historia.tres" id="2_ahy6q"]
 [ext_resource type="Resource" path="res://data/movimientos/mordisco.tres" id="3_0qhl0"]
-[ext_resource type="Resource" path="res://data/movimientos/colmillo_volcanico.tres" id="4_apkjc"]
+[ext_resource type="Resource" path="res://data/movimientos/sables_relampago.tres" id="4_apkjc"]
 [ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="5_3t6fk"]
 [ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_ip3fq"]
 [ext_resource type="Texture2D" path="res://assets/sprites/dinos/meganflow.png" id="sprite_meganflow"]
@@ -14,7 +14,7 @@ id = &"meganflow"
 numero = 26
 nombre = "Meganflow"
 tipo = "Tierra"
-tipo_secundario = "Fuego"
+tipo_secundario = "Eléctrico"
 total_stats = 480
 perfil = Dictionary[String, String]({
 "atq": "alta",
@@ -25,22 +25,22 @@ perfil = Dictionary[String, String]({
 "vel": "alta"
 })
 movimientos = Array[ExtResource("1_5kwvo")]([ExtResource("2_ahy6q"), ExtResource("3_0qhl0"), ExtResource("4_apkjc"), ExtResource("5_3t6fk")])
-color_principal = Color(0.7529412, 0.3764706, 0.16470589, 1)
+color_principal = Color(0.72156864, 0.5882353, 0.22745098, 1)
 sprite_frente = ExtResource("sprite_meganflow")
 aprendizaje = Array[Dictionary]([{
 "movimiento": &"mordisco",
 "nivel": 18
 }, {
-"movimiento": &"lanzallamas",
+"movimiento": &"choque_estatico",
 "nivel": 19
 }, {
-"movimiento": &"mordisco_pirico",
+"movimiento": &"plancha_terrestre",
 "nivel": 22
 }, {
-"movimiento": &"bola_de_fuego",
+"movimiento": &"sismo",
 "nivel": 26
 }, {
-"movimiento": &"colmillo_volcanico",
+"movimiento": &"sables_relampago",
 "nivel": 28
 }, {
 "movimiento": &"ecorracido",

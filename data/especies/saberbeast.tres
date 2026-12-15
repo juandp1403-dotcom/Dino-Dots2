@@ -50,6 +50,6 @@ aprendizaje = Array[Dictionary]([{
 "movimiento": &"mordida_certera",
 "nivel": 16
 }, {
-"movimiento": &"rugido_del_oso",
+"movimiento": &"alquitran",
 "nivel": 17
 }])

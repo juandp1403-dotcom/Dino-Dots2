@@ -31,6 +31,8 @@ const TEXTO_OLMO_HUERTOS: String = "Mmm… hay pelea en los huertos. Luego lucha
 const TEXTO_OLMO_GUERREROS: String = "Mmm… primero mis guerreros. No hay prisa."
 const TEXTO_OLMO_LLEGAS: String = "¿Calmaste a Bellota? Eso no lo consigue nadie."
 const TEXTO_OLMO_SEMILLA: String = "Los de arriba y los de abajo… siempre igual. La Semilla no es de nadie. Es del bosque."
+## La piedrita roja del premio: una pista de los cristales de Sekita (historia.md, capítulo 5, escena 7).
+const TEXTO_OLMO_PIEDRA: String = "Lleva una piedra roja en el tallo. Como la Semilla, no es tuya ni mía. Solo la llevas un rato."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste la HOJA DE ROBLE, el trofeo de la tribu!"
 ## Cada cuánto da una cabezada Olmo mientras nadie le habla.
 const SEGUNDOS_CABEZADA: Vector2 = Vector2(2.5, 4.5)
@@ -110,6 +112,7 @@ func dar_trofeo() -> void:
 	EstadoJuego.poner_bandera(BANDERA_TROFEO)
 	Sonido.efecto(&"objeto")
 	await Dialogo.decir(TEXTO_RECIBE_TROFEO)
+	await olmo.decir(TEXTO_OLMO_PIEDRA)
 	jugador.bloqueado = false
 
 

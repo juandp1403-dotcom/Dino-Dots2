@@ -206,7 +206,7 @@ El tamaño del equipo crece hasta 6, igual que el del jugador.
 | 5 Eléctrico | 4 | Fulgopetauro 19, Gigactopus 20, Uthabite 20, Tormentoboa 21 |
 | 6 Tierra | 5 | Tundruthus 22, Meganflow 22, Diploquake 23, Deltaspino 23, Titanis 24 |
 | 7 Hierro | 5 | Stygiferro 25, Xiphaudax 25, Tormentoboa 26, Ankylomaza 26, Argelenken 27 |
-| 8 Fuego | 6 | Uthabite 27, Meganflow 28, T-Doom 28, Carnopress 29, Angusurus 29, Pyrobeast 30 |
+| 8 Fuego | 6 | Uthabite 27, Dracobeast 28, T-Doom 28, Carnopress 29, Angusurus 29, Pyrobeast 30 |
 | Final | 6 | 🔴 Depende de la historia. Nivel 30 |
 
 ### 4.2 Balance de los iniciales contra los líderes
@@ -331,10 +331,8 @@ Cada clase tiene su retrato, su frase al empezar y su frase al perder, como los 
                                  | Campos de Ceniza
   VOLCANES                 10 Termas del Vapor (Greda, termas)
                                  | Risco de las Fumarolas
-                           11 Ciudad Ceniza
-                                 | Subida a Tova
-                          [Cráter de Tova ★ Lavasuchus]  (opcional)
-                                 |
+                           11 Ciudad Ceniza ── Subida a Tova → [Cráter de Tova ★ Lavasuchus]  (opcional)
+                                 | cueva de cristales, detrás del templo (tras vencer a Lumbre)
                           12 Pueblo Espejismo → Camino alto → Cima de las gemas (SEKITA)
 ```
 
@@ -603,7 +601,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 | **1 · Campos de Ceniza** | Llanura gris con lluvia de ceniza y fumarolas; **no es un pueblo** | Gente con poca ropa camino de las termas | 3: Bañista (Dracobeast 25), Excursionista (Carnivex 25, Arctodus 26), Guardián de la lava (Carnopress 26) | 3 parches; Angusurus, raro, en el más escondido |
 | **2 · Termas del Vapor** | Pueblo-balneario de pozas escalonadas, con **toldos y hamacas** en vez de tiendas | **Rufina** y **Harry** bajo toldos. Las pozas tapadas por los **Vapores**; Lumbre se niega a luchar "sin su baño". **Greda** cambia dinos por dinos de Tierra en su poza de barro (12.1). Al vencer a los Vapores, **bañarse cura al equipo** (PS, PA y estados) 🟡 | **Vapores** Toalla y Rodaja, y **Bruma** | 2 parches en las afueras, entre las pozas de barro |
 | **3 · Risco de las Fumarolas** | Subida entre columnas de vapor que lanzan aire caliente hacia arriba; **no es un pueblo** | **Céfira**, la domadora del viento: combate opcional en el aire y regala una **Raíz vigorosa** 🟡. Desde arriba se ve Tova y, a lo lejos, la montaña helada | 3: Domador (Argelenken 27), Vigía (Hieratorei 26, Titanis 27), Bañista (Arctodus 27). **Céfira** (opcional: Hieratorei 28, Argelenken 29) | 2 parches; Argelenken, raro, junto a las fumarolas |
-| **4 · Ciudad Ceniza** | La ciudad más grande del viaje: casas de piedra volcánica, terrazas con **hamacas** y pozas en las plazas | Rufina y Harry bajo toldos. Pozas para bañarse (curan) 🟡. **Rival** (5.ª batalla) a la entrada del templo. **Lumbre**, en su terraza sobre un río de lava | **Rival** (5 dinos, as 28). 2 guerreros de la Lava y **Lumbre** | 1 parche en las afueras, hacia Tova |
+| **4 · Ciudad Ceniza** | La ciudad más grande del viaje: casas de piedra volcánica, terrazas con **hamacas** y pozas en las plazas | Rufina y Harry bajo toldos. Pozas para bañarse (curan) 🟡. **Rival** (5.ª batalla) a la entrada del templo. **Lumbre**, en su terraza sobre un río de lava. ✅ **Salidas:** abajo, al Risco de las Fumarolas; a la derecha, por el puente sobre la lava, a la Subida a Tova; arriba a la izquierda, detrás del templo, la **boca de una cueva con cristales de colores** (se sube por la escalera junto a la casa de la izquierda), cerrada hasta vencer a Lumbre: lleva a Pueblo Espejismo | **Rival** (5 dinos, as 28). 2 guerreros de la Lava y **Lumbre** | 1 parche en las afueras, hacia Tova |
 | **5 · Subida a Tova** | Camino entre ríos de lava hasta el cráter; **no es un pueblo** | El refugio de **Ceniza Vieja**, la sabia de Tova. En el cráter, **Lavasuchus** (nivel 30). Es **opcional**: la historia sigue hacia Pueblo Espejismo (sección 13) | 3: Guardián de la lava (Dracobeast 28, Pyrobeast 29), Guardián de la lava (Arctodus 28, Angusurus 29), Explorador (Carnopress 29, Meganflow 29) | 3 parches; Pyrobeast, raro |
 
 **Lugares donde se cura** 🟡: después de los Vapores, bañarse en cualquier poza de las Termas del Vapor o de Ciudad Ceniza cura al equipo, igual que Rufina. Es la curación propia de esta zona.
@@ -633,7 +631,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 |---|---|
 | Una forma base de 330 o menos | **Mamuthus** o **SaberBeast** |
 | Una forma base de 360 | **Arctodus** |
-| Una evolución de 400 a 480 | **Meganflow** (Tierra/Fuego) o **Diploquake** (Planta/Tierra) |
+| Una evolución de 400 a 480 | **Meganflow** (Tierra/Eléctrico) o **Diploquake** (Planta/Tierra) |
 | Una evolución de 500, o Elasmodraco | **Carnopress** (Fuego/Tierra), **Tundruthus** (Tierra/Hielo), **Titanis** (Volador/Tierra) o **Deltaspino** (Agua/Tierra) |
 | Una evolución de 520 a 540 | **Ankylomaza** (Hierro/Tierra) o **Angusurus** (Tierra/Lucha) |
 
@@ -669,9 +667,9 @@ Los diálogos son cortos, de una a tres frases por personaje.
 ### 13.1 Los mapas 🟡
 | Mapa | Qué es | Qué pasa | Entrenadores | Salvajes (parches de cristales) |
 |---|---|---|---|---|
-| **1 · Pueblo Espejismo** | Cueva enorme con rocas brillantes de colores; casas excavadas y adornadas con gemas | **Rival** (6.ª y última batalla) en la entrada. **Rufina** y **Harry** (versión gemas). Los NPC hablan del espejismo | **Rival** (6 dinos, as 30) | — (es un pueblo) |
-| **2 · Camino alto** | Senda que sube por dentro de la cueva, entre cristales cada vez más grandes | Las gemas brillan más a cada paso. Sin texto, solo se oye un eco: «…caerán en caos…» | 2 Guardianes de las gemas (Ankylomaza 29, Stygiferro 29; Glacitaurus 29, Argelenken 30) | Parches de cristales: Ankylomaza, Stygiferro, Glacitaurus, Argelenken (28–30, raros) |
-| **3 · Cima de las gemas** ✅ | Cima abierta llena de piedras preciosas; en el centro, una **piedra grande que parece un rubí** | Se forma el **espejismo de Sekita** ✅. Combate final | **Sekita** | — |
+| **1 · Pueblo Espejismo** | Cueva enorme con rocas brillantes de colores; casas excavadas y adornadas con gemas. ✅ Se entra abajo en el centro, por la cueva que sale de Ciudad Ceniza; el túnel de arriba a la derecha sube al Camino alto | **Rival** (6.ª y última batalla) en la entrada. **Rufina** y **Harry** (versión gemas). Los NPC hablan del espejismo | **Rival** (6 dinos, as 30) | — (es un pueblo) |
+| **2 · Camino alto** | Senda que sube por dentro de la cueva, entre cristales cada vez más grandes. ✅ Se entra por el túnel de abajo a la izquierda y se sale arriba en el centro, a la Cima | Las gemas brillan más a cada paso. Sin texto, solo se oye un eco: «…caerán en caos…» | 2 Guardianes de las gemas (Ankylomaza 29, Stygiferro 29; Glacitaurus 29, Argelenken 30) | Parches de cristales: Ankylomaza, Stygiferro, Glacitaurus, Argelenken (28–30, raros) |
+| **3 · Cima de las gemas** ✅ | Cima abierta llena de piedras preciosas; en el centro, una **piedra grande que parece un rubí**. Se llega desde abajo en el centro, por la salida de la cueva | Se forma el **espejismo de Sekita** ✅. Combate final | **Sekita** | — |
 
 ### 13.2 El equipo de Sekita ✅/🟡
 ✅ El inicial fuerte contra el del jugador, **Mamuthus**, **SaberBeast** y otros 3 dinos de Dino-dots 1, **todos en su última evolución**. 🟡 Todos a **nivel 30**. Salen en este orden; como en Dino-dots 1, las dos bestias van al final.
@@ -682,7 +680,7 @@ Los diálogos son cortos, de una a tres frases por personaje.
 | 2 | **Pyrobeast** (Dracobeast) 🟡 | Fuego/Dragón | El dragón de Dino-dots 1 |
 | 3 | **Gigactopus** (Spirokraken) 🟡 | Agua/Eléctrico | Cubre a los Volador y a los Agua |
 | 4 | **Lambeaurorus** (Parasiphon) 🟡 | Planta/Hielo | Cubre a los Tierra, Volador y Dragón |
-| 5 | **Meganflow** (SaberBeast) ✅ | Tierra/Fuego | Una de las dos bestias de Dino-dots 1 |
+| 5 | **Meganflow** (SaberBeast) ✅ | Tierra/Eléctrico | Una de las dos bestias de Dino-dots 1 |
 | 6 | **Tundruthus** (Mamuthus) ✅ | Tierra/Hielo | La otra bestia; es su as |
 
 - 🟡 **Ningún tipo se repite tres veces.** El equipo cubre casi toda la tabla, para que haga falta un equipo variado.
@@ -721,7 +719,7 @@ Cada zona se ve unos segundos, con su música. Termina con el aterrizaje en Pueb
 | 5 · Centella (Eléctrico) | Fulgopetauro, Gigactopus, Uthabite, Tormentoboa |
 | 6 · Ocre (Tierra) | Tundruthus, Meganflow, Diploquake, Deltaspino, Titanis |
 | 7 · Óxido (Hierro) | Stygiferro, Xiphaudax, Tormentoboa, Ankylomaza, Argelenken |
-| 8 · Lumbre (Fuego) | Uthabite, Meganflow, T-Doom, Carnopress, Angusurus, Pyrobeast |
+| 8 · Lumbre (Fuego) | Uthabite, Dracobeast, T-Doom, Carnopress, Angusurus, Pyrobeast |
 
 - 🟡 **Revanchas:**
   - Cada líder se puede retar una vez por cada visita al pueblo.

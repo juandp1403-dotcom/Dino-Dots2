@@ -28,11 +28,11 @@ extends CanvasLayer
 
 signal combate_finalizado(resultado: int)
 
-const FONDO_COMBATE: Texture2D = preload("res://assets/sprites/ui/combate_fondo.png")
-## Fondo propio de cada escenario (por el nombre de su escena); sin él, se usa FONDO_COMBATE.
+## Fondo propio de cada escenario (por el nombre de su escena); sin él, el de FONDO_DD2.
 const RUTA_FONDO_ESCENARIO: String = "res://assets/sprites/ui/combate_%s.png"
-## Fondo de respaldo en Dino-dots 2 (FONDO_COMBATE es el prado de Dino-dots 1).
+## Fondo de respaldo.
 const FONDO_DD2: String = "tundra"
+const FONDO_COMBATE: Texture2D = preload("res://assets/sprites/ui/combate_tundra.png")
 ## Las plataformas ya van pintadas en el fondo: generar_ui.py lee estas medidas.
 ## El fondo sube un poco para que la plataforma del rival quede encima de la caja del jugador.
 const ALTURA_FONDO: float = -8.0
@@ -840,7 +840,7 @@ func _fundir(opacidad: float) -> void:
 
 func _dibujar_fondo() -> void:
 	var ruta: String = RUTA_FONDO_ESCENARIO % _opciones.get("escenario", EstadoJuego.escena_actual.get_file().get_basename())
-	if not ResourceLoader.exists(ruta) and not EstadoJuego.es_escena_dd1(EstadoJuego.escena_actual):
-		ruta = RUTA_FONDO_ESCENARIO % FONDO_DD2   # un mapa de Dino-dots 2 sin fondo propio: nunca el prado de DD1
+	if not ResourceLoader.exists(ruta):
+		ruta = RUTA_FONDO_ESCENARIO % FONDO_DD2   # un mapa sin fondo propio
 	_textura_fondo = load(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
 	fondo.draw_texture(_textura_fondo, Vector2(0, ALTURA_FONDO))

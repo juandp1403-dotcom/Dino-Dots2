@@ -170,6 +170,7 @@ Antes de Nevra luchan 2 **guerreros de la tribu**. Después, el combate contra e
 > **Nevra** *(al perder)*: Fuerte como el hielo… y sin romperte. Pasa.
 > **Nevra:** Dicen que un oso enfrentó solo al hombre que rompió el mundo. Ni el hielo olvida eso.
 > *(Le da al jugador el **Colmillo de hielo**, el trofeo de la tribu 🟡.)*
+> 🟡 **Nevra:** ¿Ves la piedrita roja de la base? La tribu la guarda desde siempre. Nadie recuerda por qué… solo que no se pierde.
 
 ### Escena 9 · El Paso del Glaciar (cueva helada, 3 mapas) ✅/🟡
 ✅ Después de vencer al líder, el jugador entra en una **cueva helada de 3 mapas**. En ella encuentra **objetos útiles** (pociones, curas de estado y redes), que aparecen en el suelo con la forma de un **cráneo humano**.
@@ -188,6 +189,7 @@ A la salida de la cueva, como había dicho ("Nos veremos después del primer lí
 > **Rival:** ¡Ey, ey, ey! ¿Tú también pasaste a Nevra? Bueeeeeno.
 > **Rival:** A ver quién ha crecido más.
 > *(Combate.)*
+> 🟡 **Rival** *(si pierde)*: Bueeeeeno. Mi dino tenía frío. Eso no cuenta, ¿eh? No cuenta.
 > **Rival** *(gane o pierda)*: El bosque es mío. ¡Nos vemos!
 
 Fin del capítulo 1. Empieza el **primer nudo**: el bosque y la ladera.
@@ -259,6 +261,7 @@ Antes de Olmo luchan **2 guerreros de la tribu**. Después, el combate.
 > **Olmo** *(al perder)*: Así se hace: sin prisa, pero sin parar.
 > **Olmo:** Los de arriba y los de abajo… siempre igual. La Semilla no es de nadie. Es del bosque.
 > *(Le da al jugador la **Hoja de roble**, el trofeo de la tribu 🟡.)*
+> 🟡 **Olmo:** Lleva una piedra roja en el tallo. Como la Semilla, no es tuya ni mía. Solo la llevas un rato.
 
 ### Escena 4 · Subida a la ladera (mapa 2: Refugio del Risco)
 El sendero sube por la ladera entre helechos. Los árboles se abren y aparece **Refugio del Risco**:
@@ -310,6 +313,7 @@ Antes de Aira luchan **2 guerreros de la tribu**. Después, el combate.
 > **Aira** *(al perder)*: Caes bien. Y te levantas mejor.
 > **Aira:** Abajo, el bosque se vuelve hondo y oscuro. Detrás están los ríos.
 > *(Le da al jugador la **Pluma de viento**, el trofeo de la tribu 🟡.)*
+> 🟡 **Aira:** Un consejo: no mires mucho la piedrita. Dicen que, si la miras demasiado, te dan ganas de tener más.
 
 ### Escena 7 · El Bosque Hondo (mapa 3)
 El camino baja hacia los ríos por el **Bosque Hondo**: árboles tan altos que apenas entra la luz y helechos hasta la cintura.
@@ -370,6 +374,7 @@ En el muelle espera el **rival** (3.ª batalla):
 > **Rival:** ¡Ey, ey, ey! ¿Has oído ese escándalo? ¡Seguro que es una fiesta!
 > *(Combate.)*
 > **Rival:** Bueeeeeno. Voy a ver qué es. ¡Adiós!
+> 🟡 **Rival:** *(se va bailando, sin ritmo ninguno)* Perdí, pero con estilo.
 
 El **Abuelo Remo**, el barquero más viejo del puerto, regala una cría de uno de los otros dos iniciales:
 
@@ -413,6 +418,7 @@ Antes de Caudal luchan **2 guerreros de la tribu**. Después, el combate.
 > **Caudal** *(al perder)*: ¡Y corriente! Peleas como el río: no te para nada.
 > **Caudal:** El río sigue más allá. Monta a un dino de agua y llegarás al pantano.
 > *(Le da al jugador la **Escama de río**, el trofeo de la tribu 🟡, y le enseña a **montar un dino acuático**.)*
+> 🟡 **Caudal:** Mira: la piedra de la escama brilla más cerca de las otras. ¿Cuántas llevas ya? ¿Cuatro? Qué cosa tan rara.
 
 ### Escena 4 · El Río Grande (mapa 3)
 El primer viaje en dino acuático. El río se ensancha entre islas de juncos.
@@ -457,6 +463,7 @@ Antes de Centella luchan **2 guerreros de la tribu**. Después, el combate, con 
 > **Centella** *(al perder)*: ¡Y corriente! Has caído como un rayo.
 > **Centella:** Más allá del pantano, el agua se acaba. Empieza la arena.
 > *(Le da al jugador el **Rayo de ámbar**, el trofeo de la tribu 🟡.)*
+> 🟡 **Centella:** ¿Oyes eso? La piedrita zumba. Y con las otras, zumba más. Yo sé de ritmos… y ese no me gusta.
 
 ### Escena 7 · El concierto
 Al salir de la cabaña de Centella, el pantano entero está en el escenario de los Estruendo, iluminado por los hongos de los caminos. Tocan, y esta vez la gente baila.
@@ -500,9 +507,23 @@ A mitad de las dunas, el **rival** (4.ª batalla):
 > **Rival:** ¡Ey, ey, ey! Aquí te roban hasta la sombra. ¡A mí casi me quitan un dino!
 > *(Combate.)*
 > **Rival:** Bueeeeeno. Ten cuidado con los Buitres. Van en serio.
+> 🟡 **Rival:** Yo me escondí tres horas detrás de un cactus. El cactus ganó.
 
 ### Escena 2 · Oasis Hueso (mapa 2)
 Un pueblo de tiendas color arena alrededor de un oasis, bajo las costillas de un esqueleto gigantesco. **El oasis está casi seco**: río arriba, los Buitres lo han cerrado con rocas.
+
+✅ **Vuelve el tipo raro.** Lleva la misma ropa de la tundra de siempre, con pieles y gorro, en pleno desierto. 🟡 Está a la entrada del oasis, sudando a chorros:
+
+> **Tipo raro:** ¡Tú otra vez! No sé ni cómo llegué hasta aquí. Iba detrás de un dino y, cuando me di cuenta… arena.
+> **Tipo raro:** Pero mira: ya tengo un montón de dinos. De colores, con poderes… ¡de todo! Por eso me persiguen los Buitres.
+> **Tipo raro:** ¿A ver quién tiene más?
+> *(Combate. 🟡 Seis dinos, todos de tipos distintos y de nivel más bajo que los del jugador: muchos, pero ninguno entrenado.)*
+> **Tipo raro** *(al perder)*: Ey, ey, ey, ey…
+> **Tipo raro:** Pero si tú eras el tonto… *(o "la tonta")*
+> **Tipo raro:** ¿O el tonto seré yo?
+> **Tipo raro:** Espabila, pringao… *(o "pringada")*
+
+✅ Se va a atrapar dinos. 🟡 No vuelve a luchar, pero en los volcanes algún NPC lo ha visto pasar persiguiendo uno («Un chico con gorro de pieles se metió a una poza detrás de un dino. Vestido.»).
 
 > **Aguadora:** El agua ya no llega. Y quien se queja, se queda sin dino.
 > **Ocre** *(la líder, junto al agua que queda)*: No lucho con forasteros. Y menos ahora. Mi tribu no tiene ni agua ni dinos.
@@ -543,6 +564,7 @@ Antes de Ocre luchan **2 guerreros de la tribu**. Después, el combate.
 > **Ocre** *(al perder)*: Duro como la piedra. Está bien.
 > **Ocre:** Mi hermano está en la Forja. No nos hablamos. Pero si los Buitres llegaron aquí… allí también.
 > *(Le da al jugador el **Sol de arena**, el trofeo de la tribu 🟡.)*
+> 🟡 **Ocre:** Los Buitres lo querían todo: el agua, los dinos… y esta piedra. Se la escondí. No te vuelvas como ellos.
 
 En ese momento **el suelo tiembla**. A lo lejos, el volcán **Tova** echa humo.
 
@@ -602,6 +624,7 @@ Al terminar, llega **Ocre** con cántaros de agua del oasis.
 
 > **Óxido:** Toma. Solo la forjamos aquí. No falla nunca.
 > *(Le da al jugador la **Red metálica** y el **Martillo de obsidiana**, el trofeo de la tribu 🟡.)*
+> 🟡 **Óxido:** La piedra va en el mango, como manda la costumbre. Mi abuelo decía que un martillo sirve para construir o para romper. Depende de la mano que lo lleve.
 
 La tribu de la Forja también le entrega al jugador **el último de los iniciales** que no tiene.
 
@@ -709,6 +732,7 @@ A la entrada del templo de Lumbre espera el **rival** (5.ª batalla):
 > **Rival:** ¡Ey, ey, ey! Qué calor, ¿no? Me he bañado cinco veces. ¿Me ves más fuerte?
 > *(Combate.)*
 > **Rival:** Bueeeeeno. Esa Lumbre es dura. ¡Suerte!
+> 🟡 **Rival:** Yo me voy a bañar otra vez. Para pensar. Y porque huelo a dino quemado.
 
 ### Escena 6 · Lumbre, la líder 8 (Fuego)
 El templo de Lumbre es una terraza abierta sobre un río de lava.
@@ -721,10 +745,42 @@ Antes de Lumbre luchan **2 guerreros de la tribu**. Después, el combate, el má
 > **Lumbre** *(al perder)*: Me has hecho sudar. Y eso, en mí, es mucho decir.
 > **Lumbre:** Te ganaste esto. Y te lo digo radiante.
 > *(Le da al jugador la **Brasa eterna**, el trofeo de la tribu 🟡, el último.)*
+> 🟡 *(Las ocho piedritas de la mochila se encienden a la vez, solo un instante.)*
+> 🟡 **Lumbre:** ¿Lo has visto? Ocho. Nadie había juntado las ocho, nunca. Ojalá sepas lo que llevas.
 > **Lumbre:** Tova se está despertando. Si vas a subir… sube con todo.
-> **Lumbre:** Y otra cosa. Detrás de la ciudad se ha abierto el camino a **Pueblo Espejismo**. Allí no duermen: dicen que ven a alguien.
+> 🟡 *(Sale con el jugador a la terraza y señala al cielo.)*
+> 🟡 **Lumbre:** ¿Y eso? Humo en nubecitas… y viene del norte, de la tundra. Alguien te está llamando.
 
-### Escena 7 · La Subida a Tova (mapa 5)
+### Escena 7 · Señales de humo (cinemática) ✅/🟡
+✅ Al vencer al último líder, en el cielo se ven **señales de humo**: es mamá. El jugador vuelve **volando en su dino** a casa.
+
+🟡 **El vuelo** (para que no sea igual al del final): es de noche y rápido. El dino sigue la columna de humo, y debajo pasan las zonas en orden inverso: los volcanes, el desierto, los ríos, el bosque y la tundra. El vuelo del final, en cambio, es al amanecer y tranquilo.
+
+✅ **El lugar** es el centro de Velecium, junto a la hoguera. 🟡 La hoguera es la misma que se volvió a encender en el capítulo 1. La madre la tapa y destapa con una piel mojada para hacer las nubes de humo, y la retira cuando el dino aterriza.
+
+✅ La madre:
+
+> **Madre:** Vaya, ya tienes los premios de cada líder.
+> **Madre:** ¡Me impresionas, hijo! *(o "hija")*
+> **Madre:** ¡Estoy orgullosa de ti!
+> **Madre:** Bien, te contaré algo…
+
+✅ Habla de Sekita y de lo que quiso hacer en el pasado. Cuenta que, cuando Arctodus acabó con su reinado, Sekita logró **esconder parte de su energía en unos cristales**. Para que esa energía aparezca hay que **reunir los premios de todos los líderes y llevarlos a Pueblo Espejismo**. 🟡 Propuesta de texto, que cuadra con lo que luego dice Sekita en la cima:
+
+> 🟡 **Madre:** Hace miles de años vivió un hombre al que llamaban el profesor Sekita. Estudiaba a los dinos… pero no los quería. Los quería para él.
+> 🟡 **Madre:** Primero quiso un dino. Luego todos. Luego las bestias. Y cuanto más tenía, más le faltaba.
+> 🟡 **Madre:** En la cima de un volcán le quitó su bestia a un muchacho, y con ella rompió el mundo. Lo que él guardaba para sí lo pagaron todos: la lava, la ceniza, el invierno.
+> 🟡 **Madre:** Hasta que Arctodus se levantó, solo. No quería su poder ni su trono. Solo quería que los suyos vivieran libres.
+> 🟡 **Madre:** Ese día se acabó su reinado. Pero Sekita no supo soltar ni eso: escondió parte de su energía en unos cristales.
+> 🟡 **Madre:** Mientras esa energía duerma, nunca se irá. Por eso los premios de las tribus llevan una piedra de esos cristales. Cada tribu guarda una.
+> 🟡 **Madre:** Si se juntan todos y se llevan a **Pueblo Espejismo**, la energía despierta… y se le puede vencer de una vez.
+> 🟡 **Madre:** Mi madre me lo contó junto a esta misma hoguera. Creí que nunca tendría que contártelo a ti.
+> 🟡 *(Saca el Mapa del jugador y marca un punto entre los volcanes.)* **Madre:** Aquí. Ve con cuidado.
+> **Madre:** Ve, hijo, y libera por fin a este mundo… ✅
+
+✅ Después de esto, el jugador está en Velecium y puede ir a donde quiera.
+
+### Escena 8 · La Subida a Tova (mapa 5)
 Un camino **opcional** desde Ciudad Ceniza:
 - Sube entre ríos de lava y rocas negras, bajo un cielo rojo.
 - En el último refugio antes del cráter vive **Ceniza Vieja**, la sabia de Tova (leyenda de Lavasuchus, al final de este archivo).
@@ -741,7 +797,7 @@ Fin del capítulo 5.
 > ✅ Escrito por el autor; solo se corrigieron la ortografía y la puntuación. 🟡 Lo que el autor dejó abierto (cómo se llega, el rival, las frases de Sekita sobre el pasado y el texto del final al perder) se rellenó con propuestas.
 
 ### Escena 1 · El camino a Pueblo Espejismo
-✅ Después de vencer a Lumbre se abre el camino hacia **Pueblo Espejismo**.
+✅ Después de vencer a Lumbre y de hablar con la madre, se abre el camino hacia **Pueblo Espejismo**. Desde que la madre lo marca en el Mapa, el jugador **queda libre**: puede seguir explorando, ir a los santuarios o a Tova, y llegar al pueblo cuando quiera, a su ritmo. Nada lo apura.
 
 🟡 Detrás de Ciudad Ceniza, una grieta en la montaña se abre a una cueva enorme. Las paredes están llenas de **rocas que brillan** de colores: rojas, azules, verdes y moradas.
 
@@ -751,6 +807,7 @@ En la entrada espera el **rival** (6.ª y última batalla):
 > **Rival:** Antes de subir… una más. La última. Con todo.
 > *(Combate: 6 dinos, as de nivel 30.)*
 > **Rival:** Bueeeeeno. Sube tú. Yo me quedo aquí… cuidando la entrada. No porque me dé miedo, ¿eh?
+> 🟡 **Rival:** Y si ves al fantasma, dile que yo también podía subir. Que no quise, nada más.
 
 ### Escena 2 · Pueblo Espejismo ✅
 ✅ Un pueblo dentro de una cueva llena de rocas brillantes. Sus habitantes **se ven sabios y mayores**, y tienen **buen gusto para adornar con piedras preciosas**: las llevan en la ropa, en el pelo y en las paredes de sus casas.
@@ -765,6 +822,15 @@ En la entrada espera el **rival** (6.ª y última batalla):
 > **Niña de la cueva:** Mi abuela dice que es un fantasma de antes del fuego. ¿Tú crees en fantasmas?
 > **Guardián del camino alto:** El camino a la cima está abierto. Nadie sube. Tú decides.
 
+✅ Los aldeanos le cuentan al jugador **la leyenda de Sekita**. 🟡 Es la misma historia que contó la madre, pero tal como la cuenta un pueblo que lleva miles de años mirando esas piedras:
+
+> 🟡 **Anciano de las gemas:** ¿Conoces la leyenda? El hombre de los lentes rompió el mundo. Arctodus lo venció en la última montaña.
+> 🟡 **Anciano de las gemas:** Pero antes de caer guardó un poco de sí mismo en la piedra roja de la cima. Por eso aquí nadie toca esa piedra.
+> 🟡 **Anciana tejedora de cuentas:** *(toca las piedras de su collar)* Aquí todos juntamos piedras bonitas. Él también empezó así, dicen. Con una.
+> 🟡 **Anciana tejedora de cuentas:** Por eso cada año regalamos la más bonita que tenemos. Para no olvidarlo.
+> 🟡 **Pulidor de piedras:** *(mira la mochila del jugador)* Eso que llevas… está vibrando. Las de arriba te están llamando.
+> 🟡 **Guardián del camino alto:** Ocho premios. Nunca había visto a alguien con los ocho. Sube.
+
 **Rufina** y **Harry** tienen aquí su última tienda, adornada con gemas (`personajes.md`).
 
 ### Escena 3 · La cima de las gemas ✅
@@ -774,16 +840,20 @@ En la entrada espera el **rival** (6.ª y última batalla):
 - El jugador sube los últimos escalones del Camino alto.
 - A cada paso, las gemas de las paredes se encienden.
 - Sale a la cima y la cámara se abre: el cielo, la piedra que parece un rubí y el eco de «…caerán en caos…».
-- El jugador se acerca a la piedra y ve su reflejo. Detrás del reflejo hay otra figura.
+- El jugador se acerca a la piedra y ve su reflejo.
+- ✅ **Los premios de los líderes empiezan a vibrar y salen de la mochila.** Se ponen en fila encima del protagonista y flotan, mirando hacia la piedra.
+- 🟡 La gema de cada premio lanza un hilo de luz a la piedra. Detrás del reflejo aparece otra figura.
 
 > *(La luz de las gemas se junta en el centro. Aparece una silueta transparente que tiembla, como el aire sobre la lava.)*
 > **Sekita:** Vaya, vaya, vaya…
 > **Sekita:** Miles de años esperando… y llega un crío con un dino. Qué poético.
+> 🟡 **Sekita:** *(mira los premios que flotan)* Y además me traes las llaves. Qué amable.
 
 ✅ El profesor Sekita, con ayuda de sus dinos, dejó **parte de su energía** guardada para presenciar este nuevo mundo. La aparición habla del pasado, de cómo lo logró todo, de la derrota del protagonista y del caos 🟡:
 
 > **Sekita:** Hace mucho, en la cima de otro volcán, un muchacho como tú me plantó cara. *(o "una muchacha")*
 > **Sekita:** Perdió. Le quité su bestia… y con ella, el mundo.
+> **Sekita:** ¿Sabes qué se siente al tenerlo todo? Yo tampoco. Siempre faltaba algo más.
 > **Sekita:** Lava, ceniza, invierno. Todo lo que ves nació de aquel día.
 > **Sekita:** Mis dinos me ayudaron a guardar un poco de mí en estas piedras. Para ver qué crecía sobre las ruinas.
 > **Sekita:** Y para una última batalla.
@@ -805,6 +875,8 @@ El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparen
 > **Sekita:** Este mundo ha avanzado, pero todos siguen siendo mochos.
 > **Sekita:** Jajajajaja. Podría reinar si quisiera… si tan solo tuviera un cuerpo.
 > **Sekita:** Baja, cura a tus dinos y vuelve. Hasta vencerme.
+
+🟡 Los premios caen y vuelven solos a la mochila, todavía brillando. Cada vez que el jugador vuelve a la cima, flotan otra vez.
 
 ✅ **La cinemática final:**
 1. El protagonista sale volando en un dino volador.
@@ -842,6 +914,10 @@ El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparen
 > **Sekita:** Adiós, y suerte en este nuevo mundo.
 > *(La energía de Sekita se desvanece. Las gemas de la cima dejan de temblar y brillan tranquilas.)*
 
+🟡 Los premios bajan despacio a las manos del jugador. Sus piedras ya no vibran: ahora son transparentes, como el agua.
+
+✅ **Soltar** (el autor aprobó la idea). El jugador deja los ocho premios al pie de la piedra roja y se va sin ellos. Es lo contrario de lo que hizo Sekita: él acumuló hasta romperlo todo; el protagonista junta lo necesario y lo suelta. La piedra refleja la fila de premios y, junto a ellos, al jugador y sus dinos, libres.
+
 ✅ **La cinemática final:**
 1. Igual que al perder: el protagonista vuelve volando, pasando por todas las zonas, y habla con su madre en casa.
 2. Al terminar, aparece con su madre **en la cima de las gemas**: la llevó allí para contarle su aventura, junto a sus dinos, y para ver dónde acabó todo.
@@ -850,11 +926,17 @@ El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparen
 
 > **Madre:** ¿Aquí estaba?
 > **Madre:** …Brilla bonito, para ser un sitio tan triste.
-> **Madre:** Estoy orgullosa de ti, mi campeón. *(o "mi campeona")*
+> 🟡 *(Ve los ocho premios al pie de la piedra.)*
+> 🟡 **Madre:** ¿Y los dejaste aquí? ¿Todos?
+> 🟡 **Madre:** Tu abuela decía que lo que uno suelta… también lo deja libre a uno.
+> 🟡 *(Se agacha y le arregla el cuello de la ropa, como cuando era pequeño.)*
+> 🟡 **Madre:** Te fuiste siendo mi niño *(o "mi niña")*… y vuelves sabiendo soltar.
+> 🟡 **Madre:** Ya está, mi campeón *(o "mi campeona")*. Ya podemos ir a casa.
 
 ✅ **Pantalla final al ganar** (pixel art):
 - En el monte de las piedras preciosas.
 - El protagonista y su madre junto a una **piedra grande y brillante, que parece un rubí**. En ella se reflejan los dos mientras él le cuenta su historia.
+- 🟡 Al pie de la piedra, los **ocho premios** en fila, con sus piedras ya transparentes.
 - Los dinos alrededor, disfrutando de la paz.
 - Todos con la **ropa de esta zona**, adornada con gemas.
 
@@ -867,7 +949,10 @@ El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparen
 ### Escena 5 · El postgame ✅
 - ✅ **Si perdiste:** puedes volver a la cima y desafiar a Sekita otra vez, las veces que haga falta. Al ganarle, se ve el **final de ganar** (escena 4b).
 - ✅ **Una vez vencido Sekita** (a la primera o en el postgame), **se puede volver a luchar contra todos los líderes**. Llevan el mismo equipo, pero **todos en su última evolución y a nivel 30**.
-- 🟡 Al volver a hablar con cada líder: "¿Revancha? Esta vez, con todo." Al ganar dan monedas, pero no trofeo (ya lo tienes).
+- 🟡 Al volver a hablar con cada líder: "¿Revancha? Esta vez, con todo." Al ganar dan monedas, pero no trofeo. 🟡 Como los premios se quedaron en la cima, el líder dice: "Lo dejaste allá arriba, ¿verdad? Bien hecho. Hay cosas que pesan más de lo que brillan."
+- ✅ **El tipo raro** vuelve a aparecer. 🟡 Está en Velecium, frente a la cueva del jugador, donde se conocieron:
+  > **Tipo raro:** ¡Ey! Me faltan cinco. ¡Solo cinco! Elasmosdraco y los legendarios. Con esos, mi Dinorecorder estará completa.
+  > 🟡 **Tipo raro:** Y después… pues no sé. ¿Qué se hace después?
 - 🟡 Tras vencer a Sekita, la cima de las gemas queda tranquila y el rival se queda en Pueblo Espejismo. Se le puede retar cuando quieras (6 dinos, nivel 30).
 
 ---

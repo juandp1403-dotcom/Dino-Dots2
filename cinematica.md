@@ -237,6 +237,7 @@ Cada vez que el mundo cambia, se ve cómo cambia:
 | Desierto | **Los hornos se encienden** | Los dinos de Fuego vuelven a la Forja y, uno a uno, los hornos se iluminan de naranja por la calle |
 | Desierto | **Los mellizos** | Ocre llega con los cántaros, Óxido deja el martillo y los dos se quedan frente a frente; se tocan la cicatriz de la barbilla a la vez |
 | Volcanes | **Se destapan las termas** | Los Vapores quitan las piedras y las toallas; el vapor sale de las pozas una tras otra, como una escalera de nubes |
+| Volcanes | **Señales de humo** ✅ | Al salir del templo de Lumbre, nubecitas de humo suben en el cielo del norte. El jugador vuela de noche siguiendo la columna; debajo pasan los volcanes, el desierto, los ríos, el bosque y la tundra. Aterriza junto a la hoguera de Velecium, donde la madre retira la piel mojada (`historia.md`, cap. 5, escena 7) |
 
 ### 5.4 Los santuarios de los legendarios 🟡
 | Santuario | Al llegar | El legendario aparece |
@@ -254,11 +255,12 @@ Cada vez que el mundo cambia, se ve cómo cambia:
 - La senda sube y la cámara se eleva con ella.
 
 ### 5.6 La llegada a la cima ✅ (antes de Sekita)
-✅ **Se ve al personaje llegando**, y después empieza la historia con Sekita. Unos 10 segundos:
+✅ **Se ve al personaje llegando**, y después empieza la historia con Sekita. Unos 14 segundos:
 1. **0 s** · El jugador sale del último escalón a la **cima de las gemas**. La cámara lo sigue desde atrás.
 2. **2 s** · La cámara se aparta y se abre: la cima entera, cubierta de gemas de colores, y en el centro la **piedra grande que parece un rubí**. Arriba, el cielo abierto.
 3. **4 s** · El jugador se acerca despacio a la piedra. En ella se ven **su reflejo** y el de sus dinos.
-4. **6 s** · Detrás del reflejo, en la piedra, aparece **otra figura**, una silueta con lentes. El jugador se gira, pero no hay nadie.
-5. **8 s** · La luz de todas las gemas viaja por el suelo hacia el centro y se junta. Empieza a formarse **el espejismo de Sekita** (`historia.md`, capítulo 6).
+4. **6 s** · ✅ La mochila **vibra**. Los ocho premios salen uno a uno y se ponen **en fila encima del protagonista**, flotando y mirando hacia la piedra. 🟡 Cada uno suena con una nota distinta al ocupar su sitio.
+5. **9 s** · 🟡 La gema de cada premio lanza un hilo de luz a la piedra. Detrás del reflejo aparece **otra figura**, una silueta con lentes. El jugador se gira, pero no hay nadie.
+6. **11 s** · La luz de todas las gemas y de los premios viaja hacia el centro y se junta. Empieza a formarse **el espejismo de Sekita** (`historia.md`, capítulo 6).
 
 **Sonido:** el viento de la cima, un zumbido de cristal que crece y, cuando aparece la silueta, el silencio.
