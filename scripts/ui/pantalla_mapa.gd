@@ -5,7 +5,7 @@ extends Control
 ## santuarios (rombos). Los lugares ya visitados van en color; los demás, apagados. Late una flecha donde está
 ## el jugador y una estrella donde sigue la historia (`MapaMundo.objetivo`), que se lee en la franja.
 ## Con las flechas el cursor salta al lugar más cercano en esa dirección y la caja cuenta qué es.
-## En modo volar (`elegir_destino`), `aceptar` elige un pueblo ya visitado.
+## En modo volar (`elegir_destino`), `aceptar` elige un lugar ya visitado con dónde aterrizar.
 ## Uso:  var mapa: PantallaMapa = PantallaMapa.new(); padre.add_child(mapa); await mapa.abrir()
 
 signal cerrada(lugar: StringName)
@@ -19,7 +19,8 @@ const TEXTO_AYUDA: String = "X: cerrar"
 const TEXTO_AYUDA_VOLAR: String = "Z: volar   X: cancelar"
 const TEXTO_AQUI: String = "Estás aquí"
 const TEXTO_SIN_VISITAR: String = "Sin visitar"
-const TEXTO_NO_VOLAR: String = "Solo se puede volar a pueblos ya visitados."
+const TEXTO_NO_VISITADO: String = "Solo puedes volar a lugares que ya visitaste."
+const TEXTO_SIN_ATERRIZAJE: String = "Ahí no hay dónde aterrizar."
 const NOMBRES_TIPO: PackedStringArray = ["Pueblo", "Ruta", "Santuario"]
 const COLOR_CAMINO: Color = Color("#F2DFA6")
 const COLOR_CAMINO_AGUA: Color = Color("#8FD6FF")
@@ -113,7 +114,7 @@ func abrir() -> void:
 	await _abrir()
 
 
-## Abre el Mapa para volar: el pueblo visitado que se elige, o &"" si se cancela.
+## Abre el Mapa para volar: el lugar visitado que se elige, o &"" si se cancela.
 func elegir_destino() -> StringName:
 	modo_volar = true
 	return await _abrir()
@@ -155,7 +156,7 @@ func _process(delta: float) -> void:
 			_cerrar(cursor)
 		else:
 			Sonido.efecto(&"cancelar")
-			_texto.text = TEXTO_NO_VOLAR
+			_texto.text = TEXTO_NO_VISITADO if not EstadoJuego.lugar_visitado(cursor) else TEXTO_SIN_ATERRIZAJE
 	elif Input.is_action_just_pressed(&"cancelar") or Input.is_action_just_pressed(&"menu"):
 		Sonido.efecto(&"cancelar")
 		_cerrar(&"")
@@ -193,8 +194,9 @@ func mover(direccion: Vector2) -> bool:
 	return true
 
 
+## Volando se llega al punto de llegada de cualquier lugar ya visitado que tenga dónde aterrizar.
 static func puede_volar_a(id: StringName) -> bool:
-	return MapaMundo.es_pueblo(id) and EstadoJuego.lugar_visitado(id)
+	return EstadoJuego.lugar_visitado(id) and MapaMundo.se_puede_aterrizar(id)
 
 
 func _cerrar(lugar: StringName) -> void:
@@ -238,7 +240,8 @@ func _dibujar() -> void:
 func _dibujar_lugar(id: StringName) -> void:
 	var datos: Dictionary = MapaMundo.LUGARES[id]
 	var p: Vector2 = Vector2(datos["pos"])
-	var visitado: bool = EstadoJuego.lugar_visitado(id)
+	# Al volar, lo que no se puede elegir se ve apagado.
+	var visitado: bool = puede_volar_a(id) if modo_volar else EstadoJuego.lugar_visitado(id)
 	match datos["tipo"]:
 		MapaMundo.Tipo.PUEBLO:
 			_cuadro(p, 3.0, COLOR_PUEBLO if visitado else COLOR_APAGADO)

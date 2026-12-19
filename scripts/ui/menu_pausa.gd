@@ -20,6 +20,8 @@ const AYUDAS: PackedStringArray = [
 ]
 const SI_NO: PackedStringArray = ["SÍ", "NO"]
 const OPCIONES_DINO: PackedStringArray = ["DATOS", "MOVER", "VOLVER"]
+## Con un dino que vuela (Vuelo.puede_volar), su submenú tiene VOLAR (GDD 6.3.8).
+const OPCIONES_DINO_VOLADOR: PackedStringArray = ["DATOS", "VOLAR", "MOVER", "VOLVER"]
 const TEXTO_EQUIPO: String = "Elige un dino. El primero sale primero al combate."
 const TEXTO_MOVER: String = "¿Con qué dino cambias de lugar a %s?"
 const TEXTO_UN_SOLO_DINO: String = "Solo tienes un dino."
@@ -37,6 +39,8 @@ var _menu_activo: MenuOpciones = null
 var pantalla_equipo: PantallaEquipo = null
 ## Para las pruebas: la mochila abierta (o null).
 var mochila: PantallaMochila = null
+## El lugar del Mapa elegido con VOLAR (&"" si no): el menú se cierra y el nivel hace el vuelo.
+var destino_vuelo: StringName = &""
 ## Para las pruebas: el Mapa abierto (o null).
 var mapa: PantallaMapa = null
 ## Para las pruebas: la Dinorecorder abierta (o null).
@@ -85,6 +89,8 @@ func abrir() -> void:
 		match _opciones[eleccion] if eleccion >= 0 else Opcion.CERRAR:
 			Opcion.DINOS:
 				await _ver_dinos()
+				if destino_vuelo != &"":
+					return
 			Opcion.MOCHILA:
 				await _ver_mochila()
 			Opcion.DINORECORDER:
@@ -120,14 +126,37 @@ func _ver_dinos() -> void:
 		var indice: int = await pantalla_equipo.elegir(TEXTO_EQUIPO)
 		if indice < 0:
 			break
-		var opcion: int = await pantalla_equipo.elegir_opcion(OPCIONES_DINO)
-		match opcion:
-			0:
+		var opciones: PackedStringArray = OPCIONES_DINO_VOLADOR if Vuelo.puede_volar(EstadoJuego.equipo[indice]) else OPCIONES_DINO
+		var opcion: int = await pantalla_equipo.elegir_opcion(opciones)
+		match opciones[opcion] if opcion >= 0 else "VOLVER":
+			"DATOS":
 				await pantalla_equipo.ver_datos(indice)
-			1:
+			"MOVER":
 				await _mover_dino(indice)
+			"VOLAR":
+				await _volar(indice)
+				if destino_vuelo != &"":
+					break
 	pantalla_equipo.queue_free()
 	pantalla_equipo = null
+
+
+## VOLAR (GDD 6.3.8): con la habilidad, fuera de interiores y en tierra, el Mapa elige a dónde.
+func _volar(indice: int) -> void:
+	var dino: DinoInstancia = EstadoJuego.equipo[indice]
+	var motivo: String = Vuelo.impedimento(get_parent())
+	if motivo == "" and dino.esta_debilitado():
+		motivo = "%s está debilitado. Así no puede volar." % dino.nombre_mayusculas()
+	if motivo != "":
+		await pantalla_equipo.avisar(motivo)
+		return
+	pantalla_equipo.visible = false
+	mapa = PantallaMapa.new()
+	add_child(mapa)
+	destino_vuelo = await mapa.elegir_destino()
+	mapa.queue_free()
+	mapa = null
+	pantalla_equipo.visible = true
 
 
 ## MOVER (GDD 6.2): cambia de lugar dos dinos del equipo. El primero sale primero al combate.

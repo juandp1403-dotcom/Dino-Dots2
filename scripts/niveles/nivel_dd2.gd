@@ -53,6 +53,14 @@ func _ready() -> void:
 		jugador.agua_pedida.connect(_ofrecer_montar)
 		if en_agua(jugador.casilla):
 			jugador.montar(false)   # llegó nadando (o se guardó en el agua)
+	if EstadoJuego.llega_volando:
+		EstadoJuego.llega_volando = false
+		Vuelo.aterrizar(self)
+
+
+## VOLAR desde el menú del equipo (Vuelo): el dino se lleva al jugador al lugar elegido del Mapa.
+func volar_a(lugar: StringName) -> void:
+	await Vuelo.despegar(self, lugar)
 
 
 ## Si el dibujo del mapa tiene versión HD (assets/sprites_hd/mapas/, 4 píxeles reales por píxel del

@@ -4,6 +4,8 @@ extends RefCounted
 ## alto, como el mapa de la región de Rojo Fuego. Cada lugar tiene su tipo (los pueblos se ven más grandes que
 ## las rutas; los santuarios de los legendarios, con una estrella), su región, su sitio en el dibujo
 ## (`assets/sprites/ui/mapa_mundo.png`, 240×160), los mapas del juego que abarca y lo que cuenta la madre de él.
+## Al volar (Vuelo) se llega al primero de sus mapas, en su punto `Inicio` (o en "aterrizaje" si ese punto
+## está en el agua); los de "sin_aterrizaje" (una cueva, un río sin orilla) no se pueden elegir.
 ## `GUIA` dice por dónde seguir según las banderas de la historia.
 ## Pueblo Espejismo no sale hasta que la madre lo marca (`BANDERA_ESPEJISMO`, tras vencer a Lumbre).
 
@@ -27,7 +29,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["colmillo_blanco"],
 		"texto": "El campamento de la tribu del hielo, alrededor de su hoguera. Lo cuida Nevra."},
 	&"glaciar": {"nombre": "Paso del Glaciar", "tipo": Tipo.RUTA, "region": "Tundra", "pos": Vector2i(82, 34),
-		"escenas": ["glaciar_1", "glaciar_2", "glaciar_3"],
+		"escenas": ["glaciar_1", "glaciar_2", "glaciar_3"], "sin_aterrizaje": true,
 		"texto": "Una cueva de hielo azul que cruza la montaña. Al otro lado empieza el bosque."},
 	# --- Bosque y ladera
 	&"raiz_afueras": {"nombre": "Afueras de Aldea Raíz", "tipo": Tipo.RUTA, "region": "Bosque", "pos": Vector2i(98, 52),
@@ -59,10 +61,10 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["aldea_tres_rios", "tres_rios_carpa_rufina", "tres_rios_carpa_harry"],
 		"texto": "Donde se juntan tres ríos. Caudal enseña a montar un dino de Agua."},
 	&"rio_grande": {"nombre": "Río Grande", "tipo": Tipo.RUTA, "region": "Ríos", "pos": Vector2i(135, 115),
-		"escenas": ["rio_grande"],
+		"escenas": ["rio_grande"], "sin_aterrizaje": true,
 		"texto": "Un río ancho con balsas e islas. Solo se cruza montado en un dino de Agua."},
 	&"pantano": {"nombre": "Pantano Relámpago", "tipo": Tipo.PUEBLO, "region": "Ríos", "pos": Vector2i(127, 127),
-		"escenas": ["pantano_relampago", "pantano_carpa_rufina", "pantano_carpa_harry"],
+		"escenas": ["pantano_relampago", "pantano_carpa_rufina", "pantano_carpa_harry"], "aterrizaje": &"JuntoRufina",
 		"texto": "Cabañas sobre las raíces del manglar, con tormenta. Se llega solo por agua. Centella."},
 	# --- Desierto
 	&"dunas": {"nombre": "Dunas Blancas", "tipo": Tipo.RUTA, "region": "Desierto", "pos": Vector2i(97, 121),
@@ -173,6 +175,20 @@ static func objetivo() -> Array:
 		if not EstadoJuego.bandera(paso[0]):
 			return [paso[1], paso[2]]
 	return [GUIA_FIN, &""]
+
+
+## La escena a la que se llega volando: la del primero de sus mapas.
+static func escena_de(id: StringName) -> String:
+	return "res://scenes/niveles/%s.tscn" % LUGARES[id]["escenas"][0]
+
+
+static func punto_aterrizaje(id: StringName) -> StringName:
+	return LUGARES[id].get("aterrizaje", &"Inicio")
+
+
+## Si se puede aterrizar ahí: tiene dónde y su mapa ya existe en el juego.
+static func se_puede_aterrizar(id: StringName) -> bool:
+	return not LUGARES[id].get("sin_aterrizaje", false) and ResourceLoader.exists(escena_de(id))
 
 
 static func es_pueblo(id: StringName) -> bool:

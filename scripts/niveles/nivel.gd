@@ -177,7 +177,11 @@ func abrir_menu_pausa() -> void:
 	var menu: MenuPausa = ESCENA_MENU_PAUSA.instantiate()
 	add_child(menu)
 	await menu.abrir()
+	var destino_vuelo: StringName = menu.destino_vuelo if is_instance_valid(menu) else &""
 	if is_instance_valid(menu):
 		menu.queue_free()
 	menu_abierto = false
+	if destino_vuelo != &"" and has_method(&"volar_a"):
+		await call(&"volar_a", destino_vuelo)
+		return
 	jugador.bloqueado = false

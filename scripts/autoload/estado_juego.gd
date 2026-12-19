@@ -118,6 +118,8 @@ var partida_iniciada: bool = false
 ## Marcador (Marker2D en Puntos) donde aparece el jugador al entrar a un nivel por una salida.
 ## No se guarda: vacío = usar la posición guardada (o el punto Inicio).
 var punto_entrada: StringName = &""
+## El jugador llega al mapa colgado del dino volador (Vuelo): el nivel hace el aterrizaje. No se guarda.
+var llega_volando: bool = false
 
 
 ## Empieza una partida nueva: genera las stats de todas las especies.
@@ -161,6 +163,7 @@ func reiniciar() -> void:
 	ultimo_rival = ""
 	partida_iniciada = false
 	punto_entrada = &""
+	llega_volando = false
 
 
 static func limpiar_nombre(texto: String, p_personaje: String) -> String:
