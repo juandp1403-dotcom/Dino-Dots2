@@ -122,8 +122,9 @@ func _pantalla() -> void:
 		"Abajo: el Río Grande, una ruta sin visitar (%s · %s)" % [mapa.cursor, mapa._tipo.text])
 	await _tocar(&"mover_abajo")
 	await _tocar(&"mover_abajo")
-	comprobar(int(M.LUGARES[mapa.cursor]["pos"].y) >= mapa.Y_CAMBIO_CAJA and mapa.caja_arriba,
-		"Abajo del todo la caja sube para no tapar el cursor (%s)" % mapa.cursor)
+	var punto: Vector2 = mapa.en_pantalla(mapa.cursor)
+	comprobar(punto.y < 160.0 - mapa.ALTO_CAJA and punto.x < mapa.X_LEYENDA and punto.y > mapa.ALTO_FRANJA,
+		"Abajo del todo el cursor sigue a la vista: ni la caja ni la leyenda lo tapan (%s en %s)" % [mapa.cursor, punto])
 	var visitas: int = 0
 	for i: int in 40:
 		await _tocar([&"mover_izquierda", &"mover_arriba", &"mover_derecha", &"mover_abajo"][i % 4] if i % 3 else &"mover_izquierda")
