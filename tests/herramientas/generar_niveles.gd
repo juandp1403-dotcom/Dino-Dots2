@@ -4,10 +4,8 @@ extends SceneTree
 ## Uso (desde la raíz):  godot --headless --path . -s res://tests/herramientas/generar_niveles.gd [-- Nombre ...]
 ## Con nombres después de `--`, solo genera esos niveles (p. ej. `-- Velecium Deshielo`).
 ## OJO: sobrescribe assets/sprites/tiles/prado.tres y las escenas de scenes/niveles/
-## (los cambios hechos a mano en el editor se pierden). Ejecutar antes:
-##   python tests/herramientas/pintar_mapas.py   (pinta el fondo de cada nivel desde estos mapas)
-##   godot --headless --import
-## Las casillas solo ponen las colisiones: en el juego se ve el fondo pintado.
+## (los cambios hechos a mano en el editor se pierden). Ejecutar antes `godot --headless --import`.
+## Las casillas solo ponen las colisiones: en el juego se ve el fondo de Gemini (mapas_dd2.py / mapas_hd_dd2.py).
 
 const RUTA_ATLAS: String = "res://assets/sprites/tiles/prado.png"
 const RUTA_TILESET: String = "res://assets/sprites/tiles/prado.tres"
@@ -1142,12 +1140,12 @@ const NIVELES: Array[Dictionary] = [
 			"MMM.....MM.MM......M.......MMM",
 			"MMM...........................",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM......MMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMaaa..aaaaaaaMMMMMMM",
+			"MMMMMMaaaaaa....MaMMMaaaMMMMMM",
+			"MMMMMaaaaaaa....MMMMMMMaaaaaMM",
+			"aaaaaaaaaaaaaa......MMMaaaaaaa",
+			"aaaaaaaaaaaaaaaaaMMMMMMaaaaaaa",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(14, 1), Vector2i.DOWN],

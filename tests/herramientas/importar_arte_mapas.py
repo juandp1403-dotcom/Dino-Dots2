@@ -342,8 +342,6 @@ def main(carpeta: Path) -> None:
 
 	SALIDA.mkdir(parents=True, exist_ok=True)
 	nativas = {clave: reducir(carpeta / archivo) for clave, archivo in IMAGENES.items()}
-	fondo_prado(nativas["prado"]).save(SALIDA.parent / "nivel_0_prado.png")
-	fondo_aldea(nativas["aldea"]).save(SALIDA.parent / "nivel_1_guanaco.png")
 	for nombre, (imagen, caja, opciones) in OBJETOS.items():
 		fondo = (lambda c: es_cesped(c) or es_resplandor(c)) if nombre == "fogata" else es_cesped
 		protegidos = None
