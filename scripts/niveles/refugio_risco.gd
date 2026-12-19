@@ -41,11 +41,23 @@ const TEXTOS_TEJEDORA: Array[String] = [
 @onready var harry: Npc = $Entidades/Harry
 
 
-const TEXTO_HONDO_CERRADO: String = "Los escalones bajan hacia un bosque muy oscuro. Primero, la tribu del Cielo: Aira espera arriba."
+const TEXTO_HONDO_CERRADO: String = "Una liana baja por el barranco hacia un bosque muy oscuro. Primero, la tribu del Cielo: Aira espera arriba."
+## La liana del borde (dibujada en el mapa): baja al Bosque Hondo y, al volver, se sube por ella.
+const PUNTO_LIANA: StringName = &"Este"
+const LIANA_X: float = 438.0         # x del jugador agarrado a la liana (píxeles del mapa)
+const LIANA_ARRIBA: float = 13.0     # casilla de la repisa
+const LIANA_ABAJO: float = 21.0      # ya fuera del mapa, bajo el borde
+const SEGUNDOS_POR_TRAMO: float = 0.16   # cada media casilla de liana
+const CASILLA_REPISA: Vector2i = Vector2i(25, 13)
+
+var _llega_por_liana: bool = false
 
 
 func _ready() -> void:
+	_llega_por_liana = EstadoJuego.punto_entrada == PUNTO_LIANA
 	super()
+	if _llega_por_liana:
+		_subir_liana.call_deferred()
 	rufina.presentacion = PRESENTACION_RUFINA
 	rufina.accion = func(_j: Node) -> void:
 		await atender_rufina(rufina, TEXTO_RUFINA_PREGUNTA, TEXTOS_RUFINA_CURA, TEXTO_RUFINA_ADIOS, PUNTO_JUNTO_RUFINA)
@@ -60,3 +72,60 @@ func _ready() -> void:
 	hondo.activa = EstadoJuego.bandera(&"lider_aira_vencida")
 	hondo.mensaje_bloqueada = TEXTO_HONDO_CERRADO
 	recibir_derrotado(rufina)
+
+
+# ------------------------------------------------------------------ LA LIANA
+
+## La salida del este es la liana: en vez de cambiar de mapa sin más, el jugador se agarra y baja por ella.
+func _al_pisar_salida(salida: Node) -> void:
+	if salida.name != &"SalidaEste" or not salida.activa:
+		await super(salida)
+		return
+	jugador.bloqueado = true
+	await _bajar_liana()
+	EstadoJuego.punto_entrada = salida.punto_destino
+	await Transicion.cambiar_escena(salida.destino)
+
+
+func _bajar_liana() -> void:
+	jugador.direccion = Vector2i.RIGHT
+	await _deslizar(Vector2(LIANA_X, _y(LIANA_ARRIBA)), 0.18, 1)
+	await _trepar(LIANA_ARRIBA, LIANA_ABAJO)
+
+
+## Al volver del Bosque Hondo se sube por la liana hasta la repisa.
+func _subir_liana() -> void:
+	jugador.bloqueado = true
+	jugador.position = Vector2(LIANA_X, _y(LIANA_ABAJO))
+	await _trepar(LIANA_ABAJO, LIANA_ARRIBA)
+	jugador.direccion = Vector2i.LEFT
+	await _deslizar(Jugador.a_posicion(CASILLA_REPISA), 0.18, 1)
+	jugador.colocar(CASILLA_REPISA, Vector2i.LEFT)
+	_guardar_posicion()
+	jugador.bloqueado = false
+
+
+## De espaldas, mano tras mano, de media casilla en media casilla.
+func _trepar(desde: float, hasta: float) -> void:
+	jugador.direccion = Vector2i.UP
+	var paso: float = 0.5 * signf(hasta - desde)
+	var y: float = desde
+	var tramo: int = 0
+	while not is_equal_approx(y, hasta):
+		y = move_toward(y, hasta, absf(paso))
+		tramo += 1
+		if tramo % 2 == 0:
+			Sonido.efecto(&"paso")
+		await _deslizar(Vector2(LIANA_X, _y(y)), SEGUNDOS_POR_TRAMO, 1 + tramo % 2)
+
+
+func _deslizar(destino: Vector2, segundos: float, cuadro: int) -> void:
+	jugador._mostrar_cuadro(cuadro)
+	var tween: Tween = create_tween()
+	tween.tween_property(jugador, "position", destino, segundos)
+	await tween.finished
+	jugador._mostrar_cuadro(0)
+
+
+func _y(casilla_y: float) -> float:
+	return casilla_y * Jugador.TAM_CASILLA + Jugador.TAM_CASILLA / 2.0

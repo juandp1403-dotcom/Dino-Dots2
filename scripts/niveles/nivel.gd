@@ -64,7 +64,7 @@ func _jugador_bajo_primer_plano() -> bool:
 		return capa.get_cell_source_id(jugador.casilla) != -1
 	var pos_jugador: Vector2 = jugador.global_position
 	for hijo: Node in _primer_plano.get_children():
-		if hijo is Sprite2D:
+		if hijo is Sprite2D and not String(hijo.name).begins_with("Valla"):
 			var spr: Sprite2D = hijo as Sprite2D
 			if spr.texture != null and spr.get_rect().has_point(spr.to_local(pos_jugador)):
 				return true

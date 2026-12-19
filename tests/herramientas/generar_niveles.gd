@@ -107,11 +107,11 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMM..MMMMMMMMMMMMMMMMMMMM",
-			"MMMMMM.M..M.MMMM.MMMMM...MMMMM",
+			"MMMMMMMM..MMMMMM.MMMMM...MMMMM",
 			"MMMMMMMM..MM.............MMMMM",
 			"MMMMMMMM..............M..MMMMM",
-			"MM..................MMMMM...MM",
-			"MMMM...............MMMMMMM..MM",
+			"MM..................MMMMMMMMMM",
+			"MMMM...............MMMMMMMMMMM",
 			"MM...........MMMM..MMMMMMMMMMM",
 			"MM...........MMMM..MMMMMMMMMMM",
 			"MMMM...............M..MMMMMMMM",
@@ -143,6 +143,8 @@ const NIVELES: Array[Dictionary] = [
 			"NinoConMocos": [Vector2i(12, 12), "nino_con_mocos", Vector2i.RIGHT, "Niño"],
 			"VecinoSalida": [Vector2i(15, 18), "vecino_de_la_salida", Vector2i.UP, "Vecino"],
 		},
+		# La punta de la yurta grande (tests/herramientas/techos_dd2.py): encima del jugador.
+		"techos": [Rect2i(20, 7, 5, 1)],
 	},
 	{
 		"nombre": "VeleciumCueva",
@@ -219,12 +221,12 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 			"MMMMMMMMMM............MMMMMMMM",
-			"MMMMM.....wwwwwwwwww.MMM..MMMM",
-			"MMMM.MM...wwwwwwwwwwMMMMMMMMMM",
-			"MM.MMMMMM...ww..ww..MMMMMMMMMM",
-			"MM.MMMMMM...ww..ww..MMMMMMMMMM",
-			"MM.MMMMMM...........MMMMMMMMMM",
-			"MM.MMMMMM...............MMMMMM",
+			"MMMMM.....wwwwwwwwww.MMMMMMMMM",
+			"MMMMMMM...wwwwwwwwwwMMMMMMMMMM",
+			"MMMMMMMMM...ww..ww..MMMMMMMMMM",
+			"MMMMMMMMM...ww..ww..MMMMMMMMMM",
+			"MMMMMMMMM...........MMMMMMMMMM",
+			"MMMMMMMMMMM.............MMMMMM",
 			"MMMM....MMM...................",
 			"MMMM....MMM...................",
 			"MMMMwwww..........wwww......MM",
@@ -258,6 +260,8 @@ const NIVELES: Array[Dictionary] = [
 			"NinoDeLaTribu": [Vector2i(13, 15), "nino_de_la_tribu", Vector2i.LEFT, "Niño de la tribu"],
 			"PescadoraDelHielo": [Vector2i(23, 12), "pescadora_del_hielo", Vector2i.LEFT, "Pescadora del hielo"],
 		},
+		# Las puntas de las dos yurtas (tests/herramientas/techos_dd2.py): encima del jugador.
+		"techos": [Rect2i(4, 4, 5, 2), Rect2i(20, 3, 4, 2)],
 	},
 	{
 		"nombre": "Barranco",
@@ -321,7 +325,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMM..MMMMM",
-			"MMMM.MMMMMMMM...MMMMMM...MMMMM",
+			"MMMMMMMMMMMMM...MMMMMM...MMMMM",
 			"MM.MMMMMMMM.............MMMMMM",
 			"MM.MMMMMMM.........M...MMMMMMM",
 			"MM.MMMMM.............M.MMMMMMM",
@@ -329,12 +333,12 @@ const NIVELES: Array[Dictionary] = [
 			"MMM........................MMM",
 			".......MMMM...............MMMM",
 			"...M...MMMM...............MMMM",
-			"M.MM....................MMM.MM",
+			"M.MM....................MMMMMM",
 			"MMMM.MM................MMMMMMM",
 			"MMMMMMMMM..............MMMMMMM",
 			"MMMMMMMMM...................MM",
 			"MMMMMMMMM...M...........MMMMMM",
-			"MMMMMMM...MM.MM.MMMMM...MMMMMM",
+			"MMMMMMM...MMMMM.MMMMM...MMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 		],
@@ -356,6 +360,8 @@ const NIVELES: Array[Dictionary] = [
 			"Guerrera": [Vector2i(14, 13), "guerrera_del_hielo", Vector2i.LEFT, "Guerrera de la tribu"],
 			"Guardian": [Vector2i(22, 4), "guardian_del_glaciar", Vector2i.DOWN, "Guardián del glaciar"],
 		},
+		# El arco de colmillos y las puntas de las carpas (tests/herramientas/techos_dd2.py): encima del jugador.
+		"techos": [Rect2i(19, 4, 3, 2), Rect2i(4, 4, 3, 1), Rect2i(23, 4, 4, 2), Rect2i(23, 11, 5, 1), Rect2i(4, 12, 4, 2)],
 	},
 	{
 		"nombre": "Glaciar1",
@@ -401,6 +407,9 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaNorte2": [Vector2i(15, 2), RUTA_GLACIAR_2, "Sur"],
 		},
 		"npcs": {},
+		# La parte alta de las rocas sobre el hielo (tests/herramientas/techos_dd2.py): por delante de quien pasa
+		# justo encima de ellas; son "vallas", no se vuelven transparentes.
+		"vallas": [Rect2i(8, 6, 2, 1), Rect2i(12, 10, 2, 1), Rect2i(20, 8, 2, 1), Rect2i(6, 12, 2, 1)],
 	},
 	{
 		"nombre": "Glaciar2",
@@ -416,7 +425,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMM.MMMMM................MMMM",
+			"MMMMMMMMMMMM..............MMMM",
 			"MMM.MMMMMMMM...............MMM",
 			"MM..MMMMMMMM.......wwwww....MM",
 			"MM..MMMMMMMM.....wwwwwwww..MMM",
@@ -461,12 +470,12 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
 			"MMMMMMMMMMMM......MMMMMMMMMMMM",
 			"MMMMMMMMMMM........MMMMMMMMMMM",
-			"MMMMMMMMMMM........MMMMMMMMMMM",
+			"MMMMMMMMMMMM.......MMMMMMMMMMM",
 			"MMMMMMMMMMMM.......MMMMMMMMMMM",
 			"MMMMMMMwwwww.....MMMMMMMMMMMMM",
 			"MMMMMMwwwwwww....MMMMMMMMMMMMM",
 			"MMMMMMwwwwwwww.......MMMMMMMMM",
-			"MMMMMMwwwwwwww....wwwwwwMMMMMM",
+			"MMMMMMMMMMwwww....wwwwwwMMMMMM",
 			"MMMMMMMMMM......wwwwwwwwwMMMMM",
 			"MMMMMMMMMM.......wwwwwwwMMMMMM",
 			"MMMMMMMMMM............MMMMMMMM",
@@ -561,13 +570,13 @@ const NIVELES: Array[Dictionary] = [
 			"MM........MMMM..MMMM........MM",
 			"MM.M......MMMM..MMMM..........",
 			"MMM.........................MM",
-			"MMM.........................MM",
+			"MMM.....M...M...............MM",
 			"MMMMMMM.M...M.........MMMMM.MM",
-			"MMMMM.M..MM...........MM.MM.MM",
-			"MM.MM....MM.MM..M....MMM.MMM..",
+			"MMMMM.M..MM.....M....MMM.MM.MM",
+			"MMMMM....MM.MM..M....MMM.MMMMM",
 			"MMM.........MM............MMMM",
 			"MMM........MM...MMMMMMM...MMMM",
-			"MMM........MM...MMMMMMM.MMMMMM",
+			"MMM..M....MMM...MMMMMMM.MMMMMM",
 			"MMM..M....M.....MMMMMMM.MMMMMM",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 		],
@@ -618,12 +627,12 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMM........MMMMMMMMMMM",
-			"MM....MMM.............MM.....M",
-			"MMMM..MMM.............MM..MM.M",
+			"MM....MMM............MMM.....M",
+			"MMMM..MMM............MMM..MM.M",
 			"MM...........................M",
-			"MMMM.........................M",
-			"MM....MMMMM........MM.MM.....M",
-			"MMMMMMMMMMMMM.....MMM.MMMMMMMM",
+			"MMMM..MMM............MMM.....M",
+			"MMMMMMMMMMM........MMMMMMMMMMM",
+			"MMMMMMMMMMMMM.....MMMMMMMMMMMM",
 			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
@@ -645,6 +654,9 @@ const NIVELES: Array[Dictionary] = [
 			"Guerrero": [Vector2i(11, 9), "guerrero_del_bosque", Vector2i.RIGHT, "Guerrero"],
 			"Guerrera": [Vector2i(19, 8), "guerrera_del_bosque", Vector2i.LEFT, "Guerrera"],
 		},
+		# La baranda del borde sur de las dos plataformas (tests/herramientas/techos_dd2.py): por delante de quien
+		# camina junto a ella; son "vallas", no se vuelven transparentes.
+		"vallas": [Rect2i(1, 10, 6, 1), Rect2i(23, 10, 6, 1)],
 	},
 	{
 		"nombre": "RiscoSendero",
@@ -658,8 +670,8 @@ const NIVELES: Array[Dictionary] = [
 		# rocas y el cielo de la derecha tapan el paso.
 		"mapa": [
 			"MMMMMMMMMMMMMMMM..MMMMMMMMMMMM",
-			"...M..............MMMMMMMMMMMM",
-			"..MM........MM....MMMMwwMMMMMM",
+			"MMMM..............MMMMMMMMMMMM",
+			"MMMM........MM....MMMMwwMMMMMM",
 			"MMMMMMMMMMM..M....MMMMww....MM",
 			"MM..wwww..MMMM....MMMM......MM",
 			"MM.wwwwwwwMMMM..............MM",
@@ -703,7 +715,9 @@ const NIVELES: Array[Dictionary] = [
 		# las repisas de los nidos con los huertos (cerradas). Tienda roja y blanca de Rufina (2-7,9-13) y verde y
 		# blanca de Harry (9-13,9-13), con su hoguera, tendederos, vasijas y un árbol abajo. Arriba a la
 		# izquierda, la escalera de la pared (4-7,0-8) sube a lo alto del Risco. A la derecha, los escalones
-		# (22-25,11-13) bajan hacia el Bosque Hondo (aún cerrado); más allá, el barranco y la vista de la montaña
+		# (22-25,11-13) bajan a una repisa; en su borde (27,13) hay una estaca con una liana que cuelga al barranco:
+		# por ella se baja al Bosque Hondo (cerrado hasta vencer a Aira; refugio_risco.gd anima la bajada y la
+		# subida). Más allá, el barranco y la vista de la montaña
 		# de la cima helada. Sin helechos: es un pueblo. Las puntas de las carpas son techos (se pasa por detrás);
 		# las tres cuevas y las dos carpas están abiertas y tienen interior.
 		"mapa": [
@@ -717,10 +731,10 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMM..MMMM.MMMMM.MMMMM.MMMMMM",
 			"MMMMMM.....................MMM",
 			"MMMM.......................MMM",
-			"MMMM.......................MMM",
+			"MMMM...MM..................MMM",
 			"MMMMMMMMMMMMM............MMMMM",
 			"MMMMMMMMMMMMMM....M......MMMMM",
-			"MMMM..M..M.MMM..M.........MMMM",
+			"MMMM..M..M.MMM..M..........MMM",
 			"MM.M........MM...MMMMMMMMMMMMM",
 			"MM...MMMM........MMMMMMMMMMMMM",
 			"MM...MM..........MMMMMMMMMMMMM",
@@ -732,7 +746,7 @@ const NIVELES: Array[Dictionary] = [
 			"Inicio": [Vector2i(14, 18), Vector2i.UP],
 			"Sur": [Vector2i(14, 18), Vector2i.UP],
 			"Escalera": [Vector2i(6, 1), Vector2i.DOWN],
-			"Este": [Vector2i(24, 13), Vector2i.LEFT],
+			"Este": [Vector2i(25, 13), Vector2i.LEFT],
 			"JuntoRufina": [Vector2i(7, 14), Vector2i.UP],
 			"Cueva1": [Vector2i(11, 8), Vector2i.DOWN],
 			"Cueva2": [Vector2i(17, 8), Vector2i.DOWN],
@@ -746,7 +760,7 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaEscalera": [Vector2i(5, 0), RUTA_RISCO_CIMA, "Sur"],
 			"SalidaEscalera2": [Vector2i(6, 0), RUTA_RISCO_CIMA, "Sur"],
 			"SalidaEscalera3": [Vector2i(7, 0), RUTA_RISCO_CIMA, "Sur"],
-			"SalidaEste": [Vector2i(25, 13), RUTA_BOSQUE_HONDO_1, "Oeste"],
+			"SalidaEste": [Vector2i(26, 13), RUTA_BOSQUE_HONDO_1, "Oeste"],
 			"PuertaCueva1": [Vector2i(11, 7), RUTA_REFUGIO_CUEVA_1, "Sur"],
 			"PuertaCueva2": [Vector2i(17, 7), RUTA_REFUGIO_CUEVA_2, "Sur"],
 			"PuertaCueva3": [Vector2i(23, 7), RUTA_REFUGIO_CUEVA_3, "Sur"],
@@ -1019,7 +1033,7 @@ const NIVELES: Array[Dictionary] = [
 			"...................MMM......MM",
 			"MMMM...............MMM....MMMM",
 			"MMMM......................MMMM",
-			"MMMMwwwwwwww...........MMM.MMM",
+			"MMMMwwwwwwww...........MMMMMMM",
 			"MMMMwwwwwwwwww.......MMMMMMMMM",
 			"MMM.wwwwwwwwww......MMMMM...MM",
 			"MMM.wwwwwwwwww......MM......MM",
@@ -1157,6 +1171,9 @@ const NIVELES: Array[Dictionary] = [
 			"Cambalache": [Vector2i(19, 17), "don_cambalache", Vector2i.LEFT, "Don Cambalache"],
 			"Rival": [Vector2i(15, 15), "rival_chico", Vector2i.UP, "Rival"],
 		},
+		# La baranda de postes y cuerda del borde de la pasarela (tests/herramientas/techos_dd2.py, solo sus
+		# píxeles): va por delante de quien camina por la fila 12; el hueco del muelle (14-15) no tiene cuerda.
+		"vallas": [Rect2i(3, 12, 27, 1)],
 	},
 	{
 		"nombre": "PuertoCarpaRufina",
@@ -1413,6 +1430,17 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 		techo.region_rect = Rect2(zona.position * T, zona.size * T)
 		techo.position = Vector2(zona.position * T)
 		_hijo(primer_plano, techo, "Techo%d" % (i + 1), raiz)
+	# Vallas: como los techos, pero no se vuelven transparentes (una baranda delante de quien pasa por detrás).
+	var vallas: Array = datos.get("vallas", [])
+	for i: int in vallas.size():
+		var zona: Rect2i = vallas[i]
+		var valla: Sprite2D = Sprite2D.new()
+		valla.texture = load(RUTA_FONDOS % (dibujo + "_techos"))
+		valla.centered = false
+		valla.region_enabled = true
+		valla.region_rect = Rect2(zona.position * T, zona.size * T)
+		valla.position = Vector2(zona.position * T)
+		_hijo(primer_plano, valla, "Valla%d" % (i + 1), raiz)
 
 	return raiz
 

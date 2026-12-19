@@ -59,7 +59,7 @@ func _refugio() -> void:
 	await _cargar_nivel(ESCENA_REFUGIO)
 	salida = nivel.get_node("Salidas/SalidaEste")
 	comprobar(salida.activa, "…y abierta después")
-	jugador.colocar(Vector2i(24, 13), Vector2i.RIGHT)
+	jugador.colocar(Vector2i(25, 13), Vector2i.RIGHT)
 	await _fisica(2)
 	await _salir_hacia(&"mover_derecha")
 	comprobar(current_scene.scene_file_path == ESCENA_HONDO_1 and jugador.casilla == Vector2i(1, 7),
