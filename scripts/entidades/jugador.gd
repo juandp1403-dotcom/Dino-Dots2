@@ -12,6 +12,8 @@ signal salida_pisada(salida: Node)
 signal menu_pedido
 ## Cada casilla que recorre patinando (para la escarcha que salta, el sonido…).
 signal patinando(casilla: Vector2i)
+## Pulsó `aceptar` mirando al agua sin nada delante (el nivel ofrece montar un dino acuático).
+signal agua_pedida
 
 const TAM_CASILLA: int = 16
 const SEGUNDOS_POR_CASILLA: float = 0.2
@@ -51,6 +53,14 @@ const SALTO_VICTORIA: float = 7.0
 const FILA_DIRECCION: Dictionary[Vector2i, int] = {
 	Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.RIGHT: 3,
 }
+## Montado: la hoja de la montura (4 cuadros: abajo, arriba, izquierda, derecha), dónde caen en ella los pies del
+## jugador, la fila de los pies en un cuadro de su hoja de caminar (contando desde la cabeza, que va 24 px por
+## encima del centro) y cuánto sube el jugador para ir de pie sobre el lomo.
+const RUTA_MONTURA: String = "res://assets/sprites/personajes/montura_agua.png"
+const PIE_MONTURA: Vector2 = Vector2(-28, -12)
+const PIE_EN_HOJA: float = 31.0 - 24.0
+const ALTO_MONTADO: float = -6.0
+
 const ACCIONES: Array = [
 	[&"mover_arriba", Vector2i.UP], [&"mover_abajo", Vector2i.DOWN],
 	[&"mover_izquierda", Vector2i.LEFT], [&"mover_derecha", Vector2i.RIGHT],
@@ -66,6 +76,13 @@ var bloqueado: bool = false
 var resbala: Callable
 ## Casillas del mapa; fuera de ellas no se puede caminar (vacío = sin límite).
 var limites: Rect2i = Rect2i()
+## Si se da, dice si una casilla es de agua (lo pone NivelDD2 con su capa Agua): a pie no se entra en ella;
+## montado en un dino acuático se nada por ella y, al pisar tierra, se baja.
+var agua: Callable
+var montado: bool = false
+## El dino acuático que lo lleva (por detrás: el jugador va de pie sobre su lomo).
+var montura: Sprite2D
+var _tween_montura: Tween
 
 var _tiempo_pulsado: float = 0.0
 var _girando: bool = false
@@ -310,7 +327,20 @@ func _direccion_pulsada() -> Vector2i:
 func casilla_libre(destino: Vector2i) -> bool:
 	if limites.has_area() and not limites.has_point(destino):
 		return false
+	if not montado and en_agua(destino):
+		return false
 	return _consultar(destino, MASCARA_BLOQUEO, true, false) == null
+
+
+## Libre para un dino que nada (el agua de enfrente sin rocas, NPC ni cosas).
+func casilla_libre_montado(destino: Vector2i) -> bool:
+	if limites.has_area() and not limites.has_point(destino):
+		return false
+	return _consultar(destino, MASCARA_BLOQUEO, true, false) == null
+
+
+func en_agua(c: Vector2i) -> bool:
+	return agua.is_valid() and agua.call(c)
 
 
 func casilla_de_enfrente() -> Vector2i:
@@ -350,6 +380,8 @@ func _avanzar(revisar_salidas: bool) -> void:
 	position = a_posicion(casilla).round()
 	if resbala.is_valid() and resbala.call(casilla):
 		await _patinar()
+	if montado and not en_agua(casilla):
+		bajarse()
 	moviendo = false
 	_seguir_caminando = revisar_salidas
 	paso_terminado.emit(casilla)
@@ -391,6 +423,8 @@ func _interactuar() -> void:
 	var objeto: Object = _consultar(casilla_de_enfrente(), MASCARA_INTERACCION, true, true)
 	if objeto != null and objeto.has_method(&"interactuar"):
 		interaccion_pedida.emit(objeto)
+	elif objeto == null and not montado and en_agua(casilla_de_enfrente()):
+		agua_pedida.emit()
 
 
 ## Devuelve el primer cuerpo o área que ocupa el centro de la casilla (o null).
@@ -407,4 +441,77 @@ func _consultar(c: Vector2i, mascara: int, cuerpos: bool, areas: bool) -> Object
 
 func _mostrar_cuadro(columna: int) -> void:
 	if sprite != null:
-		sprite.frame = FILA_DIRECCION.get(direccion, 0) * 3 + columna
+		sprite.frame = FILA_DIRECCION.get(direccion, 0) * 3 + (0 if montado else columna)
+	if montura != null:
+		montura.frame = FILA_DIRECCION.get(direccion, 0)
+
+
+# ------------------------------------------------------------------ MONTADO EN UN DINO ACUÁTICO
+
+## Sube al dino acuático y, si `saltar`, salta con él a la casilla de agua de enfrente.
+func montar(saltar: bool = true) -> void:
+	montado = true
+	if saltar:
+		moviendo = true
+		casilla += direccion
+		_mostrar_cuadro(0)
+		var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		tween.tween_property(self, "position", a_posicion(casilla), SEGUNDOS_POR_CASILLA * 1.5)
+		tween.parallel().tween_property(sprite, "position:y", ALTO_MONTADO - 6.0, SEGUNDOS_POR_CASILLA * 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(sprite, "position:y", ALTO_MONTADO, SEGUNDOS_POR_CASILLA * 0.75).set_delay(SEGUNDOS_POR_CASILLA * 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		_poner_montura()
+		await tween.finished
+		position = a_posicion(casilla).round()
+	else:
+		_poner_montura()
+	_mostrar_cuadro(0)
+	if saltar:
+		moviendo = false
+		paso_terminado.emit(casilla)
+
+
+## Se baja en tierra: el dino se hunde y el jugador vuelve a pisar el suelo.
+func bajarse() -> void:
+	montado = false
+	if _tween_montura != null:
+		_tween_montura.kill()
+	sprite.position = Vector2.ZERO
+	var sombra: Node2D = get_node_or_null("Sombra") as Node2D
+	if sombra != null:
+		sombra.visible = true
+	if montura != null:
+		var dino: Sprite2D = montura
+		var tween: Tween = create_tween()
+		tween.tween_property(dino, "modulate:a", 0.0, 0.25)
+		tween.parallel().tween_property(dino, "position:y", dino.position.y + 4.0, 0.25)
+		tween.tween_callback(dino.queue_free)
+	montura = null
+	_mostrar_cuadro(0)
+
+
+## La montura (diseño del autor, tests/herramientas/montura_dd2.py): una silueta de dino azul con su espuma, por
+## detrás del jugador, que va de pie sobre su lomo. Los dos se mecen con el agua.
+func _poner_montura() -> void:
+	var sombra: Node2D = get_node_or_null("Sombra") as Node2D
+	if sombra != null:
+		sombra.visible = false
+	montura = Sprite2D.new()
+	montura.name = "Montura"
+	montura.texture = TexturaHD.cargar(RUTA_MONTURA)
+	montura.hframes = 4
+	montura.centered = false
+	montura.offset = PIE_MONTURA
+	montura.position = Vector2(0, ALTO_MONTADO + PIE_EN_HOJA)
+	TexturaHD.filtrar(montura)
+	add_child(montura)
+	move_child(montura, sprite.get_index())
+	montura.modulate.a = 0.0
+	create_tween().tween_property(montura, "modulate:a", 1.0, 0.2)
+	montura.frame = FILA_DIRECCION.get(direccion, 0)
+	sprite.position.y = ALTO_MONTADO
+	var base: float = montura.position.y
+	_tween_montura = create_tween().set_loops()
+	_tween_montura.tween_property(sprite, "position:y", ALTO_MONTADO - 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+	_tween_montura.parallel().tween_property(montura, "position:y", base - 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+	_tween_montura.tween_property(sprite, "position:y", ALTO_MONTADO, 0.55).set_trans(Tween.TRANS_SINE)
+	_tween_montura.parallel().tween_property(montura, "position:y", base, 0.55).set_trans(Tween.TRANS_SINE)

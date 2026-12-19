@@ -16,6 +16,14 @@ const RUTA_CRANEO: String = "res://assets/sprites/mapas/objetos/craneo_suelo.png
 const TEXTO_ENCUENTRA: String = "¡Encontraste %s %s dentro del cráneo!"
 const TEXTO_CRANEO_VACIO: String = "Un cráneo muy viejo. Ya está vacío."
 const TEXTO_RECIBE: String = "¡Encontraste %s %s!"
+## Montar un dino acuático (mundo.md 7: lo enseña Caudal; basta un dino de Agua en el equipo).
+const BANDERA_MONTAR: StringName = &"habilidad_montar_acuatico"
+const TEXTO_AGUA: String = "El agua es profunda."
+const TEXTO_MONTAR: String = "El agua es profunda. ¿Montar a %s?"
+const TEXTO_SIN_DINO_AGUA: String = "El agua es profunda. Hace falta un dino de Agua para cruzarla."
+const SI_NO_MONTAR: PackedStringArray = ["SÍ", "NO"]
+## Sufijo de la tabla de salvajes del agua profunda (Salvajes.TABLAS["<mapa>_agua"]).
+const SUFIJO_AGUA: String = "_agua"
 
 ## Para las pruebas: probabilidad de encuentro por paso (%) y el último salvaje que salió.
 var prob_encuentro: int = Balance.PROB_ENCUENTRO
@@ -29,6 +37,8 @@ var resultados_entrenadores: Array[int] = []
 @onready var hierba_alta: TileMapLayer = get_node_or_null("HierbaAlta") as TileMapLayer
 ## Casillas de hielo resbaladizo (letra `i`): el jugador patina sobre ellas (Jugador.resbala).
 @onready var hielo: TileMapLayer = get_node_or_null("Hielo") as TileMapLayer
+## Casillas de agua (letras `a` y `d`): solo se cruzan montado en un dino acuático (Jugador.agua).
+@onready var agua: TileMapLayer = get_node_or_null("Agua") as TileMapLayer
 
 
 func _ready() -> void:
@@ -38,6 +48,11 @@ func _ready() -> void:
 	if hielo != null:
 		jugador.resbala = en_hielo
 		jugador.patinando.connect(_raspar_hielo)
+	if agua != null:
+		jugador.agua = en_agua
+		jugador.agua_pedida.connect(_ofrecer_montar)
+		if en_agua(jugador.casilla):
+			jugador.montar(false)   # llegó nadando (o se guardó en el agua)
 
 
 ## Si el dibujo del mapa tiene versión HD (assets/sprites_hd/mapas/, 4 píxeles reales por píxel del
@@ -97,6 +112,39 @@ func _raspar_hielo(casilla: Vector2i) -> void:
 	get_tree().create_timer(0.5).timeout.connect(escarcha.queue_free)
 
 
+func en_agua(casilla: Vector2i) -> bool:
+	return agua != null and agua.get_cell_source_id(casilla) != -1
+
+
+## El primer dino de Agua del equipo (o null).
+static func dino_de_agua() -> DinoInstancia:
+	for dino: DinoInstancia in EstadoJuego.equipo:
+		if dino.especie.tipo == "Agua" or dino.especie.tipo_secundario == "Agua":
+			return dino
+	return null
+
+
+## Aceptar mirando al agua: con la habilidad de Caudal y un dino de Agua, pregunta si montar.
+func _ofrecer_montar() -> void:
+	if jugador.bloqueado:
+		return
+	if not EstadoJuego.bandera(BANDERA_MONTAR):
+		jugador.bloqueado = true
+		await Dialogo.decir(TEXTO_AGUA)
+		jugador.bloqueado = false
+		return
+	var dino: DinoInstancia = dino_de_agua()
+	jugador.bloqueado = true
+	if dino == null:
+		await Dialogo.decir(TEXTO_SIN_DINO_AGUA)
+		jugador.bloqueado = false
+		return
+	var eleccion: int = await Dialogo.preguntar(TEXTO_MONTAR % dino.nombre_mayusculas(), SI_NO_MONTAR)
+	if eleccion == 0 and jugador.casilla_libre_montado(jugador.casilla_de_enfrente()):
+		await jugador.montar()
+	jugador.bloqueado = false
+
+
 func en_hierba_alta(casilla: Vector2i) -> bool:
 	return hierba_alta != null and hierba_alta.get_cell_source_id(casilla) != -1
 
@@ -107,7 +155,8 @@ func _al_terminar_paso(casilla: Vector2i) -> void:
 		return
 	if not en_hierba_alta(casilla):
 		return
-	_soplar_hierba(casilla)
+	if not en_agua(casilla):
+		_soplar_hierba(casilla)
 	if jugador.bloqueado or not EstadoJuego.equipo_puede_luchar():
 		return
 	if rng.randi_range(1, 100) <= prob_encuentro:
@@ -116,7 +165,8 @@ func _al_terminar_paso(casilla: Vector2i) -> void:
 
 ## Sale un dino de la tabla del parche donde está `casilla`.
 func encuentro_salvaje(casilla: Vector2i) -> int:
-	var sorteo: Dictionary = Salvajes.sortear(Salvajes.tabla(nombre_mapa(), casilla), rng)
+	var mapa: String = nombre_mapa() + (SUFIJO_AGUA if en_agua(casilla) else "")
+	var sorteo: Dictionary = Salvajes.sortear(Salvajes.tabla(mapa, casilla), rng)
 	if sorteo.is_empty():
 		return -1
 	jugador.bloqueado = true

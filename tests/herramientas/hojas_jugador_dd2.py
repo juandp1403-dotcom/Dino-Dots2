@@ -131,7 +131,9 @@ RIO: dict[str, int] = {
     # Aldea Tres Ríos, Río Grande y el Pantano. El Tejedor va encorvado; los Estruendo son jóvenes, Bombo grandote.
     "tejedor_de_redes": 29, "remera": 30, "vecina_perdida": 30, "cazador_de_luciernagas": 31, "nino_de_la_aldea": 22,
     "bombo": 31, "platillo": 29, "cascabel": 27, "matraca": 26, "guerrero_del_rio": 32, "guerrera_del_rio": 30,
-    "guerrero_de_la_tormenta": 32,
+    "guerrero_de_la_tormenta": 32, "chaman_de_la_tormenta": 31,
+    # Los del Pantano: Pandero es alta; la guerrera de la Tormenta, como la del río.
+    "pandero": 32, "guerrera_de_la_tormenta": 30,
 }
 
 

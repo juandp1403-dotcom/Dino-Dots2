@@ -42,6 +42,8 @@ const TEJEDOR: Array = [&"entrenador_tres_rios_tejedor", [[&"ferroboa", 16]], {
 	"gana": "Un nudo bien hecho no se suelta. Como tú, en el suelo.",
 }]
 
+## Abajo, entre las balsas, el río sigue hacia el Río Grande: solo montado en un dino acuático (NivelDD2).
+
 ## Los Estruendo (personajes.md): [bandera, equipo, textos].
 const PLATILLO: Array = [&"entrenador_estruendo_platillo", [[&"dunkletipus", 15]], {
 	"reto": "¡¡SILENCIO!! …No, espera, eso lo digo yo. ¡¡RUIDO!!",
@@ -77,9 +79,11 @@ const RUTA_ESCENARIO: String = "res://assets/sprites/mapas/objetos/escenario_est
 const PIE_ESCENARIO: Vector2 = Vector2(240, 176)
 const CASILLAS_ESCENARIO: Array[Vector2i] = [Vector2i(14, 10), Vector2i(15, 10), Vector2i(16, 10)]
 const TEXTO_ESCENARIO: String = "Un tambor enorme de piel de Mamuthus. ¡BUM!"
-## La red de orilla a orilla, en la laguna de abajo.
+## La red de orilla a orilla, atada entre las dos balsas de abajo: cierra el río hacia el Río Grande.
 const RUTA_RED: String = "res://assets/sprites/mapas/objetos/red_estruendo.png"
-const CENTRO_RED: Vector2 = Vector2(240, 232)
+const CENTRO_RED: Vector2 = Vector2(232, 280)
+const CASILLAS_RED: Array[Vector2i] = [Vector2i(12, 17), Vector2i(13, 17), Vector2i(14, 17), Vector2i(15, 17), Vector2i(16, 17)]
+const TEXTO_RED: String = "Una red de orilla a orilla, llena de banderitas. No pasa ni un pez… ni nadie."
 
 ## Guerreros de la tribu del Río: [bandera, equipo, textos].
 const GUERRERO: Array = [&"entrenador_rio_guerrero", [[&"dunkletipus", 16], [&"ictiorey", 16]], {
@@ -107,7 +111,6 @@ const CAUDAL: Array = [&"lider_caudal_vencido",
 }]
 const NOMBRE_CAUDAL: String = "Caudal"
 const BANDERA_TROFEO: StringName = &"trofeo_escama_rio"
-const BANDERA_MONTAR: StringName = &"habilidad_montar_acuatico"
 ## Dónde espera Caudal: en la orilla mientras los Estruendo ocupan su plataforma; luego, en el centro.
 const CASILLA_CAUDAL_PLATAFORMA: Vector2i = Vector2i(15, 10)
 ## Los guerreros, en las esquinas de abajo de la plataforma (vigilan los tablones de los lados).
@@ -229,10 +232,11 @@ func _poner_escenario() -> void:
 	red.texture = TexturaHD.cargar(RUTA_RED)
 	red.position = CENTRO_RED
 	$Entidades.add_child(red)
-	$Entidades.move_child(red, 0)
 	TexturaHD.filtrar(red)
 	for casilla: Vector2i in CASILLAS_ESCENARIO:
 		tambores.append(poner_examinable(casilla, TEXTO_ESCENARIO))
+	for casilla: Vector2i in CASILLAS_RED:
+		tambores.append(poner_examinable(casilla, TEXTO_RED))
 
 
 # ------------------------------------------------------------------ LOS ESTRUENDO

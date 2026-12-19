@@ -52,6 +52,23 @@ const TABLA_TRES_RIOS: Dictionary = {
 		{"especie": &"fulgopetauro", "peso": 6, "min": 16, "max": 18},
 	],
 }
+## Río Grande (mundo.md 10, mapa 3; 17–20): los juncos de las islas y, montado, el agua profunda (sufijo "_agua",
+## NivelDD2.SUFIJO_AGUA). Diploquake y Stygiferro, raros desde el 17; Shastatitan, raro desde el 18.
+const TABLA_RIO_GRANDE: Dictionary = {
+	COMUN: [
+		{"especie": &"manglespino", "peso": 80, "min": 17, "max": 20},
+		{"especie": &"diploquake", "peso": 10, "min": 17, "max": 20},
+		{"especie": &"stygiferro", "peso": 10, "min": 17, "max": 20},
+	],
+}
+const TABLA_RIO_GRANDE_AGUA: Dictionary = {
+	COMUN: [
+		{"especie": &"ictiorey", "peso": 42, "min": 17, "max": 20},
+		{"especie": &"dunkletipus", "peso": 42, "min": 17, "max": 20},
+		{"especie": &"spirokraken", "peso": 10, "min": 17, "max": 20},
+		{"especie": &"shastatitan", "peso": 6, "min": 18, "max": 20},
+	],
+}
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -118,6 +135,8 @@ const TABLAS: Dictionary = {
 	"bosque_hondo_2": TABLA_HONDO,
 	"puerto_junco": TABLA_PUERTO,
 	"aldea_tres_rios": TABLA_TRES_RIOS,
+	"rio_grande": TABLA_RIO_GRANDE,
+	"rio_grande_agua": TABLA_RIO_GRANDE_AGUA,
 }
 
 const PARCHES: Dictionary = {

@@ -38,6 +38,7 @@ const RUTA_PUERTO_CABANA_REMO: String = "res://scenes/niveles/puerto_cabana_remo
 const RUTA_ALDEA_TRES_RIOS: String = "res://scenes/niveles/aldea_tres_rios.tscn"
 const RUTA_TRES_RIOS_CARPA_RUFINA: String = "res://scenes/niveles/tres_rios_carpa_rufina.tscn"
 const RUTA_TRES_RIOS_CARPA_HARRY: String = "res://scenes/niveles/tres_rios_carpa_harry.tscn"
+const RUTA_RIO_GRANDE: String = "res://scenes/niveles/rio_grande.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -86,6 +87,7 @@ const VECINOS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Ve
 ## Dino-dots 2 (el dibujo es el fondo de Gemini; las letras solo dicen por dónde se camina):
 ##   M no se pasa (roca, árbol, tienda, mueble…)   . se camina   w hierba alta (salen dinos salvajes)
 ##   i hielo resbaladizo (el jugador patina hasta chocar o pisar suelo firme; capa Hielo)
+##   a agua (solo se cruza montado en un dino acuático; capa Agua)   d agua profunda (igual, y salen salvajes)
 const CAMINO: String = "=NSU"
 const SUELO: Dictionary = {",": Casilla.FLORES}
 const OBSTACULOS: Dictionary = {
@@ -1270,7 +1272,8 @@ const NIVELES: Array[Dictionary] = [
 		# orilla de en medio. En la laguna, la plataforma de combate de la tribu (13-17,10-12), unida a las dos
 		# orillas por una pasarela (fila 10) que sigue a la izquierda hacia Puerto Junco. Abajo a la izquierda, la
 		# carpa de juncos de Rufina (2-6,11-14); a la derecha, la carpa verde de Harry (23-27,11-14). Canoas y balsas
-		# amarradas y juncos altos en las dos orillas de abajo (los parches de hierba).
+		# amarradas y juncos altos en las dos orillas de abajo (los parches de hierba). Abajo, entre las balsas, el
+		# río sigue hacia el Río Grande (agua: solo montado en un dino acuático).
 		"mapa": [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
@@ -1288,10 +1291,10 @@ const NIVELES: Array[Dictionary] = [
 			"wwMMMMM.MMMMMMMMMMMMM..MMMMM.w",
 			"wwMM..M.MMMMMMMMMMMMM.MM..MMww",
 			"wwMM....MMMMMMMMMMMMM.....MMww",
-			"wwwwwww.MMMMMMMMMMMMM.wwwwwwww",
-			"wwwwwww.MMMMMMMMMMMMM.wwwwwwww",
-			"wwwwwww.MMMMMMMMMMMMM.wwwwwwww",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"wwwwwww.aaaaaaaaaaaaa.wwwwwwww",
+			"wwwwwww.MMMMaaaaaMMMM.wwwwwwww",
+			"wwwwwww.MMMMaaaaaMMMM.wwwwwwww",
+			"MMMMMMMMMMMMaaaaaMMMMMMMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
@@ -1299,9 +1302,11 @@ const NIVELES: Array[Dictionary] = [
 			"JuntoRufina": [Vector2i(7, 11), Vector2i.LEFT],
 			"CarpaRufina": [Vector2i(4, 15), Vector2i.DOWN],
 			"CarpaHarry": [Vector2i(24, 15), Vector2i.DOWN],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
 		},
 		"salidas": {
 			"SalidaOeste": [Vector2i(0, 10), RUTA_PUERTO_JUNCO, "Este"],
+			"SalidaSur": [Vector2i(14, 19), RUTA_RIO_GRANDE, "Norte", 5],
 			"PuertaRufina": [Vector2i(4, 14), RUTA_TRES_RIOS_CARPA_RUFINA, "Sur"],
 			"PuertaRufina2": [Vector2i(5, 14), RUTA_TRES_RIOS_CARPA_RUFINA, "Sur"],
 			"PuertaHarry": [Vector2i(24, 14), RUTA_TRES_RIOS_CARPA_HARRY, "Sur"],
@@ -1318,6 +1323,53 @@ const NIVELES: Array[Dictionary] = [
 			"Caudal": [Vector2i(22, 9), "caudal", Vector2i.LEFT, "Caudal"],
 			"Guerrero": [Vector2i(13, 12), "guerrero_del_rio", Vector2i.UP, "Guerrero del río"],
 			"Guerrera": [Vector2i(17, 12), "guerrera_del_rio", Vector2i.UP, "Guerrera del río"],
+		},
+	},
+	{
+		"nombre": "RioGrande",
+		"escena": RUTA_RIO_GRANDE,
+		"script": "res://scripts/niveles/rio_grande.gd",
+		# Río Grande (mundo.md 10, mapa 3): no es un pueblo; se recorre montado en un dino acuático. Baja de Aldea
+		# Tres Ríos por el arroyo de arriba (14-16,0) y se ensancha entre orillas de juncos: dos balsas amarradas
+		# (11-14,4 y 20-23,7-8), la isla de juncos del centro (12-18,9-12) y otra pequeña (20-25,12-13). Abajo a la
+		# izquierda, en el Gran Lago, la isla de la pirámide (0-10,13-18) con las canoas de sus guardianes
+		# (10-15,15-19): no se desembarca ahí. El agua oscura (d) es profunda: ahí salen los dinos de agua. Por
+		# abajo (14-20,19) el río sigue hacia el Pantano Relámpago.
+		"mapa": [
+			"MMMMMMMMMMMMMMaaaMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMaaaMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMaMaMMMMMMMMMMMMM",
+			"MMMMMMMM.....aaaa......MMMMMMM",
+			"MMMMMMM....MMMMaaM......MMMMMM",
+			"MMMMMwwww.aMMMaaaaaaa....MMMMM",
+			"MMMMwwwww.adddaaaaaaaa....MMMM",
+			"wwwwwwwww.adddaaaaaaaMMM..MMMM",
+			"wwwwwwwM.aadddMMMMMaMMMM..MMMM",
+			"wwwwww.aaddddMMwwwwdddddddMMMM",
+			"wwM...adddddaMMwwwwdddddddMMMM",
+			"dddddddddddd...wwwwddddMMaMMMM",
+			"ddddddddddddMM....MaawwwwaMMMM",
+			"aaaaMMMMddddaaaaaaaa..M..aMMMM",
+			"MMMMMMMMMMaaaaaadddddaaaaaMMMM",
+			"MMMMMMMMMMMaaMaadddddaawwwMMMM",
+			"MMMMMMMMMMMMMMMMdddddawwwwwMMw",
+			"MMMMMMMMMMMMMMMMaaaaawwwwwwwww",
+			"MMMMMMMMMMMMMMaaaaaaawwwwwwwww",
+			"MMMMMMMMMMMMMMaaaaaaawwwwwwwww",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(15, 1), Vector2i.DOWN],
+			"Norte": [Vector2i(15, 1), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(15, 0), RUTA_ALDEA_TRES_RIOS, "Sur", 3],
+			"SalidaSur": [Vector2i(17, 19), "", "", 7],
+		},
+		"npcs": {
+			"Remera": [Vector2i(12, 4), "remera", Vector2i.UP, "Remera de canoa"],
+			"Pescador": [Vector2i(21, 7), "pescador_del_muelle", Vector2i.LEFT, "Pescador"],
+			"Chaman": [Vector2i(17, 12), "chaman_de_la_tormenta", Vector2i.LEFT, "Chamán de la tormenta"],
+			"Remera2": [Vector2i(24, 13), "remera", Vector2i.LEFT, "Remera de canoa"],
 		},
 	},
 	{
@@ -1478,7 +1530,9 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 	_hijo(raiz, fondo, "Fondo", raiz)
 	var suelo: TileMapLayer = _capa(raiz, "Suelo", tileset)
 	var obstaculos: TileMapLayer = _capa(raiz, "Obstaculos", tileset)
-	var hierba: TileMapLayer = _capa(raiz, "HierbaAlta", tileset) if "w" in "".join(mapa) else null
+	var todo: String = "".join(mapa)
+	var hierba: TileMapLayer = _capa(raiz, "HierbaAlta", tileset) if "w" in todo or "d" in todo else null
+	var agua: TileMapLayer = _capa(raiz, "Agua", tileset) if "a" in todo or "d" in todo else null
 	var hielo: TileMapLayer = _capa(raiz, "Hielo", tileset) if "i" in "".join(mapa) else null
 	var entidades: Node2D = _hijo(raiz, Node2D.new(), "Entidades", raiz)
 	entidades.y_sort_enabled = true
@@ -1494,8 +1548,10 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 			suelo.set_cell(celda, 0, _coords_atlas(_casilla_suelo(mapa, celda)))
 			if OBSTACULOS.has(c):
 				obstaculos.set_cell(celda, 0, _coords_atlas(OBSTACULOS[c]))
-			if c == "w":
+			if c == "w" or c == "d":
 				hierba.set_cell(celda, 0, _coords_atlas(Casilla.PASTO_2))
+			if c == "a" or c == "d":
+				agua.set_cell(celda, 0, _coords_atlas(Casilla.PASTO_2))
 			if c == "i":
 				hielo.set_cell(celda, 0, _coords_atlas(Casilla.PASTO_2))
 
