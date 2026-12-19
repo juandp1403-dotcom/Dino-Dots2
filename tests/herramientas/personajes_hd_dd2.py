@@ -101,7 +101,8 @@ def borde_al_vaho(rgba: np.ndarray, zona: tuple[int, int, int, int]) -> np.ndarr
 
 
 def hacer_retratos(vistos: list) -> None:
-    fuentes = {n: REFERENCIAS / f"{n}.png" for n in ["jugador", "jugadora", *retratos.NPC_TUNDRA]}
+    fuentes = {n: REFERENCIAS / f"{n}.png" for n in ["jugador", "jugadora"]}
+    fuentes.update({n: retratos.fuente_tundra(n) for n in retratos.NPC_TUNDRA})
     fuentes.update({n: retratos.DISENOS / f"{n}.png" for n in retratos.NUEVOS_TUNDRA})
     for nombre, ruta in fuentes.items():
         relativa = f"personajes/retratos/{nombre}.png"

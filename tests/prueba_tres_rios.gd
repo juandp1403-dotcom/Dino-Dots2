@@ -13,7 +13,7 @@ const BOMBO: Vector2i = Vector2i(15, 11)
 const TEJEDOR: Vector2i = Vector2i(24, 8)
 const NINO: Vector2i = Vector2i(8, 8)
 const CAUDAL_ORILLA: Vector2i = Vector2i(22, 9)
-const CAUDAL_PLATAFORMA: Vector2i = Vector2i(15, 10)
+const CAUDAL_PLATAFORMA: Vector2i = Vector2i(15, 11)
 const GUERRERO: Vector2i = Vector2i(13, 12)
 const GUERRERA: Vector2i = Vector2i(17, 12)
 
@@ -65,7 +65,12 @@ func _llegada() -> void:
 	comprobar(oeste.destino == ESCENA_PUERTO and oeste.punto_destino == &"Este", "…y por ella se vuelve al puerto")
 	comprobar(nivel.get_node_or_null("Entidades/Escenario") != null and nivel.get_node_or_null("Entidades/Red") != null,
 		"El escenario y la red de los Estruendo están puestos")
-	comprobar(not jugador.casilla_libre(Vector2i(15, 10)), "Los tambores tapan el centro de la plataforma")
+	comprobar(not jugador.casilla_libre(Vector2i(15, 9)), "Los tambores están al fondo de la plataforma")
+	var pasarela: bool = true
+	for x: int in range(0, 30):
+		pasarela = pasarela and jugador.casilla_libre(Vector2i(x, 10))
+	comprobar(pasarela, "La pasarela cruza entera: se pasa por delante de los tambores")
+	comprobar(jugador.casilla_libre(Vector2i(14, 11)) and jugador.casilla_libre(Vector2i(16, 11)), "A Bombo se llega por los dos lados")
 	comprobar(not nivel.guerrero.visible and not nivel.guerrera.visible, "Los guerreros no están mientras sigan los Estruendo")
 	jugador.colocar(Vector2i(15, 12), Vector2i.UP)
 	comprobar(nivel._escenario_combate() == "caudal", "En la plataforma se lucha en el círculo de la tribu")

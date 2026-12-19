@@ -102,6 +102,14 @@ def paleta_corta(pix: np.ndarray, colores: int = COLORES_RETRATO) -> np.ndarray:
 
 ## Personajes nuevos de la tundra: diseños de Gemini aprobados por el autor, con fondo magenta.
 DISENOS = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj tundra" / "caminar"
+## Diseños de Gemini sobre magenta con proporciones normales (no chibi) para el combate: si existe el de alguien
+## de `NPC_TUNDRA`, su retrato sale de ahí y no de la referencia del autor (Chispa, niña: sigue siendo niña).
+DISENOS_RETRATO = DISENOS.parent / "disenos"
+
+
+def fuente_tundra(nombre: str) -> Path:
+    diseno = DISENOS_RETRATO / f"{nombre}.png"
+    return diseno if diseno.exists() else FUENTE / f"{nombre}.png"
 NUEVOS_TUNDRA = {"rival_chica": 88, "cazador": 88, "pescadora_del_hielo": 88, "guerrero_del_hielo": 88,
                  "guerrera_del_hielo": 88, "explorador": 88, "nino_de_la_tribu": 72}
 
@@ -140,7 +148,8 @@ def sin_magenta(ruta: Path) -> np.ndarray:
 
 def tundra(vista: Path | None) -> None:
     hechos = []
-    fuentes = [(n, a, lambda n: nativa_rgba(FUENTE / f"{n}.png", sin_damero(FUENTE / f"{n}.png") if n in CON_DAMERO else None))
+    fuentes = [(n, a, lambda n: sin_magenta(fuente_tundra(n)) if fuente_tundra(n).parent == DISENOS_RETRATO
+                else nativa_rgba(FUENTE / f"{n}.png", sin_damero(FUENTE / f"{n}.png") if n in CON_DAMERO else None))
                for n, a in NPC_TUNDRA.items()]
     fuentes += [(n, a, lambda n: sin_magenta(DISENOS / f"{n}.png")) for n, a in NUEVOS_TUNDRA.items()]
     for nombre, alto, leer in fuentes:

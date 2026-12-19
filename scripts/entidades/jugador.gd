@@ -57,7 +57,7 @@ const FILA_DIRECCION: Dictionary[Vector2i, int] = {
 ## jugador, la fila de los pies en un cuadro de su hoja de caminar (contando desde la cabeza, que va 24 px por
 ## encima del centro) y cuánto sube el jugador para ir de pie sobre el lomo.
 const RUTA_MONTURA: String = "res://assets/sprites/personajes/montura_agua.png"
-const PIE_MONTURA: Vector2 = Vector2(-28, -12)
+const PIE_MONTURA: Vector2 = Vector2(-28, -18)
 const PIE_EN_HOJA: float = 31.0 - 24.0
 const ALTO_MONTADO: float = -6.0
 

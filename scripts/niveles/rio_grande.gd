@@ -44,7 +44,6 @@ const CASILLAS_CANOAS: Array[Vector2i] = [Vector2i(12, 16), Vector2i(13, 15), Ve
 const BANDERA_TAMBORES: StringName = &"rio_grande_tambores_oidos"
 const TEXTO_TAMBORES: String = "Bum… bum-bum… Río abajo vuelven a sonar los tambores. Más fuertes que nunca."
 const FILA_TAMBORES: int = 15
-const TEXTO_SALIDA_SUR: String = "El río sigue hacia el Pantano Relámpago. (Próximamente)"
 
 
 func _ready() -> void:
@@ -60,8 +59,6 @@ func _ready() -> void:
 		poner_examinable(casilla, TEXTO_PIRAMIDE)
 	for casilla: Vector2i in CASILLAS_CANOAS:
 		poner_examinable(casilla, TEXTO_GUARDIAN)
-	var sur: Salida = $Salidas/SalidaSur
-	sur.mensaje_bloqueada = TEXTO_SALIDA_SUR
 
 
 func _al_terminar_paso(casilla: Vector2i) -> void:

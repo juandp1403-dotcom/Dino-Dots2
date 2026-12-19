@@ -238,8 +238,19 @@ func _retar_al_verte(npc: Npc, distancia: int) -> void:
 	for i: int in distancia - 1:
 		pasos.append(npc.direccion)
 	await npc.seguir_ruta(pasos)
+	var llegada: Vector2i = npc.casilla
 	if npc.accion.is_valid():
 		await npc.accion.call(jugador)
+	# Vuelve a su sitio: si se quedara donde llegó podría tapar un paso estrecho (la entrada del escenario del
+	# Pantano, una pasarela). Solo si sigue en el nivel y nadie lo movió durante el combate.
+	if is_instance_valid(npc) and not pasos.is_empty() and npc.casilla == llegada \
+			and not Transicion.ocupada:
+		var vuelta: Array[Vector2i] = []
+		for paso: Vector2i in pasos:
+			vuelta.append(-paso)
+		var mirada: Vector2i = npc.direccion
+		await npc.seguir_ruta(vuelta)
+		npc.mirar(mirada)
 	if is_instance_valid(jugador):
 		jugador.dejar_reaccion()
 		if not Transicion.ocupada:

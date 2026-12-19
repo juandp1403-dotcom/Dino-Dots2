@@ -39,6 +39,9 @@ const RUTA_ALDEA_TRES_RIOS: String = "res://scenes/niveles/aldea_tres_rios.tscn"
 const RUTA_TRES_RIOS_CARPA_RUFINA: String = "res://scenes/niveles/tres_rios_carpa_rufina.tscn"
 const RUTA_TRES_RIOS_CARPA_HARRY: String = "res://scenes/niveles/tres_rios_carpa_harry.tscn"
 const RUTA_RIO_GRANDE: String = "res://scenes/niveles/rio_grande.tscn"
+const RUTA_PANTANO: String = "res://scenes/niveles/pantano_relampago.tscn"
+const RUTA_PANTANO_CARPA_RUFINA: String = "res://scenes/niveles/pantano_carpa_rufina.tscn"
+const RUTA_PANTANO_CARPA_HARRY: String = "res://scenes/niveles/pantano_carpa_harry.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -1273,7 +1276,9 @@ const NIVELES: Array[Dictionary] = [
 		# orillas por una pasarela (fila 10) que sigue a la izquierda hacia Puerto Junco. Abajo a la izquierda, la
 		# carpa de juncos de Rufina (2-6,11-14); a la derecha, la carpa verde de Harry (23-27,11-14). Canoas y balsas
 		# amarradas y juncos altos en las dos orillas de abajo (los parches de hierba). Abajo, entre las balsas, el
-		# río sigue hacia el Río Grande (agua: solo montado en un dino acuático).
+		# río sigue hacia el Río Grande (agua: solo montado en un dino acuático). El agua (a) es solo la del dibujo:
+		# alrededor de las canoas y de la plataforma y el río de abajo; las dos balsas se pisan y desde ellas, o
+		# desde la orilla, se monta mirando al río.
 		"mapa": [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
@@ -1287,13 +1292,13 @@ const NIVELES: Array[Dictionary] = [
 			"..MMMMM..MMMMMMMMMMMM....MM.MM",
 			"..............................",
 			".MMMMM..MMMMM.....MMM....M....",
-			"wwMMMMM.MMMMM.....MMM...MMMM..",
-			"wwMMMMM.MMMMMMMMMMMMM..MMMMM.w",
-			"wwMM..M.MMMMMMMMMMMMM.MM..MMww",
-			"wwMM....MMMMMMMMMMMMM.....MMww",
-			"wwwwwww.aaaaaaaaaaaaa.wwwwwwww",
-			"wwwwwww.MMMMaaaaaMMMM.wwwwwwww",
-			"wwwwwww.MMMMaaaaaMMMM.wwwwwwww",
+			"wwMMMMM.MaaaM.....aaa...MMMM..",
+			"wwMMMMM.Maaaaaaaaaaaa..MMMMM.w",
+			"wwMM..M.MMMaaaaaaaMMM.MM..MMww",
+			"wwMM.....MMMaaaaaMMMM.....MMww",
+			"wwwwwww.....aaaaaa....wwwwwwww",
+			"wwwwwww.....aaaaa.....wwwwwwww",
+			"wwwwwww.....aaaaa.....wwwwwwww",
 			"MMMMMMMMMMMMaaaaaMMMMMMMMMMMMM",
 		],
 		"puntos": {
@@ -1339,8 +1344,8 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMMMaaaMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMaaaMMMMMMMMMMMMM",
 			"MMMMMMMMMMMMMMaMaMMMMMMMMMMMMM",
-			"MMMMMMMM.....aaaa......MMMMMMM",
-			"MMMMMMM....MMMMaaM......MMMMMM",
+			"MMMMMMMM.....aaaaa.....MMMMMMM",
+			"MMMMMMM....MMMMaaa...a..MMMMMM",
 			"MMMMMwwww.aMMMaaaaaaa....MMMMM",
 			"MMMMwwwww.adddaaaaaaaa....MMMM",
 			"wwwwwwwww.adddaaaaaaaMMM..MMMM",
@@ -1360,10 +1365,11 @@ const NIVELES: Array[Dictionary] = [
 		"puntos": {
 			"Inicio": [Vector2i(15, 1), Vector2i.DOWN],
 			"Norte": [Vector2i(15, 1), Vector2i.DOWN],
+			"Sur": [Vector2i(17, 18), Vector2i.UP],
 		},
 		"salidas": {
 			"SalidaNorte": [Vector2i(15, 0), RUTA_ALDEA_TRES_RIOS, "Sur", 3],
-			"SalidaSur": [Vector2i(17, 19), "", "", 7],
+			"SalidaSur": [Vector2i(17, 19), RUTA_PANTANO, "Rio", 7],
 		},
 		"npcs": {
 			"Remera": [Vector2i(12, 4), "remera", Vector2i.UP, "Remera de canoa"],
@@ -1422,6 +1428,124 @@ const NIVELES: Array[Dictionary] = [
 		},
 		"salidas": {
 			"Salida": [Vector2i(7, 9), RUTA_ALDEA_TRES_RIOS, "CarpaHarry", 3],
+		},
+	},	{
+		"nombre": "PantanoRelampago",
+		"escena": RUTA_PANTANO,
+		"script": "res://scripts/niveles/pantano_relampago.gd",
+		# Pantano Relámpago (mundo.md 10, mapa 4; historia.md, capítulo 3, escenas 5-7): un pueblo de cabañas sobre
+		# las raíces de un manglar, solo por agua. Se llega montado por el canal de la izquierda (0-2,8-11) hasta el
+		# muelle (3-5,9-10). Arriba, la carpa blanca de Rufina (7-10,2-6), la verde de Harry (12-16,1-5) y la cabaña
+		# grande de Centella (20-25,2-6), que espera en su puerta (22,6). Pasarelas de tablones bajan a la isla de
+		# juncos del centro (13-19,8-11) y al cruce (11-13,12-13); de ahí, una pasarela lleva al escenario de los
+		# Estruendo (20-26,12-16, tambores en la fila 13) y otra baja a la orilla de tierra (4-14,17-19), por donde
+		# se irá al desierto. Juncos entre las raíces (0-6,12-16); el agua oscura (d) es profunda.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM..MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM...MMMMMMMMMMMMMMM",
+			"MMMMMMMM..MM...MMMMMM..MMMMMMM",
+			"MMMMMMMM.....MMMMMMMM..MMMMMMM",
+			"ddaaMMMMM...MMww......MMMMMMMM",
+			"dda...MM...MMwwwww...aaaaMMMMM",
+			"dda........Mwwwww...adddaMMMMM",
+			"aaaaMMMMMM...www....aaMMMMMMMM",
+			"wwwwaaaaaaa........aaMMMMMMaaa",
+			"wwwwwwwaMMM...MMMM..MMMMMMMMda",
+			"wwwwwwwaaa....Maaaa.......Mada",
+			"wwwwwwwaa....MMaaaMM.......MMd",
+			"wwwwwwwMM...MMMMaddd......MMMd",
+			"MMMM........MMMMaddda.MMMMMMMd",
+			"MMMM.........MM.addddddddddddd",
+			"MMMM............aaddddddddaaaa",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 9), Vector2i.RIGHT],
+			"Rio": [Vector2i(1, 9), Vector2i.RIGHT],
+			"JuntoRufina": [Vector2i(10, 8), Vector2i.UP],
+			"CarpaRufina": [Vector2i(9, 7), Vector2i.DOWN],
+			"CarpaHarry": [Vector2i(13, 5), Vector2i.DOWN],
+			"Sur": [Vector2i(8, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 8), RUTA_RIO_GRANDE, "Sur"],
+			"SalidaOeste2": [Vector2i(0, 9), RUTA_RIO_GRANDE, "Sur"],
+			"SalidaOeste3": [Vector2i(0, 10), RUTA_RIO_GRANDE, "Sur"],
+			"SalidaOeste4": [Vector2i(0, 11), RUTA_RIO_GRANDE, "Sur"],
+			"SalidaSur": [Vector2i(8, 19), "", "", 7],
+			"PuertaRufina": [Vector2i(8, 6), RUTA_PANTANO_CARPA_RUFINA, "Sur"],
+			"PuertaRufina2": [Vector2i(9, 6), RUTA_PANTANO_CARPA_RUFINA, "Sur"],
+			"PuertaHarry": [Vector2i(13, 4), RUTA_PANTANO_CARPA_HARRY, "Sur"],
+			"PuertaHarry2": [Vector2i(14, 4), RUTA_PANTANO_CARPA_HARRY, "Sur"],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(10, 7), "rufina_rio", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(12, 5), "harry_rio", Vector2i.DOWN, "Harry"],
+			"Vecina": [Vector2i(4, 9), "vecina_perdida", Vector2i.DOWN, "Vecina perdida"],
+			"Cazador": [Vector2i(13, 13), "cazador_de_luciernagas", Vector2i.LEFT, "Cazador de luciérnagas"],
+			"Matraca": [Vector2i(21, 14), "matraca", Vector2i.LEFT, "Matraca"],
+			"Pandero": [Vector2i(22, 16), "pandero", Vector2i.UP, "Pandero"],
+			"Bombo": [Vector2i(24, 14), "bombo", Vector2i.LEFT, "Bombo"],
+			"Platillo": [Vector2i(25, 16), "platillo", Vector2i.UP, "Platillo"],
+			"Cascabel": [Vector2i(26, 15), "cascabel", Vector2i.LEFT, "Cascabel"],
+			"Centella": [Vector2i(22, 6), "centella", Vector2i.DOWN, "Centella"],
+			"Guerrero": [Vector2i(16, 8), "guerrero_de_la_tormenta", Vector2i.RIGHT, "Guerrero de la tormenta"],
+			"Guerrera": [Vector2i(20, 9), "guerrera_de_la_tormenta", Vector2i.LEFT, "Guerrera de la tormenta"],
+		},
+	},
+	{
+		"nombre": "PantanoCarpaRufina",
+		"escena": RUTA_PANTANO_CARPA_RUFINA,
+		"script": SCRIPT_CASA,
+		"fondo": "tienda_rio",
+		# La carpa de Rufina en el pantano: la misma carpa de telas rojas de los ríos.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM....MMMMM",
+			"MMMMMM....MMMMM",
+			"MMMMM.......MMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_PANTANO, "CarpaRufina", 3],
+		},
+	},
+	{
+		"nombre": "PantanoCarpaHarry",
+		"escena": RUTA_PANTANO_CARPA_HARRY,
+		"script": SCRIPT_CASA,
+		"fondo": "almacen_bosque",
+		# La carpa verde de Harry en el pantano: su carpa-almacén de hojas enceradas.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_PANTANO, "CarpaHarry", 3],
 		},
 	},
 ]

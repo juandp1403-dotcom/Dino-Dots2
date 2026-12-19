@@ -69,6 +69,25 @@ const TABLA_RIO_GRANDE_AGUA: Dictionary = {
 		{"especie": &"shastatitan", "peso": 6, "min": 18, "max": 20},
 	],
 }
+## Pantano Relámpago (18–21, mundo.md 10, mapa 4): juncos entre las raíces del manglar. Lambeaurorus y Glacitaurus,
+## raros (18+). En el agua profunda alrededor del pueblo, los dinos de agua del río y Ferroboa.
+const TABLA_PANTANO: Dictionary = {
+	COMUN: [
+		{"especie": &"manglespino", "peso": 34, "min": 18, "max": 21},
+		{"especie": &"ferroboa", "peso": 30, "min": 18, "max": 21},
+		{"especie": &"voltardilla", "peso": 26, "min": 18, "max": 21},
+		{"especie": &"lambeaurorus", "peso": 5, "min": 18, "max": 21},
+		{"especie": &"glacitaurus", "peso": 5, "min": 18, "max": 21},
+	],
+}
+const TABLA_PANTANO_AGUA: Dictionary = {
+	COMUN: [
+		{"especie": &"dunkletipus", "peso": 35, "min": 18, "max": 21},
+		{"especie": &"ictiorey", "peso": 30, "min": 18, "max": 21},
+		{"especie": &"ferroboa", "peso": 25, "min": 18, "max": 21},
+		{"especie": &"spirokraken", "peso": 10, "min": 19, "max": 21},
+	],
+}
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -137,6 +156,8 @@ const TABLAS: Dictionary = {
 	"aldea_tres_rios": TABLA_TRES_RIOS,
 	"rio_grande": TABLA_RIO_GRANDE,
 	"rio_grande_agua": TABLA_RIO_GRANDE_AGUA,
+	"pantano_relampago": TABLA_PANTANO,
+	"pantano_relampago_agua": TABLA_PANTANO_AGUA,
 }
 
 const PARCHES: Dictionary = {

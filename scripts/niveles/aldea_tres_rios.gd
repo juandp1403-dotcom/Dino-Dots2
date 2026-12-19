@@ -74,10 +74,13 @@ const TEXTOS_BOMBO_SE_VA: Array[String] = [
 ]
 const TEXTO_SE_VAN: String = "Los Estruendo se van remando río abajo, tocando. Los peces vuelven…"
 const BANDERA_ESTRUENDO_IDO: StringName = &"estruendo_se_fue"
-## El escenario de los Estruendo, sobre la plataforma: su pie (en píxeles del mapa) y las casillas que tapa.
+## El escenario de los Estruendo, sobre la franja de tablones de atrás de la plataforma (su pie en píxeles del
+## mapa): a su escala, los tambores llegan al pecho y las banderas pasan por encima de la gente. Se pasa por
+## delante por la pasarela. Las casillas que se miran son las de esa franja, que no se pisan.
 const RUTA_ESCENARIO: String = "res://assets/sprites/mapas/objetos/escenario_estruendo.png"
-const PIE_ESCENARIO: Vector2 = Vector2(240, 176)
-const CASILLAS_ESCENARIO: Array[Vector2i] = [Vector2i(14, 10), Vector2i(15, 10), Vector2i(16, 10)]
+const PIE_ESCENARIO: Vector2 = Vector2(242, 161)
+const ESCALA_ESCENARIO: float = 0.7
+const CASILLAS_ESCENARIO: Array[Vector2i] = [Vector2i(14, 9), Vector2i(15, 9), Vector2i(16, 9)]
 const TEXTO_ESCENARIO: String = "Un tambor enorme de piel de Mamuthus. ¡BUM!"
 ## La red de orilla a orilla, atada entre las dos balsas de abajo: cierra el río hacia el Río Grande.
 const RUTA_RED: String = "res://assets/sprites/mapas/objetos/red_estruendo.png"
@@ -112,7 +115,7 @@ const CAUDAL: Array = [&"lider_caudal_vencido",
 const NOMBRE_CAUDAL: String = "Caudal"
 const BANDERA_TROFEO: StringName = &"trofeo_escama_rio"
 ## Dónde espera Caudal: en la orilla mientras los Estruendo ocupan su plataforma; luego, en el centro.
-const CASILLA_CAUDAL_PLATAFORMA: Vector2i = Vector2i(15, 10)
+const CASILLA_CAUDAL_PLATAFORMA: Vector2i = Vector2i(15, 11)
 ## Los guerreros, en las esquinas de abajo de la plataforma (vigilan los tablones de los lados).
 const CASILLA_GUERRERO: Vector2i = Vector2i(13, 12)
 const CASILLA_GUERRERA: Vector2i = Vector2i(17, 12)
@@ -216,8 +219,8 @@ func _ocultar(npc: Npc) -> void:
 	npc.colocar(Vector2i(-4, -4), Vector2i.DOWN)
 
 
-## El escenario (tambores, banderas y conchas) sobre la plataforma y la red de orilla a orilla. Los tambores
-## tapan la fila de la pasarela por el medio; por los tablones de abajo se rodean.
+## El escenario (tambores, banderas y conchas) al fondo de la plataforma y la red de orilla a orilla. La pasarela
+## queda libre: se pasa por delante de los tambores.
 func _poner_escenario() -> void:
 	escenario = Sprite2D.new()
 	escenario.name = "Escenario"
@@ -225,6 +228,7 @@ func _poner_escenario() -> void:
 	escenario.centered = false
 	escenario.offset = Vector2(-escenario.texture.get_width() / 2.0, -escenario.texture.get_height())
 	escenario.position = PIE_ESCENARIO
+	escenario.scale = Vector2.ONE * ESCALA_ESCENARIO
 	$Entidades.add_child(escenario)
 	TexturaHD.filtrar(escenario)
 	red = Sprite2D.new()

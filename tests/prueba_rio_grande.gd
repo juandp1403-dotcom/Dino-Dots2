@@ -8,8 +8,8 @@ extends PruebaNivel
 const ESCENA_ALDEA: String = "res://scenes/niveles/aldea_tres_rios.tscn"
 const ESCENA_RIO: String = "res://scenes/niveles/rio_grande.tscn"
 const RUTA_PRUEBA: String = "user://prueba_rio_grande.json"
-## En Tres Ríos: la orilla de abajo a la izquierda, mirando al agua de entre las balsas.
-const ORILLA_ALDEA: Vector2i = Vector2i(7, 16)
+## En Tres Ríos: la balsa de abajo a la izquierda, mirando al agua del río.
+const ORILLA_ALDEA: Vector2i = Vector2i(11, 16)
 const REMERA: Vector2i = Vector2i(12, 4)
 const PESCADOR: Vector2i = Vector2i(21, 7)
 const CHAMAN: Vector2i = Vector2i(17, 12)
@@ -53,7 +53,7 @@ func _montar_en_la_aldea() -> void:
 	nivel.prob_encuentro = 0
 	var sur: Node = nivel.get_node("Salidas/SalidaSur")
 	comprobar(sur.destino == ESCENA_RIO and sur.punto_destino == &"Norte", "Por el río de abajo se baja al Río Grande")
-	comprobar(nivel.en_agua(Vector2i(8, 16)) and not nivel.en_agua(ORILLA_ALDEA), "Entre las balsas hay agua; la orilla es tierra")
+	comprobar(nivel.en_agua(Vector2i(12, 16)) and not nivel.en_agua(ORILLA_ALDEA) and not nivel.en_agua(Vector2i(20, 16)), "Entre las balsas hay agua; la balsa y la orilla son tierra")
 	comprobar(not jugador.casilla_libre(Vector2i(14, 17)), "Mientras sigan los Estruendo, su red cierra el río")
 	await _pedir_montar()
 	comprobar(_texto_dialogo() == nivel.TEXTO_AGUA, "Sin la habilidad de Caudal, el agua solo se mira (%s)" % _texto_dialogo())
@@ -101,7 +101,7 @@ func _rio() -> void:
 	comprobar(jugador.casilla == Vector2i(15, 1) and jugador.montado, "Se llega por el arroyo, ya montado")
 	var norte: Node = nivel.get_node("Salidas/SalidaNorte")
 	comprobar(norte.destino == ESCENA_ALDEA and norte.punto_destino == &"Sur", "…y por él se vuelve a la aldea")
-	comprobar(nivel.get_node("Salidas/SalidaSur").destino == "", "El río hacia el pantano: próximamente")
+	comprobar(nivel.get_node("Salidas/SalidaSur").destino == "res://scenes/niveles/pantano_relampago.tscn", "Río abajo se llega al Pantano Relámpago")
 	comprobar(nivel.en_hierba_alta(Vector2i(5, 11)) and nivel.en_agua(Vector2i(5, 11)), "El agua oscura es profunda (salen salvajes)")
 	comprobar(not nivel.en_hierba_alta(Vector2i(15, 3)), "…y la clara, no")
 	var vigilan: Array = nivel.vigias.keys().map(func(n: Node) -> String: return n.name)

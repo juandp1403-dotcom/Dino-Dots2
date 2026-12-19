@@ -48,6 +48,9 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"tres_rios_carpa_rufina": "Ríos · Carpa de Rufina",
 	"tres_rios_carpa_harry": "Ríos · Carpa de Harry",
 	"rio_grande": "Ríos · Río Grande",
+	"pantano_relampago": "Ríos · Pantano Relámpago",
+	"pantano_carpa_rufina": "Ríos · Carpa de Rufina",
+	"pantano_carpa_harry": "Ríos · Carpa de Harry",
 }
 
 const PERSONAJE_HOMBRE: String = "hombre"
