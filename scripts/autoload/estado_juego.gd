@@ -108,6 +108,8 @@ var vuelve_derrotado: bool = false
 var stats_especies: Dictionary = {}
 var banderas: Dictionary[StringName, bool] = {}
 var escena_actual: String = ""
+## Lugares del Mapa (MapaMundo.LUGARES) que el jugador ya pisó, en el orden en que llegó.
+var lugares_visitados: Array[StringName] = []
 var posicion_jugador: Vector2i = Vector2i.ZERO
 var direccion_jugador: Vector2i = Vector2i.DOWN
 ## El último al que venció el jugador (se lee al continuar la partida).
@@ -153,6 +155,7 @@ func reiniciar() -> void:
 	stats_especies = {}
 	banderas = {}
 	escena_actual = ""
+	lugares_visitados = []
 	posicion_jugador = Vector2i.ZERO
 	direccion_jugador = Vector2i.DOWN
 	ultimo_rival = ""
@@ -462,6 +465,32 @@ func comprar(id: StringName, precio: int) -> bool:
 
 # --- Banderas ---
 
+## Anota el lugar del Mapa al que pertenece un nivel (los interiores cuentan como su pueblo).
+func visitar_lugar(escena: String) -> void:
+	var id: StringName = MapaMundo.lugar_de_escena(escena)
+	if id != &"" and id not in lugares_visitados:
+		lugares_visitados.append(id)
+
+
+func lugar_visitado(id: StringName) -> bool:
+	return id in lugares_visitados
+
+
+## Partidas guardadas antes del Mapa: cuenta como visitado todo el camino (sin los santuarios) hasta el
+## lugar donde está el jugador.
+func _visitados_de_antes() -> void:
+	var actual: StringName = MapaMundo.lugar_de_escena(escena_actual)
+	if actual == &"":
+		return
+	for id: StringName in MapaMundo.LUGARES:
+		if MapaMundo.LUGARES[id]["tipo"] != MapaMundo.Tipo.SANTUARIO:
+			lugares_visitados.append(id)
+		if id == actual:
+			break
+	if actual not in lugares_visitados:
+		lugares_visitados.append(actual)
+
+
 func bandera(nombre: StringName) -> bool:
 	return banderas.get(nombre, false)
 
@@ -522,6 +551,7 @@ func a_diccionario() -> Dictionary:
 		"stats_especies": stats_especies.duplicate(true),
 		"banderas": banderas_datos,
 		"escena_actual": escena_actual,
+		"lugares_visitados": lugares_visitados.map(func(id: StringName) -> String: return String(id)),
 		"posicion_jugador": [posicion_jugador.x, posicion_jugador.y],
 		"direccion_jugador": [direccion_jugador.x, direccion_jugador.y],
 		"ultimo_rival": ultimo_rival,
@@ -728,6 +758,15 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	for nombre: String in datos.get("banderas", {}):
 		banderas[StringName(nombre)] = bool(datos["banderas"][nombre])
 	escena_actual = datos.get("escena_actual", "")
+	if datos.has("lugares_visitados"):
+		for id: String in datos["lugares_visitados"]:
+			if MapaMundo.LUGARES.has(StringName(id)) and StringName(id) not in lugares_visitados:
+				lugares_visitados.append(StringName(id))
+	else:
+		_visitados_de_antes()
+	# Partidas de antes del Mapa en la mochila: la madre ya lo había dado.
+	if bandera(BANDERA_MAPA_DE_MADRE) and cantidad_objeto(Objetos.MAPA) == 0:
+		mochila[Objetos.MAPA] = 1
 	var pos: Array = datos.get("posicion_jugador", [0, 0])
 	posicion_jugador = Vector2i(int(pos[0]), int(pos[1]))
 	var dir: Array = datos.get("direccion_jugador", [0, 1])

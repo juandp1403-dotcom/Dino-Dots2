@@ -44,6 +44,7 @@ func _hablar_madre(_jugador: Node) -> void:
 		await madre.mostrar_emote(&"corazon", 0.8)
 		await madre.decir(textos.slice(0, 2))
 		EstadoJuego.poner_bandera(EstadoJuego.BANDERA_MAPA_DE_MADRE)
+		EstadoJuego.agregar_objeto(Objetos.MAPA)
 		Sonido.efecto(&"objeto")
 		await Dialogo.decir(TEXTO_RECIBE_MAPA)
 		await madre.decir(textos[2])

@@ -37,6 +37,8 @@ var _menu_activo: MenuOpciones = null
 var pantalla_equipo: PantallaEquipo = null
 ## Para las pruebas: la mochila abierta (o null).
 var mochila: PantallaMochila = null
+## Para las pruebas: el Mapa abierto (o null).
+var mapa: PantallaMapa = null
 ## Para las pruebas: la Dinorecorder abierta (o null).
 var dinorecorder: PantallaDinorecorder = null
 ## Las opciones que se ven (Opcion), en orden.
@@ -160,6 +162,16 @@ func _ver_mochila() -> void:
 	_caja_ayuda.visible = true
 
 
+# ------------------------------------------------------------------ MAPA
+
+func _ver_mapa() -> void:
+	mapa = PantallaMapa.new()
+	add_child(mapa)
+	await mapa.abrir()
+	mapa.queue_free()
+	mapa = null
+
+
 # ------------------------------------------------------------------ DINORECORDER
 
 func _ver_dinorecorder() -> void:
@@ -175,6 +187,9 @@ func _ver_dinorecorder() -> void:
 
 
 func _usar_objeto(id: StringName) -> void:
+	if id == Objetos.MAPA:
+		await _ver_mapa()
+		return
 	if Objetos.es_clave(id):
 		await Dialogo.decir(Objetos.texto_al_usar(id))
 		return

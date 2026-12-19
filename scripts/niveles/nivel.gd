@@ -36,6 +36,7 @@ func _ready() -> void:
 			marcador = puntos.get_node(String(PUNTO_INICIO)) as Marker2D
 		jugador.colocar(Jugador.a_casilla(marcador.position), marcador.get_meta(&"direccion", Vector2i.UP))
 	EstadoJuego.escena_actual = scene_file_path
+	EstadoJuego.visitar_lugar(scene_file_path)
 	_guardar_posicion()
 
 	var rect: Rect2i = suelo.get_used_rect()

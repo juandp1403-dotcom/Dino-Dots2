@@ -34,9 +34,10 @@ const HOJA_ROBLE: StringName = &"hoja_roble"
 const PLUMA_VIENTO: StringName = &"pluma_viento"
 const ESCAMA_RIO: StringName = &"escama_rio"
 const RAYO_AMBAR: StringName = &"rayo_ambar"
+const MAPA: StringName = &"mapa"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, MAPA]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
 const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
@@ -73,6 +74,8 @@ const DATOS: Dictionary = {
 	RAYO_AMBAR: {"nombre": "Rayo de ámbar", "cura": 0, "clave": true,
 			"descripcion": "Trofeo de la tribu de la Tormenta. Centella lo da a quien la vence en el Pantano Relámpago. En el centro lleva una piedrita roja.",
 			"al_usar": "Zumba bajito, como una tormenta lejana. Con las otras piedritas, zumba más."},
+	MAPA: {"nombre": "Mapa", "cura": 0, "clave": true,
+			"descripcion": "El mapa que te dio mamá, en piel curtida: todo el territorio, sus pueblos y sus rutas. Úsalo para ver dónde estás y por dónde seguir."},
 }
 
 
