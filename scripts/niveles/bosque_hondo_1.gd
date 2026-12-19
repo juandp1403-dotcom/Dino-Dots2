@@ -40,6 +40,12 @@ const TEXTO_BELLOTA_DESPUES: String = "Raíces y Terrazas la vamos a regar por t
 const TEXTO_TERRON_DESPUES: String = "Más sol… ya verás cuando crezca. Le va a dar sombra a medio bosque."
 const TEXTO_BROTE: String = "Un brote verde asoma de la tierra removida. Huele a lluvia."
 const RUTA_BROTE: String = "res://assets/sprites/mapas/objetos/semilla_brote.png"
+## Arena que tapa el montón de tierra sacado del hoyo (semilla_brote_dd2.py): esquina en píxeles del juego.
+## Centro del brote: el montículo (la parte de abajo del dibujo) queda sobre el hoyo del fondo, que está centrado en
+## (322, 123) y no en el centro de las casillas de HOYO.
+const POS_BROTE: Vector2 = Vector2(322, 114)
+const RUTA_PARCHE: String = "res://assets/sprites/mapas/objetos/semilla_parche.png"
+const PARCHE: Vector2 = Vector2(332, 130)
 
 @onready var bellota: Npc = $Entidades/Bellota
 @onready var terron: Npc = $Entidades/Terron
@@ -47,6 +53,7 @@ const RUTA_BROTE: String = "res://assets/sprites/mapas/objetos/semilla_brote.png
 @onready var cazador: Npc = $Entidades/Cazador
 
 var brote: Sprite2D
+var parche: Sprite2D
 var en_escena: bool = false
 
 
@@ -58,6 +65,7 @@ func _ready() -> void:
 	terron.textos = PackedStringArray([TEXTO_TERRON_DESPUES])
 	_poner_brote()
 	brote.visible = plantada()
+	parche.visible = plantada()
 	if plantada():
 		poner_examinable(HOYO.position + Vector2i(1, 0), TEXTO_BROTE)
 	else:
@@ -98,7 +106,7 @@ func plantar_semilla() -> void:
 	await Dialogo.decir(TEXTO_GRACIAS, "Bellota y Terrón")
 	# Plantan: Bellota cava, Terrón salta de alegría y sale el brote.
 	bellota.mirar(Vector2i.RIGHT)
-	terron.mirar(Vector2i.DOWN)
+	terron.mirar(Vector2i.LEFT)
 	await Dialogo.decir(TEXTO_PLANTAN)
 	await _brotar()
 	for i: int in 2:   # Terrón salta de alegría
@@ -127,12 +135,20 @@ func _poner_brote() -> void:
 	brote.name = "Brote"
 	brote.texture = TexturaHD.cargar(RUTA_BROTE)
 	brote.centered = true
-	var centro: Vector2 = (Vector2(HOYO.position) + Vector2(HOYO.size) * 0.5) * 16.0
-	brote.position = centro - Vector2(0, 6)   # el montículo (abajo en el dibujo) tapa el hoyo
+	brote.position = POS_BROTE
 	brote.z_index = 0
 	$Entidades.add_child(brote)
 	$Entidades.move_child(brote, 0)
 	TexturaHD.filtrar(brote)
+	parche = Sprite2D.new()
+	parche.name = "Parche"
+	parche.texture = TexturaHD.cargar(RUTA_PARCHE)
+	parche.centered = false
+	parche.position = PARCHE - Vector2(0, 24)   # se ordena antes que el brote (Entidades ordena por altura)
+	parche.offset = Vector2(0, 24)
+	$Entidades.add_child(parche)
+	$Entidades.move_child(parche, 0)
+	TexturaHD.filtrar(parche)
 	# Se mece despacio, como si respirara.
 	var vaiven: Tween = create_tween().set_loops()
 	vaiven.tween_property(brote, "skew", 0.06, 1.6).set_trans(Tween.TRANS_SINE)
@@ -141,6 +157,9 @@ func _poner_brote() -> void:
 
 func _brotar() -> void:
 	brote.visible = true
+	parche.visible = true
+	parche.modulate.a = 0.0
+	create_tween().tween_property(parche, "modulate:a", 1.0, 0.9)
 	brote.scale = Vector2(0.2, 0.0)
 	brote.modulate = Color(1.4, 1.4, 1.0, 0.0)
 	Sonido.efecto(&"objeto")

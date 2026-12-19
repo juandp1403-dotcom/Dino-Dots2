@@ -1063,7 +1063,7 @@ const NIVELES: Array[Dictionary] = [
 		},
 		"npcs": {
 			"Bellota": [Vector2i(18, 8), "bellota", Vector2i.RIGHT, "Bellota"],
-			"Terron": [Vector2i(20, 6), "terron", Vector2i.DOWN, "Terrón"],
+			"Terron": [Vector2i(22, 7), "terron", Vector2i.LEFT, "Terrón"],
 			"Explorador": [Vector2i(7, 6), "explorador_del_bosque", Vector2i.DOWN, "Explorador"],
 			"Cazador": [Vector2i(17, 13), "cazador_del_bosque", Vector2i.LEFT, "Cazador"],
 		},
