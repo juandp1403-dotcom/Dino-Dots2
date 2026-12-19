@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_i46lm")
 id = &"gigantopitlan"
-numero = 54
+numero = 62
 nombre = "Gigantopitlán"
 tipo = "Lucha"
 total_stats = 600

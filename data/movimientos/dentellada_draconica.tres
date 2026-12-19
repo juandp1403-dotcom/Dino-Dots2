@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_0eano"]
+
+[resource]
+script = ExtResource("1_0eano")
+id = &"dentellada_draconica"
+nombre = "Dentellada dracónica"
+tipo = "Dragón"
+categoria = "Dano"
+emblema = true
+potencia = 80
+pa_max = 15
+precision = 95
+efectos = Array[Dictionary]([{
+"efecto": "robo_vida",
+"porcentaje": 45
+}, {
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 20,
+"stat": "def"
+}])

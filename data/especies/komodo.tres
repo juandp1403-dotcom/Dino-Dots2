@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_q08xd"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="2_30ees"]
+[ext_resource type="Resource" path="res://data/movimientos/cola_ferroza.tres" id="3_3v23r"]
+[ext_resource type="Resource" path="res://data/movimientos/blindaje.tres" id="4_7hi05"]
+[ext_resource type="Resource" path="res://data/movimientos/mordida_toxica.tres" id="5_ssfvy"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_qf58k"]
+
+[resource]
+script = ExtResource("6_qf58k")
+id = &"komodo"
+numero = 51
+nombre = "Komodo"
+tipo = "Planta"
+tipo_secundario = "Hierro"
+total_stats = 320
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "alta",
+"defe": "normal",
+"ps": "normal",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_q08xd")]([ExtResource("2_30ees"), ExtResource("3_3v23r"), ExtResource("4_7hi05"), ExtResource("5_ssfvy")])
+color_principal = Color(0.36862746, 0.3529412, 0.23529412, 1)
+evoluciona_a = &"megalania"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"cola_ferroza",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 6
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 9
+}, {
+"movimiento": &"blindaje",
+"nivel": 11
+}, {
+"movimiento": &"coletazo",
+"nivel": 13
+}, {
+"movimiento": &"mordida_toxica",
+"nivel": 16
+}, {
+"movimiento": &"golpe_otonal",
+"nivel": 17
+}])

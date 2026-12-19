@@ -31,6 +31,12 @@ const VENENO: Color = Color(1.25, 0.7, 1.45)
 const HIERRO: Color = Color(1.2, 1.25, 1.45)
 const DRAGON: Color = Color(1.15, 0.7, 1.6)
 const ROJO: Color = Color(1.6, 0.9, 0.8)
+## El fuego azul celeste de la nariz de Jabalodon y Entherror.
+const CELESTE: Color = Color(0.7, 1.3, 1.7)
+## Garras y dientes de mineral plata y morado (Wakaleo, Thylacoleo).
+const MINERAL: Color = Color(1.2, 1.1, 1.55)
+## El tono ámbar de lo "ancestral".
+const ANCESTRAL: Color = Color(1.5, 1.2, 0.7)
 const TINTE_BAJA: Color = Color(0.55, 0.55, 0.85)
 ## Una estadística que sube o baja tiñe al dino de su color (el Ataque, de rojo, como siempre).
 const COLORES_ETAPA: Dictionary[String, Color] = {
@@ -1651,6 +1657,271 @@ func _ira_del_rey() -> void:
 	noche.visible = false
 
 
+# ------------------------------------------------------------------ rutas legendarias (2026-12-19)
+# Los tiempos van con su sonido (generar_sonidos.py, ATAQUES_RUTAS). Los cambios de estadística los
+# anima después el combate (etapa), como en todos los ataques.
+
+func _mordida_toxica() -> void:
+	# El varano muerde con la baba venenosa y salpica veneno.
+	_tenir(_usuario, VENENO, 0.5)
+	await _morder("mandibula")
+	_estallar("explosion_veneno", _rival)
+	_saltan("gota_veneno", _rival, 8, 40.0, 90.0)
+	await _espera(0.4)
+
+
+func _fauces_de_dragon() -> void:
+	# Se oscurece todo, el varano se llena de fuego de dragón y la mordida estalla en veneno.
+	var noche: ColorRect = _velo(Color(0.08, 0.02, 0.15, 0.45))
+	_tenir(_usuario, DRAGON, 0.8)
+	await _subir("fuego_dragon", _usuario, 8, 0.3)
+	await _morder("mandibula", DRAGON)
+	_terremoto(0.3)
+	_estallar("explosion_dragon", _rival)
+	_saltan("gota_veneno", _rival, 10, 50.0, 100.0)
+	await _espera(0.45)
+	noche.visible = false
+
+
+func _descarga_de_plumas() -> void:
+	# Eriza las plumas, se carga y las lanza; al llegar, suelta toda la estática.
+	_tenir(_usuario, AMARILLO, 0.5)
+	_sacudir(_usuario, 0.3)
+	await _chispear(_usuario, 6)
+	await _rafaga("pluma", 6, 0.25, 0.04, 12.0)
+	_estallar("explosion_rayo", _rival)
+	_sacudir(_objetivo, 0.3)
+	await _chispear(_objetivo, 4)
+
+
+func _guadanas_de_dragon() -> void:
+	# Cruza sus garras de un metro como dos guadañas.
+	var noche: ColorRect = _velo(Color(0.1, 0.0, 0.15, 0.5))
+	_tenir(_usuario, DRAGON, 1.0)
+	await _ir(_usuario, (_rival - _yo) * 0.42, 0.2)
+	for lado: float in [-1.0, 1.0]:
+		var corte: Sprite2D = _pieza("tajo_dragon", _rival)
+		corte.flip_v = lado > 0.0
+		corte.scale = Vector2(1.3, 1.3)
+		_pasar_cuadros(corte, 0.2)
+		await _espera(0.1)
+	_terremoto(0.4)
+	_estallar("explosion_dragon", _rival)
+	_sacudir(_objetivo, 0.4)
+	await _espera(0.3)
+	noche.visible = false
+	await _volver(0.3)
+
+
+func _garras_de_tormenta() -> void:
+	# Las garras se cargan, cortan tres veces y cae un rayo.
+	_tenir(_usuario, AMARILLO, 0.6)
+	await _chispear(_usuario, 4)
+	await _ir(_usuario, (_rival - _yo) * 0.4, 0.12)
+	await _tajos("tajo_rayo", 3, 14.0)
+	await _relampago(_rival)
+	await _volver(0.25)
+
+
+func _embite_porcino() -> void:
+	# Escarba, resopla fuego rojo y celeste por la nariz y embiste.
+	_polvareda(_usuario)
+	await _ir(_usuario, Vector2(-_dir * 6, 0), 0.12)
+	for i: int in 4:
+		var llama: Sprite2D = _pieza("fuego", _boca() + Vector2(_dir * 5 * i, 2))
+		llama.modulate = CELESTE if i % 2 == 0 else Color.WHITE
+		_apagar(llama, 0.35)
+		await _espera(0.07)
+	_tenir(_usuario, FUEGO, 0.5)
+	for i: int in 4:
+		var rastro: Sprite2D = _pieza("fuego", _yo + (_rival - _yo) * 0.14 * i + Vector2(0, 14))
+		rastro.modulate = CELESTE if i == 0 else Color.WHITE
+		_apagar(rastro, 0.45)
+	await _ir(_usuario, (_rival - _yo) * 0.62, 0.15)
+	_estallar("explosion", _rival)
+	_saltan("fuego", _rival, 6, 40.0, -40.0)
+	_sacudir(_objetivo, 0.35)
+	await _volver(0.3)
+
+
+func _escarbar() -> void:
+	# Escarba tres veces, se come lo que encuentra y se cura.
+	for i: int in 3:
+		await _ir(_usuario, Vector2(_dir * 4, 4), 0.08)
+		_saltan("gota_lodo", _pies(_usuario) + Vector2(_dir * 14, -2), 4, 30.0, 120.0)
+		await _ir(_usuario, Vector2.ZERO, 0.08)
+		await _espera(0.04)
+	for i: int in 3:
+		var raiz: Sprite2D = _pieza("hoja_otono", _pies(_usuario) + Vector2(_dir * (10 + i * 6), -4))
+		_volar(raiz, _boca(), 0.25, 8.0, true)
+		await _espera(0.1)
+	await _espera(0.15)
+	_tenir(_usuario, Color(1.15, 1.5, 0.9), 0.6)
+	await _subir("brillo", _usuario, 10, 0.5)
+
+
+func _mordida_del_infierno() -> void:
+	# Embiste con la cabeza, muerde y le parte un hueso; luego se cura con lo que robó.
+	_tenir(_usuario, FUEGO, 0.5)
+	await _ir(_usuario, (_rival - _yo) * 0.45, 0.12)
+	_golpe_seco()
+	_terremoto(0.15)
+	var dientes: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var mandibula: Sprite2D = _pieza("mandibula_fuego", _rival + Vector2(0, lado * 50))
+		mandibula.flip_v = lado > 0.0
+		dientes.append(mandibula)
+	var femur: Sprite2D = _pieza("femur", _rival)
+	await _espera(0.12)
+	_cerrar_boca(dientes, 16.0, 0.08)
+	await _espera(0.08)
+	_sacudir(_objetivo, 0.2)
+	_terremoto(0.15)
+	await _espera(0.16)
+	# ¡Crac!
+	femur.visible = false
+	_cerrar_boca(dientes, 10.0, 0.05)
+	for lado: float in [-1.0, 1.0]:
+		var mitad: Sprite2D = _pieza("femur_roto", _rival)
+		mitad.flip_h = lado > 0.0
+		mitad.create_tween().tween_property(mitad, "rotation", lado * 2.4, 0.4)
+		_volar(mitad, _rival + Vector2(lado * 52, 26), 0.4, 30.0, true)
+	_saltan("hueso", _rival, 8, 85.0, 200.0, 500.0)
+	_saltan("fuego", _rival, 6, 40.0, -40.0)
+	_terremoto(0.35)
+	await _espera(0.4)
+	for mandibula: Sprite2D in dientes:
+		mandibula.visible = false
+	_volver(0.25)
+	await _absorber()
+
+
+func _emboscada() -> void:
+	# Se agazapa, salta fuera de la vista y cae con todo su peso sobre el rival.
+	await _ir(_usuario, Vector2(-_dir * 6, 6), 0.1)
+	await _ir(_usuario, Vector2(-_dir * 10, -90), 0.22)
+	await _ir(_usuario, (_rival - _yo) * 0.7, 0.12)
+	_terremoto(0.35)
+	_golpe_seco()
+	_polvareda(_objetivo)
+	await _tajos("tajo_dragon", 2, 12.0, 0.05)
+	await _volver(0.3)
+
+
+func _llave_de_garras() -> void:
+	# Lo agarra con el pulgar, lo levanta y lo tumba.
+	await _ir(_usuario, (_rival - _yo) * 0.5, 0.12)
+	var zarpa: Sprite2D = _pieza("zarpa", _rival + Vector2(-_dir * 10, -6))
+	zarpa.modulate = Color(2.4, 1.9, 1.1)   # la zarpa del oso, aclarada al ocre del león marsupial
+	await _ir(_objetivo, Vector2(0, -12), 0.15)
+	await _ir(_objetivo, Vector2(_dir * 4, 2), 0.08)
+	zarpa.visible = false
+	_golpe_seco()
+	_terremoto(0.25)
+	_polvareda(_objetivo)
+	await _espera(0.2)
+	_ir(_objetivo, Vector2.ZERO, 0.15)
+	await _volver(0.25)
+
+
+func _dentellada_draconica() -> void:
+	# Concentra energía en los colmillos, muerde y una mandíbula de dragón rojiza envuelve al rival.
+	var noche: ColorRect = _velo(Color(0.2, 0.02, 0.05, 0.5))
+	_tenir(_usuario, ROJO, 0.7)
+	await _subir("fuego_dragon", _usuario, 6, 0.25)
+	await _morder("mandibula", MINERAL)
+	var fauces: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var grande: Sprite2D = _pieza("mandibula", _rival + Vector2(0, lado * 56))
+		grande.flip_v = lado > 0.0
+		grande.scale = Vector2(2.0, 2.0)
+		grande.modulate = Color(1.7, 0.5, 0.4, 0.85)
+		_volar(grande, _rival + Vector2(0, lado * 14), 0.1)
+		fauces.append(grande)
+	await _espera(0.1)
+	var estallido: Sprite2D = _pieza("explosion_dragon", _rival)
+	estallido.modulate = Color(1.7, 0.6, 0.5)
+	_pasar_cuadros(estallido, 0.3)
+	_terremoto(0.4)
+	_sacudir(_objetivo, 0.4)
+	await _espera(0.35)
+	for grande: Sprite2D in fauces:
+		grande.visible = false
+	noche.visible = false
+	await _absorber()
+
+
+func _alquitran() -> void:
+	# Lanza bolas de alquitrán que lo dejan pegajoso y lento.
+	for i: int in 4:
+		var bola: Sprite2D = _pieza("lodo", _boca())
+		bola.modulate = Color(0.3, 0.3, 0.35)
+		_volar(bola, _rival + Vector2(randf_range(-10, 10), randf_range(-8, 10)), 0.35, 20.0, true)
+		await _espera(0.08)
+	await _espera(0.35)
+	var mancha: Sprite2D = _pieza("explosion_lodo", _rival)
+	mancha.modulate = Color(0.35, 0.33, 0.35)
+	_pasar_cuadros(mancha, 0.3)
+	_tenir(_objetivo, Color(0.45, 0.45, 0.5), 0.8)
+	for i: int in 5:
+		var gota: Sprite2D = _pieza("gota_lodo", _rival + Vector2(randf_range(-18, 18), randf_range(-6, 8)))
+		gota.modulate = Color(0.3, 0.3, 0.35)
+		_volar(gota, gota.position + Vector2(0, 22), 0.35, 0.0, true)
+		await _espera(0.06)
+	await _espera(0.3)
+
+
+func _constriccion_de_corriente() -> void:
+	# Se enrosca muy rápido, aprieta con las escamas cargadas y descarga.
+	_tenir(_usuario, AMARILLO, 0.4)
+	var lazos: Array[Sprite2D] = []
+	for i: int in 3:
+		var lazo: Sprite2D = _pieza("lazo", _rival + Vector2(_dir * -40, 16 - i * 14))
+		lazo.modulate = AMARILLO
+		_volar(lazo, _rival + Vector2(0, 16 - i * 14), 0.1)
+		lazos.append(lazo)
+		await _espera(0.08)
+	await _espera(0.02)
+	for lazo: Sprite2D in lazos:
+		lazo.scale.x = 0.8
+	_estallar("explosion_rayo", _rival)
+	_sacudir(_objetivo, 0.3)
+	await _chispear(_objetivo, 4)
+	for lazo: Sprite2D in lazos:
+		lazo.visible = false
+
+
+func _aliento_ancestral() -> void:
+	# El aliento de los dinos más antiguos: ondas ámbar que hacen temblar al rival.
+	var antiguo: ColorRect = _velo(Color(0.25, 0.18, 0.08, 0.35))
+	_tenir(_usuario, ANCESTRAL, 0.9)
+	for i: int in 5:
+		var onda: Sprite2D = _pieza("aro_dragon", _boca())
+		onda.modulate = ANCESTRAL
+		_volar(onda, _rival, 0.4)
+		_pasar_cuadros(onda, 0.4)
+		if i == 4:
+			_sacudir(_objetivo, 0.4)
+		await _espera(0.1)
+	await _espera(0.4)
+	_estallar("explosion_dragon", _rival)
+	await _espera(0.3)
+	antiguo.visible = false
+
+
+func _despertar_ancestral() -> void:
+	# Despierta la fuerza antigua: ondas ámbar a su alrededor y destellos que suben.
+	var antiguo: ColorRect = _velo(Color(0.25, 0.18, 0.08, 0.35))
+	_tenir(_usuario, ANCESTRAL, 1.1)
+	for i: int in 3:
+		var onda: Sprite2D = _pieza("aro_dragon", _yo)
+		onda.modulate = ANCESTRAL
+		_pasar_cuadros(onda, 0.35)
+		await _espera(0.15)
+	await _subir("brillo", _usuario, 10, 0.5)
+	antiguo.visible = false
+
+
 # ------------------------------------------------------------------ Dino-dots 2: movimientos comunes
 
 ## Piezas que caen del cielo sobre el rival.
@@ -1921,12 +2192,13 @@ func _tajos(nombre: String, cuantos: int, separacion: float, cada: float = 0.06)
 	await _espera(0.2)
 
 
-func _morder(nombre: String) -> void:
+func _morder(nombre: String, color: Color = Color.WHITE) -> void:
 	_embestir(0.35, 0.2, 0.3)
 	var dientes: Array[Sprite2D] = []
 	for lado: float in [-1.0, 1.0]:
 		var mandibula: Sprite2D = _pieza(nombre, _rival + Vector2(0, lado * 40))
 		mandibula.flip_v = lado > 0.0
+		mandibula.modulate = color
 		dientes.append(mandibula)
 		_volar(mandibula, _rival + Vector2(0, lado * 30), 0.16)
 	await _espera(0.18)

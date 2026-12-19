@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_v5l1p"]
+
+[resource]
+script = ExtResource("1_v5l1p")
+id = &"mordida_del_infierno"
+nombre = "Mordida del infierno"
+tipo = "Lucha"
+categoria = "Dano"
+emblema = true
+potencia = 80
+pa_max = 5
+precision = 85
+efectos = Array[Dictionary]([{
+"efecto": "robo_vida",
+"porcentaje": 60
+}, {
+"cambio": -1,
+"efecto": "etapa",
+"objetivo": "rival",
+"prob": 100,
+"stat": "def"
+}])

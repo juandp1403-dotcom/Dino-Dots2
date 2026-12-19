@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_pgjxf"]
+[ext_resource type="Resource" path="res://data/movimientos/embite_porcino.tres" id="2_psjhg"]
+[ext_resource type="Resource" path="res://data/movimientos/lanzallamas.tres" id="3_weon5"]
+[ext_resource type="Resource" path="res://data/movimientos/ecorracido.tres" id="4_wey7k"]
+[ext_resource type="Resource" path="res://data/movimientos/mordida_del_infierno.tres" id="5_bxgl4"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_tjq3f"]
+
+[resource]
+script = ExtResource("6_tjq3f")
+id = &"entherror"
+numero = 56
+nombre = "Entherror"
+tipo = "Fuego"
+tipo_secundario = "Lucha"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "baja",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_pgjxf")]([ExtResource("2_psjhg"), ExtResource("3_weon5"), ExtResource("4_wey7k"), ExtResource("5_bxgl4")])
+color_principal = Color(0.5411765, 0.41568628, 0.2901961, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"lanzallamas",
+"nivel": 18
+}, {
+"movimiento": &"cornada",
+"nivel": 19
+}, {
+"movimiento": &"mordisco_pirico",
+"nivel": 22
+}, {
+"movimiento": &"ecorracido",
+"nivel": 23
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 26
+}, {
+"movimiento": &"mordida_del_infierno",
+"nivel": 28
+}, {
+"movimiento": &"bola_de_fuego",
+"nivel": 30
+}])

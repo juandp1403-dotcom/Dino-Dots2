@@ -1,6 +1,6 @@
 extends PruebaBase
 ## Hito 3 (Dino-dots 2): el catálogo coincide con los documentos del autor, leídos con LectorDiseno:
-##   DiseñoDinos.md   → las 55 especies (tipos, total, perfil, 4 ataques, nivel de evolución, legendarios).
+##   DiseñoDinos.md   → las 63 especies (tipos, total, perfil, 4 ataques, nivel de evolución, legendarios).
 ##   Diseñoataques.md → los ataques (tipo, categoría, PA, potencia, precisión, emblema y efectos).
 ##   aprendizaje.md   → las evoluciones y los ataques por nivel, con sus reglas.
 ## Si el autor cambia un documento, esta prueba falla hasta que se regeneren los datos
@@ -16,7 +16,7 @@ const PALABRAS_EFECTO: Dictionary[String, String] = {
 	"manada": "un golpe por cada dino", "nunca_poco_eficaz": "nunca es poco eficaz",
 	"criticos_si_aturdido": "son críticos", "retroceso_al_fallar": "si falla", "potencia_por_vida": "por la vida", "curar": "cura|recupera",
 }
-const TOTAL_ESPECIES: int = 55
+const TOTAL_ESPECIES: int = 63
 const TOTAL_LEGENDARIOS: int = 4
 
 var catalogo: Node
@@ -144,7 +144,7 @@ func _prueba_especies(dinos: Array[Dictionary], ataques: Array[Dictionary]) -> v
 			if comprobar(catalogo.existe_especie(StringName(usuario)), "%s: 'Lo usan' nombra a '%s', que no existe" % [mov_id, usuario]):
 				var suyos: Array = catalogo.obtener_especie(StringName(usuario)).movimientos.map(func(m: Movimiento) -> String: return String(m.id))
 				comprobar(mov_id in suyos, "%s está en la columna 'Lo usan' de %s, pero no entre sus ataques" % [usuario, mov_id])
-	# Números únicos del 1 al 55 (la Dinorecorder): cada evolución detrás de su dino, los iniciales
+	# Números únicos del 1 al 63 (la Dinorecorder): cada evolución detrás de su dino, los iniciales
 	# primero, luego los legendarios y Elasmodraco el último.
 	var numeros: Array[int] = []
 	for id: StringName in catalogo.ids_especies():

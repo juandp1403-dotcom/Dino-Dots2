@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_srgsi"]
+[ext_resource type="Resource" path="res://data/movimientos/emboscada.tres" id="2_sf1ex"]
+[ext_resource type="Resource" path="res://data/movimientos/llave_de_garras.tres" id="3_4s36b"]
+[ext_resource type="Resource" path="res://data/movimientos/despertar_ancestral.tres" id="4_34g5y"]
+[ext_resource type="Resource" path="res://data/movimientos/dentellada_draconica.tres" id="5_y2oca"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_a5tva"]
+
+[resource]
+script = ExtResource("6_a5tva")
+id = &"thylacoleo"
+numero = 58
+nombre = "Thylacoleo"
+tipo = "Dragón"
+tipo_secundario = "Lucha"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "normal",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_srgsi")]([ExtResource("2_sf1ex"), ExtResource("3_4s36b"), ExtResource("4_34g5y"), ExtResource("5_y2oca")])
+color_principal = Color(0.7529412, 0.6039216, 0.28235295, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"llave_de_garras",
+"nivel": 18
+}, {
+"movimiento": &"aliento_ancestral",
+"nivel": 19
+}, {
+"movimiento": &"ecorracido",
+"nivel": 22
+}, {
+"movimiento": &"despertar_ancestral",
+"nivel": 23
+}, {
+"movimiento": &"tornado_dragon",
+"nivel": 26
+}, {
+"movimiento": &"dentellada_draconica",
+"nivel": 28
+}, {
+"movimiento": &"mordisco",
+"nivel": 30
+}])

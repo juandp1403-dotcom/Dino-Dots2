@@ -1,7 +1,7 @@
 extends PruebaBase
 ## La Dinorecorder (GDD 6.3.3, interfaz.md 6): sale en el menú de pausa cuando Farmsworth ya la entregó,
 ## abre en el primer dino visto, pasa de hoja con las flechas (±1 y ±10, dando la vuelta), tiene los
-## textos de los 55 dinos y se cierra con `cancelar`.
+## textos de los 63 dinos y se cierra con `cancelar`.
 
 const ESCENA_MENU: String = "res://scenes/ui/menu_pausa.tscn"
 const MAX_CUADROS: int = 600
@@ -56,7 +56,7 @@ func ejecutar() -> void:
 	libro.abrir(1)
 	await _cuadros(2)
 	await _tocar(&"mover_izquierda")
-	comprobar(libro.numero == 55, "Antes de la primera hoja está la última (Elasmodraco)")
+	comprobar(libro.numero == 63, "Antes de la primera hoja está la última (Elasmodraco)")
 	await _tocar(&"cancelar")
 	await _hasta(func() -> bool: return _menu.dinorecorder == null)
 	comprobar(_menu.dinorecorder == null, "`cancelar` cierra el libro y vuelve al menú")
@@ -70,11 +70,11 @@ func ejecutar() -> void:
 func _prueba_datos() -> void:
 	var guion: GDScript = load("res://scripts/ui/pantalla_dinorecorder.gd")
 	var especies: Array = guion.call(&"especies_en_orden")
-	comprobar(especies.size() == 55, "La Dinorecorder tiene 55 hojas")
+	comprobar(especies.size() == 63, "La Dinorecorder tiene 63 hojas")
 	var seguidos: bool = true
 	for i: int in especies.size():
 		seguidos = seguidos and especies[i].numero == i + 1
-	comprobar(seguidos, "Las hojas van del 1 al 55 sin huecos")
+	comprobar(seguidos, "Las hojas van del 1 al 63 sin huecos")
 	var datos: Dictionary = guion.call(&"cargar_datos")
 	var faltan: Array = []
 	for especie: DinoEspecie in especies:

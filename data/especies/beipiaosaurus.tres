@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_scj3v"]
+[ext_resource type="Resource" path="res://data/movimientos/aranazo.tres" id="2_ijb8c"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="3_vpt56"]
+[ext_resource type="Resource" path="res://data/movimientos/choque_estatico.tres" id="4_hq8aa"]
+[ext_resource type="Resource" path="res://data/movimientos/descarga_de_plumas.tres" id="5_7nava"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_yo8it"]
+
+[resource]
+script = ExtResource("6_yo8it")
+id = &"beipiaosaurus"
+numero = 53
+nombre = "Beipiaosaurus"
+tipo = "Eléctrico"
+total_stats = 320
+perfil = Dictionary[String, String]({
+"atq": "normal",
+"atqe": "alta",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "alta"
+})
+movimientos = Array[ExtResource("1_scj3v")]([ExtResource("2_ijb8c"), ExtResource("3_vpt56"), ExtResource("4_hq8aa"), ExtResource("5_7nava")])
+color_principal = Color(0.5411765, 0.41568628, 0.28235295, 1)
+evoluciona_a = &"therizinosaurus"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"aranazo",
+"nivel": 5
+}, {
+"movimiento": &"choque_estatico",
+"nivel": 5
+}, {
+"movimiento": &"garrazo",
+"nivel": 6
+}, {
+"movimiento": &"coletazo",
+"nivel": 9
+}, {
+"movimiento": &"salto_agil",
+"nivel": 11
+}, {
+"movimiento": &"meneo",
+"nivel": 13
+}, {
+"movimiento": &"descarga_de_plumas",
+"nivel": 16
+}, {
+"movimiento": &"ecorracido",
+"nivel": 17
+}])

@@ -410,13 +410,63 @@ def gigantopitlan():
 	return juntar(*golpes, (0.75, bramido(1.1, [(0, 140), (0.2, 260), (0.6, 200), (1, 100)], [(500, 1.3), (1100, 1.0)], 0.6, 28, 0.4), 1.1))
 
 
+# Dinos de las rutas legendarias (2026-12-19)
+
+def komodo():
+	# Dragón de Komodo: siseo grave con la boca abierta y un gruñido de garganta.
+	return juntar((0, siseo(0.9, 2600), 1), (0.15, voz(0.6, [(0, 70), (0.5, 85), (1, 60)], [0, 0.8, 0.6, 0], [(260, 1.2), (600, 0.6)], 0.6, 20, 0.5), 0.6))
+
+
+def megalania():
+	# Varano gigante: siseo enorme con un bramido de dragón por debajo.
+	return juntar((0, siseo(1.2, 2000), 1), (0.1, bramido(1.1, [(0, 60), (0.3, 95), (1, 50)], [(240, 1.4), (520, 1.0)], 0.6, 20, 0.4), 0.9), (0.9, siseo(0.4, 3500), 0.5))
+
+
+def beipiaosaurus():
+	# Terizinosaurio emplumado: arrullo de ave, dos veces, y la estática de sus plumas.
+	return juntar((0, voz(0.35, [(0, 420), (0.5, 520), (1, 380)], [0, 1, 0], [(900, 1.2), (1800, 0.6)], 0.1, 25, 0.1, 0.4), 0.9),
+		(0.38, voz(0.5, [(0, 480), (0.4, 600), (1, 340)], [0, 1, 0.7, 0], [(900, 1.2), (1800, 0.6)], 0.15, 25, 0.1, 0.4), 1), (0.6, chispazo_electrico(0.4, 50), 0.4))
+
+
+def therizinosaurus():
+	# Terizinosaurio gigante: bocinazo hondo de buche, como de ave enorme, y un trueno detrás.
+	n = int(0.7 * SRX)
+	return juntar((0, voz(1.2, [(0, 110), (0.2, 150), (0.7, 135), (1, 90)], [(0, 0), (0.15, 1), (0.75, 0.85), (1, 0)], [(330, 1.5), (700, 0.8)], 0.2, 20, 0.05, 0.5, 0.004, 0.4), 1.1),
+		(0.3, chispazo_electrico(0.6, 45), 0.35), (0.9, grave(ruido(n, 1200), 300) * escalones(curva([0, 1, 0.4, 0], n)), 0.8))
+
+
+def jabalodon():
+	# Jabalí: gruñidos cortos, un chillido y un resoplido de fuego.
+	return juntar(*[(i * 0.2, voz(0.16, [150 + i * 15, 180 + i * 15, 135], [0, 1, 0], [(500, 1.3), (1100, 0.7)], 0.7, 40, 0.3), 0.9) for i in range(3)],
+		(0.62, voz(0.45, [(0, 500), (0.3, 800), (1, 600)], [0, 1, 0.6, 0], [(1200, 1.2), (2400, 0.7)], 0.6, 55, 0.4), 0.8), (0.75, llamarada(0.4, [0.3, 1, 0]), 0.5))
+
+
+def entherror():
+	# Entelodonte: dos gruñidos y un rugido gutural de cerdo gigante, con fuego por la nariz.
+	return juntar(*[(i * 0.18, voz(0.16, [100, 125, 95], [0, 1, 0], [(380, 1.4), (850, 0.8)], 0.7, 30, 0.3), 0.9) for i in range(2)],
+		(0.4, bramido(1.1, [(0, 110), (0.2, 190), (0.6, 160), (1, 80)], [(420, 1.4), (950, 1.0), (1900, 0.4)], 0.7, 30, 0.45), 1.1), (0.5, llamarada(0.6, [0.2, 1, 0.6, 0]), 0.5))
+
+
+def wakaleo():
+	# León marsupial pequeño: chillido ronco, como el del demonio de Tasmania.
+	return juntar((0, voz(0.25, [200, 260], [0.2, 1], [(700, 1.2), (1500, 0.8)], 0.8, 45, 0.4), 0.8),
+		(0.22, voz(0.7, [(0, 330), (0.2, 420), (0.7, 380), (1, 260)], [(0, 0.4), (0.1, 1), (0.7, 0.8), (1, 0)], [(900, 1.3), (1900, 1.0), (3000, 0.5)], 0.75, 50, 0.5, 0.3, 0.02), 1))
+
+
+def thylacoleo():
+	# León marsupial: gruñido hondo y un rugido ronco.
+	return juntar((0, voz(0.5, [80, 105], [0, 0.8], [(320, 1.3), (700, 0.6)], 0.75, 20, 0.2), 0.9),
+		(0.45, bramido(1.2, [(0, 170), (0.2, 260), (0.6, 220), (1, 110)], [(650, 1.3), (1300, 1.1), (2400, 0.5)], 0.7, 36, 0.5), 1.1))
+
+
 GRITOS = [t_rey, veloraz, carnivex, dracobeast, mozza, ictiorey, dunkletipus, spirokraken, trice, parasiphon,
 	brontopress, estegostrius, saberbeast, mamuthus, arctodus,
 	t_doom, uthabite, carnopress, pyrobeast, deprax, shastatitan, xiphaudax, gigactopus, styleaf, lambeaurorus,
 	diploquake, mirambique, meganflow, tundruthus, angusurus, pterocatcher, quetzalodon, phorusrhacos, titanis,
 	hieratorei, argelenken, voltardilla, fulgopetauro, criolophus, glacitaurus, pachydomo, stygiferro, minmetal,
 	ankylomaza, truenolobo, aenoborus, manglespino, deltaspino, ferroboa, tormentoboa, elasmodraco, yutyrano,
-	lavasuchus, silvatherium, gigantopitlan]
+	lavasuchus, silvatherium, gigantopitlan, komodo, megalania, beipiaosaurus, therizinosaurus, jabalodon,
+	entherror, wakaleo, thylacoleo]
 
 
 # ------------------------------------------------------------------ efectos
@@ -969,6 +1019,39 @@ ATAQUES_DD2 = {
 	"ira_del_rey": lambda: juntar((0, retumbo(0.5), 1.2), (0, llamarada(0.5, [0.2, 0.8, 1]), 0.7), (0.5, rasgon(0.22, 900), 1.3), (0.6, rasgon(0.22, 1200), 1.3), (0.7, explosion(1.1), 1.6), (0.7, yunque(), 0.4)),
 }
 ATAQUES.update(ATAQUES_DD2)
+
+# Rutas legendarias (2026-12-19), a tiempo con sus animaciones; y los 4 ataques del 2026-12-14 que no tenían sonido.
+ATAQUES_RUTAS = {
+	"mordida_toxica": lambda: juntar((0, siseo(0.3, 4500), 0.5), *mordida(0.22), (0.49, burbujas(0.4, 8, 300, 800), 0.8), (0.49, salpicon(0.3), 0.5)),
+	"fauces_de_dragon": lambda: juntar((0, llamarada(0.5, [0.2, 1, 0.6]), 0.6), (0, voz(0.5, [60, 80], [0, 0.8, 0], [(220, 1.3), (500, 0.7)], 0.6, 18, 0.4), 0.6),
+		(0.55, silbar(0.17, [500, 900]), 0.4), (0.72, dentellada(), 1.4), (0.99, explosion(0.6), 1.2), (1.0, burbujas(0.4, 8, 200, 600), 0.7), (1.0, siseo(0.4, 3500), 0.5)),
+	"descarga_de_plumas": lambda: juntar((0, chispazo_electrico(0.4, 50), 0.8), *[(0.4 + i * 0.04, silbar(0.22, [800, 1600]), 0.3) for i in range(6)], (0.89, descarga(0.35), 1.3), (0.89, choque(0.7), 0.7)),
+	"guadanas_de_dragon": lambda: juntar((0, silbar(0.2, [400, 1200]), 0.6), (0.18, silbar(0.15, [2200, 700], [0.3, 1]), 0.6), (0.2, rasgon(0.22, 800), 1.3), (0.3, rasgon(0.22, 1100), 1.3),
+		(0.4, explosion(0.8), 1.3), (0.4, llamarada(0.4, [1, 0.5, 0]), 0.5)),
+	"garras_de_tormenta": lambda: juntar((0, chispazo_electrico(0.3, 70), 0.6), *[(0.42 + i * 0.06, rasgon(0.13, 1600 + i * 200), 1) for i in range(3)], (0.42, descarga(0.25), 0.5), (0.8, trueno(), 0.9), (0.88, descarga(0.3), 0.9)),
+	"embite_porcino": lambda: juntar((0, pisoton(), 0.4), (0, crujido(0.15, 5, 500), 0.5), (0.12, voz(0.16, [150, 180, 130], [0, 1, 0], [(500, 1.3), (1100, 0.7)], 0.7, 40, 0.3), 0.6),
+		(0.14, llamarada(0.3, [0.3, 1, 0.4]), 0.7), (0.14, soplo(0.2, 300, 1500, [0, 1, 0], 6000), 0.6), *[(0.42 + i * 0.045, pisoton(), 0.6) for i in range(3)], (0.4, llamarada(0.3, [0.2, 1, 0.8]), 0.6),
+		(0.55, explosion(0.6), 1.1), (0.55, choque(1.1), 1.0)),
+	"escarbar": lambda: juntar(*[(0.08 + i * 0.2, crujido(0.15, 6, 500), 0.9) for i in range(3)], *[(0.08 + i * 0.2, soplo(0.12, 300, 1500, [0, 1, 0], 5000), 0.5) for i in range(3)],
+		(0.55, voz(0.2, [140, 170, 120], [0, 1, 0], [(500, 1.3), (1100, 0.7)], 0.6, 40, 0.3), 0.5), *[(0.85 + i * 0.1, munch(), 1) for i in range(3)], (1.05, curacion(), 1)),
+	"mordida_del_infierno": lambda: juntar((0, llamarada(0.4, [0.3, 1, 0.5]), 0.4), (0.12, choque(1.2), 1.1), (0.12, voz(0.2, [110, 140, 100], [0, 1, 0], [(380, 1.4), (850, 0.8)], 0.7, 30, 0.3), 0.6),
+		(0.24, silbar(0.1, [500, 900]), 0.4), (0.32, dentellada(), 1.4), (0.32, crujido(0.14, 6, 700), 1.0), (0.48, chip.palos(), 2.2), (0.48, choque(1.3), 1.1), (0.49, crujido(0.35, 18, 1100), 1.6),
+		(0.9, vida_robada(), 0.5)),
+	"emboscada": lambda: juntar((0, voz(0.15, [220, 280], [0.3, 1, 0], [(700, 1.2), (1500, 0.8)], 0.8, 45, 0.4), 0.5), (0.1, silbar(0.22, [300, 900]), 0.7), (0.32, silbar(0.12, [1800, 400], [0.3, 1]), 0.9),
+		(0.44, choque(1.4), 1.3), (0.44, retumbo(0.4), 1.0), (0.46, rasgon(0.15, 1100), 1), (0.51, rasgon(0.15, 1400), 1)),
+	"llave_de_garras": lambda: juntar((0, silbar(0.15, [400, 900]), 0.6), (0.12, tambor(200, 80, 0.2, 0.8), 0.9), (0.14, estirar(0.13, 90, 140), 0.6), (0.35, choque(1.3), 1.2), (0.35, retumbo(0.3), 0.9),
+		(0.36, crujido(0.2, 6, 500), 0.6)),
+	"dentellada_draconica": lambda: juntar((0, retumbo(0.45), 0.8), (0, llamarada(0.45, [0.2, 1, 0.7]), 0.6), (0.5, silbar(0.17, [500, 900]), 0.4), (0.69, dentellada(), 1.4), (0.94, silbar(0.1, [600, 1400]), 0.5),
+		(1.04, dentellada(), 1.0), (1.04, explosion(0.9), 1.4), (1.04, voz(0.5, [(0, 140), (0.2, 230), (1, 90)], [0, 1, 0.6, 0], [(420, 1.4), (950, 1.0)], 0.6, 26, 0.4), 0.7), (1.4, vida_robada(), 0.5)),
+	"alquitran": lambda: juntar(*[(i * 0.08, silbar(0.3, [300, 600]), 0.35) for i in range(4)], *[(0.35 + i * 0.08, tambor(180, 70, 0.15, 0.6), 0.7) for i in range(4)],
+		*[(0.35 + i * 0.08, burbujas(0.2, 3, 80, 200), 0.6) for i in range(4)], (0.67, lodo(0.5), 1.0), (0.67, burbujas(0.6, 10, 60, 160), 0.8)),
+	"constriccion_de_corriente": lambda: juntar(*[(i * 0.08, estirar(0.12, 140, 200), 0.7) for i in range(3)], (0.26, estirar(0.14, 90, 60), 1.0), (0.26, descarga(0.3), 1.1), (0.3, chispazo_electrico(0.3, 80), 0.7)),
+	"aliento_ancestral": lambda: juntar((0, soplo(0.9, 150, 700, [0, 1, 0.8, 0], 3000), 1.0), (0, voz(0.9, [70, 60], [0, 0.8, 0.6, 0], [(220, 1.3), (500, 0.7)], 0.4, 18, 0.5), 0.7), (0.4, retumbo(0.5), 0.6),
+		(0.9, explosion(0.6), 1.1)),
+	"despertar_ancestral": lambda: juntar((0, retumbo(0.5, 200), 0.7), *[(i * 0.15, barrido(0.3, [200 + i * 60, 500 + i * 80], [0.3, 1, 0], triangulo), 0.5) for i in range(3)],
+		(0.45, notas(chip.flauta, "C4:2 G4:2 C5:2 G5:4", 0.08), 0.6), (0.5, chispas("C5:1 E5:1 G5:1 C6:2", 0.07), 0.4)),
+}
+ATAQUES.update(ATAQUES_RUTAS)
 
 
 if __name__ == "__main__":

@@ -57,6 +57,9 @@ LINEAS = [
     ("voltardilla", "fulgopetauro", 54), ("criolophus", "glacitaurus", 62), ("pachydomo", "stygiferro", 62),
     ("minmetal", "ankylomaza", 66), ("truenolobo", "aenoborus", 60), ("manglespino", "deltaspino", 66),
     ("ferroboa", "tormentoboa", 64),
+    # Rutas legendarias (2026-12-19): solo en HD, sin hoja de píxel grande.
+    ("komodo", "megalania", 66), ("beipiaosaurus", "therizinosaurus", 66), ("jabalodon", "entherror", 64),
+    ("wakaleo", "thylacoleo", 58),
 ]
 SOLOS = {"elasmodraco": 62}
 ## Dinos con un brillo suave alrededor del cuerpo en el dibujo de Gemini: se pelan sus capas claras.
@@ -72,6 +75,7 @@ TANDAS = {
     6: ["pachydomo", "stygiferro", "minmetal", "ankylomaza", "truenolobo"],
     7: ["aenoborus", "manglespino", "deltaspino", "ferroboa", "tormentoboa"],
     8: ["elasmodraco", "yutyrano", "lavasuchus", "silvatherium", "gigantopitlan"],
+    9: ["komodo", "megalania", "beipiaosaurus", "therizinosaurus", "jabalodon", "entherror", "wakaleo", "thylacoleo"],
 }
 
 

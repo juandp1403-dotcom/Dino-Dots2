@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_n35df")
 id = &"silvatherium"
-numero = 53
+numero = 61
 nombre = "Silvatherium"
 tipo = "Planta"
 total_stats = 600

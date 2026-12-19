@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_8g7qi"]
+[ext_resource type="Resource" path="res://data/movimientos/bola_de_fuego.tres" id="2_4faci"]
+[ext_resource type="Resource" path="res://data/movimientos/golpe_otonal.tres" id="3_w3ag2"]
+[ext_resource type="Resource" path="res://data/movimientos/escarbar.tres" id="4_fp6yi"]
+[ext_resource type="Resource" path="res://data/movimientos/embite_porcino.tres" id="5_qq6hf"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_0kpwo"]
+
+[resource]
+script = ExtResource("6_0kpwo")
+id = &"jabalodon"
+numero = 55
+nombre = "Jabalodon"
+tipo = "Fuego"
+tipo_secundario = "Planta"
+total_stats = 320
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "alta",
+"def": "baja",
+"defe": "baja",
+"ps": "normal",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_8g7qi")]([ExtResource("2_4faci"), ExtResource("3_w3ag2"), ExtResource("4_fp6yi"), ExtResource("5_qq6hf")])
+color_principal = Color(0.2901961, 0.19607843, 0.14901961, 1)
+evoluciona_a = &"entherror"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"golpe_otonal",
+"nivel": 5
+}, {
+"movimiento": &"bola_de_fuego",
+"nivel": 5
+}, {
+"movimiento": &"meneo",
+"nivel": 6
+}, {
+"movimiento": &"mordisco_pirico",
+"nivel": 9
+}, {
+"movimiento": &"escarbar",
+"nivel": 11
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 13
+}, {
+"movimiento": &"embite_porcino",
+"nivel": 16
+}, {
+"movimiento": &"ecorracido",
+"nivel": 17
+}])

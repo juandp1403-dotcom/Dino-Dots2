@@ -83,7 +83,7 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 
 ## Datos (hito 3: los documentos del autor)
 - **Los `.tres` salen de los documentos del autor**: `godot --headless --path . -s res://tests/herramientas/generar_datos_dd2.gd` los crea o actualiza leyendo `DiseñoDinos.md`, `Diseñoataques.md` y `aprendizaje.md` con `LectorDiseno` (`tests/herramientas/lector_diseno.gd`). Los efectos de los ataques nuevos están en `efectos()` del generador (el documento los cuenta en palabras). Las especies de Dino-dots 1 conservan número, nombre, color, sprite y `es_inicial`. **Si el autor cambia un documento, `prueba_catalogo.gd` falla hasta regenerar.**
-- 55 especies (1–15 de Dino-dots 1, 16–55 nuevas en el orden de `DiseñoDinos.md`; 4 legendarios) y 119 ataques (118 del documento + Forcejeo). Dracobeast e Ictiorey no dicen su tipo en `DiseñoDinos.md`: conservan el de Dino-dots 1.
+- 63 especies (1–15 de Dino-dots 1, 16–58 nuevas; 4 legendarios en 59–62 y Elasmodraco el 63) y 134 ataques (133 del documento + Forcejeo). El generador numera las especies que crea a partir de `PRIMER_NUMERO_NUEVO`: si se añaden dinos antes de los legendarios, hay que correr sus números a mano (`.tres`, `dinorecorder.md`, `base_de_datos.sql`). Dracobeast e Ictiorey no dicen su tipo en `DiseñoDinos.md`: conservan el de Dino-dots 1.
 - `scripts/datos/movimiento.gd` (`Movimiento`): los 11 tipos (`TIPOS`, `TIPO_HIELO`, `TIPO_ELECTRICO` = "Eléctrico", `TIPO_DRAGON` = "Dragón"…), categorías, `emblema` (★) y los efectos, también los nuevos (`paralizar`, `congelar`, `envenenar`, `atrapar`, `aturdir`, `carga`, `critico_alto`, `ignora_defensa`, `siempre_ultimo`, `potencia_si` con `CONDICION_*`, `devolver_dano`, `manada`, `nunca_poco_eficaz`, `criticos_si_aturdido`), con su texto en `describir()`. En combate los aplica `MotorCombate` (hito 3b).
 - `scripts/datos/dino_especie.gd` (`DinoEspecie`): `STATS = [ps, atq, def, atqe, defe, vel]`, perfil alta/normal/baja, 4 movimientos, `tipo` + `tipo_secundario` (`tipos()`, `tiene_tipo()`, `texto_tipos()` = "Fuego/Hierro"), `es_inicial`, `es_legendario`, `color_principal`, evolución y `aprendizaje` (`[{nivel, movimiento}]`, solo los de su forma; lo usan `ataques_del_nivel` y `Catalogo.ataques_por_nivel`).
 - `scripts/datos/balance.gd` (`Balance`): TODAS las constantes de balance y economía.
@@ -91,7 +91,7 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - `scripts/datos/dino_instancia.gd` (`DinoInstancia`): especie, nivel, stats, `ps_actual`, `ataques`, `pa_actuales` y `estado` ("" / "paralizado" / "envenenado", dura hasta `curar_todo()`), con `a_diccionario()` y `desde_diccionario()`.
 - `scripts/datos/objetos.gd` (`Objetos`): `POCION` y `SUPERPOCION` (nombre y cura).
 - Ids en snake_case sin tildes ni eñes (`t_rey`, `golpe_otonal`, `puno_colosal`): `LectorDiseno.id_de(nombre)`.
-- `despliegue/base_de_datos.sql`: los 55 dinos, con la columna nueva `tipo_secundario`.
+- `despliegue/base_de_datos.sql`: los 63 dinos, con la columna nueva `tipo_secundario`.
 
 ## Combate (scripts/combate/)
 - `tabla_tipos.gd` (`TablaTipos`): la tabla de `tipos.md` (×2 / ×½ / ×0). `efectividad(tipo_ataque, tipo)` y `efectividad_contra(tipo_ataque, tipos)` (multiplica los dos tipos: ×4, ×¼, ×0), `no_afecta()`, `es_inmune(tipos, efecto)` (Fuego/quemar, Hielo/congelar, Hierro/envenenar), `ataque_efectivo()` y `defensa_efectiva()` para los 11 tipos (Diseñoataques.md, con etapas). El motor dice "No afecta a X…" y no hace daño con ×0.
@@ -136,7 +136,7 @@ Resumen corto para retomar el trabajo en otra conversación. La fuente de verdad
 - Todas: `bash tests/ejecutar_pruebas.sh [filtro]` (importa y ejecuta `tests/prueba_*.gd`; falla si hay errores o advertencias).
 - En los scripts `-s`, los autoloads NO existen como identificadores globales al compilar: usa `autoload("Nombre")` de `PruebaBase`.
 - `tests/prueba_base.gd` (`PruebaBase`): base con `comprobar()`. Sale con código 1 si algo falla.
-- `tests/prueba_catalogo.gd`: compara los 119 ataques y las 55 especies con `DiseñoDinos.md`, `Diseñoataques.md` y `aprendizaje.md` (valores, efectos frente al texto, columna "Lo usan", evoluciones y reglas de los ataques extra) y con la base de datos.
+- `tests/prueba_catalogo.gd`: compara los 134 ataques y las 63 especies con `DiseñoDinos.md`, `Diseñoataques.md` y `aprendizaje.md` (valores, efectos frente al texto, columna "Lo usan", evoluciones y reglas de los ataques extra) y con la base de datos.
 - `tests/prueba_generador_stats.gd`: 1000 generaciones por especie (suma, mínimo y perfil).
 - `tests/prueba_guardado.gd`: guardar, instancia nueva, cargar y comparar; equipo de 5 (límite, orden e intercambio); monedas ≥ 0; guardado dañado.
 - `tests/prueba_tabla_tipos.gd`: la tabla de `tipos.md` celda por celda, tipos combinados, ×0, inmunidades, estadísticas de los 11 tipos y etapas.

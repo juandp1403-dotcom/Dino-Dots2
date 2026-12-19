@@ -22,7 +22,7 @@ func ejecutar() -> void:
 	comprobar(estado.monedas == 150, "Monedas iniciales = 150")
 	comprobar(estado.cantidad_objeto(Objetos.POCION) == 5, "5 pociones iniciales")
 	comprobar(estado.cantidad_objeto(Objetos.SUPERPOCION) == 0, "0 superpociones iniciales")
-	comprobar(estado.stats_especies.size() == 55, "Stats generadas para las 55 especies")
+	comprobar(estado.stats_especies.size() == 63, "Stats generadas para las 63 especies")
 	for id: String in estado.stats_especies:
 		var stats: Dictionary[String, int] = {}
 		for stat: String in DinoEspecie.STATS:

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_wyod3"]
+[ext_resource type="Resource" path="res://data/movimientos/garrazo.tres" id="2_q2ko0"]
+[ext_resource type="Resource" path="res://data/movimientos/mordisco.tres" id="3_qlybc"]
+[ext_resource type="Resource" path="res://data/movimientos/salto_agil.tres" id="4_a16xs"]
+[ext_resource type="Resource" path="res://data/movimientos/emboscada.tres" id="5_3caiv"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_nfdty"]
+
+[resource]
+script = ExtResource("6_nfdty")
+id = &"wakaleo"
+numero = 57
+nombre = "Wakaleo"
+tipo = "Dragón"
+total_stats = 320
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "baja",
+"def": "normal",
+"defe": "baja",
+"ps": "alta",
+"vel": "normal"
+})
+movimientos = Array[ExtResource("1_wyod3")]([ExtResource("2_q2ko0"), ExtResource("3_qlybc"), ExtResource("4_a16xs"), ExtResource("5_3caiv")])
+color_principal = Color(0.627451, 0.47843137, 0.16470589, 1)
+evoluciona_a = &"thylacoleo"
+nivel_evolucion = 18
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"garrazo",
+"nivel": 5
+}, {
+"movimiento": &"mordisco",
+"nivel": 5
+}, {
+"movimiento": &"tornado_dragon",
+"nivel": 6
+}, {
+"movimiento": &"aranazo",
+"nivel": 9
+}, {
+"movimiento": &"salto_agil",
+"nivel": 11
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 13
+}, {
+"movimiento": &"emboscada",
+"nivel": 16
+}, {
+"movimiento": &"despertar_ancestral",
+"nivel": 17
+}])

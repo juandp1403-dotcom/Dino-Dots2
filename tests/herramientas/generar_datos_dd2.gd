@@ -12,7 +12,7 @@ extends SceneTree
 const RUTA_MOVIMIENTOS: String = "res://data/movimientos/%s.tres"
 const RUTA_ESPECIES: String = "res://data/especies/%s.tres"
 ## Las especies nuevas se numeran a partir de aquí, en el orden de DiseñoDinos.md.
-const PRIMER_NUMERO_NUEVO: int = 56   # los 55 ya tienen su número de la Dinorecorder
+const PRIMER_NUMERO_NUEVO: int = 64   # los 63 ya tienen su número de la Dinorecorder
 
 ## Color de las cajas provisionales hasta que llegue el arte (Hito 4), según la descripción de cada dino.
 const COLORES: Dictionary[String, String] = {
@@ -25,7 +25,9 @@ const COLORES: Dictionary[String, String] = {
 	"glacitaurus": "#C8E4F0", "pachydomo": "#8A5A3A", "stygiferro": "#5A4A44", "minmetal": "#A8AAB0",
 	"ankylomaza": "#8C8478", "elasmodraco": "#1E4F7A", "truenolobo": "#6A6A70", "aenoborus": "#E8F0F8",
 	"manglespino": "#2E5A3A", "deltaspino": "#A08060", "ferroboa": "#3F7A4A", "tormentoboa": "#5A6068",
-	"yutyrano": "#E8EEF2", "lavasuchus": "#2A2020", "silvatherium": "#4A6A30", "gigantopitlan": "#C0602A",
+	"komodo": "#5E5A3C", "megalania": "#4A5A34", "beipiaosaurus": "#8A6A48",
+	"therizinosaurus": "#5A4E44", "jabalodon": "#4A3226", "entherror": "#8A6A4A", "wakaleo": "#A07A2A",
+	"thylacoleo": "#C09A48", "yutyrano": "#E8EEF2", "lavasuchus": "#2A2020", "silvatherium": "#4A6A30", "gigantopitlan": "#C0602A",
 }
 
 
@@ -127,6 +129,18 @@ static func efectos() -> Dictionary:
 		"aliento_ancestral": [_etapa(rival, "atq", -1, 20)],
 		"despertar_ancestral": [_etapa(usuario, "vel", 1), _etapa(usuario, "def", 1)],
 		"alquitran": [_etapa(rival, "vel", -1)],
+		# Dinos de las rutas legendarias (2026-12-16)
+		"mordida_toxica": [_prob("envenenar", 30)],
+		"escarbar": [_e("curar", {"porcentaje": 35})],
+		"fauces_de_dragon": [_prob("envenenar", 30)],
+		"guadanas_de_dragon": [_e("recarga")],
+		"emboscada": [_e("potencia_por_vida", {"porcentaje": 15})],
+		"dentellada_draconica": [_e("robo_vida", {"porcentaje": 45}), _etapa(rival, "def", -1, 20)],
+		"descarga_de_plumas": [_etapa(usuario, "vel", 1, 30)],
+		"garras_de_tormenta": [_prob("paralizar", 20)],
+		"embite_porcino": [_prob("quemar", 20), _etapa(usuario, "atqe", 1)],
+		"mordida_del_infierno": [_e("robo_vida", {"porcentaje": 60}), _etapa(rival, "def", -1)],
+		"llave_de_garras": [_prob("aturdir", 20)],
 		"grito_terrible": [_etapa(rival, "atq", -1), _etapa(rival, "atqe", -1), _etapa(rival, "vel", -1)],
 		"ira_del_rey": [_e("nunca_poco_eficaz")],
 	}

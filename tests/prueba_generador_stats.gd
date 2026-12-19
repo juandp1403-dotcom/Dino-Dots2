@@ -64,7 +64,7 @@ func ejecutar() -> void:
 		especies.append(catalogo.obtener_especie(id))
 	var partida_a: Dictionary = GeneradorStats.generar_todas(especies, rng_a)
 	var partida_b: Dictionary = GeneradorStats.generar_todas(especies, rng_b)
-	comprobar(partida_a.size() == especies.size() and especies.size() == 55, "generar_todas devuelve las 55 especies")
+	comprobar(partida_a.size() == especies.size() and especies.size() == 63, "generar_todas devuelve las 63 especies")
 	comprobar(partida_a != partida_b, "Dos partidas con semillas distintas no deberían ser idénticas")
 
 

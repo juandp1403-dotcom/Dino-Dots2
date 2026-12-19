@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Movimiento" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_i6hej"]
+
+[resource]
+script = ExtResource("1_i6hej")
+id = &"embite_porcino"
+nombre = "Embite porcino"
+tipo = "Fuego"
+categoria = "Dano"
+emblema = true
+potencia = 50
+efectos = Array[Dictionary]([{
+"efecto": "quemar",
+"prob": 20
+}, {
+"cambio": 1,
+"efecto": "etapa",
+"objetivo": "usuario",
+"prob": 100,
+"stat": "atqe"
+}])

@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_0x1bp")
 id = &"yutyrano"
-numero = 51
+numero = 59
 nombre = "Yutyrano"
 tipo = "Dragón"
 tipo_secundario = "Hielo"

@@ -449,8 +449,80 @@
 		"dieta": "Presas grandes que aprieta y aturde",
 		"biologia": "Sus escamas de metal atraen los rayos. Cuando cae una tormenta, se carga y se vuelve feroz."
 	},
-	"yutyrano": {
+	"komodo": {
 		"numero": 51,
+		"frase": "Lagarto de hierro",
+		"altura": "3,0 m",
+		"peso": "90 kg",
+		"habitat": "Bosque encantado, entre raíces y musgo",
+		"dieta": "Presas que muerde y sigue hasta que caen",
+		"biologia": "Sus placas bajo la piel son de hierro. Muerde una vez y deja que el veneno haga lo demás."
+	},
+	"megalania": {
+		"numero": 52,
+		"frase": "Varano dragón",
+		"altura": "6,0 m",
+		"peso": "1,0 t",
+		"habitat": "Corazón del bosque encantado",
+		"dieta": "Presas grandes que acecha en la espesura",
+		"biologia": "El lagarto terrestre más grande. Su mordida venenosa arde como el aliento de un dragón."
+	},
+	"beipiaosaurus": {
+		"numero": 53,
+		"frase": "Plumas de estática",
+		"altura": "2,2 m",
+		"peso": "40 kg",
+		"habitat": "Laderas nevadas de la Cima helada",
+		"dieta": "Hojas, brotes y semillas del monte",
+		"biologia": "Sus plumas finas como pelo lo abrigan del frío. Al erizarlas suelta chispas de estática."
+	},
+	"therizinosaurus": {
+		"numero": 54,
+		"frase": "Garras de guadaña",
+		"altura": "10,0 m",
+		"peso": "5,0 t",
+		"habitat": "Bosques altos bajo la Cima helada",
+		"dieta": "Hojas de las ramas que baja con sus garras",
+		"biologia": "Es herbívoro, pero sus garras de un metro atraen los rayos. Nadie se atreve a molestarlo."
+	},
+	"jabalodon": {
+		"numero": 55,
+		"frase": "Jabalí de brasa",
+		"altura": "1,5 m",
+		"peso": "120 kg",
+		"habitat": "Hierba de ceniza en la Subida a Tova",
+		"dieta": "Raíces y tubérculos que desentierra",
+		"biologia": "Muy volátil: embiste a quien se le acerque. Cuando carga, le sale fuego por la nariz."
+	},
+	"entherror": {
+		"numero": 56,
+		"frase": "Cerdo del infierno",
+		"altura": "3,6 m",
+		"peso": "750 kg",
+		"habitat": "Ríos de lava camino al cráter de Tova",
+		"dieta": "De todo, huesos incluidos",
+		"biologia": "Primero embiste con la cabeza y luego muerde. Su mordida parte huesos como ramitas."
+	},
+	"wakaleo": {
+		"numero": 57,
+		"frase": "León de las ramas",
+		"altura": "1,2 m",
+		"peso": "40 kg",
+		"habitat": "Árboles de la isla de la Pirámide",
+		"dieta": "Presas que caza saltando desde las ramas",
+		"biologia": "Espera quieto en las ramas y cae sobre su presa con todo su peso. Sus garras son de mineral."
+	},
+	"thylacoleo": {
+		"numero": 58,
+		"frase": "León marsupial",
+		"altura": "1,7 m",
+		"peso": "120 kg",
+		"habitat": "Orillas de la isla de la Pirámide",
+		"dieta": "Carne que corta con sus dientes de cuchilla",
+		"biologia": "Atrapa con el pulgar y no suelta. Muerde más fuerte que cualquier fiera de su tamaño."
+	},
+	"yutyrano": {
+		"numero": 59,
 		"frase": "Rey del hielo",
 		"altura": "9,0 m",
 		"peso": "1,4 t",
@@ -459,7 +531,7 @@
 		"biologia": "Bestia antigua de la Cima helada. Sus plumas parecen pelaje y su cresta de hielo no cede."
 	},
 	"lavasuchus": {
-		"numero": 52,
+		"numero": 60,
 		"frase": "Cocodrilo de lava",
 		"altura": "12,0 m",
 		"peso": "8,0 t",
@@ -468,7 +540,7 @@
 		"biologia": "Nada en la lava como en el agua. Solo asoman sus ojos y sus placas de obsidiana."
 	},
 	"silvatherium": {
-		"numero": 53,
+		"numero": 61,
 		"frase": "Coloso del bosque",
 		"altura": "8,0 m",
 		"peso": "17,0 t",
@@ -477,7 +549,7 @@
 		"biologia": "Le crecen flores en el lomo. Su savia morada brilla y es venenosa para quien lo ataque."
 	},
 	"gigantopitlan": {
-		"numero": 54,
+		"numero": 62,
 		"frase": "Guardián del jade",
 		"altura": "3,0 m",
 		"peso": "550 kg",
@@ -486,7 +558,7 @@
 		"biologia": "Guarda la pirámide azteca. Se golpea el pecho antes de pelear y aplasta con los puños."
 	},
 	"elasmodraco": {
-		"numero": 55,
+		"numero": 63,
 		"frase": "Dragón del lago",
 		"altura": "14,0 m",
 		"peso": "3,0 t",

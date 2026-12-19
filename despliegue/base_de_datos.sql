@@ -1,7 +1,7 @@
 -- Dino-dots: base de datos (PostgreSQL 13 o más nuevo). Se ejecuta una sola vez, en una base vacía.
 BEGIN;
 
--- Catálogo fijo: el id de cada dino (1–15 de Dino-dots 1, 16–55 nuevos de Dino-dots 2).
+-- Catálogo fijo: el id de cada dino (1–15 de Dino-dots 1, 16–63 nuevos de Dino-dots 2).
 CREATE TABLE dinos (
 	id_dino  SMALLINT PRIMARY KEY,
 	dino     VARCHAR(20) NOT NULL UNIQUE,
@@ -61,11 +61,19 @@ INSERT INTO dinos (id_dino, dino, tipo, tipo_secundario) VALUES
 	(48, 'Deltaspino', 'Agua', 'Tierra'),
 	(49, 'Ferroboa', 'Planta', 'Hierro'),
 	(50, 'Tormentoboa', 'Eléctrico', 'Hierro'),
-	(51, 'Yutyrano', 'Dragón', 'Hielo'),
-	(52, 'Lavasuchus', 'Fuego', 'Tierra'),
-	(53, 'Silvatherium', 'Planta', NULL),
-	(54, 'Gigantopitlán', 'Lucha', NULL),
-	(55, 'Elasmodraco', 'Dragón', 'Agua');
+	(51, 'Komodo', 'Planta', 'Hierro'),
+	(52, 'Megalania', 'Planta', 'Dragón'),
+	(53, 'Beipiaosaurus', 'Eléctrico', NULL),
+	(54, 'Therizinosaurus', 'Eléctrico', 'Dragón'),
+	(55, 'Jabalodon', 'Fuego', 'Planta'),
+	(56, 'Entherror', 'Fuego', 'Lucha'),
+	(57, 'Wakaleo', 'Dragón', NULL),
+	(58, 'Thylacoleo', 'Dragón', 'Lucha'),
+	(59, 'Yutyrano', 'Dragón', 'Hielo'),
+	(60, 'Lavasuchus', 'Fuego', 'Tierra'),
+	(61, 'Silvatherium', 'Planta', NULL),
+	(62, 'Gigantopitlán', 'Lucha', NULL),
+	(63, 'Elasmodraco', 'Dragón', 'Agua');
 
 -- Los dinos que lleva cada jugador, en orden (hasta 6 en Dino-dots 2).
 CREATE TABLE equipo (

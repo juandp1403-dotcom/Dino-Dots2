@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_bohkg"]
+[ext_resource type="Resource" path="res://data/movimientos/mordida_toxica.tres" id="2_cb5np"]
+[ext_resource type="Resource" path="res://data/movimientos/aliento_ancestral.tres" id="3_t8s8y"]
+[ext_resource type="Resource" path="res://data/movimientos/despertar_ancestral.tres" id="4_7qnc8"]
+[ext_resource type="Resource" path="res://data/movimientos/fauces_de_dragon.tres" id="5_0mlic"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_k2x5b"]
+
+[resource]
+script = ExtResource("6_k2x5b")
+id = &"megalania"
+numero = 52
+nombre = "Megalania"
+tipo = "Planta"
+tipo_secundario = "Dragón"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "normal",
+"def": "normal",
+"defe": "baja",
+"ps": "alta",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_bohkg")]([ExtResource("2_cb5np"), ExtResource("3_t8s8y"), ExtResource("4_7qnc8"), ExtResource("5_0mlic")])
+color_principal = Color(0.2901961, 0.3529412, 0.20392157, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"aliento_ancestral",
+"nivel": 18
+}, {
+"movimiento": &"tornado_dragon",
+"nivel": 19
+}, {
+"movimiento": &"escudo_hoja",
+"nivel": 22
+}, {
+"movimiento": &"despertar_ancestral",
+"nivel": 23
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 26
+}, {
+"movimiento": &"fauces_de_dragon",
+"nivel": 28
+}, {
+"movimiento": &"hojas_vibrantes",
+"nivel": 30
+}])

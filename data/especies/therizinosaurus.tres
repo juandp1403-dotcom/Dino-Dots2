@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DinoEspecie" format=3]
+
+[ext_resource type="Script" path="res://scripts/datos/movimiento.gd" id="1_wrypl"]
+[ext_resource type="Resource" path="res://data/movimientos/choque_estatico.tres" id="2_77iph"]
+[ext_resource type="Resource" path="res://data/movimientos/garras_de_tormenta.tres" id="3_jiiya"]
+[ext_resource type="Resource" path="res://data/movimientos/aliento_ancestral.tres" id="4_felpy"]
+[ext_resource type="Resource" path="res://data/movimientos/guadanas_de_dragon.tres" id="5_nkyoh"]
+[ext_resource type="Script" path="res://scripts/datos/dino_especie.gd" id="6_jd164"]
+
+[resource]
+script = ExtResource("6_jd164")
+id = &"therizinosaurus"
+numero = 54
+nombre = "Therizinosaurus"
+tipo = "Eléctrico"
+tipo_secundario = "Dragón"
+total_stats = 500
+perfil = Dictionary[String, String]({
+"atq": "alta",
+"atqe": "alta",
+"def": "normal",
+"defe": "baja",
+"ps": "normal",
+"vel": "baja"
+})
+movimientos = Array[ExtResource("1_wrypl")]([ExtResource("2_77iph"), ExtResource("3_jiiya"), ExtResource("4_felpy"), ExtResource("5_nkyoh")])
+color_principal = Color(0.3529412, 0.30588236, 0.26666668, 1)
+aprendizaje = Array[Dictionary]([{
+"movimiento": &"aliento_ancestral",
+"nivel": 18
+}, {
+"movimiento": &"tornado_dragon",
+"nivel": 19
+}, {
+"movimiento": &"grito_dragon",
+"nivel": 22
+}, {
+"movimiento": &"garras_de_tormenta",
+"nivel": 24
+}, {
+"movimiento": &"despertar_ancestral",
+"nivel": 26
+}, {
+"movimiento": &"guadanas_de_dragon",
+"nivel": 28
+}, {
+"movimiento": &"garrazo",
+"nivel": 30
+}])

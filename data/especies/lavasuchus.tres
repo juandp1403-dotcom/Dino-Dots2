@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("6_fsya5")
 id = &"lavasuchus"
-numero = 52
+numero = 60
 nombre = "Lavasuchus"
 tipo = "Fuego"
 tipo_secundario = "Tierra"
