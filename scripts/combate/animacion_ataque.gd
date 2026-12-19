@@ -1442,7 +1442,93 @@ func _patada_aviar() -> void:
 
 
 func _llave_polar() -> void:
-	# Lo agarra y lo derriba en la nieve.
+	# Cada uno agarra como su cuerpo le deja: el oso abraza con las zarpas, el pliosaurio
+	# muerde y gira como en el mar, el terópodo muerde el cuello y lo tumba de un tirón.
+	match String(_usuario.especie.id):
+		"deprax":
+			await _llave_polar_pliosaurio()
+		"glacitaurus":
+			await _llave_polar_teropodo()
+		_:
+			await _llave_polar_zarpas()
+
+
+func _llave_polar_pliosaurio() -> void:
+	# Sale del agua, le cierra las fauces encima y lo hace girar (el giro de la muerte) hasta
+	# estrellarlo contra el hielo.
+	_estallar("explosion_agua", _pies(_usuario))
+	_saltan("burbuja", _pies(_usuario), 8, 60.0, 160.0)
+	await _ir(_usuario, (_rival - _yo) * 0.55 + Vector2(0, -6), 0.16)
+	var fauces: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var mandibula: Sprite2D = _pieza("mandibula", _rival + Vector2(-_dir * 6, lado * 38))
+		mandibula.flip_v = lado > 0.0
+		mandibula.modulate = Color(0.75, 0.85, 1.0)
+		fauces.append(mandibula)
+		_volar(mandibula, _rival + Vector2(-_dir * 6, lado * 9), 0.1)
+	await _espera(0.12)
+	_golpe_seco()
+	for mandibula: Sprite2D in fauces:
+		mandibula.visible = false
+	_objetivo.pivot_offset = _objetivo.size / 2.0
+	var giro: Tween = _tween()
+	giro.tween_property(_objetivo, "rotation", _dir * TAU * 1.5, 0.45).set_trans(Tween.TRANS_SINE)
+	_rafaga("burbuja", 8, 0.4, 0.03, 16.0, 30.0)
+	await giro.finished
+	_objetivo.rotation = _dir * PI
+	_terremoto(0.3)
+	_estallar("explosion_hielo", _pies(_objetivo))
+	_estallar("explosion_agua", _pies(_objetivo) + Vector2(0, 6))
+	_saltan("copo", _pies(_objetivo), 8, 60.0, 120.0)
+	await _espera(0.15)
+	var vuelta: Tween = _tween()
+	vuelta.tween_property(_objetivo, "rotation", 0.0, 0.15)
+	await vuelta.finished
+	_objetivo.pivot_offset = Vector2.ZERO
+	await _volver(0.25)
+
+
+func _llave_polar_teropodo() -> void:
+	# Le sujeta el cuello con la boca y las garras escarchadas, lo zarandea y lo tumba de lado
+	# con todo el peso del cuerpo.
+	await _ir(_usuario, (_rival - _yo) * 0.5, 0.16)
+	var garra: Sprite2D = _pieza("tajo_hielo", _rival + Vector2(-_dir * 8, 6))
+	garra.flip_h = _dir < 0.0
+	_pasar_cuadros(garra, 0.14)
+	var fauces: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var mandibula: Sprite2D = _pieza("mandibula", _rival + Vector2(0, -16 + lado * 30))
+		mandibula.flip_v = lado > 0.0
+		mandibula.modulate = Color(0.85, 0.95, 1.0)
+		fauces.append(mandibula)
+		_volar(mandibula, _rival + Vector2(0, -16 + lado * 8), 0.1)
+	await _espera(0.12)
+	_golpe_seco()
+	for i: int in 4:
+		var lado: float = 6.0 if i % 2 == 0 else -6.0
+		_ir(_usuario, (_rival - _yo) * 0.5 + Vector2(lado, 0), 0.06)
+		await _ir(_objetivo, Vector2(lado, -10), 0.06)
+	for mandibula: Sprite2D in fauces:
+		mandibula.visible = false
+	_objetivo.pivot_offset = Vector2(_objetivo.size.x / 2.0, _objetivo.size.y - Y_SUELO)
+	var tumbar: Tween = _tween()
+	tumbar.tween_property(_objetivo, "rotation", _dir * 0.5, 0.12)
+	_ir(_objetivo, Vector2(_dir * 10, 4), 0.12)
+	await tumbar.finished
+	_terremoto(0.3)
+	_estallar("explosion_hielo", _pies(_objetivo))
+	_saltan("copo", _pies(_objetivo), 8, 60.0, 120.0)
+	await _espera(0.15)
+	var levantar: Tween = _tween()
+	levantar.tween_property(_objetivo, "rotation", 0.0, 0.12)
+	_ir(_objetivo, Vector2.ZERO, 0.12)
+	await levantar.finished
+	_objetivo.pivot_offset = Vector2.ZERO
+	await _volver(0.25)
+
+
+func _llave_polar_zarpas() -> void:
+	# El oso lo abraza con las zarpas y lo derriba en la nieve.
 	await _ir(_usuario, (_rival - _yo) * 0.5, 0.18)
 	for lado: float in [-1.0, 1.0]:
 		var brazo: Sprite2D = _pieza("zarpa", _rival + Vector2(lado * 50, 0))

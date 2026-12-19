@@ -1,7 +1,8 @@
 extends SceneTree
 ## Herramienta: 8 capturas de la animación de cada ataque (uno por fila de mosaico).
 ## Cada ataque lo usa el primer dino que lo sabe o lo aprende (aprendizaje.md).
-## Uso: godot --path . -s res://tests/herramientas/captura_ataques.gd -- <carpeta_salida> [ataque…]
+## Uso: godot --path . -s res://tests/herramientas/captura_ataques.gd -- <carpeta_salida> [ataque…] [@especie…]
+## Con @especie, el ataque lo usa esa especie (una captura por especie: <especie>_<ataque>.png).
 
 const CAPTURAS: int = 8
 
@@ -16,16 +17,26 @@ func _initialize() -> void:
 	root.add_child(pantalla)
 	pantalla.fundido.color.a = 0.0
 	var turno: int = 0
+	var especies: PackedStringArray = []
+	var ataques: PackedStringArray = []
+	for argumento: String in argumentos.slice(1):
+		if argumento.begins_with("@"):
+			especies.append(argumento.substr(1))
+		else:
+			ataques.append(argumento)
 	for especie_id: StringName in catalogo.ids_especies():
+		if not especies.is_empty() and String(especie_id) not in especies:
+			continue
 		var especie: DinoEspecie = catalogo.obtener_especie(especie_id)
 		var aprende: Array[Movimiento] = []
 		for entrada: Dictionary in especie.aprendizaje:
 			if catalogo.existe_movimiento(StringName(entrada["movimiento"])):
 				aprende.append(catalogo.obtener_movimiento(StringName(entrada["movimiento"])))
 		for mov: Movimiento in especie.movimientos + aprende + ([catalogo.movimiento_forcejeo()] if turno == 0 else []):
-			if (argumentos.size() > 1 and String(mov.id) not in argumentos.slice(1)) or root.has_meta(mov.id):
+			var clave: StringName = StringName(String(especie_id) + "_" + String(mov.id)) if not especies.is_empty() else mov.id
+			if (not ataques.is_empty() and String(mov.id) not in ataques) or root.has_meta(clave):
 				continue
-			root.set_meta(mov.id, true)
+			root.set_meta(clave, true)
 			turno += 1
 			# Un ataque lo usa el jugador y el siguiente, el rival.
 			var usuario: Node = pantalla.sprite_jugador if turno % 2 == 1 else pantalla.sprite_rival
@@ -50,6 +61,6 @@ func _initialize() -> void:
 				foto.convert(Image.FORMAT_RGBA8)
 				foto.resize(240, 160, Image.INTERPOLATE_NEAREST)
 				tira.blit_rect(foto, Rect2i(0, 0, 240, 114), Vector2i(240 * i, 0))
-			tira.save_png(argumentos[0].path_join(String(mov.id) + ".png"))
+			tira.save_png(argumentos[0].path_join(String(clave) + ".png"))
 			await process_frame
 	quit()
