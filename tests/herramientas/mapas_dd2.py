@@ -42,7 +42,8 @@ COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra"
             "combate_glaciar": "Mapas tundra", "combate_bosque": "Mapas bosque", "combate_olmo": "Mapas bosque",
             "combate_risco": "Mapas bosque", "combate_aira": "Mapas bosque",
             "combate_hondo": "Mapas bosque", "combate_rio": "Mapas rios", "combate_caudal": "Mapas rios",
-            "combate_pantano": "Mapas rios", "combate_centella": "Mapas rios"}
+            "combate_pantano": "Mapas rios", "combate_centella": "Mapas rios",
+            "combate_dunas": "Mapas desierto"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -75,6 +76,7 @@ MAPAS = {
     "rio_grande": "Mapas rios",
     "pantano_relampago": "Mapas rios",
     "pantano_relampago_luz": "Mapas rios",
+    "dunas_blancas": "Mapas desierto",
     # Interiores de las casas abiertas (Hito 11): el mismo dibujo sirve a varias puertas.
     "tienda_bosque": "Mapas interiores",
     "almacen_bosque": "Mapas interiores",

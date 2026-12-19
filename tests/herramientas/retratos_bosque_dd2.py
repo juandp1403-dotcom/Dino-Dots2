@@ -1,7 +1,7 @@
 """Retratos de combate de la gente del bosque que lucha, desde los diseños del autor
 (`arte/referencias/personajes/bosque/`, de `referencias_bosque_dd2.py`; los guerreros, de su diseño de Gemini): 88 px de alto en el juego.
 
-    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio]
+    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio | --desierto]
 
 - assets/sprites/personajes/retratos/<hoja>.png: por mayoría de color, paleta corta y contorno (como la tundra).
 - assets/sprites_hd/personajes/retratos/<hoja>.png: ×4, Lanczos con el borde duro.
@@ -44,15 +44,23 @@ LUCHAN_RIO = {"pescador_del_muelle": 88, "nina_de_las_balsas": 80, "caudal": 88,
               "guerrero_de_la_tormenta": 88, "chaman_de_la_tormenta": 88,
               "pandero": 88, "guerrera_de_la_tormenta": 84}
 
+## Desierto (Hito 19): todos desde su diseño de Gemini sobre magenta («Pj desierto/disenos»).
+DISENOS_DESIERTO = DISENOS_RIO.parent.parent / "Pj desierto" / "disenos"
+LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86}
+
 
 def main() -> None:
-    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO}
+    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO, **LUCHAN_DESIERTO}
     if "--ladera" in sys.argv:
         todos = LUCHAN_LADERA
     if "--rio" in sys.argv:
         todos = LUCHAN_RIO
+    if "--desierto" in sys.argv:
+        todos = LUCHAN_DESIERTO
     for hoja, alto in todos.items():
-        if hoja in LUCHAN_RIO and (DISENOS_RIO / f"{hoja}.png").exists():
+        if hoja in LUCHAN_DESIERTO:
+            fig = limpia(sin_magenta(DISENOS_DESIERTO / f"{hoja}.png"))
+        elif hoja in LUCHAN_RIO and (DISENOS_RIO / f"{hoja}.png").exists():
             # Diseño de Gemini sobre magenta: para los que el fondo gris del autor no deja recortar bien.
             fig = limpia(sin_magenta(DISENOS_RIO / f"{hoja}.png"))
         elif hoja in CON_DISENO | CON_DISENO_LADERA:

@@ -1,6 +1,6 @@
 """Personajes en alta resolución para las cinemáticas y el combate (como los dinos: 4 píxeles reales por píxel del juego).
 
-    python tests/herramientas/personajes_hd_dd2.py [retratos|figuras|gente|hojas|rio ...] [--vista carpeta]
+    python tests/herramientas/personajes_hd_dd2.py [retratos|figuras|gente|hojas|rio|desierto ...] [--vista carpeta]
 
 En el mapa la gente sigue siendo chibi de 240×160 (`assets/sprites/personajes/<hoja>.png`). En las cinemáticas
 y en el combate se dibuja la versión de `assets/sprites_hd/`, con la misma ruta y el mismo tamaño en el juego
@@ -163,6 +163,16 @@ def fuentes_rio() -> dict:
             if (hojas.CARPETA_RIO / f"{n}_caminar.png").exists()}
 
 
+def fuentes_desierto() -> dict:
+    return {n: (hojas.CARPETA_DESIERTO / f"{n}_caminar.png", alto) for n, alto in hojas.DESIERTO.items()
+            if (hojas.CARPETA_DESIERTO / f"{n}_caminar.png").exists()}
+
+
+def hacer_hojas_desierto(vistos: list) -> None:
+    for nombre, (ruta, alto) in fuentes_desierto().items():
+        guardar(hoja_hd(ruta, alto), f"personajes/{nombre}.png", vistos)
+
+
 def hacer_hojas_rio(vistos: list) -> None:
     for nombre, (ruta, alto) in fuentes_rio().items():
         guardar(hoja_hd(ruta, alto), f"personajes/{nombre}.png", vistos)
@@ -173,6 +183,7 @@ def hacer_hojas(vistos: list) -> None:
     fuentes.update({n: (hojas.CARPETA_BOSQUE / f"{n}_caminar.png", alto) for n, alto in hojas.BOSQUE.items()})
     fuentes.update({n: (hojas.CARPETA_LADERA / f"{n}_caminar.png", alto) for n, alto in hojas.LADERA.items()})
     fuentes.update(fuentes_rio())
+    fuentes.update(fuentes_desierto())
     for nombre in ("jugador", "jugadora"):
         fuentes[nombre] = (hojas.FUENTE / f"{nombre}_caminar.jpg", hojas.ALTO_FIGURA)
     for nombre, (ruta, alto) in fuentes.items():
@@ -188,7 +199,8 @@ def main() -> None:
         i = argumentos.index("--vista")
         vista = Path(argumentos[i + 1])
         del argumentos[i:i + 2]
-    partes = {"retratos": hacer_retratos, "figuras": hacer_figuras, "gente": hacer_gente, "hojas": hacer_hojas, "rio": hacer_hojas_rio}
+    partes = {"retratos": hacer_retratos, "figuras": hacer_figuras, "gente": hacer_gente, "hojas": hacer_hojas, "rio": hacer_hojas_rio,
+              "desierto": hacer_hojas_desierto}
     vistos: list = []
     for parte in argumentos or list(partes):
         partes[parte](vistos)

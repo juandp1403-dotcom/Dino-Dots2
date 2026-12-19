@@ -142,7 +142,8 @@ const GUIA: Array[Array] = [
 	[&"lider_caudal_vencido", "Vence a Caudal en la plataforma de Aldea Tres Ríos.", &"tres_rios"],
 	[&"pantano_hongos_replantados", "Monta en un dino de Agua y baja por el Río Grande hasta el Pantano Relámpago.", &"pantano"],
 	[&"lider_centella_vencida", "Con el pantano iluminado, vence a Centella ante su cabaña.", &"pantano"],
-	[&"desierto_alcanzado", "Más allá del pantano empieza el desierto. (Próximamente)", &"dunas"],
+	[&"rival_dunas_hecho", "Sal del pantano por la orilla del sur y cruza las Dunas Blancas.", &"dunas"],
+	[&"oasis_alcanzado", "Al sur de las dunas está Oasis Hueso. (Próximamente)", &"oasis"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

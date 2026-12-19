@@ -137,6 +137,13 @@ RIO: dict[str, int] = {
 }
 
 
+## Desierto (Hito 19). La gente es ruda; el Nómada es alto. El Cazador de las dunas es de Gemini (2026-12-19).
+CARPETA_DESIERTO = CARPETA_TUNDRA.parent.parent / "Pj desierto" / "caminar"
+DESIERTO: dict[str, int] = {
+    "nomada": 33, "mujer_sin_dino": 29, "cazador_de_las_dunas": 31,
+}
+
+
 ## Personajes cuyo rojo es fino y se pierde al reducir (las franjas del abrigo de Rufina): se refuerza.
 REFORZAR_ROJO = {"rufina_tundra"}
 PARTE_ROJA = 0.16
@@ -225,6 +232,10 @@ def main() -> None:
     if "--rio" in sys.argv:
         hechos = {n: a for n, a in RIO.items() if (CARPETA_RIO / f"{n}_caminar.png").exists()}
         tundra(vista, CARPETA_RIO, hechos, {}, "hojas_rio_x3.png")
+        return
+    if "--desierto" in sys.argv:
+        hechos = {n: a for n, a in DESIERTO.items() if (CARPETA_DESIERTO / f"{n}_caminar.png").exists()}
+        tundra(vista, CARPETA_DESIERTO, hechos, {}, "hojas_desierto_x3.png")
         return
     if "--ladera" in sys.argv:
         tundra(vista, CARPETA_LADERA, LADERA, {}, "hojas_ladera_x3.png")

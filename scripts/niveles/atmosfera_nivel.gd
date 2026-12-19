@@ -14,6 +14,7 @@ enum Bioma {
 	CIMA,
 	LADERA,
 	HONDO,
+	DESIERTO,
 }
 
 const SHADER_ONDAS_CALOR: String = """
@@ -321,6 +322,23 @@ func _crear_particulas() -> void:
 			plumas.scale_amount_min = 1.5
 			plumas.scale_amount_max = 2.5
 			plumas.color_ramp = _degradado(Color("#FFFFFF"), Color(0.86, 0.92, 1.0, 0.0))
+
+
+		Bioma.DESIERTO:
+			# El viento de las dunas no para: arena fina que cruza rasante de lado a lado…
+			var arena: CPUParticles2D = _nueva_particula(centro, extension, int(40 * factor_area), 2.2, Vector2(60.0, 95.0), Vector2(4.0, 0.5))
+			arena.direction = Vector2(1.0, 0.04)
+			arena.spread = 6.0
+			arena.scale_amount_min = 0.8
+			arena.scale_amount_max = 1.3
+			arena.color_ramp = _degradado(Color(0.98, 0.9, 0.72, 0.8), Color(0.93, 0.82, 0.6, 0.0))
+			# …y rachas de polvo más grandes y lentas que se deshacen.
+			var rachas: CPUParticles2D = _nueva_particula(centro, extension, int(6 * factor_area), 4.0, Vector2(30.0, 50.0), Vector2(2.0, -0.5))
+			rachas.direction = Vector2(1.0, -0.05)
+			rachas.spread = 12.0
+			rachas.scale_amount_min = 3.0
+			rachas.scale_amount_max = 5.0
+			rachas.color_ramp = _degradado(Color(0.95, 0.85, 0.65, 0.28), Color(0.9, 0.8, 0.6, 0.0))
 
 
 func _crear_luces_configuradas() -> void:

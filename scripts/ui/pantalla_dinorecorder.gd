@@ -19,6 +19,7 @@ const RUTA_FONDO: String = "res://assets/sprites/ui/combate_%s.png"
 const FONDOS_POR_ZONA: Array[Array] = [
 	["glaciar", "glaciar"], ["colmillo", "colmillo"], ["barranco", "barranco"], ["tundra", "tundra"],
 	["bosque", "bosque"], ["ladera", "risco"], ["risco", "risco"], ["río", "rio"], ["rio", "rio"], ["pantano", "pantano"],
+	["dunas", "dunas"], ["desierto", "dunas"],
 ]
 const FONDO_POR_DEFECTO: String = "tundra"
 ## La parte del fondo de combate que se ve en el marco: alrededor de la plataforma del rival.

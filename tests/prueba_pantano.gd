@@ -65,7 +65,7 @@ func _llegada() -> void:
 	comprobar(jugador.casilla == Vector2i(1, 9) and jugador.montado, "Se llega montado por el canal (%s)" % jugador.casilla)
 	var oeste: Node = nivel.get_node("Salidas/SalidaOeste2")
 	comprobar(oeste.destino == ESCENA_RIO and oeste.punto_destino == &"Sur", "…y por el canal se vuelve al Río Grande")
-	comprobar(nivel.get_node("Salidas/SalidaSur").destino == "", "Hacia el desierto, próximamente")
+	comprobar(nivel.get_node("Salidas/SalidaSur").destino.ends_with("dunas_blancas.tscn"), "La orilla del sur baja a las Dunas Blancas")
 	await _caminar(Vector2i.RIGHT)
 	await _caminar(Vector2i.RIGHT)
 	comprobar(jugador.casilla == Vector2i(3, 9) and not jugador.montado, "En el muelle se baja del dino")

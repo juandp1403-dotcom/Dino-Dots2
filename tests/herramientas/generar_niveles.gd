@@ -40,6 +40,7 @@ const RUTA_RIO_GRANDE: String = "res://scenes/niveles/rio_grande.tscn"
 const RUTA_PANTANO: String = "res://scenes/niveles/pantano_relampago.tscn"
 const RUTA_PANTANO_CARPA_RUFINA: String = "res://scenes/niveles/pantano_carpa_rufina.tscn"
 const RUTA_PANTANO_CARPA_HARRY: String = "res://scenes/niveles/pantano_carpa_harry.tscn"
+const RUTA_DUNAS: String = "res://scenes/niveles/dunas_blancas.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -1473,7 +1474,7 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaOeste2": [Vector2i(0, 9), RUTA_RIO_GRANDE, "Sur"],
 			"SalidaOeste3": [Vector2i(0, 10), RUTA_RIO_GRANDE, "Sur"],
 			"SalidaOeste4": [Vector2i(0, 11), RUTA_RIO_GRANDE, "Sur"],
-			"SalidaSur": [Vector2i(8, 19), "", "", 7],
+			"SalidaSur": [Vector2i(8, 19), RUTA_DUNAS, "Norte", 7],
 			"PuertaRufina": [Vector2i(8, 6), RUTA_PANTANO_CARPA_RUFINA, "Sur"],
 			"PuertaRufina2": [Vector2i(9, 6), RUTA_PANTANO_CARPA_RUFINA, "Sur"],
 			"PuertaHarry": [Vector2i(13, 4), RUTA_PANTANO_CARPA_HARRY, "Sur"],
@@ -1544,6 +1545,56 @@ const NIVELES: Array[Dictionary] = [
 		},
 		"salidas": {
 			"Salida": [Vector2i(7, 9), RUTA_PANTANO, "CarpaHarry", 3],
+		},
+	},
+	{
+		"nombre": "DunasBlancas",
+		"escena": RUTA_DUNAS,
+		"script": "res://scripts/niveles/dunas_blancas.gd",
+		# Dunas Blancas (mundo.md 11, mapa 1; historia.md, capítulo 4, escena 1): el pantano se seca arriba (fila 0-1) y
+		# el camino de arena baja serpenteando (14-15,0 → 22-23,19) entre dunas. A la izquierda, la carpa de los
+		# nómadas (6-10,7-9) con su bandera (11,7-8) y la fogata apagada (10-11,10); detrás, el matorral escondido
+		# (3-9,4-7). Un cactus (16-17,7), un esqueleto con cráneo arriba (18-21,5-6) y otro abajo (4-7,14-16).
+		# Matorral seco (w) a la derecha (21-25,6-9) y en el centro (10-14,12-15). Rocas en las orillas.
+		"mapa": [
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMM........................MMM",
+			"MMM.......................MMMM",
+			"M.........................MMMM",
+			"M....wwww.................MMMM",
+			"M..wwwwwww........MMMM...MMMMM",
+			"M..wwwwMMM........MMMMwwwMMMMM",
+			"M..wwwMMMMMM....MM...wwwww...M",
+			"M.....MMMMMM..........wwww...M",
+			"MMM...MMMMM............ww....M",
+			"MMM.......MM.................M",
+			"MMMM.........................M",
+			"MMMM.......ww................M",
+			"MMM.......wwww......M........M",
+			"M...MMM...wwwww.........MMM..M",
+			"M....MMM...www..........MMM..M",
+			"M.....MM.....................M",
+			"M...................M........M",
+			"M............................M",
+			"MMMMMMMMMMMMMMMMMMMMMM..MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 1), Vector2i.DOWN],
+			"Norte": [Vector2i(14, 1), Vector2i.DOWN],
+			"Sur": [Vector2i(22, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(14, 0), RUTA_PANTANO, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 0), RUTA_PANTANO, "Sur"],
+			"SalidaSur": [Vector2i(22, 19), "", ""],
+			"SalidaSur2": [Vector2i(23, 19), "", ""],
+		},
+		"npcs": {
+			"Nomada": [Vector2i(16, 3), "nomada", Vector2i.LEFT, "Nómada"],
+			"Nomada2": [Vector2i(19, 10), "nomada", Vector2i.LEFT, "Nómada"],
+			"Cazador": [Vector2i(22, 4), "cazador_de_las_dunas", Vector2i.DOWN, "Cazador de las dunas"],
+			"MujerSinDino": [Vector2i(12, 8), "mujer_sin_dino", Vector2i.DOWN, "Mujer sin dino"],
+			"Rival": [Vector2i(17, 15), "rival_chico", Vector2i.UP, "Rival"],
 		},
 	},
 ]

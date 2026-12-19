@@ -36,7 +36,7 @@ EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco"
               "bosque_hondo_1": "Mapas bosque", "bosque_hondo_2": "Mapas bosque",
               "puerto_junco": "Mapas rios", "aldea_tres_rios": "Mapas rios", "rio_grande": "Mapas rios",
               "pantano_relampago": "Mapas rios",
-              "pantano_relampago_luz": "Mapas rios"}
+              "pantano_relampago_luz": "Mapas rios", "dunas_blancas": "Mapas desierto"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).

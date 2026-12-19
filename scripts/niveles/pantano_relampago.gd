@@ -146,7 +146,6 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 ## Matraca y Bombo, que no se mueven de ahí: se examinan los tres que dan a la pasarela libre.
 const CASILLAS_TAMBORES: Array[Vector2i] = [Vector2i(22, 13), Vector2i(23, 13), Vector2i(25, 13)]
 const TEXTO_TAMBOR: String = "Un tambor enorme de piel de Mamuthus, con hongos luminosos pegados. ¡BUM!"
-const TEXTO_SALIDA_SUR: String = "Más allá del pantano, el agua se acaba y empieza la arena. (Próximamente)"
 
 ## La oscuridad y la luz.
 const RUTA_LUZ: String = "res://assets/sprites/mapas/pantano_relampago_luz.png"
@@ -227,8 +226,6 @@ func _ready() -> void:
 		poner_examinable(casilla, EXAMINABLES[casilla])
 	for casilla: Vector2i in CASILLAS_TAMBORES:
 		poner_examinable(casilla, TEXTO_TAMBOR)
-	var sur: Salida = $Salidas/SalidaSur
-	sur.mensaje_bloqueada = TEXTO_SALIDA_SUR
 	oscuridad = CanvasModulate.new()
 	oscuridad.name = "Oscuridad"
 	add_child(oscuridad)

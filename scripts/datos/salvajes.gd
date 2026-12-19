@@ -88,6 +88,22 @@ const TABLA_PANTANO_AGUA: Dictionary = {
 		{"especie": &"spirokraken", "peso": 10, "min": 19, "max": 21},
 	],
 }
+## Dunas Blancas (20–23): matorral seco. Hieratorei y Titanis, raros, en el parche escondido tras la carpa.
+const TABLA_DUNAS: Dictionary = {
+	COMUN: [
+		{"especie": &"phorusrhacos", "peso": 35, "min": 20, "max": 22},
+		{"especie": &"carnivex", "peso": 35, "min": 20, "max": 22},
+		{"especie": &"minmetal", "peso": 30, "min": 20, "max": 22},
+	],
+	"escondido": [
+		{"especie": &"phorusrhacos", "peso": 30, "min": 21, "max": 23},
+		{"especie": &"carnivex", "peso": 30, "min": 21, "max": 23},
+		{"especie": &"minmetal", "peso": 30, "min": 21, "max": 23},
+		{"especie": &"hieratorei", "peso": 5, "min": 21, "max": 23},
+		{"especie": &"titanis", "peso": 5, "min": 21, "max": 23},
+	],
+}
+
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -158,6 +174,7 @@ const TABLAS: Dictionary = {
 	"rio_grande_agua": TABLA_RIO_GRANDE_AGUA,
 	"pantano_relampago": TABLA_PANTANO,
 	"pantano_relampago_agua": TABLA_PANTANO_AGUA,
+	"dunas_blancas": TABLA_DUNAS,
 }
 
 const PARCHES: Dictionary = {
@@ -170,6 +187,8 @@ const PARCHES: Dictionary = {
 	"glaciar_3": {"pared": Rect2i(6, 7, 8, 4)},
 	# Los helechos escondidos detrás de las rocas grandes, arriba a la derecha.
 	"risco_sendero": {"rocas": Rect2i(22, 2, 2, 2)},
+	# El matorral de arriba a la izquierda, escondido detrás de la carpa de los nómadas.
+	"dunas_blancas": {"escondido": Rect2i(3, 4, 7, 4)},
 }
 
 
