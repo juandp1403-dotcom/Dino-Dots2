@@ -49,6 +49,16 @@ DISENOS_DESIERTO = DISENOS_RIO.parent.parent / "Pj desierto" / "disenos"
 LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86}
 
 
+def diseno(ruta: Path) -> np.ndarray:
+    """El diseño en RGBA: sobre magenta (Gemini) o sobre el gris de las hojas del autor."""
+    pix = np.asarray(Image.open(ruta).convert("RGB")).astype(int)
+    r, g, b = pix[2, 2]
+    if r - g > 100 and b - g > 100:
+        return sin_magenta(ruta)
+    from referencias_rio_dd2 import recortar
+    return recortar(pix)
+
+
 def main() -> None:
     todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO, **LUCHAN_DESIERTO}
     if "--ladera" in sys.argv:
@@ -59,7 +69,7 @@ def main() -> None:
         todos = LUCHAN_DESIERTO
     for hoja, alto in todos.items():
         if hoja in LUCHAN_DESIERTO:
-            fig = limpia(sin_magenta(DISENOS_DESIERTO / f"{hoja}.png"))
+            fig = limpia(diseno(DISENOS_DESIERTO / f"{hoja}.png"))
         elif hoja in LUCHAN_RIO and (DISENOS_RIO / f"{hoja}.png").exists():
             # Diseño de Gemini sobre magenta: para los que el fondo gris del autor no deja recortar bien.
             fig = limpia(sin_magenta(DISENOS_RIO / f"{hoja}.png"))
