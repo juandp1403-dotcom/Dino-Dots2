@@ -32,9 +32,10 @@ const LENA_TRIBU: StringName = &"lena_tribu"
 const COLMILLO_HIELO: StringName = &"colmillo_hielo"
 const HOJA_ROBLE: StringName = &"hoja_roble"
 const PLUMA_VIENTO: StringName = &"pluma_viento"
+const ESCAMA_RIO: StringName = &"escama_rio"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
 const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
@@ -65,6 +66,9 @@ const DATOS: Dictionary = {
 	PLUMA_VIENTO: {"nombre": "Pluma de viento", "cura": 0, "clave": true,
 			"descripcion": "Trofeo de la tribu del Cielo. Aira la da a quien la vence en la repisa más alta del Risco. En el cañón lleva una piedrita roja.",
 			"al_usar": "Se mueve sola, como si siempre soplara el viento. Caes bien."},
+	ESCAMA_RIO: {"nombre": "Escama de río", "cura": 0, "clave": true,
+			"descripcion": "Trofeo de la tribu del Río. Caudal la da a quien lo vence en la plataforma de balsas. En el centro lleva una piedrita roja.",
+			"al_usar": "Siempre está mojada, aunque no llueva. Brilla como el agua al sol."},
 }
 
 

@@ -2,7 +2,7 @@ extends PruebaNivel
 ## Hito 13 (Dino-dots 2): Puerto Junco (historia.md, capítulo 3, escena 1; mundo.md 10, mapa 1). Del Bosque
 ## Hondo se baja a la orilla: los tambores a lo lejos, el rival en el muelle (3.ª batalla), dos entrenadores de
 ## las orillas, Don Cambalache que cambia dinos, el Abuelo Remo que regala un inicial y Rufina y Harry con su
-## ropa de los ríos. La pasarela río abajo sigue cerrada (próximamente).
+## ropa de los ríos. La pasarela río abajo lleva a Aldea Tres Ríos.
 
 const ESCENA_HONDO_2: String = "res://scenes/niveles/bosque_hondo_2.tscn"
 const ESCENA_PUERTO: String = "res://scenes/niveles/puerto_junco.tscn"
@@ -171,7 +171,7 @@ func _cambalache() -> void:
 
 func _salidas() -> void:
 	var este: Node = nivel.get_node("Salidas/SalidaEste")
-	comprobar(este.destino == "" and este.mensaje_bloqueada.contains("Próximamente"), "La pasarela río abajo: próximamente")
+	comprobar(este.destino.ends_with("aldea_tres_rios.tscn") and este.punto_destino == "Oeste", "La pasarela río abajo lleva a Aldea Tres Ríos")
 	comprobar(not nivel.has_node("Salidas/SalidaOeste"), "A la izquierda no hay salida: los juncos cierran el sendero")
 	for puerta: Array in [["PuertaRufina", ESCENA_CARPA_RUFINA], ["PuertaRemo", ESCENA_REMO], ["PuertaHarry", ESCENA_CARPA_HARRY]]:
 		comprobar(nivel.get_node("Salidas/" + puerta[0]).destino == puerta[1], "%s lleva a su interior" % puerta[0])

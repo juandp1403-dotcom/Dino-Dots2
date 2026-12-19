@@ -40,7 +40,8 @@ REFERENCIAS_RIO = REFERENCIAS.parent / "rio"
 DISENOS_RIO = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj rio" / "disenos"
 LUCHAN_RIO = {"pescador_del_muelle": 88, "nina_de_las_balsas": 80, "caudal": 88, "centella": 88,
               "tejedor_de_redes": 88, "remera": 88, "cazador_de_luciernagas": 88,
-              "bombo": 88, "platillo": 88, "cascabel": 84, "matraca": 80, "guerrero_del_rio": 88, "guerrero_de_la_tormenta": 88}
+              "bombo": 88, "platillo": 88, "cascabel": 84, "matraca": 80, "guerrero_del_rio": 88, "guerrera_del_rio": 84,
+              "guerrero_de_la_tormenta": 88}
 
 
 def main() -> None:

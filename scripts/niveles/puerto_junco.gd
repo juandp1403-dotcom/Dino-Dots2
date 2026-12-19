@@ -112,8 +112,6 @@ func _ready() -> void:
 	preparar_entrenador($Entidades/Nina, NINA)
 	cambalache.presentacion = PRESENTACION_CAMBALACHE
 	cambalache.accion = func(_j: Node) -> void: await atender_cambalache()
-	var este: Salida = $Salidas/SalidaEste
-	este.mensaje_bloqueada = "La pasarela sigue río abajo, hacia los tambores. (Próximamente)"
 	if EstadoJuego.bandera(BANDERA_RIVAL):
 		rival.queue_free()
 	else:

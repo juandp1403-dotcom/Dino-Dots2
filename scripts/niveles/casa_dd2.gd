@@ -62,6 +62,8 @@ const CASAS: Dictionary = {
 	"puerto_carpa_rufina": [COSAS_CARPA_RIO, Vector2i(5, 3), Objetos.HIERBA, &"casa_puerto_rufina", false, Vector2.ZERO],
 	"puerto_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.SUPERPOCION, &"casa_puerto_harry", false, Vector2.ZERO],
 	"puerto_cabana_remo": [COSAS_CABANA_REMO, Vector2i(5, 4), Objetos.RED_CUERO, &"casa_puerto_remo", false, Vector2.ZERO],
+	"tres_rios_carpa_rufina": [COSAS_CARPA_RIO, Vector2i(5, 3), Objetos.POCION, &"casa_tres_rios_rufina", false, Vector2.ZERO],
+	"tres_rios_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.RED_CUERO, &"casa_tres_rios_harry", false, Vector2.ZERO],
 }
 
 

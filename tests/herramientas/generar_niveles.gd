@@ -35,6 +35,9 @@ const RUTA_PUERTO_JUNCO: String = "res://scenes/niveles/puerto_junco.tscn"
 const RUTA_PUERTO_CARPA_RUFINA: String = "res://scenes/niveles/puerto_carpa_rufina.tscn"
 const RUTA_PUERTO_CARPA_HARRY: String = "res://scenes/niveles/puerto_carpa_harry.tscn"
 const RUTA_PUERTO_CABANA_REMO: String = "res://scenes/niveles/puerto_cabana_remo.tscn"
+const RUTA_ALDEA_TRES_RIOS: String = "res://scenes/niveles/aldea_tres_rios.tscn"
+const RUTA_TRES_RIOS_CARPA_RUFINA: String = "res://scenes/niveles/tres_rios_carpa_rufina.tscn"
+const RUTA_TRES_RIOS_CARPA_HARRY: String = "res://scenes/niveles/tres_rios_carpa_harry.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -1117,8 +1120,7 @@ const NIVELES: Array[Dictionary] = [
 		# (8-11 y 17-23, filas 4-6) hasta el pueblo de cabañas sobre pilotes: la carpa de juncos blancos y telas
 		# rojas de Rufina (3-7,7-10), la cabaña del barquero (8-12,7-10) y la carpa verde de conchas de Harry
 		# (20-24,7-10); en medio, los tendederos de redes vacías y una fogata. La pasarela de tablones (fila 12)
-		# cruza el pueblo; a la izquierda acaba en un poste y unos juncos altos cierran el sendero; por la derecha sigue río abajo, hacia Aldea Tres Ríos (cerrada hasta el
-		# Hito 14). El muelle (14-15,13-17) baja al río: a la izquierda, la balsa de troncos de la Niña; al
+		# cruza el pueblo; a la izquierda acaba en un poste y unos juncos altos cierran el sendero; por la derecha sigue río abajo, hacia Aldea Tres Ríos. El muelle (14-15,13-17) baja al río: a la izquierda, la balsa de troncos de la Niña; al
 		# final, la balsa de conchas de Don Cambalache (16-18,17). Las tres casas están abiertas.
 		"mapa": [
 			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
@@ -1155,7 +1157,7 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaNorte": [Vector2i(13, 0), RUTA_BOSQUE_HONDO_2, "Sur"],
 			"SalidaNorte2": [Vector2i(14, 0), RUTA_BOSQUE_HONDO_2, "Sur"],
 			"SalidaNorte3": [Vector2i(15, 0), RUTA_BOSQUE_HONDO_2, "Sur"],
-			"SalidaEste": [Vector2i(29, 12), "", ""],
+			"SalidaEste": [Vector2i(29, 12), RUTA_ALDEA_TRES_RIOS, "Oeste"],
 			"PuertaRufina": [Vector2i(4, 10), RUTA_PUERTO_CARPA_RUFINA, "Sur"],
 			"PuertaRufina2": [Vector2i(5, 10), RUTA_PUERTO_CARPA_RUFINA, "Sur"],
 			"PuertaRemo": [Vector2i(10, 10), RUTA_PUERTO_CABANA_REMO, "Sur"],
@@ -1257,6 +1259,117 @@ const NIVELES: Array[Dictionary] = [
 		},
 		"npcs": {
 			"Remo": [Vector2i(9, 4), "abuelo_remo", Vector2i.DOWN, "Abuelo Remo"],
+		},
+	},
+	{
+		"nombre": "AldeaTresRios",
+		"escena": RUTA_ALDEA_TRES_RIOS,
+		"script": "res://scripts/niveles/aldea_tres_rios.gd",
+		# Aldea Tres Ríos (mundo.md 10, mapa 2): tres ríos se juntan en una laguna. Arriba, la cabaña grande de
+		# Caudal (12-17,1-4) entre dos cabañas sobre pilotes; dos puentes de tablones cruzan los arroyos hasta la
+		# orilla de en medio. En la laguna, la plataforma de combate de la tribu (13-17,10-12), unida a las dos
+		# orillas por una pasarela (fila 10) que sigue a la izquierda hacia Puerto Junco. Abajo a la izquierda, la
+		# carpa de juncos de Rufina (2-6,11-14); a la derecha, la carpa verde de Harry (23-27,11-14). Canoas y balsas
+		# amarradas y juncos altos en las dos orillas de abajo (los parches de hierba).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMM..MMMMMMMM.MMMMMMMMMM",
+			"MMMMMMMMM..MMMMMMM..MMMMMMMMMM",
+			"MMMMMMMMMM.........MMMM.MMMMMM",
+			"MMMMM...................MMMMMM",
+			"MMMMM...MMMM.....MMMMM...MMMMM",
+			"MMMMM....MMMMMMMMMMMM....MMMMM",
+			"..MMMMM..MMMMMMMMMMMM....MM.MM",
+			"..............................",
+			".MMMMM..MMMMM.....MMM....M....",
+			"wwMMMMM.MMMMM.....MMM...MMMM..",
+			"wwMMMMM.MMMMMMMMMMMMM..MMMMM.w",
+			"wwMM..M.MMMMMMMMMMMMM.MM..MMww",
+			"wwMM....MMMMMMMMMMMMM.....MMww",
+			"wwwwwww.MMMMMMMMMMMMM.wwwwwwww",
+			"wwwwwww.MMMMMMMMMMMMM.wwwwwwww",
+			"wwwwwww.MMMMMMMMMMMMM.wwwwwwww",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 10), Vector2i.RIGHT],
+			"JuntoRufina": [Vector2i(7, 11), Vector2i.LEFT],
+			"CarpaRufina": [Vector2i(4, 15), Vector2i.DOWN],
+			"CarpaHarry": [Vector2i(24, 15), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 10), RUTA_PUERTO_JUNCO, "Este"],
+			"PuertaRufina": [Vector2i(4, 14), RUTA_TRES_RIOS_CARPA_RUFINA, "Sur"],
+			"PuertaRufina2": [Vector2i(5, 14), RUTA_TRES_RIOS_CARPA_RUFINA, "Sur"],
+			"PuertaHarry": [Vector2i(24, 14), RUTA_TRES_RIOS_CARPA_HARRY, "Sur"],
+			"PuertaHarry2": [Vector2i(25, 14), RUTA_TRES_RIOS_CARPA_HARRY, "Sur"],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(6, 11), "rufina_rio", Vector2i.RIGHT, "Rufina"],
+			"Harry": [Vector2i(22, 13), "harry_rio", Vector2i.LEFT, "Harry"],
+			"Nino": [Vector2i(8, 8), "nino_de_la_aldea", Vector2i.RIGHT, "Niño de la aldea"],
+			"Tejedor": [Vector2i(24, 8), "tejedor_de_redes", Vector2i.DOWN, "Tejedor de redes"],
+			"Platillo": [Vector2i(7, 9), "platillo", Vector2i.DOWN, "Platillo"],
+			"Cascabel": [Vector2i(13, 12), "cascabel", Vector2i.UP, "Cascabel"],
+			"Bombo": [Vector2i(15, 11), "bombo", Vector2i.DOWN, "Bombo"],
+			"Caudal": [Vector2i(22, 9), "caudal", Vector2i.LEFT, "Caudal"],
+			"Guerrero": [Vector2i(13, 12), "guerrero_del_rio", Vector2i.UP, "Guerrero del río"],
+			"Guerrera": [Vector2i(17, 12), "guerrera_del_rio", Vector2i.UP, "Guerrera del río"],
+		},
+	},
+	{
+		"nombre": "TresRiosCarpaRufina",
+		"escena": RUTA_TRES_RIOS_CARPA_RUFINA,
+		"script": SCRIPT_CASA,
+		"fondo": "tienda_rio",
+		# La carpa de juncos de Rufina en Tres Ríos: la misma carpa de telas rojas que en Puerto Junco.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM....MMMMM",
+			"MMMMMM....MMMMM",
+			"MMMMM.......MMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_ALDEA_TRES_RIOS, "CarpaRufina", 3],
+		},
+	},
+	{
+		"nombre": "TresRiosCarpaHarry",
+		"escena": RUTA_TRES_RIOS_CARPA_HARRY,
+		"script": SCRIPT_CASA,
+		"fondo": "almacen_bosque",
+		# La carpa verde de Harry en Tres Ríos: su carpa-almacén de hojas enceradas.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMM.....MMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_ALDEA_TRES_RIOS, "CarpaHarry", 3],
 		},
 	},
 ]

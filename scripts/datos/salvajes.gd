@@ -43,6 +43,15 @@ const TABLA_PUERTO: Dictionary = {
 		{"especie": &"estegostrius", "peso": 15, "min": 14, "max": 16},
 	],
 }
+## Aldea Tres Ríos (mundo.md 10, mapa 2): los juncos de las afueras (15–18). Fulgopetauro, raro y desde el 16.
+const TABLA_TRES_RIOS: Dictionary = {
+	COMUN: [
+		{"especie": &"manglespino", "peso": 38, "min": 15, "max": 18},
+		{"especie": &"ferroboa", "peso": 38, "min": 15, "max": 18},
+		{"especie": &"estegostrius", "peso": 18, "min": 15, "max": 18},
+		{"especie": &"fulgopetauro", "peso": 6, "min": 16, "max": 18},
+	],
+}
 const TABLAS: Dictionary = {
 	# Mapa 2 · Campamento del Deshielo (5–7).
 	"deshielo": {
@@ -108,6 +117,7 @@ const TABLAS: Dictionary = {
 	"bosque_hondo_1": TABLA_HONDO,
 	"bosque_hondo_2": TABLA_HONDO,
 	"puerto_junco": TABLA_PUERTO,
+	"aldea_tres_rios": TABLA_TRES_RIOS,
 }
 
 const PARCHES: Dictionary = {
