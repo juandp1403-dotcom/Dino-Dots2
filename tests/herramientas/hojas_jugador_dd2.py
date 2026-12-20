@@ -39,6 +39,8 @@ ALTO_FIGURA = 29
 
 ## Hojas con hilos de uno o dos píxeles (el sedal de la caña) que la apertura del recorte borraría.
 CON_HILOS: set[str] = {"pescador_del_muelle", "caudal", "tejedor_de_redes"}
+## Hojas con palos muy finos que se quedaron rosados del fondo: lo muy magenta se quita y lo poco, se vuelve madera.
+SIN_ROSADO: set[str] = {"cazador_de_huesos"}
 
 
 def con_hilos(figura: np.ndarray, pix: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -63,6 +65,12 @@ def celdas(ruta: Path) -> tuple[np.ndarray, list[list[tuple]]]:
     figura = ndimage.binary_opening(~((r - g > 100) & (b - g > 100)), iterations=2)
     if ruta.stem.removesuffix("_caminar") in CON_HILOS:
         figura, pix = con_hilos(figura, pix)
+    if ruta.stem.removesuffix("_caminar") in SIN_ROSADO:
+        rosado = figura & (r - g > 20) & (b - g > 20)
+        figura = figura & ~(rosado & (b - g > 50))
+        pix = pix.copy()
+        quedan = rosado & figura
+        pix[..., 2] = np.where(quedan, (g * 0.6).astype(int), b)
     etiquetas, cuantas = ndimage.label(figura)
     alto, ancho = figura.shape
     cajas: list[list] = [[None] * 3 for _ in range(4)]
