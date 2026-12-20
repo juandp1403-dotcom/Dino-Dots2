@@ -158,7 +158,8 @@ const GUIA: Array[Array] = [
 	[&"lider_lumbre_vencida", "En Ciudad Ceniza, vence a los guerreros de la Lava y a Lumbre en su terraza.", &"ciudad_ceniza"],
 	[&"vuelta_a_casa", "Señales de humo en el norte, sobre la tundra: es mamá. Vuelve a Velecium, a la hoguera.", &"velecium"],
 	[&"espejismo_alcanzado", "Lleva los premios de los líderes a Pueblo Espejismo, por la cueva de los cristales de Ciudad Ceniza.", &"espejismo"],
-	[&"cima_gemas_alcanzada", "En Pueblo Espejismo, el túnel de arriba sube por el Camino alto a la cima de las gemas. (Próximamente)", &"espejismo"],
+	[&"camino_alto_alcanzado", "En Pueblo Espejismo, el túnel de arriba a la derecha sube al Camino alto.", &"espejismo"],
+	[&"cima_gemas_alcanzada", "Sube por el Camino alto, entre los cristales, hasta la cima de las gemas. (Próximamente)", &"espejismo"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

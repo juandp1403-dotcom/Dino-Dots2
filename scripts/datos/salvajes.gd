@@ -171,6 +171,15 @@ const TABLA_SUBIDA_TOVA: Dictionary = {
 		{"especie": &"entherror", "peso": 5, "min": 29, "max": 30},
 	],
 }
+## Camino alto (mundo.md 13, mapa 2): los parches de cristales, con dinos raros y fuertes.
+const TABLA_CAMINO_ALTO: Dictionary = {
+	COMUN: [
+		{"especie": &"ankylomaza", "peso": 30, "min": 28, "max": 30},
+		{"especie": &"stygiferro", "peso": 30, "min": 28, "max": 30},
+		{"especie": &"glacitaurus", "peso": 25, "min": 28, "max": 30},
+		{"especie": &"argelenken", "peso": 15, "min": 29, "max": 30},
+	],
+}
 const TABLA_TERMAS: Dictionary = {
 	COMUN: [
 		{"especie": &"arctodus", "peso": 45, "min": 25, "max": 27},
@@ -327,6 +336,7 @@ const TABLAS: Dictionary = {
 	"risco_fumarolas": TABLA_RISCO_FUMAROLAS,
 	"ciudad_ceniza": TABLA_CIUDAD_CENIZA,
 	"subida_tova": TABLA_SUBIDA_TOVA,
+	"camino_alto": TABLA_CAMINO_ALTO,
 	"lago_cumbre": TABLA_LAGO_CUMBRE,
 	"lago_cumbre_agua": TABLA_LAGO_CUMBRE_AGUA,
 	"cima_helada": TABLA_CIMA,

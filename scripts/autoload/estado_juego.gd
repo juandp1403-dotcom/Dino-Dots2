@@ -65,6 +65,7 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"subida_tova": "Volcanes · Subida a Tova",
 	"crater_tova": "Volcanes · Cráter de Tova",
 	"pueblo_espejismo": "Espejismo · Pueblo Espejismo",
+	"camino_alto": "Espejismo · Camino alto",
 	"lago_cumbre": "Cumbre · Lago de la Cumbre",
 	"cima_helada": "Cumbre · Cima helada",
 	"bosque_encantado": "Bosque · Bosque encantado",

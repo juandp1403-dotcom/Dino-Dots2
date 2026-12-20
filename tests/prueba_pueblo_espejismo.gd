@@ -55,7 +55,6 @@ func _llegada() -> void:
 	comprobar(estado.bandera(&"espejismo_alcanzado"), "Queda apuntado que se llegó al pueblo")
 	var sur: Node = nivel.get_node("Salidas/SalidaSur")
 	comprobar(sur.destino == ESCENA_CIUDAD and sur.punto_destino == &"Cueva", "Por la boca de la cueva se vuelve a Ciudad Ceniza")
-	comprobar(not nivel.get_node("Salidas/SalidaCamino").activa, "El Camino alto, aún no")
 	for npc: Node in nivel.get_node("Entidades").get_children():
 		if npc.name != "Jugador" and "textura" in npc:
 			comprobar(npc.textura != null, "%s tiene su hoja" % npc.name)

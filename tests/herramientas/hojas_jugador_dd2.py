@@ -191,7 +191,7 @@ CARPETA_ESPEJISMO = CARPETA_TUNDRA.parent.parent / "Pj espejismo" / "caminar"
 ESPEJISMO: dict[str, int] = {
     "anciano_de_las_gemas": 33, "anciana_tejedora": 27, "pulidor": 30, "nina_de_la_cueva": 23,
     "guardiana_del_camino_alto": 32, "rufina_espejismo": 28, "harry_espejismo": 32,
-    "jugador_espejismo": 30, "madre_espejismo": 31, "sekita": 32,
+    "jugador_espejismo": 30, "jugadora_espejismo": 30, "madre_espejismo": 31, "sekita": 32,
     # Camino alto (Hito 32): los Guardianes de las gemas, de Gemini (2026-12-20).
     "guardian_de_las_gemas": 33, "guardiana_de_las_gemas": 31,
 }

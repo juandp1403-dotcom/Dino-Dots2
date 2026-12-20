@@ -1,4 +1,4 @@
-extends NivelVolcan
+extends NivelEspejismo
 ## Pueblo Espejismo (mundo.md 13, mapa 1; historia.md, capítulo 6, escenas 1-2): un pueblo dentro de una cueva enorme
 ## de rocas que brillan. Sus habitantes, mayores y sabios, se adornan con gemas y todos repiten la frase del espejismo.
 ## En la entrada (abajo, por la cueva que sale de Ciudad Ceniza) espera el rival para la 6.ª y última batalla. En la
@@ -6,7 +6,6 @@ extends NivelVolcan
 ## Camino alto y a la cima de las gemas, donde se forma el espejismo de Sekita.
 
 const BANDERA_LLEGADA: StringName = &"espejismo_alcanzado"
-const TEXTO_CAMINO_CERRADO: String = "El túnel sube y sube, oscuro y lleno de ecos. (Próximamente)"
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 const PRESENTACION_RUFINA: String = "Hasta aquí has llegado, criatura. Y yo detrás, con mis toallas."
@@ -101,11 +100,6 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 }
 
 ## El brillo de las gemas (píxeles del mapa de 480×320) y su color: cada una late a su ritmo.
-const ROJO: Color = Color(1.0, 0.28, 0.32, 0.7)
-const AZUL: Color = Color(0.35, 0.62, 1.0, 0.7)
-const VERDE: Color = Color(0.3, 1.0, 0.5, 0.65)
-const MORADO: Color = Color(0.78, 0.42, 1.0, 0.7)
-const BLANCO: Color = Color(1.0, 0.95, 1.0, 0.8)
 const GEMAS: Array[Array] = [
 	[Vector2(42, 92), ROJO], [Vector2(28, 132), MORADO], [Vector2(102, 70), VERDE], [Vector2(124, 36), ROJO],
 	[Vector2(240, 86), AZUL], [Vector2(256, 52), VERDE], [Vector2(312, 56), MORADO], [Vector2(400, 72), ROJO],
@@ -141,53 +135,8 @@ func _ready() -> void:
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
 	poner_gemas(GEMAS)
-	var camino: Salida = get_node("Salidas/SalidaCamino")
-	camino.mensaje_bloqueada = TEXTO_CAMINO_CERRADO
-	camino.activa = false
 	_preparar_rival()
 	recibir_derrotado(rufina)
-
-
-func _bioma() -> AtmosferaNivel.Bioma:
-	return AtmosferaNivel.Bioma.CUEVA
-
-
-func _zona() -> String:
-	return "espejismo"
-
-
-func _escenario_combate() -> String:
-	return "espejismo"
-
-
-## Un resplandor aditivo de su color en cada gema, que late despacio y a destiempo de las demás.
-func poner_gemas(gemas: Array[Array]) -> Array[Sprite2D]:
-	var mezcla: CanvasItemMaterial = CanvasItemMaterial.new()
-	mezcla.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	var brillos: Array[Sprite2D] = []
-	for gema: Array in gemas:
-		var color: Color = gema[1]
-		var degradado: Gradient = Gradient.new()
-		degradado.set_color(0, color)
-		degradado.set_color(1, Color(color, 0.0))
-		var textura: GradientTexture2D = GradientTexture2D.new()
-		textura.gradient = degradado
-		textura.fill = GradientTexture2D.FILL_RADIAL
-		textura.fill_from = Vector2(0.5, 0.5)
-		textura.fill_to = Vector2(1.0, 0.5)
-		textura.width = 28
-		textura.height = 28
-		var brillo: Sprite2D = Sprite2D.new()
-		brillo.texture = textura
-		brillo.material = mezcla
-		brillo.position = gema[0]
-		brillo.modulate.a = rng.randf_range(0.3, 1.0)
-		_sobre_el_fondo(brillo)
-		brillos.append(brillo)
-		var late: Tween = create_tween().set_loops()
-		late.tween_property(brillo, "modulate:a", 0.25, rng.randf_range(1.2, 2.4)).set_trans(Tween.TRANS_SINE)
-		late.tween_property(brillo, "modulate:a", 1.0, rng.randf_range(1.2, 2.4)).set_trans(Tween.TRANS_SINE)
-	return brillos
 
 
 # ------------------------------------------------------------------ EL RIVAL, EN LA ENTRADA

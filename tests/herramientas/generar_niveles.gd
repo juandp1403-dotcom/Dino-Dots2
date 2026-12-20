@@ -60,6 +60,7 @@ const RUTA_CIUDAD_CENIZA: String = "res://scenes/niveles/ciudad_ceniza.tscn"
 const RUTA_SUBIDA_TOVA: String = "res://scenes/niveles/subida_tova.tscn"
 const RUTA_CRATER_TOVA: String = "res://scenes/niveles/crater_tova.tscn"
 const RUTA_PUEBLO_ESPEJISMO: String = "res://scenes/niveles/pueblo_espejismo.tscn"
+const RUTA_CAMINO_ALTO: String = "res://scenes/niveles/camino_alto.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -2499,7 +2500,7 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaSur": [Vector2i(14, 16), RUTA_CIUDAD_CENIZA, "Cueva"],
 			"SalidaSur2": [Vector2i(15, 16), RUTA_CIUDAD_CENIZA, "Cueva"],
-			"SalidaCamino": [Vector2i(21, 3), "", ""],
+			"SalidaCamino": [Vector2i(21, 3), RUTA_CAMINO_ALTO, "Sur"],
 		},
 		"npcs": {
 			"Rufina": [Vector2i(8, 12), "rufina_espejismo", Vector2i.DOWN, "Rufina"],
@@ -2510,6 +2511,56 @@ const NIVELES: Array[Dictionary] = [
 			"Pulidor": [Vector2i(27, 11), "pulidor", Vector2i.LEFT, "Pulidor de piedras"],
 			"Nina": [Vector2i(15, 14), "nina_de_la_cueva", Vector2i.UP, "Niña de la cueva"],
 			"Guardiana": [Vector2i(22, 4), "guardiana_del_camino_alto", Vector2i.LEFT, "Guardiana del camino alto"],
+		},
+	},
+	{
+		"nombre": "CaminoAlto",
+		"escena": RUTA_CAMINO_ALTO,
+		"script": "res://scripts/niveles/camino_alto.gd",
+		# Camino alto (mundo.md 13, mapa 2; historia.md cap. 6, escena 3): sube por dentro de la cueva. Se entra por el
+		# túnel de abajo a la izquierda (2-3,15), que viene de Pueblo Espejismo. El camino de abajo (2-13,15-19), con el
+		# farol (6,15), lleva a la escalera (10-11,16-17) que sube a la terraza baja del medio (12-17,14-16), donde vigila
+		# el Guardián de las gemas. La escalera de la derecha (16-18,12-14) sube a la terraza del medio (10-18,11), con el
+		# parche de cristales de la derecha (19-22,11-13); la Guardiana vigila al pie de la escalera larga de la izquierda
+		# (9-11,6-10), junto al parche de abajo a la izquierda (5-8,9-10). Arriba, el parche de arriba (7-9,5-6) y el camino
+		# (11-16,4-6) llevan a la salida de la cima (14-15,2), entre el cristal azul y el morado. Abajo a la derecha,
+		# un sendero (9-21,18-19) llega hasta la poza.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM...MMMMMMMMMMMMM",
+			"MMMMMMMwwwM......MMMMMMMMMMMMM",
+			"MMMMMMMwww..M...MMMMMMMMMMMMMM",
+			"MMMMMMMMM...MMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMM...MMMMMMMMMMMMMMMMMM",
+			"MMMMMMwwM...MMMMMMMMMMMMMMMMMM",
+			"MMMMMwwww...MMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMM.........wwMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMM.wwwwMMMMMMM",
+			"MMMMMMMMMMMMMMMMM..MwwwMMMMMMM",
+			"MMMMMMMMMMMMMM.M...MMMMMMMMMMM",
+			"MM..MMMM.MMMM.....MMMMMMMMMMMM",
+			"MM........M...M.MMMMMMMMMMMMMM",
+			"MMMM.........MMMMMMMMMMMMMMMMM",
+			"MMMM..M.......M.MMMM..MMMMMMMM",
+			"MMMMMMMMM.............MMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(3, 16), Vector2i.RIGHT],
+			"Sur": [Vector2i(3, 16), Vector2i.RIGHT],
+			"Norte": [Vector2i(14, 3), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(2, 15), RUTA_PUEBLO_ESPEJISMO, "CaminoAlto"],
+			"SalidaSur2": [Vector2i(3, 15), RUTA_PUEBLO_ESPEJISMO, "CaminoAlto"],
+			"SalidaCima": [Vector2i(14, 2), "", ""],
+			"SalidaCima2": [Vector2i(15, 2), "", ""],
+		},
+		"npcs": {
+			"Guardian": [Vector2i(14, 14), "guardian_de_las_gemas", Vector2i.DOWN, "Guardián de las gemas"],
+			"Guardiana": [Vector2i(10, 11), "guardiana_de_las_gemas", Vector2i.RIGHT, "Guardiana de las gemas"],
 		},
 	},
 	{
