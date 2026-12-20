@@ -186,6 +186,17 @@ SANTUARIOS: dict[str, int] = {
 }
 
 
+## Pueblo Espejismo (Hito 31 en adelante): ancianos sabios con gemas; hojas de Gemini (2026-12-14).
+CARPETA_ESPEJISMO = CARPETA_TUNDRA.parent.parent / "Pj espejismo" / "caminar"
+ESPEJISMO: dict[str, int] = {
+    "anciano_de_las_gemas": 33, "anciana_tejedora": 27, "pulidor": 30, "nina_de_la_cueva": 23,
+    "guardiana_del_camino_alto": 32, "rufina_espejismo": 28, "harry_espejismo": 32,
+    "jugador_espejismo": 30, "madre_espejismo": 31, "sekita": 32,
+    # Camino alto (Hito 32): los Guardianes de las gemas, de Gemini (2026-12-20).
+    "guardian_de_las_gemas": 33, "guardiana_de_las_gemas": 31,
+}
+
+
 ## Personajes cuyo rojo es fino y se pierde al reducir (las franjas del abrigo de Rufina): se refuerza.
 REFORZAR_ROJO = {"rufina_tundra"}
 PARTE_ROJA = 0.16
@@ -286,6 +297,10 @@ def main() -> None:
     if "--santuarios" in sys.argv:
         hechos = {n: a for n, a in SANTUARIOS.items() if (CARPETA_SANTUARIOS / f"{n}_caminar.png").exists()}
         tundra(vista, CARPETA_SANTUARIOS, hechos, {}, "hojas_santuarios_x3.png")
+        return
+    if "--espejismo" in sys.argv:
+        hechos = {n: a for n, a in ESPEJISMO.items() if (CARPETA_ESPEJISMO / f"{n}_caminar.png").exists()}
+        tundra(vista, CARPETA_ESPEJISMO, hechos, {}, "hojas_espejismo_x3.png")
         return
     if "--ladera" in sys.argv:
         tundra(vista, CARPETA_LADERA, LADERA, {}, "hojas_ladera_x3.png")

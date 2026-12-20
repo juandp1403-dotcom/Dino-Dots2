@@ -59,6 +59,7 @@ const RUTA_RISCO_FUMAROLAS: String = "res://scenes/niveles/risco_fumarolas.tscn"
 const RUTA_CIUDAD_CENIZA: String = "res://scenes/niveles/ciudad_ceniza.tscn"
 const RUTA_SUBIDA_TOVA: String = "res://scenes/niveles/subida_tova.tscn"
 const RUTA_CRATER_TOVA: String = "res://scenes/niveles/crater_tova.tscn"
+const RUTA_PUEBLO_ESPEJISMO: String = "res://scenes/niveles/pueblo_espejismo.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -2351,7 +2352,7 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaSur6": [Vector2i(17, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
 			"SalidaTova": [Vector2i(17, 0), RUTA_SUBIDA_TOVA, "Sur"],
 			"SalidaTova2": [Vector2i(18, 0), RUTA_SUBIDA_TOVA, "Sur"],
-			"SalidaCueva": [Vector2i(28, 8), "", ""],
+			"SalidaCueva": [Vector2i(28, 8), RUTA_PUEBLO_ESPEJISMO, "Sur"],
 		},
 		"npcs": {
 			"Rufina": [Vector2i(9, 12), "rufina_volcan", Vector2i.DOWN, "Rufina"],
@@ -2453,6 +2454,63 @@ const NIVELES: Array[Dictionary] = [
 			"SalidaSur2": [Vector2i(15, 19), RUTA_SUBIDA_TOVA, "Norte"],
 		},
 		"npcs": {},
+	},
+	{
+		"nombre": "PuebloEspejismo",
+		"escena": RUTA_PUEBLO_ESPEJISMO,
+		"script": "res://scripts/niveles/pueblo_espejismo.gd",
+		# Pueblo Espejismo (mundo.md 13, mapa 1; historia.md cap. 6, escenas 1-2): cueva de rocas brillantes. Se entra
+		# por la boca de abajo (14-15,16), que viene de la cueva de los cristales de Ciudad Ceniza; de la arena (13-16,
+		# 17-19) suben dos escaleras a la plaza: la de la izquierda (8-10,14-18), junto a la casa de abajo (puerta 6,15),
+		# y la de la derecha (18-19,14-18), junto a la casa de abajo a la derecha (puerta 22,16). En la plaza, la gema
+		# grande sobre su pedestal (13-15,9-12), el toldo rojo de Rufina con su hamaca (7-10,10-12) y el verde de Harry
+		# (18-21,9-11), con un banco (17,9). La escalera de la izquierda (4-6,10-12) sube a la casa de la tejedora (puerta
+		# 5,8); la grande (11-13,5-9), a la casa de arriba (puerta 10,4). Arriba en el medio, un sendero (15-22,7-8) lleva
+		# a la casa de arriba a la derecha (puerta 22,7) y, por la escalera (19-20,5-6), al túnel (21,3), que sube al
+		# Camino alto. A la derecha, la escalera (22-24,10-13) sube a la casa del pulidor (puerta 25,10) y su poza (26,12).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMM.MMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMM...MMMMMMM",
+			"MMMMMMMMMM...MMMMMM..MMMMMMMMM",
+			"MMMMMMMMMMM..MMMMMM..MMMMMMMMM",
+			"MMMMMMMMMMM...M.....MMMMMMMMMM",
+			"MMMMMMMMMMMM..M........M.MMMMM",
+			"MMMM...MMMMM..MM.MMMMM...MMMMM",
+			"MMMM..MMMMM...MM.MMMMMMM.MMMMM",
+			"MMMMM..MMMM..MMM..MMMMM.....MM",
+			"MMMMMM...MM..MMM........M.MMMM",
+			"MMMMMMM.................M...MM",
+			"MMMMMMMMM..MMM..MM..MMMMMMMMMM",
+			"MMMMMMMM...MMMMMMM..MMMMMMMMMM",
+			"MMMMMM.....MMM..MM...MMMMMMMMM",
+			"MMMMMMMM..MMMM..MM......MMMMMM",
+			"MMMMMMMM................MMMMMM",
+			"MMMMMMMMM............MMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.DOWN],
+			"Sur": [Vector2i(14, 17), Vector2i.DOWN],
+			"CaminoAlto": [Vector2i(21, 4), Vector2i.DOWN],
+			"JuntoRufina": [Vector2i(8, 13), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(14, 16), RUTA_CIUDAD_CENIZA, "Cueva"],
+			"SalidaSur2": [Vector2i(15, 16), RUTA_CIUDAD_CENIZA, "Cueva"],
+			"SalidaCamino": [Vector2i(21, 3), "", ""],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(8, 12), "rufina_espejismo", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(19, 12), "harry_espejismo", Vector2i.DOWN, "Harry"],
+			"Rival": [Vector2i(16, 18), "rival_chico", Vector2i.LEFT, "Rival"],
+			"Anciano": [Vector2i(12, 11), "anciano_de_las_gemas", Vector2i.RIGHT, "Anciano de las gemas"],
+			"Tejedora": [Vector2i(6, 9), "anciana_tejedora", Vector2i.LEFT, "Anciana tejedora de cuentas"],
+			"Pulidor": [Vector2i(27, 11), "pulidor", Vector2i.LEFT, "Pulidor de piedras"],
+			"Nina": [Vector2i(15, 14), "nina_de_la_cueva", Vector2i.UP, "Niña de la cueva"],
+			"Guardiana": [Vector2i(22, 4), "guardiana_del_camino_alto", Vector2i.LEFT, "Guardiana del camino alto"],
+		},
 	},
 	{
 		"nombre": "OasisCarpaRufina",

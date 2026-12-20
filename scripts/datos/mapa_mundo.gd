@@ -96,7 +96,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["subida_tova", "crater_tova"],
 		"texto": "El camino entre lava hasta el cráter del volcán Tova. Algo enorme duerme dentro."},
 	&"espejismo": {"nombre": "Pueblo Espejismo", "tipo": Tipo.PUEBLO, "region": "Volcanes", "pos": Vector2i(213, 149),
-		"escenas": ["pueblo_espejismo", "camino_alto", "cima_gemas"], "oculto": true,
+		"escenas": ["pueblo_espejismo", "camino_alto", "cima_de_las_gemas"], "oculto": true, "sin_aterrizaje": true,
 		"texto": "Un pueblo dentro de una cueva de rocas brillantes. Hay que llevar ahí los premios de los líderes."},
 	# --- Santuarios de los legendarios
 	&"lago_cumbre": {"nombre": "Lago de la Cumbre", "tipo": Tipo.SANTUARIO, "region": "Cumbre", "pos": Vector2i(114, 29),
@@ -157,7 +157,8 @@ const GUIA: Array[Array] = [
 	[&"ciudad_ceniza_alcanzada", "En lo alto del Risco empieza el camino a Ciudad Ceniza.", &"fumarolas"],
 	[&"lider_lumbre_vencida", "En Ciudad Ceniza, vence a los guerreros de la Lava y a Lumbre en su terraza.", &"ciudad_ceniza"],
 	[&"vuelta_a_casa", "Señales de humo en el norte, sobre la tundra: es mamá. Vuelve a Velecium, a la hoguera.", &"velecium"],
-	[&"espejismo_alcanzado", "Lleva los premios de los líderes a Pueblo Espejismo, por la cueva de los cristales de Ciudad Ceniza. (Próximamente)", &"espejismo"],
+	[&"espejismo_alcanzado", "Lleva los premios de los líderes a Pueblo Espejismo, por la cueva de los cristales de Ciudad Ceniza.", &"espejismo"],
+	[&"cima_gemas_alcanzada", "En Pueblo Espejismo, el túnel de arriba sube por el Camino alto a la cima de las gemas. (Próximamente)", &"espejismo"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

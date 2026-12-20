@@ -4,14 +4,14 @@ extends NivelVolcan
 ## equipo. El rival (5.ª batalla) espera en la escalera del templo. Arriba, dos guerreros de la Lava y Lumbre, la
 ## líder 8, en su terraza sobre el río de lava. Al vencerla da la Brasa eterna, las ocho piedritas se encienden y
 ## en el cielo del norte aparecen señales de humo. Salidas: abajo, al Risco; arriba, por el puente sobre la lava, a
-## la Subida a Tova (abierta tras vencer a Lumbre); arriba a la izquierda, la cueva de cristales (cerrada hasta vencer a Lumbre).
+## la Subida a Tova (abierta tras vencer a Lumbre); a la derecha, la cueva de los cristales, que lleva a Pueblo Espejismo
+## (tapada hasta vencer a Lumbre).
 
 const BANDERA_LLEGADA: StringName = &"ciudad_ceniza_alcanzada"
 const RUTA_CON_CUEVA: String = "res://assets/sprites/mapas/ciudad_ceniza.png"
 const RUTA_SIN_CUEVA: String = "res://assets/sprites/mapas/ciudad_ceniza_sin_cueva.png"
 const TEXTO_SALIDA_TOVA: String = "Un guardián de la lava cierra el puente: «Hasta que Lumbre no te dé su brasa, a Tova no sube nadie.»"
 const TEXTO_CUEVA_CERRADA: String = "Rocas recién caídas tapan una grieta. Por las rendijas se ven brillos de colores."
-const TEXTO_CUEVA_ABIERTA: String = "La cueva de los cristales sigue hacia Pueblo Espejismo. (Próximamente)"
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 const PRESENTACION_RUFINA: String = "Aquí el agua cura sola, criatura, pero yo curo con cariño. Pasa."
@@ -177,8 +177,7 @@ func _ready() -> void:
 		salida.mensaje_bloqueada = TEXTO_SALIDA_TOVA
 		salida.activa = lumbre_vencida()
 	var cueva: Salida = get_node("Salidas/SalidaCueva")
-	cueva.mensaje_bloqueada = TEXTO_CUEVA_ABIERTA
-	cueva.activa = false
+	cueva.activa = lumbre_vencida()
 	if not lumbre_vencida():
 		_cerrar_cueva()
 	_preparar_rival()
@@ -212,6 +211,7 @@ func _abrir_cueva() -> void:
 		_roca_cueva.name += "_vieja"
 		_roca_cueva.queue_free()
 	($Obstaculos as TileMapLayer).erase_cell(CASILLA_CUEVA)
+	(get_node("Salidas/SalidaCueva") as Salida).activa = true
 
 
 func _cambiar_fondo(ruta: String) -> void:
