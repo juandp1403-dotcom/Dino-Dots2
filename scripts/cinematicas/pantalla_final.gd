@@ -1,6 +1,6 @@
 class_name PantallaFinal
 extends Node2D
-## Historia.md, capítulo 6, escenas 4a y 4b (Hito 34): la pantalla final en pixel art, tras el vuelo a casa y la
+## Historia.md, capítulo 6, escenas 4a y 4b: la pantalla final en pixel art, tras el vuelo a casa y la
 ## charla con mamá. Al perder: el protagonista y su madre junto a la hoguera, en una montaña de la tundra. Al
 ## ganar: los dos en la cima de las gemas, reflejados en la piedra roja, con los ocho premios al pie. Los dinos
 ## del equipo están alrededor, vivos (respiran, saltan, se mueven). Luego el texto final y «Continuar», que

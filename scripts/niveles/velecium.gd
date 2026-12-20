@@ -2,7 +2,7 @@ extends NivelDD2
 ## Mapa 1 · Pueblo Velecium, la ladera nevada (mundo.md 8.1; historia.md, escenas 1 y 5).
 ## El tipo raro espera al jugador a la salida de su cueva. El vecino no deja bajar a la tundra sin un
 ## dino. La hoguera del pueblo está casi apagada: los Tizones se llevaron la leña.
-## Hito 28 (historia.md, capítulo 5, escena 7): tras vencer a Lumbre, la madre llama con señales de humo. Aviva la
+## Historia.md, capítulo 5, escena 7: tras vencer a Lumbre, la madre llama con señales de humo. Aviva la
 ## hoguera y la tapa y destapa con una piel mojada. Si el jugador llega con el vuelo de la cinemática (de noche,
 ## junto a la hoguera), ella quita la piel y habla sola; si llega andando, espera a que le hablen. Cuenta lo de
 ## Sekita, marca Pueblo Espejismo en el Mapa y vuelve a la cueva (amanece).
@@ -37,7 +37,7 @@ const TEXTOS_TIPO_RARO_POSTGAME: Array[String] = [
 	"Y después… pues no sé. ¿Qué se hace después?",
 	"Bueno, me vuelvo con el profesor. Si quieres que tus dinos aprendan algo, ya sabes dónde encontrarme.",
 ]
-## Hito 36: del frente de la cueva (9,7) a la puerta de la tienda del profesor (20,12).
+## Del frente de la cueva (9,7) a la puerta de la tienda del profesor (20,12).
 const RUTA_TIPO_RARO_TIENDA: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN,
 		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT,
 		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT]
@@ -155,7 +155,7 @@ func _escena_tipo_raro() -> void:
 	jugador.bloqueado = false
 
 
-## Hito 36: al empezar el postgame el tipo raro sale a contar lo que le falta y se va a la tienda del profesor.
+## Al empezar el postgame el tipo raro sale a contar lo que le falta y se va a la tienda del profesor.
 func _aviso_tipo_raro_postgame() -> void:
 	jugador.bloqueado = true
 	while Transicion.ocupada:
@@ -188,7 +188,7 @@ func _quitar(npc: Npc) -> void:
 	npc.colocar(Vector2i(-4, -4), Vector2i.DOWN)
 
 
-# ------------------------------------------------------------------ LA VUELTA A CASA (Hito 28)
+# ------------------------------------------------------------------ LA VUELTA A CASA
 
 ## Mamá llama con humo: se vieron las señales desde Ciudad Ceniza y aún no se ha vuelto a casa.
 static func madre_llama() -> bool:
@@ -258,7 +258,7 @@ func _bocanada() -> void:
 	sube.chain().tween_callback(nube.queue_free)
 
 
-## Hito 34: tras el combate con Sekita, el vuelo baja aquí; mamá sale a recibirlo y luego, la pantalla final.
+## Tras el combate con Sekita, el vuelo baja aquí; mamá sale a recibirlo y luego, la pantalla final.
 func _madre_final() -> void:
 	await aterrizado
 	jugador.bloqueado = true

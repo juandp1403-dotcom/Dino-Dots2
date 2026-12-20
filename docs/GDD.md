@@ -10,7 +10,7 @@
 > - `tipos.md`: los 11 tipos, la tabla de efectividad y los tipos combinados.
 > - `objetos.md`: los objetos, en cuatro secciones (Curas, Objetos, Movimientos y Redes).
 > - `aprendizaje.md`: qué ataques aprende cada dino al subir de nivel (los suyos y 4 extra).
-> - `docs/guia_pixel_art.md`: cómo debe ser el pixel art (para la sesión de código y cualquier arte nuevo).
+> - `docs/diseno/guia_pixel_art.md`: cómo debe ser el pixel art (para la sesión de código y cualquier arte nuevo).
 > - `cinematica.md`: el guion animado de la cinemática inicial, escena por escena.
 > - `interfaz.md`: el estilo de los menús, el combate, la mochila, la Dinorecorder y la pantalla de título animada.
 > - `mundo.md`: el mapa, los pueblos, las tribus, los líderes, las habilidades de viaje y en qué etapa sale cada dino.
@@ -48,7 +48,7 @@
 | Motor | Godot **4.7.2** estable, GL Compatibility 🟡 (el mismo de la primera parte) |
 | Lenguaje | GDScript 🟡 |
 | Vista | 2D desde arriba, por casillas de 16 px, pantallas fijas de 15×10 casillas, 240×160 ×4 🟡 (heredado) |
-| Plataformas | Windows, web (Docker/Coolify) y Android 🟡 (las tres que ya tuvo Dino-dots 1) |
+| Plataformas | Windows (un solo .exe, sin archivos aparte) y, más adelante, Android. Sin versión web: con el arte HD pesaba demasiado para cargar en el navegador. |
 | Jugadores | 1, sin conexión |
 | Punto de partida | El **final malo** de Dino-dots 1 (Sekita ganó), **miles de años después** ✅ |
 | Época | El mundo nuevo que queda tras la erupción de **Tova, el Supervolcán**, y el **invierno volcánico** ✅ |
@@ -387,7 +387,7 @@ Después se quita lo que es exclusivo de la primera parte (niveles, cinemáticas
 
 ### 12.3 Plataformas
 - **Windows:** `export_presets.cfg` como en Dino-dots 1.
-- **Web:** `despliegue/` con Docker Compose y PostgreSQL por `DATABASE_URL` (nunca en el código).
+- **Web:** descartada (2026-12-20): el arte HD hacía la carga demasiado lenta.
 - **Android:** los cambios de `Dino-APK` (`scripts/movil/`, controles táctiles, icono) entran **desde el principio** en el proyecto, no en una copia aparte. 🔴 Firma: ¿la misma llave que Dino-dots 1 o una nueva? (Es otra app, así que puede ser nueva.)
 
 ---
@@ -534,7 +534,7 @@ El autor aprobó las decisiones de los hitos 0 y 1 ("me gustan tus recomendacion
 | 2026-12-08 | `interfaz.md`, a partir de las imágenes de inspiración del autor: **Estilo de época:** madera, huesos en X, cuerdas, pergamino, mimbre y cursor de hueso. **Pantalla de título animada:** el chico y la chica de espaldas sobre el risco, con capas en movimiento, Tova humeando, nieve y dinos voladores que cruzan el cielo por turnos. **Pantallas:** combate, equipo, mochila (pestañas adaptadas a `objetos.md`, iconos sin vidrio) y Dinorecorder (boceto a lápiz si solo se vio; color y notas de campo si se capturó). |
 | 2026-12-08 | **Hito 4 · Arte y sonido de los dinos nuevos** ✅: los 55 sprites en el juego, 40 gritos nuevos, la animación y el sonido de los 79 ataques nuevos y las piezas de golpe de los 6 tipos nuevos. `prueba_sonido.gd` ahora exige grito, sonido y animación de todo y revisa que existan las piezas (456 comprobaciones). `captura_ataques.gd` también recorre los ataques que se aprenden por nivel. |
 | 2026-12-08 | **Animación al cambiar una estadística**, a pedido del autor: el dino que **recibe** el cambio se anima (flechas doradas que suben si sube y azules que caen si baja, sea cual sea la estadística; también para dos o más puntos y para el tope de ±6). Detalle en `interfaz.md` 3.1 y en `Diseñoataques.md`. **Maqueta animada de la pantalla de título** en `arte/maqueta_titulo/`. |
-| 2026-12-08 | **Menú del título** rehecho como el de Dino-dots 1 (lista en un marco, barra con la descripción, teclas Z/X/Flechas/Esc y la última partida en «Continuar»), con estilo de época, en la maqueta. **`docs/guia_pixel_art.md`**, a pedido del autor: reglas de pixel art (contorno de color, luz y sombras con cambio de tono, detalle de personajes, dinos y mapa), paletas vibrantes por zona, mapas vivos con animaciones ambientales, uso de las referencias y lista de comprobación, con un prompt para la sesión de código. |
+| 2026-12-08 | **Menú del título** rehecho como el de Dino-dots 1 (lista en un marco, barra con la descripción, teclas Z/X/Flechas/Esc y la última partida en «Continuar»), con estilo de época, en la maqueta. **`docs/diseno/guia_pixel_art.md`**, a pedido del autor: reglas de pixel art (contorno de color, luz y sombras con cambio de tono, detalle de personajes, dinos y mapa), paletas vibrantes por zona, mapas vivos con animaciones ambientales, uso de las referencias y lista de comprobación, con un prompt para la sesión de código. |
 | 2026-12-08 | **Cinemática inicial** diseñada en `cinematica.md`, a pedido del autor (viva y detallada, como la de Dino-dots 1 y mejor). Son 6 escenas de unos 90 s en total: la caída, los refugios, Arctodus contra Sekita, la erupción de Tova, el invierno y la evolución, y el mundo nuevo, que termina sin corte en la pantalla de título. Tienen capas en paralaje, dinos vivos, acciones y efectos. |
 | 2026-12-08 | A pedido del autor: **los jefes de banda hablan antes de sacar su último dino**, como Kelvin en Dino-dots 1 (frases de los 7, y de Sekita, en `historia.md` y `cinematica.md` 5.2). **Cinemáticas durante el juego** para cada cambio del mundo (la losa del Paso del Glaciar, la presa cuyas rocas ruedan, la Semilla que brota, el pantano que se ilumina, los hornos…), la aparición de cada legendario, la subida a la cima de Espejismo y **la llegada del personaje** antes de Sekita (`cinematica.md`, sección 5). |
 | 2026-12-08 | **Iniciales con un ataque de su tipo** (autor): el T-Rey aprende Bola de fuego al nivel 5 y Mozza, Agua control. Ganan el tutorial a PS completos; el rival del tutorial ya no tiene la mitad de PS (15.1). |

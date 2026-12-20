@@ -656,7 +656,7 @@ func _placas_vitales() -> void:
 	await _absorber()
 
 
-# ================================================================== Dino-dots 2 (Hito 4)
+# ================================================================== Dino-dots 2
 # Los tiempos de cada animación van con su sonido (generar_sonidos.py, ATAQUES de Dino-dots 2).
 
 # ------------------------------------------------------------------ normal

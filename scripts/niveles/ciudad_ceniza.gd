@@ -347,7 +347,7 @@ func dar_trofeo() -> void:
 	await lumbre.decir(Array(TEXTOS_LUMBRE_OCHO))
 	_abrir_cueva()
 	await _senales_de_humo()
-	# Escena 7 (Hito 28): el pterosaurio recoge al jugador y lo lleva de noche a Velecium, siguiendo el humo.
+	# Escena 7: el pterosaurio recoge al jugador y lo lleva de noche a Velecium, siguiendo el humo.
 	await Vuelo.recoger(self)
 	await Transicion.cambiar_escena(RUTA_VUELO_A_CASA)
 

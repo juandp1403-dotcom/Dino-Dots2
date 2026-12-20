@@ -71,9 +71,6 @@ func _ready() -> void:
 	_crear_menu()
 	_crear_guia_teclas()
 	_bucle_menu()
-	if await EstadoJuego.recuperar_partida() and is_inside_tree():
-		_hay_partida = true
-		_llenar_menu()
 
 
 func _crear_menu() -> void:

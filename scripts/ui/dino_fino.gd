@@ -53,7 +53,7 @@ func mostrar(especie: DinoEspecie, pies: Vector2, caja: Vector2 = Vector2.ZERO) 
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	texture = especie.sprite_frente
 	if texture == null:
-		# 🟡 Los dinos nuevos aún no tienen sprite (Hito 4): una caja de su color, como el arte provisional.
+		# 🟡 Los dinos nuevos aún no tienen sprite: una caja de su color, como el arte provisional.
 		var caja_color: Image = Image.create(TAMANO_PROVISIONAL, TAMANO_PROVISIONAL, false, Image.FORMAT_RGBA8)
 		caja_color.fill(especie.color_principal)
 		texture = ImageTexture.create_from_image(caja_color)

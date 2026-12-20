@@ -253,7 +253,7 @@ static func desde_diccionario(datos: Dictionary, p_especie: DinoEspecie) -> Dino
 	dino.mote = String(datos.get("mote", ""))
 	var leido: String = String(datos.get("estado", ""))
 	dino.estado = leido if leido in [ESTADO_PARALIZADO, ESTADO_ENVENENADO] else ""
-	# Partidas anteriores al Hito 3b: sabe los 4 ataques de su especie.
+	# Partidas antiguas: sabe los 4 ataques de su especie.
 	if datos.has("ataques"):
 		for id: Variant in datos["ataques"]:
 			var mov: Movimiento = cargar_movimiento(StringName(String(id)))

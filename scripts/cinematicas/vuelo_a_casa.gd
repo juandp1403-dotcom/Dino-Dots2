@@ -1,11 +1,11 @@
 class_name VueloACasa
 extends Node2D
-## Historia.md, capítulo 5, escena 7 (Hito 28): el vuelo a casa. De noche y rápido, el pterosaurio del Vuelo
+## Historia.md, capítulo 5, escena 7: el vuelo a casa. De noche y rápido, el pterosaurio del Vuelo
 ## lleva al jugador hacia el norte siguiendo las nubecitas de humo de mamá. Debajo pasan los mapas de verdad
 ## de cada zona, en orden inverso al viaje (volcanes, desierto, ríos, bosque y tundra), vistos desde lo alto y
 ## a oscuras: solo brillan la lava y, al final, la hoguera de Velecium, de donde sale el humo. Termina sobre la
 ## hoguera y el vuelo baja en Velecium (`Vuelo.aterrizar`), donde espera la madre.
-## En los finales (Hito 34, `PantallaFinal.pendiente`) sale de Pueblo Espejismo, al atardecer.
+## En los finales (`PantallaFinal.pendiente`) sale de Pueblo Espejismo, al atardecer.
 
 const ESCENA: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 

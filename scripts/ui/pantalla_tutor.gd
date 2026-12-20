@@ -1,6 +1,6 @@
 class_name PantallaTutor
 extends PantallaAprender
-## El tipo raro enseña ataques (Hito 36, el autor): a la izquierda, los ataques que aprende el dino elegido o su
+## El tipo raro enseña ataques: a la izquierda, los ataques que aprende el dino elegido o su
 ## línea evolutiva (con su tipo), en una lista que se desplaza; a la derecha, lo que hace el señalado (tipo, clase,
 ## potencia, precisión, PA y efectos), como en PantallaAprender.
 ## Uso:  var i: int = await PantallaTutor.elegir_ataque(dino, ataques)   # índice en `ataques`, o -1 si vuelve

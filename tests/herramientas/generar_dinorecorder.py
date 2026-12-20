@@ -8,7 +8,7 @@ import json
 import pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
-ORIGEN = RAIZ / "dinorecorder.md"
+ORIGEN = RAIZ / "docs" / "diseno" / "dinorecorder.md"
 DESTINO = RAIZ / "data" / "dinorecorder.json"
 COLUMNAS = ["numero", "id", "frase", "altura", "peso", "habitat", "dieta", "biologia"]
 LIMITES = {"frase": 24, "habitat": 46, "dieta": 46, "biologia": 92}

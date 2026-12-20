@@ -17,7 +17,7 @@ extends Resource
 ##   {"efecto":"prioridad"}                        (actúa antes, sin importar la Velocidad)
 ##   {"efecto":"abrazo"}                           (el rival no puede moverse este turno)
 ##   {"efecto":"autodano", "fraccion":0.25}        (el usuario recibe esa fracción del daño causado)
-## Dino-dots 2 (Diseñoataques.md). En el Hito 3 solo son datos; el combate los usa desde el Hito 3b:
+## Dino-dots 2 (Diseñoataques.md). El combate los usa así:
 ##   {"efecto":"paralizar", "prob":20}
 ##   {"efecto":"congelar", "prob":15}
 ##   {"efecto":"envenenar", "prob":40}

@@ -14,11 +14,10 @@ exports/
 *.apk
 *.apk.idsig
 *.keystore
-# La versión web sí se sube: es la que despliega Coolify
-!despliegue/web/index.pck
 
-# Recortes de las imágenes del autor (Gemini): como en Dino-dots 1, los originales no van al repositorio
-arte/referencias/
+# Referencias e imágenes de trabajo del autor (Gemini): se quedan en el PC, no van al repositorio
+arte/
+_gem/
 __pycache__/
 
 # Archivos temporales de Word / sistema
@@ -26,3 +25,6 @@ __pycache__/
 *.tmp
 Thumbs.db
 .DS_Store
+
+# Configuración local del editor
+.claude/

@@ -28,7 +28,7 @@ const RUTA_ABIERTO: String = "res://assets/sprites/mapas/bosque_hondo_2_abierto.
 ## Con niebla, el agua desde esta columna es muro: no se entra en la niebla.
 const COLUMNA_NIEBLA: int = 24
 const TEXTO_ABIERTO: String = "La niebla se ha levantado. El río sigue entre raíces enormes, hacia un bosque que brilla."
-## Hito 36 (el autor): un cartel junto al camino, donde se baja hacia la orilla del río.
+## Un cartel junto al camino, donde se baja hacia la orilla del río.
 const CASILLA_CARTEL: Vector2i = Vector2i(15, 17)
 const TEXTO_CARTEL_NIEBLA: String = "Este: orilla del río. Más allá, la niebla del Bosque encantado: nadie pasa."
 const TEXTO_CARTEL_ABIERTO: String = "Este: orilla del río. Desde la orilla, en un dino de Agua, sigue el río hasta el Bosque encantado."

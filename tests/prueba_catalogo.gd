@@ -33,7 +33,6 @@ func ejecutar() -> void:
 	_prueba_ataques(ataques)
 	_prueba_especies(dinos, ataques)
 	_prueba_aprendizaje(dinos, ataques, lectura)
-	_prueba_base_de_datos()
 	_prueba_craneos()
 	_imprimir()
 
@@ -240,16 +239,6 @@ func _prueba_aprendizaje(dinos: Array[Dictionary], ataques: Array[Dictionary], l
 		var aprende: Array = lista.map(func(e: Dictionary) -> String: return e["id"])
 		for propio: String in propios:
 			comprobar(propio in aprende or propio in de_antes, "%s nunca aprende su ataque %s" % [id, propio])
-
-
-# --- Base de datos ---
-
-func _prueba_base_de_datos() -> void:
-	var sql: String = FileAccess.get_file_as_string("res://despliegue/base_de_datos.sql")
-	for id: StringName in catalogo.ids_especies():
-		var esp: DinoEspecie = catalogo.obtener_especie(id)
-		var segundo: String = "'%s'" % esp.tipo_secundario if not esp.tipo_secundario.is_empty() else "NULL"
-		comprobar("(%d, '%s', '%s', %s)" % [esp.numero, esp.nombre, esp.tipo, segundo] in sql, "%s: no está en la base de datos con su número (%d)" % [id, esp.numero])
 
 
 func _imprimir() -> void:

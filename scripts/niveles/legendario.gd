@@ -10,7 +10,7 @@ const RUTA_DINO: String = "res://assets/sprites/dinos/%s.png"
 const TEXTO_RUGE: String = "¡%s ruge!"
 const TEXTO_SE_VA: String = "%s se aleja, herido… Volverá a su sitio cuando vuelvas."
 const TEXTO_ATRAPADO: String = "El santuario queda en silencio."
-## Hito 36 (el autor): en el mapa cada uno hace lo suyo (dibujo de Gemini, legendarios_mapa_dd2.py): Lavasuchus
+## En el mapa cada uno hace lo suyo (dibujo de Gemini, legendarios_mapa_dd2.py): Lavasuchus
 ## sumergido en la lava como un cocodrilo, Silvatherium y Yutyrano dormidos, Gigantopitlán sentado. Al despertar,
 ## la pose deja paso al dino de combate (Lavasuchus salta fuera de la lava).
 const RUTA_POSE: String = "res://assets/sprites/mapas/legendarios/%s.png"

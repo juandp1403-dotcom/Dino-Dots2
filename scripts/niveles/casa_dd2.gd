@@ -1,6 +1,6 @@
 class_name CasaDD2
 extends NivelDD2
-## Interiores de las casas abiertas (Hito 11): las carpas de Rufina y Harry en la Aldea Raíz y en el Refugio del
+## Interiores de las casas abiertas: las carpas de Rufina y Harry en la Aldea Raíz y en el Refugio del
 ## Risco y las tres cuevas del refugio. Solo se entra en las casas abiertas (las de puerta cerrada no tienen
 ## interior). Cada una tiene su regalo (una vasija o un paquete con algo dentro, una sola vez) y cosas del dibujo
 ## que se miran: camas de su zona, estantes, el caldero, el telar…

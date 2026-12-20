@@ -820,7 +820,7 @@ func _mostrar_final() -> void:
 				await caja_texto.mostrar("Perdiste %d monedas…" % perdidas)
 
 
-# --- Redes (Hito 6) ---
+# --- Redes ---
 
 ## La red vuela hasta el salvaje, lo envuelve y se sacude; si lo atrapa se queda, si no, se rompe.
 func _animar_red(id: StringName, sacudidas: int, atrapado: bool) -> void:

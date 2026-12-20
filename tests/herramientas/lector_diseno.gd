@@ -8,10 +8,10 @@ extends RefCounted
 ## Lo usan `generar_datos_dd2.gd` (crea los .tres) y las pruebas (comparan los .tres con los documentos),
 ## así que si el autor cambia un documento, la prueba lo avisa.
 
-const RUTA_DINOS: String = "res://DiseñoDinos.md"
-const RUTA_ATAQUES: String = "res://Diseñoataques.md"
-const RUTA_APRENDIZAJE: String = "res://aprendizaje.md"
-const RUTA_TIPOS: String = "res://tipos.md"
+const RUTA_DINOS: String = "res://docs/diseno/DiseñoDinos.md"
+const RUTA_ATAQUES: String = "res://docs/diseno/Diseñoataques.md"
+const RUTA_APRENDIZAJE: String = "res://docs/diseno/aprendizaje.md"
+const RUTA_TIPOS: String = "res://docs/diseno/tipos.md"
 
 const TIPOS: Dictionary[String, String] = {
 	"normal": "Normal", "fuego": "Fuego", "agua": "Agua", "planta": "Planta", "tierra": "Tierra",

@@ -59,7 +59,7 @@ const TEXTOS_RIVAL_SE_VA: Array[String] = [
 const TEXTO_FARMSWORTH_LUEGO: String = "Cuida bien de tu dino y apunta todo en tu Dinorecorder, %s."
 const POCIONES_DEL_PROFESOR: int = 3
 
-## Hito 36 (el autor): después de dar el inicial, el profesor mira la Dinorecorder y la evalúa. El total de especies
+## Después de dar el inicial, el profesor mira la Dinorecorder y la evalúa. El total de especies
 ## se parte en 5 tramos; cada tramo tiene su comentario (el último, uno más si está completa).
 const TEXTO_EVALUA: String = "A ver esa Dinorecorder, %s… Llevas %d de %d dinos."
 const TEXTOS_TRAMOS: Array[String] = [
@@ -71,7 +71,7 @@ const TEXTOS_TRAMOS: Array[String] = [
 ]
 const TEXTO_COMPLETA: String = "…¿Todos? ¿De verdad? ¡Has completado la Dinorecorder! Gracias, de corazón."
 
-## Hito 36 (el autor): tras perder en las dunas, el tipo raro vuelve a Velecium y se queda junto al profesor.
+## Tras perder en las dunas, el tipo raro vuelve a Velecium y se queda junto al profesor.
 ## Enseña los ataques que aprende el dino elegido o su línea evolutiva.
 const BANDERA_TIPO_RARO_DUNAS: StringName = &"entrenador_oasis_tipo_raro"
 const CASILLA_TIPO_RARO: Vector2i = Vector2i(11, 4)

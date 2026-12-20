@@ -15,11 +15,11 @@ extends RefCounted
 ## Cada dino del equipo tiene su propio Luchador: las etapas y la quemadura se quedan con él al
 ## salir (la quemadura solo avanza mientras lucha); la recarga y el bloqueo se pierden.
 ##
-## Dino-dots 2 (Hito 3b, Diseñoataques.md): estados paralizado, congelado y envenenado (uno a la vez),
+## Dino-dots 2 (Diseñoataques.md): estados paralizado, congelado y envenenado (uno a la vez),
 ## aturdir, atrapado, ataques de carga, prioridad / siempre último, potencias condicionales,
 ## Contraplaca, Ataque en manada e Ira del Rey. Al subir de nivel el dino aprende sus ataques.
 ##
-## Salvajes (Hito 6, GDD 6.3.1–6.3.2): con `salvaje` el jugador puede HUIR (siempre funciona) y lanzar
+## Salvajes (GDD 6.3.1–6.3.2): con `salvaje` el jugador puede HUIR (siempre funciona) y lanzar
 ## redes (objetos.md): si atrapa, el combate termina en CAPTURA y el dino queda en `dino_capturado`.
 
 signal mensaje(texto: String)

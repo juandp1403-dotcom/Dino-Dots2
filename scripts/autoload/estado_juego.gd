@@ -6,14 +6,11 @@ signal mochila_cambiada()
 
 const RUTA_GUARDADO_POR_DEFECTO: String = "user://save.json"
 ## Versión 3 (Dino-dots 2, GDD 12.2): cada dino guarda su nivel y su experiencia.
-## Versión 4 (Hito 6): el corral de Rufina, la Dinorecorder (vistos y capturados) y los motes.
+## Versión 4: el corral de Rufina, la Dinorecorder (vistos y capturados) y los motes.
 const VERSION_GUARDADO: int = 4
 ## Guardados anteriores que todavía se pueden leer (sus dinos quedan a nivel 5).
 const VERSIONES_COMPATIBLES: Array[int] = [1, 3, 4]
-## En el navegador, la partida también se guarda en la base de datos (despliegue/servidor.mjs).
-const RUTA_SERVIDOR: String = "/api/partida"
-const ESPERA_SERVIDOR: float = 10.0
-## Columna `escenario` de la base de datos: el nivel y con quién se encuentra el jugador.
+## El lugar de cada nivel, para la pantalla de Continuar.
 const ESCENARIOS: Dictionary[String, String] = {
 	# "zona · lugar"; en Continuar se muestra el lugar.
 	"velecium_cueva": "Tundra · Velecium",
@@ -84,7 +81,7 @@ const LARGO_MAX_NOMBRE: int = 8
 const BANDERA_BOLSA_ABIERTA: StringName = &"bolsa_abierta"
 const BANDERA_TUTORIAL_HECHO: StringName = &"tutorial_hecho"
 const BANDERA_TIPO_RARO_VELECIUM: StringName = &"tipo_raro_velecium"
-## Hito 36: el aviso del tipo raro al empezar el postgame ("me faltan cinco…").
+## El aviso del tipo raro al empezar el postgame ("me faltan cinco…").
 const BANDERA_TIPO_RARO_POSTGAME: StringName = &"tipo_raro_postgame"
 const BANDERA_MAPA_DE_MADRE: StringName = &"mapa_de_madre"
 const BANDERA_REDES_TIPO_RARO: StringName = &"redes_tipo_raro"
@@ -206,7 +203,7 @@ func nombre_contraparte() -> String:
 
 
 ## Con quién se juega.
-## Hito 35 (el autor): tras ver un final (PantallaFinal), el protagonista y su madre visten la ropa de
+## Tras ver un final (PantallaFinal), el protagonista y su madre visten la ropa de
 ## Espejismo en todo el juego: la historia terminó y el mundo es libre.
 const BANDERA_FINAL_VISTO: StringName = &"final_visto"
 
@@ -297,7 +294,7 @@ func agregar_dino(id_especie: StringName) -> bool:
 	return true
 
 
-# --- Dinorecorder y corral (Hito 6) ---
+# --- Dinorecorder y corral ---
 
 ## Anota un dino visto (en combate): la Dinorecorder dibuja su boceto.
 func anotar_visto(id_especie: StringName) -> void:
@@ -602,50 +599,7 @@ func guardar() -> Error:
 		return err
 	archivo.store_string(JSON.stringify(a_diccionario(), "\t"))
 	archivo.close()
-	if OS.has_feature("web"):
-		_pedir_al_servidor(HTTPClient.METHOD_POST, JSON.stringify(a_ficha()))
 	return OK
-
-
-## Lo que recibe la base de datos: sus columnas y, en `avance`, la partida completa.
-func a_ficha() -> Dictionary:
-	return {
-		"id": id_partida,
-		"nombre": nombre_jugador,
-		"escenario": _escenario(escena_actual),
-		"dinos": equipo.map(func(dino: DinoInstancia) -> int: return dino.especie.numero),
-		"pocion": cantidad_objeto(Objetos.POCION),
-		"hierba_med": cantidad_objeto(Objetos.HIERBA),
-		"superpocion": cantidad_objeto(Objetos.SUPERPOCION),
-		"dinero": monedas,
-		"avance": a_diccionario(),
-	}
-
-
-## Si el navegador perdió el archivo de su partida, lo trae de la base de datos. True si lo recuperó.
-func recuperar_partida() -> bool:
-	if not OS.has_feature("web") or existe_partida():
-		return false
-	var respuesta: Array = await _pedir_al_servidor(HTTPClient.METHOD_GET).request_completed
-	# Mientras llegaba, el jugador pudo empezar otra.
-	if respuesta[1] != HTTPClient.RESPONSE_OK or partida_iniciada or existe_partida():
-		return false
-	var archivo: FileAccess = FileAccess.open(ruta_guardado, FileAccess.WRITE)
-	if archivo == null:
-		return false
-	archivo.store_buffer(respuesta[3])
-	return true
-
-
-## Sin esperar: si el servidor no responde, el juego sigue con la partida guardada en el navegador.
-func _pedir_al_servidor(metodo: HTTPClient.Method, cuerpo: String = "") -> HTTPRequest:
-	var peticion: HTTPRequest = HTTPRequest.new()
-	peticion.timeout = ESPERA_SERVIDOR
-	add_child(peticion)
-	peticion.request_completed.connect(peticion.queue_free.unbind(4))
-	var origen: String = JavaScriptBridge.eval("location.origin")
-	peticion.request(origen + RUTA_SERVIDOR, ["Content-Type: application/json"], metodo, cuerpo)
-	return peticion
 
 
 func _id_nuevo() -> String:
@@ -768,7 +722,7 @@ func desde_diccionario(datos: Dictionary) -> bool:
 
 	reiniciar()
 	id_partida = datos.get("id_partida", "")
-	if id_partida.is_empty():  # partidas guardadas antes de la base de datos
+	if id_partida.is_empty():  # partidas guardadas antes de tener id
 		id_partida = _id_nuevo()
 	personaje = datos.get("personaje", PERSONAJE_HOMBRE)
 	nombre_jugador = datos.get("nombre_jugador", "")

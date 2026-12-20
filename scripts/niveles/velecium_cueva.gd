@@ -16,7 +16,7 @@ const TEXTOS_MAPA_CHICA: Array[String] = [
 ]
 const TEXTO_RECIBE_MAPA: String = "¡Recibiste el MAPA!"
 const TEXTO_SIGUIENTES: String = "Los Tizones… Ten cuidado ahí fuera. Y vuelve antes de que se apague el fuego."
-## Después de la vuelta a casa (Hito 28; historia.md, capítulo 5, escena 7).
+## Después de la vuelta a casa (historia.md, capítulo 5, escena 7).
 const TEXTO_ESPEJISMO: String = "Pueblo Espejismo está entre los volcanes, tras la cueva de los cristales de Ciudad Ceniza. Lleva los premios de todos los líderes."
 const PUNTO_JUNTO_MADRE: StringName = &"JuntoMadre"
 const CASILLA_FOGATA: Vector2 = Vector2(10, 5)

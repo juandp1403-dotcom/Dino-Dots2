@@ -16,7 +16,7 @@ const RUTA_RETRATO: String = "res://assets/sprites/personajes/retratos/%s.png"
 const COLOR_SOPLO: Color = Color("#F4FAFF")
 ## Los objetos del suelo salen dentro de un cráneo humano (mundo.md 8.3; craneo_suelo_dd2.py).
 const RUTA_CRANEO: String = "res://assets/sprites/mapas/objetos/craneo_suelo.png"
-## Hito 36: un cartel de madera que no está en el dibujo del mapa (cartel_madera_dd2: Gemini).
+## Un cartel de madera que no está en el dibujo del mapa (cartel_madera_dd2: Gemini).
 const RUTA_CARTEL: String = "res://assets/sprites/mapas/objetos/cartel_madera.png"
 const TEXTO_ENCUENTRA: String = "¡Encontraste %s %s dentro del cráneo!"
 const TEXTO_CRANEO_VACIO: String = "Un cráneo muy viejo. Ya está vacío."
@@ -325,7 +325,7 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 	return false
 
 
-# ------------------------------------------------------------------ POSTGAME (Hito 35)
+# ------------------------------------------------------------------ POSTGAME
 
 const BANDERA_SEKITA_VENCIDO: StringName = &"sekita_vencido"
 const TEXTO_PREMIO_ARRIBA: String = "Lo dejaste allá arriba, ¿verdad? Bien hecho. Hay cosas que pesan más de lo que brillan."

@@ -13,7 +13,7 @@ const CATEGORIA_BAJA: String = "baja"
 const MOVIMIENTOS_POR_ESPECIE: int = 4
 
 @export var id: StringName
-## Su id en la base de datos (despliegue/base_de_datos.sql). No cambiarlo: las partidas guardadas lo usan.
+## Su número fijo. No cambiarlo: las partidas guardadas lo usan.
 @export var numero: int = 0
 @export var nombre: String
 ## Tipo principal (tipos.md). Ningún dino es de tipo Normal.
@@ -27,7 +27,7 @@ const MOVIMIENTOS_POR_ESPECIE: int = 4
 @export var es_inicial: bool = false
 ## Los 4 legendarios: salen a nivel 30 con sus 4 ataques y no aprenden más (aprendizaje.md).
 @export var es_legendario: bool = false
-## Color usado por el arte provisional (cajas de color) hasta el Hito 10.
+## Color usado por el arte provisional (cajas de color).
 @export var color_principal: Color = Color.GRAY
 @export var sprite_frente: Texture2D
 @export var sprite_espalda: Texture2D
