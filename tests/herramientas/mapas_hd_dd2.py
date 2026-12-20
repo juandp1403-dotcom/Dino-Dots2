@@ -35,7 +35,7 @@ EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco"
               "glaciar_3": "Mapas tundra", "raiz_afueras": "Mapas bosque", "aldea_raiz": "Mapas bosque", "gran_arbol_copa": "Mapas bosque",
               "risco_sendero": "Mapas bosque", "refugio_risco": "Mapas bosque", "risco_cima": "Mapas bosque",
               "bosque_hondo_1": "Mapas bosque", "bosque_hondo_2": "Mapas bosque",
-              "puerto_junco": "Mapas rios", "aldea_tres_rios": "Mapas rios", "rio_grande": "Mapas rios",
+              "puerto_junco": "Mapas rios", "aldea_tres_rios": "Mapas rios", "rio_grande": "Mapas rios", "boca_gran_lago": "Mapas rios", "boca_gran_lago_abierto": "Mapas rios",
               "pantano_relampago": "Mapas rios",
               "pantano_relampago_luz": "Mapas rios", "dunas_blancas": "Mapas desierto",
               "oasis_hueso": "Mapas desierto", "oasis_hueso_agua": "Mapas desierto",

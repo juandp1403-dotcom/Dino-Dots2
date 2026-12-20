@@ -61,7 +61,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["aldea_tres_rios", "tres_rios_carpa_rufina", "tres_rios_carpa_harry"],
 		"texto": "Donde se juntan tres ríos. Caudal enseña a montar un dino de Agua."},
 	&"rio_grande": {"nombre": "Río Grande", "tipo": Tipo.RUTA, "region": "Ríos", "pos": Vector2i(135, 115),
-		"escenas": ["rio_grande"], "sin_aterrizaje": true,
+		"escenas": ["rio_grande", "boca_gran_lago"], "sin_aterrizaje": true,
 		"texto": "Un río ancho con balsas e islas. Solo se cruza montado en un dino de Agua."},
 	&"pantano": {"nombre": "Pantano Relámpago", "tipo": Tipo.PUEBLO, "region": "Ríos", "pos": Vector2i(127, 127),
 		"escenas": ["pantano_relampago", "pantano_carpa_rufina", "pantano_carpa_harry"], "aterrizaje": &"JuntoRufina",
@@ -100,16 +100,16 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"texto": "Un pueblo dentro de una cueva de rocas brillantes. Hay que llevar ahí los premios de los líderes."},
 	# --- Santuarios de los legendarios
 	&"lago_cumbre": {"nombre": "Lago de la Cumbre", "tipo": Tipo.SANTUARIO, "region": "Cumbre", "pos": Vector2i(114, 29),
-		"escenas": ["lago_cumbre"],
+		"escenas": ["lago_cumbre"], "aterrizaje": &"Aterrizaje", "solo_volando": true,
 		"texto": "Un lago helado en la montaña. Solo se llega volando."},
 	&"cima_helada": {"nombre": "Cima helada", "tipo": Tipo.SANTUARIO, "region": "Cumbre", "pos": Vector2i(117, 18),
 		"escenas": ["cima_helada"],
 		"texto": "La montaña que se ve desde todas partes. Nadie ha subido nunca."},
 	&"piramide": {"nombre": "Pirámide del Gran Lago", "tipo": Tipo.SANTUARIO, "region": "Ríos", "pos": Vector2i(79, 97),
-		"escenas": ["piramide_lago"],
+		"escenas": ["piramide_lago"], "aterrizaje": &"Aterrizaje",
 		"texto": "Una pirámide en una isla del Gran Lago. Sus guardianes no dejan pasar."},
 	&"bosque_encantado": {"nombre": "Bosque encantado", "tipo": Tipo.SANTUARIO, "region": "Bosque", "pos": Vector2i(220, 106),
-		"escenas": ["bosque_encantado"],
+		"escenas": ["bosque_encantado"], "aterrizaje": &"Aterrizaje",
 		"texto": "Un bosque siempre cubierto de niebla. Su entrada está río arriba."},
 }
 
@@ -198,6 +198,12 @@ static func punto_aterrizaje(id: StringName) -> StringName:
 ## Si se puede aterrizar ahí: tiene dónde y su mapa ya existe en el juego.
 static func se_puede_aterrizar(id: StringName) -> bool:
 	return not LUGARES[id].get("sin_aterrizaje", false) and ResourceLoader.exists(escena_de(id))
+
+
+## Los que solo se alcanzan volando (el Lago de la Cumbre): se puede volar sin haber ido, una vez abiertos los
+## santuarios (tras el 6.º líder).
+static func abierto_por_aire(id: StringName) -> bool:
+	return LUGARES[id].get("solo_volando", false) and EstadoJuego.bandera(&"santuarios_abiertos")
 
 
 static func es_pueblo(id: StringName) -> bool:

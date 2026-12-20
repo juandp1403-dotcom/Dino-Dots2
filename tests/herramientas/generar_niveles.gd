@@ -38,6 +38,11 @@ const RUTA_TRES_RIOS_CARPA_RUFINA: String = "res://scenes/niveles/tres_rios_carp
 const RUTA_TRES_RIOS_CARPA_HARRY: String = "res://scenes/niveles/tres_rios_carpa_harry.tscn"
 const RUTA_RIO_GRANDE: String = "res://scenes/niveles/rio_grande.tscn"
 const RUTA_PANTANO: String = "res://scenes/niveles/pantano_relampago.tscn"
+const RUTA_BOCA_LAGO: String = "res://scenes/niveles/boca_gran_lago.tscn"
+const RUTA_PIRAMIDE: String = "res://scenes/niveles/piramide_lago.tscn"
+const RUTA_LAGO_CUMBRE: String = "res://scenes/niveles/lago_cumbre.tscn"
+const RUTA_CIMA_HELADA: String = "res://scenes/niveles/cima_helada.tscn"
+const RUTA_BOSQUE_ENCANTADO: String = "res://scenes/niveles/bosque_encantado.tscn"
 const RUTA_PANTANO_CARPA_RUFINA: String = "res://scenes/niveles/pantano_carpa_rufina.tscn"
 const RUTA_PANTANO_CARPA_HARRY: String = "res://scenes/niveles/pantano_carpa_harry.tscn"
 const RUTA_DUNAS: String = "res://scenes/niveles/dunas_blancas.tscn"
@@ -1084,40 +1089,49 @@ const NIVELES: Array[Dictionary] = [
 		# El Bosque Hondo y la niebla (mundo.md 9, mapa 3): el camino entra por arriba (13-14,0) y baja
 		# serpenteando hasta los ríos (13-14,19; cerrado hasta el capítulo 3). Dos parches grandes de helechos: a
 		# la izquierda del camino (4-13,4-13) y a la derecha (14-23,10-17), más uno chico junto al río (16-17,6-7).
-		# El río (18-24,3-12) se pierde en la niebla blanca del Bosque encantado (24-29,5-13): no se pasa. Los
-		# árboles gigantes, sus raíces, las rocas y el tronco caído de abajo tapan el paso.
+		# El río (20-29,5-18) se pierde en la niebla blanca del Bosque encantado (24-29,5-13): hasta el 6.º líder no se
+		# pasa (muros bajo la niebla); luego la niebla se levanta y, en un dino de Agua desde la orilla (24,13), el río
+		# sale por la derecha (29,13-18) al Bosque encantado. Los árboles gigantes, sus raíces, las rocas y el tronco
+		# caído de abajo tapan el paso.
 		"mapa": [
 			"MMMMMMMMMMMMM..MMMMMMMMMMMMMMM",
 			"MMMMMMMMMMMM....MMMMMMMMMMMMMM",
 			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
 			"MMMMMMM.MMMM.......MMMMMMMMMMM",
 			"MMMM....www...MMMMMMMMMMMMMMMM",
-			"MMMMM...wwww..MMMMMMMMMMMMMMMM",
-			"MMMMM.wwwwww....wwMMMMMMMMMMMM",
-			"MMM...wwwwww....wwMMMMMMMMMMMM",
-			"MM..wwwwwwwwww.....MMMMMMMMMMM",
-			"MM..wwwwwwwwww......MMMMMMMMMM",
-			"MMMMwwwwwwww....wwwwwMMMMMMMMM",
-			"MMMMwwwwwwww....wwwwwMMMMMMMMM",
-			"MMMM..wwwwww..wwwwwwww..MMMMMM",
-			"MMMM..wwwwww..wwwwwwww..MMMMMM",
-			"MMMMMM....MM..wwwwwwwwww.MMMMM",
-			"MMMMMM....MM..wwwwwwwww..MMMMM",
-			"MMMM............wwwwww..MMMMMM",
-			"MMMMMMMMMMMM....wwwwww..MMMMMM",
-			"MMMMMMMMMMMM...........MMMMMMM",
+			"MMMMM...wwww..MMMMMMaaMMMMMMMM",
+			"MMMMM.wwwwww....wwMMaaaaMMMMMM",
+			"MMM...wwwwww....wwMMaaaMMMMMMM",
+			"MM..wwwwwwwwww.....MMaaaaMMMMM",
+			"MM..wwwwwwwwww......MMaaaaMMMM",
+			"MMMMwwwwwwww....wwwwwMMaaaaMMM",
+			"MMMMwwwwwwww....wwwwwMMMaaaaMM",
+			"MMMM..wwwwww..wwwwwwww..MaaaaM",
+			"MMMM..wwwwww..wwwwwwww...aaaaa",
+			"MMMMMM....MM..wwwwwwwwww.Maaaa",
+			"MMMMMM....MM..wwwwwwwww..Maaaa",
+			"MMMM............wwwwww..MMMaaa",
+			"MMMMMMMMMMMM....wwwwww..MMMaaa",
+			"MMMMMMMMMMMM...........MMMMaaa",
 			"MMMMMMMMMMMMM..MMMMMMMMMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(13, 1), Vector2i.DOWN],
 			"Norte": [Vector2i(13, 1), Vector2i.DOWN],
 			"Sur": [Vector2i(13, 18), Vector2i.UP],
+			"Este": [Vector2i(28, 15), Vector2i.LEFT],
 		},
 		"salidas": {
 			"SalidaNorte": [Vector2i(13, 0), RUTA_BOSQUE_HONDO_1, "Sur"],
 			"SalidaNorte2": [Vector2i(14, 0), RUTA_BOSQUE_HONDO_1, "Sur"],
 			"SalidaSur": [Vector2i(13, 19), RUTA_PUERTO_JUNCO, "Norte"],
 			"SalidaSur2": [Vector2i(14, 19), RUTA_PUERTO_JUNCO, "Norte"],
+			"SalidaEste1": [Vector2i(29, 13), RUTA_BOSQUE_ENCANTADO, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 14), RUTA_BOSQUE_ENCANTADO, "Oeste"],
+			"SalidaEste3": [Vector2i(29, 15), RUTA_BOSQUE_ENCANTADO, "Oeste"],
+			"SalidaEste4": [Vector2i(29, 16), RUTA_BOSQUE_ENCANTADO, "Oeste"],
+			"SalidaEste5": [Vector2i(29, 17), RUTA_BOSQUE_ENCANTADO, "Oeste"],
+			"SalidaEste6": [Vector2i(29, 18), RUTA_BOSQUE_ENCANTADO, "Oeste"],
 		},
 		"npcs": {
 			"Nina": [Vector2i(15, 7), "nina_del_bosque", Vector2i.LEFT, "Niña del bosque"],
@@ -1376,13 +1390,271 @@ const NIVELES: Array[Dictionary] = [
 		},
 		"salidas": {
 			"SalidaNorte": [Vector2i(15, 0), RUTA_ALDEA_TRES_RIOS, "Sur", 3],
-			"SalidaSur": [Vector2i(17, 19), RUTA_PANTANO, "Rio", 7],
+			"SalidaSur": [Vector2i(17, 19), RUTA_BOCA_LAGO, "Norte", 7],
 		},
 		"npcs": {
 			"Remera": [Vector2i(12, 4), "remera", Vector2i.UP, "Remera de canoa"],
 			"Pescador": [Vector2i(21, 7), "pescador_del_muelle", Vector2i.LEFT, "Pescador"],
 			"Chaman": [Vector2i(17, 12), "chaman_de_la_tormenta", Vector2i.LEFT, "Chamán de la tormenta"],
 			"Remera2": [Vector2i(24, 13), "remera", Vector2i.LEFT, "Remera de canoa"],
+		},
+	},
+	{
+		"nombre": "BocaGranLago",
+		"escena": RUTA_BOCA_LAGO,
+		"script": "res://scripts/niveles/boca_gran_lago.gd",
+		# Boca del Gran Lago (entre el Río Grande y el Pantano Relámpago): el río baja por arriba (13-17,0-3) a un
+		# remanso (11-19,7-14). A la izquierda se abre el Gran Lago, con la pirámide lejos en el horizonte: dos canoas
+		# de los guardianes (5-10,9-10 y 5-10,12) y cuerdas entre cuatro postes con antorchas cierran la boca; la
+		# casilla del medio (10,11) es la cuerda que se quita tras el 6.º líder. A la derecha, el canal del manglar
+		# (18-29,9-10) lleva al pantano. La isla de juncos (20-25,11-13) y la playa del letrero (12-17,16-18).
+		"mapa": [
+			"MMMMMMMMMMMMMMaaaMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMaaaaaMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMaaaaaMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMaaaaaMMMMMMMMMMMM",
+			"ddMMMMMMMMMMMMaaaaMMMMMMMMMMMM",
+			"ddMMMMMMMMMMMMaaaMMMMMMMMMMMMM",
+			"ddddMMMMMMMMMaaaaMMMMMMMMMMMMM",
+			"dddddMMMMMMaaaaaaMMMMMMMMMMMMM",
+			"ddddddMMMMMaaaaaaaMMMMMMMMMMMM",
+			"dddddMMMMMMaaaaaaaaMMMMMMddddd",
+			"dddddMMMMMMaaaaaaadddddddddddd",
+			"dddddddddddaaaaaaaaawwwwwwMMMM",
+			"dddddMMMMMMaaaaaaaaawwwwwwMMMM",
+			"ddddddMMMMMaaaaaaaaaa.M...MMMM",
+			"ddddMMMMMMMMaaaaaaaaaaaaaaMMMM",
+			"dddMMMMMMMMMaaaaaawwwaMMMMMMMM",
+			"dddMMMMMMMMM.M....wwwMMMMMMMMM",
+			"dddMMMMMMMMM.M....wwwMMMMMMMMM",
+			"dddMMMMMMMMM......MMMMMMMMMMMM",
+			"ddMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(15, 1), Vector2i.DOWN],
+			"Norte": [Vector2i(15, 1), Vector2i.DOWN],
+			"Este": [Vector2i(28, 10), Vector2i.LEFT],
+			"Oeste": [Vector2i(1, 11), Vector2i.RIGHT],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(14, 0), RUTA_RIO_GRANDE, "Sur", 3],
+			"SalidaEste": [Vector2i(29, 9), RUTA_PANTANO, "Rio"],
+			"SalidaEste2": [Vector2i(29, 10), RUTA_PANTANO, "Rio"],
+			"SalidaOeste1": [Vector2i(0, 4), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste2": [Vector2i(0, 5), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste3": [Vector2i(0, 6), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste4": [Vector2i(0, 7), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste5": [Vector2i(0, 8), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste6": [Vector2i(0, 9), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste7": [Vector2i(0, 10), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste8": [Vector2i(0, 11), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste9": [Vector2i(0, 12), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste10": [Vector2i(0, 13), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste11": [Vector2i(0, 14), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste12": [Vector2i(0, 15), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste13": [Vector2i(0, 16), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste14": [Vector2i(0, 17), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste15": [Vector2i(0, 18), RUTA_PIRAMIDE, "Este"],
+			"SalidaOeste16": [Vector2i(0, 19), RUTA_PIRAMIDE, "Este"],
+		},
+		"npcs": {
+			"GuardianNorte": [Vector2i(9, 10), "guardian_jaguar", Vector2i.RIGHT, "Guardián jaguar"],
+			"GuardianSur": [Vector2i(9, 12), "guardian_aguila", Vector2i.RIGHT, "Guardiana águila"],
+		},
+	},
+	{
+		"nombre": "LagoCumbre",
+		"escena": RUTA_LAGO_CUMBRE,
+		"script": "res://scripts/niveles/lago_cumbre.gd",
+		# Lago de la Cumbre (mundo.md 16; personajes.md, Abuelo Nevisca): un lago medio helado entre paredes de hielo, al
+		# pie de la cima. Solo se llega volando (se aterriza en el sendero, 14,16). La choza de pieles de Nevisca
+		# (11-13,7-9) y su fogata (14,10); el muelle de tablas (8-11,10-11) para montar en un dino de Agua; el agua
+		# honda (d) en el centro del lago. Hierba escarchada (22-25,5-7; 14-15,8-9; 18-21,13-15). El sendero sube a
+		# la cima (15-16,3) y baja por el sur, pero ahí lo tapó un alud (13-15,19).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM..MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM...MMMMMMMMMMMM",
+			"MMMMMMMMMMM...........wwwwMMMM",
+			"MMMMMMMMMMMaaaa...M...wwww.MMM",
+			"MMMMaaaaaaaMMMa...M...wwww.MMM",
+			"MMMaadddddaMMMww...MM......MMM",
+			"MMMaadddddaMMMww.....MM...MMMM",
+			"MMMaddda......M........MMMMMMM",
+			"MMMaddda.................MMMMM",
+			"MMMaadddddda..............MMMM",
+			"MMMMaadddddddaa...wwww....MMMM",
+			"MMMMMaaddddddaa...wwww.....MMM",
+			"MMMMMMMaaaaaaaa...wwww..MMMMMM",
+			"MMMMMMM.................MMMMMM",
+			"MMMMMMM..MM............MMMMMMM",
+			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 16), Vector2i.UP],
+			"Aterrizaje": [Vector2i(14, 16), Vector2i.UP],
+			"Norte": [Vector2i(15, 4), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(15, 3), RUTA_CIMA_HELADA, "Sur"],
+			"SalidaNorte2": [Vector2i(16, 3), RUTA_CIMA_HELADA, "Sur"],
+			"SalidaSur": [Vector2i(13, 19), "", "", 3],
+		},
+		"npcs": {
+			"Nevisca": [Vector2i(13, 10), "abuelo_nevisca", Vector2i.RIGHT, "Abuelo Nevisca"],
+		},
+	},
+	{
+		"nombre": "CimaHelada",
+		"escena": RUTA_CIMA_HELADA,
+		"script": "res://scripts/niveles/cima_helada.gd",
+		# Cima helada (mundo.md 5 y 16): la cumbre que se ve desde todas partes. El sendero sube del Lago de la Cumbre
+		# (14-15,19) entre rocas y hierba escarchada (7-10,8-10; 19-25,12-15) hasta la explanada de hielo de arriba,
+		# donde duerme Yutyrano (13-17,4-6), «guardando el último invierno».
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM.MMMMM.MMMMMMMMMMM",
+			"MMM..........MMMMM.........MMM",
+			"MMM.MMMMM....MMMMM.........MMM",
+			"MMM.M.....M........M.......MMM",
+			"MMM..M.wwww........MM......MMM",
+			"MMM..M.wwww.........MM....MMMM",
+			"MMM....wwww......MM...MMM.MMMM",
+			"MMM....MM.........M......MMMMM",
+			"MMM.....M..........wwwwww.MMMM",
+			"MMM................wwwwwwwMMMM",
+			"MMMMMM....MMM......wwwwwww.MMM",
+			"MMMMMM..MM...........wwwwMMMMM",
+			"MMMMMM.................MMMMMMM",
+			"MMMMMM...MMMM....MM....MMMMMMM",
+			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 18), Vector2i.UP],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(14, 19), RUTA_LAGO_CUMBRE, "Norte"],
+			"SalidaSur2": [Vector2i(15, 19), RUTA_LAGO_CUMBRE, "Norte"],
+		},
+	},
+	{
+		"nombre": "PiramideLago",
+		"escena": RUTA_PIRAMIDE,
+		"script": "res://scripts/niveles/piramide_lago.gd",
+		# Pirámide del Gran Lago (mundo.md 5; personajes.md, Tonalli): una isla en medio del lago. Se llega en dino de
+		# Agua por la derecha (desde la Boca del Gran Lago) al embarcadero (23-27,13-14), donde espera Tonalli. La
+		# plaza de losas (10-21,13-17) con dos estatuas de simio (11-12 y 17-18, filas 11-13) lleva a la escalinata
+		# (14-15,6-13): ahí esperan los cuatro guardianes, uno detrás de otro. Arriba, delante del templo, Gigantopitlán
+		# (13-16,4-5). La arena de la izquierda (2-7,8-12) baja al parche de juncos (2-4 y 7, filas 13-16).
+		"mapa": [
+			"dddddddaaaaaaaaaaaaaaaaadddddd",
+			"dddddddaMMMMMMMMMMMMMMMadddddd",
+			"dddaaaaaMMMMMMMMMMMMMMMaaadddd",
+			"ddaaMMMMMMMMMMMMMMMMMMMMMaaddd",
+			"ddaMMMMMMMMMMMMMMMMMMMMMMMaadd",
+			"ddaMMMMMMMMM.MMMM.MMMMMMMMMadd",
+			"daaMMMMMMMMM......MMMMMMMMMaad",
+			"aaMMMMMMMMMMMM..MMMMMMMMMMMMad",
+			"aM......MMMMMM..MMMMMMMMMMMMad",
+			"aM......MMMMMM..MMMMMM.....Mad",
+			"aM......MMMMMM..MMMMMM.....Mad",
+			"aM..MMM...MMMM..MMMMMM.....Maa",
+			"aM..MMM....MMM..MMMMMM.MMMMMaa",
+			"aMwwwMMwMM.MM....MM.........aa",
+			"aMwwwMMwMM..................aa",
+			"aawwwMMwMMMM..........MMMMMMaa",
+			"dawwwMMwMM..........MMMMMaaaaa",
+			"daaMMMMMMMM.........MMMaaadddd",
+			"ddaaaaaaaaaaaaaaaaaaaaaadddddd",
+			"dddddddddddddddddddddddddddddd",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(28, 13), Vector2i.LEFT],
+			"Este": [Vector2i(28, 13), Vector2i.LEFT],
+			"Aterrizaje": [Vector2i(16, 15), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaEste1": [Vector2i(29, 1), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 2), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste3": [Vector2i(29, 3), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste4": [Vector2i(29, 4), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste5": [Vector2i(29, 5), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste6": [Vector2i(29, 6), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste7": [Vector2i(29, 7), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste8": [Vector2i(29, 8), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste9": [Vector2i(29, 9), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste10": [Vector2i(29, 10), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste11": [Vector2i(29, 11), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste12": [Vector2i(29, 12), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste13": [Vector2i(29, 13), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste14": [Vector2i(29, 14), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste15": [Vector2i(29, 15), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste16": [Vector2i(29, 16), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste17": [Vector2i(29, 17), RUTA_BOCA_LAGO, "Oeste"],
+			"SalidaEste18": [Vector2i(29, 18), RUTA_BOCA_LAGO, "Oeste"],
+		},
+		"npcs": {
+			"Tonalli": [Vector2i(23, 14), "tonalli", Vector2i.RIGHT, "Tonalli"],
+			"Guardian1": [Vector2i(15, 12), "guardian_jaguar", Vector2i.DOWN, "Guardián jaguar"],
+			"Guardian2": [Vector2i(14, 10), "guardian_aguila", Vector2i.DOWN, "Guardiana águila"],
+			"Guardian3": [Vector2i(15, 8), "guardian_jaguar", Vector2i.DOWN, "Capitán jaguar"],
+			"Guardian4": [Vector2i(15, 7), "guardian_aguila", Vector2i.DOWN, "Capitana águila"],
+		},
+	},
+	{
+		"nombre": "BosqueEncantado",
+		"escena": RUTA_BOSQUE_ENCANTADO,
+		"script": "res://scripts/niveles/bosque_encantado.gd",
+		# Bosque encantado (mundo.md 5; personajes.md e historia.md, Madre Musgo): río arriba desde el Bosque Hondo, tras
+		# la niebla. El río entra por la izquierda (0-3,9-11) a un remanso (3-8,11-13); en la orilla, la choza de ramas
+		# de Madre Musgo (5-9,5-8). Un sendero de piedras planas lleva al claro del centro, donde Silvatherium duerme
+		# (19-22,9-10). Helechos altos arriba (8-17,2-8) y abajo (7-16 y 18-23, filas 12-17); árboles gigantes con musgo
+		# alrededor: la única salida es el río.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMM.wwww........MMMMMM",
+			"MMMMMMMMMMM.wwwwww......MMMMMM",
+			"MMMMMMM.wwwwwwwwww.......MMMMM",
+			"MMMMMMMMwwwwwwwwww.....M.MMMMM",
+			"MMMMMMMMwwwwwwww.......M.MMMMM",
+			"MMMMMMMMMM..wwww.........MMMMM",
+			"MMMMMMMMMM..wwww.........MMMMM",
+			"aaaaM..............MMMM....MMM",
+			"aaaa...............MMMM....MMM",
+			"aaaaaaaa...................MMM",
+			"MMMaaaaaawwwwwww...........MMM",
+			"MMMaaaaa.wwwwwww...........MMM",
+			"MMMM...wwwwwwwwww.wwwwww..MMMM",
+			"MMMMM..wwwwwwwwww.wwwwww..MMMM",
+			"MMMMM..wwwwwwwwww.wwwwwwMMMMMM",
+			"MMMMM..wwwwwwwwww.wwwwwwMMMMMM",
+			"MMMMMMMMMM...wwwww.....MMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 10), Vector2i.RIGHT],
+			"Aterrizaje": [Vector2i(10, 10), Vector2i.RIGHT],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 9), RUTA_BOSQUE_HONDO_2, "Este"],
+			"SalidaOeste2": [Vector2i(0, 10), RUTA_BOSQUE_HONDO_2, "Este"],
+			"SalidaOeste3": [Vector2i(0, 11), RUTA_BOSQUE_HONDO_2, "Este"],
+		},
+		"npcs": {
+			"Musgo": [Vector2i(9, 9), "madre_musgo", Vector2i.LEFT, "Madre Musgo"],
+			"Recolectora": [Vector2i(18, 4), "recolectora", Vector2i.DOWN, "Recolectora"],
+			"Recolector": [Vector2i(17, 13), "recolector", Vector2i.LEFT, "Recolector"],
+			"Recolectora2": [Vector2i(24, 13), "recolectora_de_savia", Vector2i.LEFT, "Recolectora de savia"],
 		},
 	},
 	{
@@ -1478,10 +1750,10 @@ const NIVELES: Array[Dictionary] = [
 			"Sur": [Vector2i(8, 18), Vector2i.UP],
 		},
 		"salidas": {
-			"SalidaOeste": [Vector2i(0, 8), RUTA_RIO_GRANDE, "Sur"],
-			"SalidaOeste2": [Vector2i(0, 9), RUTA_RIO_GRANDE, "Sur"],
-			"SalidaOeste3": [Vector2i(0, 10), RUTA_RIO_GRANDE, "Sur"],
-			"SalidaOeste4": [Vector2i(0, 11), RUTA_RIO_GRANDE, "Sur"],
+			"SalidaOeste": [Vector2i(0, 8), RUTA_BOCA_LAGO, "Este"],
+			"SalidaOeste2": [Vector2i(0, 9), RUTA_BOCA_LAGO, "Este"],
+			"SalidaOeste3": [Vector2i(0, 10), RUTA_BOCA_LAGO, "Este"],
+			"SalidaOeste4": [Vector2i(0, 11), RUTA_BOCA_LAGO, "Este"],
 			"SalidaSur": [Vector2i(8, 19), RUTA_DUNAS, "Norte", 7],
 			"PuertaRufina": [Vector2i(8, 6), RUTA_PANTANO_CARPA_RUFINA, "Sur"],
 			"PuertaRufina2": [Vector2i(9, 6), RUTA_PANTANO_CARPA_RUFINA, "Sur"],
@@ -1700,7 +1972,7 @@ const NIVELES: Array[Dictionary] = [
 		# Se entra del oasis por el oeste (0,11-13); el sendero serpentea entre dos esqueletos (6-10,5-8 y 7-13,12-16)
 		# y sube por la rampa (19-20,9-10) a la guarida de los Buitres: cuatro jaulas de ramas (15-17,5-8; 18-20,4-6;
 		# 25-27,6-8; 25-27,9-11), la fogata (21-22,7-8), la cuerda de plumas (21-24,10-11) y la cueva (23-24,3-4).
-		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-8,15-18). Al este, por la meseta de abajo, la Forja de Obsidiana (29,17-18).
+		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-8,15-18). Al este, un sendero de carretas con un letrero (poste 28,17-18) sale a la Forja de Obsidiana (29,15-16).
 		"mapa": [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMM...MMMMMMMMMMMMMMMMMMMM",
@@ -1717,23 +1989,23 @@ const NIVELES: Array[Dictionary] = [
 			".......MMMMM........MMMMMMMMMM",
 			".......MMMMM..........MMMMMMMM",
 			"MMM....MMMMMMM....MMMMMMMMMMMM",
-			"MMMwMwwww..MMM.MMMMMMMMMMMMMMM",
-			"MMMwMwwww..MMM.MMMMM.MMMMMMMMM",
-			"MMMMwwwww.M........M..........",
-			"MMMMM.ww......................",
+			"MMMwMwwww..MMM.MMMMMMMMMMMM...",
+			"MMMwMwwww..MMM.MMMMM..........",
+			"MMMMwwwww.M........M........MM",
+			"MMMMM.ww....................MM",
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 12), Vector2i.RIGHT],
 			"Oeste": [Vector2i(1, 12), Vector2i.RIGHT],
-			"Este": [Vector2i(28, 17), Vector2i.LEFT],
+			"Este": [Vector2i(27, 16), Vector2i.LEFT],
 		},
 		"salidas": {
 			"SalidaOeste": [Vector2i(0, 11), RUTA_OASIS, "Este"],
 			"SalidaOeste2": [Vector2i(0, 12), RUTA_OASIS, "Este"],
 			"SalidaOeste3": [Vector2i(0, 13), RUTA_OASIS, "Este"],
-			"SalidaEste": [Vector2i(29, 17), RUTA_FORJA, "Oeste"],
-			"SalidaEste2": [Vector2i(29, 18), RUTA_FORJA, "Oeste"],
+			"SalidaEste": [Vector2i(29, 15), RUTA_FORJA, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 16), RUTA_FORJA, "Oeste"],
 		},
 		"npcs": {
 			"Cazadora": [Vector2i(2, 13), "cazadora_de_huesos", Vector2i.RIGHT, "Cazadora de huesos"],

@@ -63,7 +63,7 @@ func _llegada() -> void:
 	estado.punto_entrada = &"Este"
 	await _cargar_nivel(ESCENA_CANON)
 	nivel.prob_encuentro = 0
-	jugador.colocar(Vector2i(28, 17), Vector2i.RIGHT)
+	jugador.colocar(Vector2i(28, 16), Vector2i.RIGHT)
 	await _fisica(2)
 	await _salir_hacia(&"mover_derecha")
 	comprobar(current_scene.scene_file_path == ESCENA_FORJA and jugador.casilla == Vector2i(1, 12),

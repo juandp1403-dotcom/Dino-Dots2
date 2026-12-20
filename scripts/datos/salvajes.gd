@@ -132,6 +132,58 @@ const TABLA_CAMPOS: Dictionary = {
 		{"especie": &"angusurus", "peso": 10, "min": 26, "max": 27},
 	],
 }
+## Santuarios de los legendarios (mundo.md 5 y 16; tras el 6.º líder), del 26 al 29.
+## Lago de la Cumbre: la hierba escarchada de las orillas; Beipiaosaurus, poco común.
+const TABLA_LAGO_CUMBRE: Dictionary = {
+	COMUN: [
+		{"especie": &"glacitaurus", "peso": 30, "min": 26, "max": 29},
+		{"especie": &"aenoborus", "peso": 30, "min": 26, "max": 29},
+		{"especie": &"tundruthus", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"beipiaosaurus", "peso": 12, "min": 26, "max": 28},
+	],
+}
+## …y su agua honda: Shastatitan y Quetzalodon; Elasmodraco, muy raro.
+const TABLA_LAGO_CUMBRE_AGUA: Dictionary = {
+	COMUN: [
+		{"especie": &"shastatitan", "peso": 48, "min": 26, "max": 29},
+		{"especie": &"quetzalodon", "peso": 47, "min": 26, "max": 29},
+		{"especie": &"elasmodraco", "peso": 5, "min": 26, "max": 28},
+	],
+}
+## Cima helada: los del frío; Beipiaosaurus poco común y Therizinosaurus raro.
+const TABLA_CIMA: Dictionary = {
+	COMUN: [
+		{"especie": &"glacitaurus", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"aenoborus", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"tundruthus", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"beipiaosaurus", "peso": 11, "min": 26, "max": 28},
+		{"especie": &"therizinosaurus", "peso": 5, "min": 27, "max": 29},
+	],
+}
+## Bosque encantado: Lambeaurorus, Diploquake y Mirambique; Komodo poco común y Megalania raro.
+const TABLA_ENCANTADO: Dictionary = {
+	COMUN: [
+		{"especie": &"lambeaurorus", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"diploquake", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"mirambique", "peso": 28, "min": 26, "max": 29},
+		{"especie": &"komodo", "peso": 11, "min": 26, "max": 28},
+		{"especie": &"megalania", "peso": 5, "min": 27, "max": 29},
+	],
+}
+## Pirámide del Gran Lago: el parche de juncos de la orilla, con Wakaleo (poco común) y Thylacoleo (raro).
+const TABLA_PIRAMIDE: Dictionary = {
+	COMUN: [
+		{"especie": &"wakaleo", "peso": 75, "min": 26, "max": 28},
+		{"especie": &"thylacoleo", "peso": 25, "min": 27, "max": 29},
+	],
+}
+## …y el lago alrededor de la isla (como el Río Grande, más fuertes).
+const TABLA_PIRAMIDE_AGUA: Dictionary = {
+	COMUN: [
+		{"especie": &"shastatitan", "peso": 50, "min": 26, "max": 28},
+		{"especie": &"quetzalodon", "peso": 50, "min": 26, "max": 28},
+	],
+}
 
 const TABLA_DUNAS: Dictionary = {
 	COMUN: [
@@ -216,6 +268,8 @@ const TABLAS: Dictionary = {
 	"aldea_tres_rios": TABLA_TRES_RIOS,
 	"rio_grande": TABLA_RIO_GRANDE,
 	"rio_grande_agua": TABLA_RIO_GRANDE_AGUA,
+	"boca_gran_lago": TABLA_RIO_GRANDE,
+	"boca_gran_lago_agua": TABLA_RIO_GRANDE_AGUA,
 	"pantano_relampago": TABLA_PANTANO,
 	"pantano_relampago_agua": TABLA_PANTANO_AGUA,
 	"dunas_blancas": TABLA_DUNAS,
@@ -223,6 +277,12 @@ const TABLAS: Dictionary = {
 	"canon_huesos": TABLA_CANON,
 	"forja_obsidiana": TABLA_FORJA,
 	"campos_de_ceniza": TABLA_CAMPOS,
+	"lago_cumbre": TABLA_LAGO_CUMBRE,
+	"lago_cumbre_agua": TABLA_LAGO_CUMBRE_AGUA,
+	"cima_helada": TABLA_CIMA,
+	"bosque_encantado": TABLA_ENCANTADO,
+	"piramide_lago": TABLA_PIRAMIDE,
+	"piramide_lago_agua": TABLA_PIRAMIDE_AGUA,
 }
 
 const PARCHES: Dictionary = {

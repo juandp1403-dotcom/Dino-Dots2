@@ -48,6 +48,7 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"tres_rios_carpa_rufina": "Ríos · Carpa de Rufina",
 	"tres_rios_carpa_harry": "Ríos · Carpa de Harry",
 	"rio_grande": "Ríos · Río Grande",
+	"boca_gran_lago": "Ríos · Boca del Gran Lago",
 	"pantano_relampago": "Ríos · Pantano Relámpago",
 	"pantano_carpa_rufina": "Ríos · Carpa de Rufina",
 	"pantano_carpa_harry": "Ríos · Carpa de Harry",
@@ -58,6 +59,10 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"forja_carpa_rufina": "Desierto · Forja de Obsidiana",
 	"forja_carpa_harry": "Desierto · Forja de Obsidiana",
 	"campos_de_ceniza": "Volcanes · Campos de Ceniza",
+	"lago_cumbre": "Cumbre · Lago de la Cumbre",
+	"cima_helada": "Cumbre · Cima helada",
+	"bosque_encantado": "Bosque · Bosque encantado",
+	"piramide_lago": "Ríos · Pirámide del Gran Lago",
 	"oasis_carpa_rufina": "Desierto · Tienda de Rufina",
 	"oasis_carpa_harry": "Desierto · Tienda de Harry",
 }

@@ -1,7 +1,7 @@
 """Retratos de combate de la gente del bosque que lucha, desde los diseños del autor
 (`arte/referencias/personajes/bosque/`, de `referencias_bosque_dd2.py`; los guerreros, de su diseño de Gemini): 88 px de alto en el juego.
 
-    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio | --desierto | --volcan]
+    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio | --desierto | --volcan | --santuarios]
 
 - assets/sprites/personajes/retratos/<hoja>.png: por mayoría de color, paleta corta y contorno (como la tundra).
 - assets/sprites_hd/personajes/retratos/<hoja>.png: ×4, Lanczos con el borde duro.
@@ -53,6 +53,9 @@ LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86, "polvo": 78, "grava
 ## Volcanes (Hito 23 en adelante): desde su diseño de Gemini sobre magenta («Pj volcan/disenos»).
 DISENOS_VOLCAN = DISENOS_DESIERTO.parent.parent / "Pj volcan" / "disenos"
 LUCHAN_VOLCAN = {"banista": 88, "excursionista": 84, "guardian_de_la_lava": 88}
+## Santuarios (Hito 24): los guardianes de la pirámide («Pj santuarios/disenos»).
+DISENOS_SANTUARIOS = DISENOS_VOLCAN.parent.parent / "Pj santuarios" / "disenos"
+LUCHAN_SANTUARIOS = {"guardian_jaguar": 88, "guardian_aguila": 84, "recolector": 86, "recolectora_de_savia": 84}
 ## Sin diseño suelto: el retrato sale de la figura de frente de su hoja de caminar (celdas de 288 px).
 CAMINAR_DESIERTO = DISENOS_DESIERTO.parent / "caminar"
 
@@ -75,7 +78,7 @@ def diseno(ruta: Path) -> np.ndarray:
 
 
 def main() -> None:
-    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO, **LUCHAN_DESIERTO, **LUCHAN_VOLCAN}
+    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO, **LUCHAN_DESIERTO, **LUCHAN_VOLCAN, **LUCHAN_SANTUARIOS}
     if "--ladera" in sys.argv:
         todos = LUCHAN_LADERA
     if "--rio" in sys.argv:
@@ -84,8 +87,12 @@ def main() -> None:
         todos = LUCHAN_DESIERTO
     if "--volcan" in sys.argv:
         todos = LUCHAN_VOLCAN
+    if "--santuarios" in sys.argv:
+        todos = LUCHAN_SANTUARIOS
     for hoja, alto in todos.items():
-        if hoja in LUCHAN_VOLCAN:
+        if hoja in LUCHAN_SANTUARIOS:
+            fig = limpia(diseno(DISENOS_SANTUARIOS / f"{hoja}.png"))
+        elif hoja in LUCHAN_VOLCAN:
             fig = limpia(diseno(DISENOS_VOLCAN / f"{hoja}.png"))
         elif hoja in LUCHAN_DESIERTO:
             fig = limpia(diseno(DISENOS_DESIERTO / f"{hoja}.png"))

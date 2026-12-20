@@ -237,7 +237,7 @@ func mover(direccion: Vector2) -> bool:
 
 ## Volando se llega al punto de llegada de cualquier lugar ya visitado que tenga dónde aterrizar.
 static func puede_volar_a(id: StringName) -> bool:
-	return EstadoJuego.lugar_visitado(id) and MapaMundo.se_puede_aterrizar(id)
+	return (EstadoJuego.lugar_visitado(id) or MapaMundo.abierto_por_aire(id)) and MapaMundo.se_puede_aterrizar(id)
 
 
 func _cerrar(lugar: StringName) -> void:

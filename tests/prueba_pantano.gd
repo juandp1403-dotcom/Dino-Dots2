@@ -7,6 +7,7 @@ extends PruebaNivel
 
 const ESCENA_RIO: String = "res://scenes/niveles/rio_grande.tscn"
 const ESCENA_PANTANO: String = "res://scenes/niveles/pantano_relampago.tscn"
+const ESCENA_BOCA: String = "res://scenes/niveles/boca_gran_lago.tscn"
 const RUTA_PRUEBA: String = "user://prueba_pantano.json"
 const MATRACA: Vector2i = Vector2i(21, 14)
 const PANDERO: Vector2i = Vector2i(22, 16)
@@ -54,17 +55,21 @@ func _datos() -> void:
 	comprobar(&"lambeaurorus" in juncos and &"glacitaurus" in juncos, "En los juncos salen, raros, Lambeaurorus y Glacitaurus")
 
 
-## Del Río Grande se baja por el agua hasta el canal del pantano, ya montado; por el mismo canal se vuelve.
+## Del Río Grande se baja a la Boca del Gran Lago, y de ella por el agua al canal del pantano, ya
+## montado; por el mismo canal se vuelve a la Boca.
 func _llegada() -> void:
 	await _cargar_nivel(ESCENA_RIO)
 	var sur: Node = nivel.get_node("Salidas/SalidaSur")
-	comprobar(sur.destino == ESCENA_PANTANO and sur.punto_destino == &"Rio", "El Río Grande desemboca en el pantano")
+	comprobar(sur.destino == ESCENA_BOCA and sur.punto_destino == &"Norte", "El Río Grande baja a la Boca del Gran Lago")
+	await _cargar_nivel(ESCENA_BOCA)
+	var este: Node = nivel.get_node("Salidas/SalidaEste")
+	comprobar(este.destino == ESCENA_PANTANO and este.punto_destino == &"Rio", "La Boca desemboca en el pantano")
 	estado.punto_entrada = &"Rio"
 	await _cargar_nivel(ESCENA_PANTANO)
 	nivel.prob_encuentro = 0
 	comprobar(jugador.casilla == Vector2i(1, 9) and jugador.montado, "Se llega montado por el canal (%s)" % jugador.casilla)
 	var oeste: Node = nivel.get_node("Salidas/SalidaOeste2")
-	comprobar(oeste.destino == ESCENA_RIO and oeste.punto_destino == &"Sur", "…y por el canal se vuelve al Río Grande")
+	comprobar(oeste.destino == ESCENA_BOCA and oeste.punto_destino == &"Este", "…y por el canal se vuelve a la Boca")
 	comprobar(nivel.get_node("Salidas/SalidaSur").destino.ends_with("dunas_blancas.tscn"), "La orilla del sur baja a las Dunas Blancas")
 	await _caminar(Vector2i.RIGHT)
 	await _caminar(Vector2i.RIGHT)

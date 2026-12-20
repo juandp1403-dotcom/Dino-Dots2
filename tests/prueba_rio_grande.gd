@@ -101,7 +101,7 @@ func _rio() -> void:
 	comprobar(jugador.casilla == Vector2i(15, 1) and jugador.montado, "Se llega por el arroyo, ya montado")
 	var norte: Node = nivel.get_node("Salidas/SalidaNorte")
 	comprobar(norte.destino == ESCENA_ALDEA and norte.punto_destino == &"Sur", "…y por él se vuelve a la aldea")
-	comprobar(nivel.get_node("Salidas/SalidaSur").destino == "res://scenes/niveles/pantano_relampago.tscn", "Río abajo se llega al Pantano Relámpago")
+	comprobar(nivel.get_node("Salidas/SalidaSur").destino == "res://scenes/niveles/boca_gran_lago.tscn", "Río abajo se llega a la Boca del Gran Lago")
 	comprobar(nivel.en_hierba_alta(Vector2i(5, 11)) and nivel.en_agua(Vector2i(5, 11)), "El agua oscura es profunda (salen salvajes)")
 	comprobar(not nivel.en_hierba_alta(Vector2i(15, 3)), "…y la clara, no")
 	var vigilan: Array = nivel.vigias.keys().map(func(n: Node) -> String: return n.name)

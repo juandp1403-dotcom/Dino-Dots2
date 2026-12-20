@@ -3,6 +3,8 @@ extends NivelHondo
 ## a la derecha, el río que se pierde en una niebla blanca y espesa (la entrada al Bosque encantado, cerrada
 ## hasta el 6.º líder). La niebla se mueve despacio sobre el agua. Abajo, el ruido del agua: los ríos
 ## (capítulo 3). Dos entrenadoras: la Niña del bosque junto al camino y la Recolectora junto a la niebla.
+## Tras el 6.º líder (santuarios_abiertos) la niebla se levanta: el río sigue a la derecha y, en un dino de Agua,
+## lleva al Bosque encantado (mundo.md 5).
 
 const NINA: Array = [&"entrenador_hondo_nina", [[&"veloraz", 14]], {
 	"reto": "¡Alto ahí! Este es MI camino. Bueno, de todos. ¡Pero hoy es mío!",
@@ -21,6 +23,11 @@ const TEXTO_NIEBLA: String = "Una niebla blanca y espesa tapa el río. No se ve 
 ## La niebla del dibujo (bosque_hondo_2.png), en píxeles del juego: encima, jirones que se mueven despacio.
 const NIEBLA: Rect2 = Rect2(372, 70, 120, 160)
 const CASILLA_NIEBLA: Vector2i = Vector2i(24, 12)
+const BANDERA_SANTUARIOS: StringName = &"santuarios_abiertos"
+const RUTA_ABIERTO: String = "res://assets/sprites/mapas/bosque_hondo_2_abierto.png"
+## Con niebla, el agua desde esta columna es muro: no se entra en la niebla.
+const COLUMNA_NIEBLA: int = 24
+const TEXTO_ABIERTO: String = "La niebla se ha levantado. El río sigue entre raíces enormes, hacia un bosque que brilla."
 
 @onready var nina: Npc = $Entidades/Nina
 @onready var recolectora: Npc = $Entidades/Recolectora
@@ -30,8 +37,35 @@ func _ready() -> void:
 	super()
 	preparar_entrenador(nina, NINA)
 	preparar_entrenador(recolectora, RECOLECTORA)
-	poner_examinable(CASILLA_NIEBLA, TEXTO_NIEBLA)
-	_poner_niebla()
+	if niebla_levantada():
+		poner_examinable(CASILLA_NIEBLA, TEXTO_ABIERTO)
+		_levantar_niebla()
+	else:
+		poner_examinable(CASILLA_NIEBLA, TEXTO_NIEBLA)
+		_poner_niebla()
+		_cerrar_rio()
+
+
+func niebla_levantada() -> bool:
+	return EstadoJuego.bandera(BANDERA_SANTUARIOS)
+
+
+## El fondo sin niebla, con el río que sale por la derecha.
+func _levantar_niebla() -> void:
+	var fondo: Sprite2D = get_node_or_null(^"Fondo") as Sprite2D
+	if fondo != null:
+		fondo.texture = TexturaHD.cargar(RUTA_ABIERTO)
+		TexturaHD.filtrar(fondo)
+
+
+## Con niebla, el agua que entra en ella es muro (y las salidas del río no se alcanzan).
+func _cerrar_rio() -> void:
+	var obstaculos: TileMapLayer = $Obstaculos as TileMapLayer
+	var muro: Vector2i = Vector2i.ZERO
+	for y: int in 20:
+		for x: int in range(COLUMNA_NIEBLA, 30):
+			if en_agua(Vector2i(x, y)):
+				obstaculos.set_cell(Vector2i(x, y), obstaculos.get_cell_source_id(muro), obstaculos.get_cell_atlas_coords(muro))
 
 
 ## Jirones de niebla blanca (la textura suave de las nubes de AtmosferaNivel) que van y vienen sobre el río y la

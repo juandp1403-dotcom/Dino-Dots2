@@ -166,6 +166,15 @@ VOLCAN: dict[str, int] = {
     "banista": 32, "excursionista": 29, "guardian_de_la_lava": 32,
 }
 
+## Santuarios de los legendarios (Hito 24). Diseños y hojas de Gemini (2026-12-20).
+CARPETA_SANTUARIOS = CARPETA_TUNDRA.parent.parent / "Pj santuarios" / "caminar"
+SANTUARIOS: dict[str, int] = {
+    # Nevisca es un anciano diminuto; los guardianes de la pirámide, fornidos.
+    "abuelo_nevisca": 25, "guardian_jaguar": 32, "guardian_aguila": 30, "madre_musgo": 33, "tonalli": 32,
+    # Los recolectores del Bosque encantado.
+    "recolector": 30, "recolectora_de_savia": 30,
+}
+
 
 ## Personajes cuyo rojo es fino y se pierde al reducir (las franjas del abrigo de Rufina): se refuerza.
 REFORZAR_ROJO = {"rufina_tundra"}
@@ -263,6 +272,10 @@ def main() -> None:
     if "--volcan" in sys.argv:
         hechos = {n: a for n, a in VOLCAN.items() if (CARPETA_VOLCAN / f"{n}_caminar.png").exists()}
         tundra(vista, CARPETA_VOLCAN, hechos, {}, "hojas_volcan_x3.png")
+        return
+    if "--santuarios" in sys.argv:
+        hechos = {n: a for n, a in SANTUARIOS.items() if (CARPETA_SANTUARIOS / f"{n}_caminar.png").exists()}
+        tundra(vista, CARPETA_SANTUARIOS, hechos, {}, "hojas_santuarios_x3.png")
         return
     if "--ladera" in sys.argv:
         tundra(vista, CARPETA_LADERA, LADERA, {}, "hojas_ladera_x3.png")

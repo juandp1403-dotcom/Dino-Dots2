@@ -173,6 +173,16 @@ def fuentes_volcan() -> dict:
             if (hojas.CARPETA_VOLCAN / f"{n}_caminar.png").exists()}
 
 
+def fuentes_santuarios() -> dict:
+    return {n: (hojas.CARPETA_SANTUARIOS / f"{n}_caminar.png", alto) for n, alto in hojas.SANTUARIOS.items()
+            if (hojas.CARPETA_SANTUARIOS / f"{n}_caminar.png").exists()}
+
+
+def hacer_hojas_santuarios(vistos: list) -> None:
+    for nombre, (ruta, alto) in fuentes_santuarios().items():
+        guardar(hoja_hd(ruta, alto), f"personajes/{nombre}.png", vistos)
+
+
 def hacer_hojas_volcan(vistos: list) -> None:
     for nombre, (ruta, alto) in fuentes_volcan().items():
         guardar(hoja_hd(ruta, alto), f"personajes/{nombre}.png", vistos)
@@ -195,6 +205,7 @@ def hacer_hojas(vistos: list) -> None:
     fuentes.update(fuentes_rio())
     fuentes.update(fuentes_desierto())
     fuentes.update(fuentes_volcan())
+    fuentes.update(fuentes_santuarios())
     for nombre in ("jugador", "jugadora"):
         fuentes[nombre] = (hojas.FUENTE / f"{nombre}_caminar.jpg", hojas.ALTO_FIGURA)
     for nombre, (ruta, alto) in fuentes.items():
@@ -211,7 +222,8 @@ def main() -> None:
         vista = Path(argumentos[i + 1])
         del argumentos[i:i + 2]
     partes = {"retratos": hacer_retratos, "figuras": hacer_figuras, "gente": hacer_gente, "hojas": hacer_hojas, "rio": hacer_hojas_rio,
-              "desierto": hacer_hojas_desierto, "volcan": hacer_hojas_volcan}
+              "desierto": hacer_hojas_desierto, "volcan": hacer_hojas_volcan,
+              "santuarios": hacer_hojas_santuarios}
     vistos: list = []
     for parte in argumentos or list(partes):
         partes[parte](vistos)

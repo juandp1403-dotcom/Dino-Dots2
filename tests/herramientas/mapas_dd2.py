@@ -77,6 +77,8 @@ MAPAS = {
     "puerto_junco": "Mapas rios",
     "aldea_tres_rios": "Mapas rios",
     "rio_grande": "Mapas rios",
+    "boca_gran_lago": "Mapas rios",
+    "boca_gran_lago_abierto": "Mapas rios",
     "pantano_relampago": "Mapas rios",
     "pantano_relampago_luz": "Mapas rios",
     "dunas_blancas": "Mapas desierto",
