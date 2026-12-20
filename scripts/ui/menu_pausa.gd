@@ -256,6 +256,12 @@ func _usar_objeto(id: StringName) -> void:
 				pantalla_equipo.lista.indice = indice
 				await pantalla_equipo.avisar("¡%s ya no está %s!" % [dino.nombre_mayusculas(), Objetos.cura_estado(id)])
 			break
+		elif Objetos.restaura_todos_pa(id):
+			if EstadoJuego.quitar_objeto(id):
+				dino.restaurar_todos_pa()
+				Sonido.efecto(&"curar")
+				await pantalla_equipo.avisar("¡%s recuperó los PA de todos sus ataques!" % dino.nombre_mayusculas())
+			break
 		elif Objetos.restaura_pa(id):
 			var ataque: int = await pantalla_equipo.elegir_ataque(indice)
 			if ataque >= 0 and EstadoJuego.quitar_objeto(id):

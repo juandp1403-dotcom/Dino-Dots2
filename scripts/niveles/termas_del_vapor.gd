@@ -32,6 +32,7 @@ const ARTICULOS_HARRY: Array[Dictionary] = [
 	{"id": Objetos.RED_CUERO, "precio": Balance.PRECIO_RED_CUERO},
 	{"id": Objetos.RED_HUESO, "precio": Balance.PRECIO_RED_HUESO},
 	{"id": Objetos.HIERBA, "precio": Balance.PRECIO_HIERBA},
+	{"id": Objetos.RAIZ_VIGOROSA, "precio": Balance.PRECIO_RAIZ_VIGOROSA},
 	{"id": Objetos.HOJA_CALMANTE, "precio": Balance.PRECIO_HOJA_CALMANTE},
 	{"id": Objetos.UNGUENTO, "precio": Balance.PRECIO_UNGUENTO},
 	{"id": Objetos.ANTIDOTO, "precio": Balance.PRECIO_ANTIDOTO},
@@ -94,7 +95,6 @@ const SI_NO: PackedStringArray = ["SÍ", "NO"]
 const BARRO: Array[Vector2i] = [Vector2i(7, 16), Vector2i(8, 16), Vector2i(9, 16)]
 const PIE_GREDA: Vector2 = Vector2(138, 286)
 
-const TEXTO_SALIDA_NORTE: String = "La escalera sube entre columnas de vapor hacia el Risco de las Fumarolas. (Próximamente)"
 const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(9, 8): "Una fogata. Con este calor, solo se acercan a ella para asar algo.",
 	Vector2i(10, 8): "Una fogata. Con este calor, solo se acercan a ella para asar algo.",
@@ -146,10 +146,6 @@ func _ready() -> void:
 	lumbre.accion = func(_j: Node) -> void: await lumbre.decir(LUMBRE_DESPUES if termas_abiertas() else LUMBRE_ANTES)
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
-	for nombre: String in ["SalidaNorte", "SalidaNorte2"]:
-		var salida: Salida = get_node("Salidas/" + nombre)
-		salida.mensaje_bloqueada = TEXTO_SALIDA_NORTE
-		salida.activa = false
 	_poner_greda()
 	poner_fumarolas(BOCAS_FUMAROLAS)
 	if termas_abiertas():

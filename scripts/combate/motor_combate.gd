@@ -426,6 +426,10 @@ func _usar_objeto(id: StringName, indice: int, ataque: int) -> void:
 			estado_cambiado.emit(destino.lado, destino.estado())
 		mensaje.emit("¡%s ya no está %s!" % [destino.etiqueta, Objetos.cura_estado(id)])
 		return
+	if Objetos.restaura_todos_pa(id):
+		destino.dino.restaurar_todos_pa()
+		mensaje.emit("¡%s recuperó los PA de todos sus ataques!" % destino.etiqueta)
+		return
 	if Objetos.restaura_pa(id):
 		destino.dino.restaurar_pa(ataque)
 		mensaje.emit("¡%s recuperó los PA de %s!" % [destino.etiqueta, destino.dino.movimientos()[ataque].nombre])

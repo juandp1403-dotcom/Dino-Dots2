@@ -79,6 +79,8 @@ const PRECIO_POCION: int = 50
 const PRECIO_MEGAPOCION: int = 900
 const PRECIO_SUPERPOCION: int = 150
 const PRECIO_HIERBA: int = 75
+## Raíz vigorosa (objetos.md): Harry la vende desde el 5.º líder.
+const PRECIO_RAIZ_VIGOROSA: int = 300
 ## Curas de estado y Ámbar (objetos.md).
 const PRECIO_HOJA_CALMANTE: int = 60
 const PRECIO_UNGUENTO: int = 60

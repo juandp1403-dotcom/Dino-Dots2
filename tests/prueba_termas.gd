@@ -80,7 +80,9 @@ func _llegada() -> void:
 	nivel.prob_encuentro = 0
 	var oeste: Node = nivel.get_node("Salidas/SalidaOeste")
 	comprobar(oeste.destino == ESCENA_CAMPOS and oeste.punto_destino == &"Este", "Por el oeste se vuelve a los Campos")
-	comprobar(not nivel.get_node("Salidas/SalidaNorte").activa, "La escalera al Risco de las Fumarolas, aún no")
+	var norte: Node = nivel.get_node("Salidas/SalidaNorte")
+	comprobar(norte.activa and norte.destino == "res://scenes/niveles/risco_fumarolas.tscn" and norte.punto_destino == &"Sur",
+		"La escalera de arriba sube al Risco de las Fumarolas y se llega por abajo")
 	for npc: Node in nivel.get_node("Entidades").get_children():
 		if npc.name != "Jugador" and "textura" in npc:
 			comprobar(npc.textura != null, "%s tiene su hoja" % npc.name)

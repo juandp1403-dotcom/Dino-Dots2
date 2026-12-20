@@ -44,7 +44,9 @@ EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco"
               "campos_de_ceniza": "Mapas volcanes", "lago_cumbre": "Mapas santuarios",
               "cima_helada": "Mapas santuarios", "bosque_encantado": "Mapas santuarios",
               "piramide_lago": "Mapas santuarios", "bosque_hondo_2_abierto": "Mapas bosque",
-              "termas_del_vapor": "Mapas volcanes", "termas_del_vapor_abiertas": "Mapas volcanes"}
+              "termas_del_vapor": "Mapas volcanes", "termas_del_vapor_abiertas": "Mapas volcanes",
+              "risco_fumarolas": "Mapas volcanes", "ciudad_ceniza": "Mapas volcanes",
+              "ciudad_ceniza_sin_cueva": "Mapas volcanes"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).

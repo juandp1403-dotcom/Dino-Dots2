@@ -213,6 +213,12 @@ func restaurar_pa(indice: int) -> void:
 	pa_actuales[indice] = ataques[indice].pa_max
 
 
+## Raíz vigorosa: todos los ataques con sus PA llenos.
+func restaurar_todos_pa() -> void:
+	for i: int in pa_actuales.size():
+		restaurar_pa(i)
+
+
 func a_diccionario() -> Dictionary:
 	return {
 		"especie": String(especie.id),

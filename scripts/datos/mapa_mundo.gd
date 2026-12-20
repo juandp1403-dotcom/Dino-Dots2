@@ -153,6 +153,8 @@ const GUIA: Array[Array] = [
 	[&"campos_ceniza_alcanzado", "Más allá de la Forja, el cielo se vuelve gris de ceniza: los Campos de Ceniza.", &"campos_ceniza"],
 	[&"termas_alcanzadas", "Todos van a las termas: sigue el camino de ceniza hasta las Termas del Vapor.", &"termas"],
 	[&"termas_abiertas", "Los Vapores tapan las pozas de las Termas: vence a Toalla, Rodaja y Bruma en la Gran Terma.", &"termas"],
+	[&"risco_alcanzado", "Por la escalera de arriba de las Termas se sube al Risco de las Fumarolas.", &"fumarolas"],
+	[&"ciudad_ceniza_alcanzada", "En lo alto del Risco empieza el camino a Ciudad Ceniza. (Próximamente)", &"fumarolas"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

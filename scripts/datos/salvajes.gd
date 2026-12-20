@@ -133,6 +133,24 @@ const TABLA_CAMPOS: Dictionary = {
 	],
 }
 ## Termas del Vapor (mundo.md 3.5, mapa 2): las afueras, entre las pozas de barro. Meganflow, raro.
+## Risco de las Fumarolas (mundo.md 12, mapa 3): Hieratorei común; Titanis y Dracobeast menos; Argelenken, raro,
+## solo en la hierba pegada a las fumarolas (la columna de cada parche que da a su fumarola).
+const RISCO_FUMAROLAS_COMUN: Array = [
+	{"especie": &"hieratorei", "peso": 60, "min": 26, "max": 28},
+	{"especie": &"titanis", "peso": 20, "min": 26, "max": 28},
+	{"especie": &"dracobeast", "peso": 20, "min": 26, "max": 28},
+]
+const RISCO_FUMAROLAS_VAPOR: Array = [
+	{"especie": &"hieratorei", "peso": 54, "min": 26, "max": 28},
+	{"especie": &"titanis", "peso": 18, "min": 26, "max": 28},
+	{"especie": &"dracobeast", "peso": 18, "min": 26, "max": 28},
+	{"especie": &"argelenken", "peso": 10, "min": 27, "max": 28},
+]
+const TABLA_RISCO_FUMAROLAS: Dictionary = {
+	COMUN: RISCO_FUMAROLAS_COMUN,
+	"fumarola_oeste": RISCO_FUMAROLAS_VAPOR,
+	"fumarola_este": RISCO_FUMAROLAS_VAPOR,
+}
 const TABLA_TERMAS: Dictionary = {
 	COMUN: [
 		{"especie": &"arctodus", "peso": 45, "min": 25, "max": 27},
@@ -286,6 +304,7 @@ const TABLAS: Dictionary = {
 	"forja_obsidiana": TABLA_FORJA,
 	"campos_de_ceniza": TABLA_CAMPOS,
 	"termas_del_vapor": TABLA_TERMAS,
+	"risco_fumarolas": TABLA_RISCO_FUMAROLAS,
 	"lago_cumbre": TABLA_LAGO_CUMBRE,
 	"lago_cumbre_agua": TABLA_LAGO_CUMBRE_AGUA,
 	"cima_helada": TABLA_CIMA,
@@ -295,6 +314,8 @@ const TABLAS: Dictionary = {
 }
 
 const PARCHES: Dictionary = {
+	# La hierba pegada a cada fumarola del Risco: ahí se ve al Argelenken.
+	"risco_fumarolas": {"fumarola_oeste": Rect2i(8, 10, 1, 3), "fumarola_este": Rect2i(22, 15, 1, 3)},
 	"deshielo": {"orilla": Rect2i(16, 12, 6, 6)},
 	# El parche grande, junto a las rocas de abajo: ahí pastan los Mamuthus (mundo.md 8).
 	"barranco": {"rocas": Rect2i(17, 12, 8, 4)},

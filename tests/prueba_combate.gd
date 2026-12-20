@@ -337,6 +337,11 @@ func _prueba_objetos() -> void:
 	comprobar(motor.puede_usar_objeto(Objetos.HIERBA), "La Hierba Med. sirve si faltan PA")
 	motor.elegir_accion({"tipo": "objeto", "id": Objetos.HIERBA, "ataque": 0})
 	comprobar(j.pa_actuales[0] == j.movimientos()[0].pa_max, "La Hierba Med. recupera los PA del ataque elegido")
+	# Raíz vigorosa (Risco de las Fumarolas): todos los ataques a la vez, sin elegir.
+	comprobar(not motor.puede_usar_objeto(Objetos.RAIZ_VIGOROSA), "Con los PA llenos, la Raíz vigorosa no sirve")
+	j.pa_actuales[0] = 0
+	motor.elegir_accion({"tipo": "objeto", "id": Objetos.RAIZ_VIGOROSA})
+	comprobar(not j.faltan_pa() and _hay_mensaje("todos sus ataques"), "La Raíz vigorosa recupera los PA de todos los ataques")
 	# Curas de estado (Paso del Glaciar): cada una quita solo su estado.
 	comprobar(not motor.puede_usar_objeto(Objetos.ANTIDOTO), "Sin veneno, el Antídoto no sirve")
 	j.estado = DinoInstancia.ESTADO_ENVENENADO

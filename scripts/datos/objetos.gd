@@ -8,6 +8,9 @@ const SUPERPOCION: StringName = &"superpocion"
 const MEGAPOCION: StringName = &"megapocion"
 ## Restaura los PA de un ataque.
 const HIERBA: StringName = &"hierba_med"
+## Restaura los PA de todos los ataques (objetos.md). La regala Céfira en el Risco de las Fumarolas y
+## Harry la vende desde la quinta medalla.
+const RAIZ_VIGOROSA: StringName = &"raiz_vigorosa"
 ## Curas de estado (objetos.md): cada una quita un estado. Paralizado y envenenado duran hasta curarlos;
 ## congelado solo existe en combate (allí se usa el Ungüento caliente).
 const HOJA_CALMANTE: StringName = &"hoja_calmante"
@@ -41,15 +44,17 @@ const MARTILLO_OBSIDIANA: StringName = &"martillo_obsidiana"
 const MAPA: StringName = &"mapa"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, SOL_ARENA, MARTILLO_OBSIDIANA, MAPA]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, RAIZ_VIGOROSA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, SOL_ARENA, MARTILLO_OBSIDIANA, MAPA]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
-const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
+const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, RAIZ_VIGOROSA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
 const DATOS: Dictionary = {
 	POCION: {"nombre": "Poción", "cura": Balance.CURA_POCION, "descripcion": "Cura 20 PS."},
 	SUPERPOCION: {"nombre": "Superpoción", "cura": Balance.CURA_SUPERPOCION, "descripcion": "Cura 40 PS."},
 	MEGAPOCION: {"nombre": "Megapoción", "cura": Balance.CURA_MEGAPOCION, "descripcion": "Agua del oasis en un ánfora sellada. Cura todos los PS."},
 	HIERBA: {"nombre": "Hierba Med.", "cura": 0, "descripcion": "Restaura los PA de un ataque."},
+	RAIZ_VIGOROSA: {"nombre": "Raíz vigorosa", "cura": 0,
+			"descripcion": "Raíz roja y amarga del volcán. Restaura los PA de todos los ataques."},
 	HOJA_CALMANTE: {"nombre": "Hoja calmante", "cura": 0, "estado": "paralizado", "articulo": "una",
 			"descripcion": "Hoja fresca que relaja los músculos. Cura la parálisis."},
 	UNGUENTO: {"nombre": "Ungüento caliente", "cura": 0, "estado": "congelado", "articulo": "un",
@@ -94,8 +99,14 @@ static func nombre(id: StringName) -> String:
 	return DATOS[id]["nombre"]
 
 
+## Restaura los PA de un solo ataque (hay que elegir cuál).
 static func restaura_pa(id: StringName) -> bool:
 	return id == HIERBA
+
+
+## Restaura los PA de todos los ataques a la vez.
+static func restaura_todos_pa(id: StringName) -> bool:
+	return id == RAIZ_VIGOROSA
 
 
 ## El estado que cura ("" si no es una cura de estado).
@@ -139,7 +150,7 @@ static func sirve(id: StringName, dino: DinoInstancia) -> bool:
 		return dino.puede_evolucionar()
 	if not cura_estado(id).is_empty():
 		return dino.estado == cura_estado(id)   # fuera de combate solo duran parálisis y veneno
-	return dino.faltan_pa() if restaura_pa(id) else dino.ps_actual < dino.ps_max()
+	return dino.faltan_pa() if restaura_pa(id) or restaura_todos_pa(id) else dino.ps_actual < dino.ps_max()
 
 
 static func cura(id: StringName) -> int:

@@ -167,6 +167,8 @@ VOLCAN: dict[str, int] = {
     # Termas del Vapor (Hito 25): Rufina y Harry bajo sus toldos, la gente de las pozas, Lumbre y los Vapores.
     "rufina_volcan": 28, "harry_volcan": 32, "vecino_arrugado": 29, "senora_del_espejo": 30, "lumbre": 33,
     "bruma": 31, "toalla": 34, "rodaja": 29,
+    # Risco de las Fumarolas (Hito 26): el Domador, el Vigía, la Bañista del risco y Céfira.
+    "domador_del_viento": 31, "vigia_fumarolas": 32, "banista_risco": 30, "cefira": 30,
 }
 
 ## Santuarios de los legendarios (Hito 24). Diseños y hojas de Gemini (2026-12-20).

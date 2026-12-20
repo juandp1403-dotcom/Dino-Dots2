@@ -26,6 +26,7 @@ const ARTICULOS_HARRY: Array[Dictionary] = [
 	{"id": Objetos.RED_CUERO, "precio": Balance.PRECIO_RED_CUERO},
 	{"id": Objetos.RED_HUESO, "precio": Balance.PRECIO_RED_HUESO},
 	{"id": Objetos.HIERBA, "precio": Balance.PRECIO_HIERBA},
+	{"id": Objetos.RAIZ_VIGOROSA, "precio": Balance.PRECIO_RAIZ_VIGOROSA},
 	{"id": Objetos.HOJA_CALMANTE, "precio": Balance.PRECIO_HOJA_CALMANTE},
 	{"id": Objetos.UNGUENTO, "precio": Balance.PRECIO_UNGUENTO},
 	{"id": Objetos.ANTIDOTO, "precio": Balance.PRECIO_ANTIDOTO},

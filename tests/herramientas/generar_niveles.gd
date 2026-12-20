@@ -55,6 +55,7 @@ const RUTA_FORJA_CARPA_RUFINA: String = "res://scenes/niveles/forja_carpa_rufina
 const RUTA_FORJA_CARPA_HARRY: String = "res://scenes/niveles/forja_carpa_harry.tscn"
 const RUTA_CAMPOS_CENIZA: String = "res://scenes/niveles/campos_de_ceniza.tscn"
 const RUTA_TERMAS: String = "res://scenes/niveles/termas_del_vapor.tscn"
+const RUTA_RISCO_FUMAROLAS: String = "res://scenes/niveles/risco_fumarolas.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -2222,8 +2223,8 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaOeste": [Vector2i(0, 10), RUTA_CAMPOS_CENIZA, "Este"],
 			"SalidaOeste2": [Vector2i(0, 11), RUTA_CAMPOS_CENIZA, "Este"],
-			"SalidaNorte": [Vector2i(27, 0), "", ""],
-			"SalidaNorte2": [Vector2i(28, 0), "", ""],
+			"SalidaNorte": [Vector2i(27, 0), RUTA_RISCO_FUMAROLAS, "Sur"],
+			"SalidaNorte2": [Vector2i(28, 0), RUTA_RISCO_FUMAROLAS, "Sur"],
 		},
 		"npcs": {
 			"Rufina": [Vector2i(7, 8), "rufina_volcan", Vector2i.DOWN, "Rufina"],
@@ -2234,6 +2235,58 @@ const NIVELES: Array[Dictionary] = [
 			"Vecino": [Vector2i(10, 9), "vecino_arrugado", Vector2i.DOWN, "Vecino arrugado"],
 			"Senora": [Vector2i(23, 8), "senora_del_espejo", Vector2i.DOWN, "Señora del espejo"],
 			"Lumbre": [Vector2i(24, 17), "lumbre", Vector2i.DOWN, "Lumbre"],
+		},
+	},
+	{
+		"nombre": "RiscoFumarolas",
+		"escena": RUTA_RISCO_FUMAROLAS,
+		"script": "res://scripts/niveles/risco_fumarolas.gd",
+		# Risco de las Fumarolas (mundo.md 12, mapa 3; historia.md cap. 5, escena 4): subida en terrazas entre
+		# fumarolas; no es un pueblo. Desde las Termas se llega por el camino de abajo a la izquierda (4-5,19), que
+		# sube por una escalera (6-8,14-15) al camino del medio (8-22,12-14); de ahí otra escalera (20-23,10-12)
+		# lleva al camino de arena (22-25,7-9) y a la gran escalera que sale arriba a la derecha (27-28,0), hacia
+		# Ciudad Ceniza. Por un desvío (escaleras 15-17,11-12 y 13-16,9-10) se sube a la terraza alta del árbol
+		# seco (14-20,5-8) y, por la escalera de piedra (11-13,6-7), a la meseta de las banderas de Céfira
+		# (7-13,3-5). Fumarolas: (4,6), (7,11), (16,6), (10,17-18) y (24,16). Dos parches de hierba de ceniza:
+		# junto a la fumarola de la izquierda (8-11,10-12) y abajo a la derecha (19-22,15-17).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMM..M",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMM..M",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMM...M",
+			"MMMMMMMM....MMMMMMMMMMMMMM..MM",
+			"MMMMMMM.......MMMMMMMMMMM...MM",
+			"MMMMMMM.M....MMMM....MMMM..MMM",
+			"MMMMMMMMMMM...MMM....MMM...MMM",
+			"MMMMMMMMMMM.......M..M....MMMM",
+			"MMMMMMMM..........M..M....MMMM",
+			"MMMMMMMMMMMMM....MMMMM...MMMMM",
+			"MMMMMMMMwwwwM.......M...MMMMMM",
+			"MMMMMMMMwwwwMMM...MM...MMMMMMM",
+			"MMMMMMMMwwwwMMM........MMMMMMM",
+			"MMMMMMMM...............MMMMMMM",
+			"MMMMMMM...........MMMMM....MMM",
+			"MMMM....MMMMMMMMMMMwwww....MMM",
+			"MMM.........MMMMMMMwwwwMMM..MM",
+			"MMM....M..M..M..MMMwwww.M...MM",
+			"MMM....M..MM....MMM..MM.....MM",
+			"MMM....MMMMM.........MM....MMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(4, 18), Vector2i.UP],
+			"Sur": [Vector2i(4, 18), Vector2i.UP],
+			"Norte": [Vector2i(27, 1), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(4, 19), RUTA_TERMAS, "Norte"],
+			"SalidaSur2": [Vector2i(5, 19), RUTA_TERMAS, "Norte"],
+			"SalidaNorte": [Vector2i(27, 0), "", ""],
+			"SalidaNorte2": [Vector2i(28, 0), "", ""],
+		},
+		"npcs": {
+			"Domador": [Vector2i(25, 8), "domador_del_viento", Vector2i.LEFT, "Domador del viento"],
+			"Vigia": [Vector2i(19, 13), "vigia_fumarolas", Vector2i.LEFT, "Vigía de las fumarolas"],
+			"Banista": [Vector2i(25, 15), "banista_risco", Vector2i.LEFT, "Bañista"],
+			"Cefira": [Vector2i(9, 4), "cefira", Vector2i.DOWN, "Céfira"],
 		},
 	},
 	{
