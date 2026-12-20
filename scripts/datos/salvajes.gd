@@ -182,9 +182,11 @@ const TABLA_CAMINO_ALTO: Dictionary = {
 }
 const TABLA_TERMAS: Dictionary = {
 	COMUN: [
-		{"especie": &"arctodus", "peso": 45, "min": 25, "max": 27},
-		{"especie": &"carnivex", "peso": 45, "min": 25, "max": 27},
+		{"especie": &"arctodus", "peso": 43, "min": 25, "max": 27},
+		{"especie": &"carnivex", "peso": 43, "min": 25, "max": 27},
 		{"especie": &"meganflow", "peso": 10, "min": 26, "max": 27},
+		# El dragón de agua, muy raro, entre el vapor de las termas (el autor).
+		{"especie": &"elasmodraco", "peso": 4, "min": 26, "max": 27},
 	],
 }
 ## Santuarios de los legendarios (mundo.md 5 y 16; tras el 6.º líder), del 26 al 29.
