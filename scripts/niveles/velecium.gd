@@ -31,11 +31,22 @@ const RUTA_TIPO_RARO: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.
 const CASILLA_HOGUERA: Vector2 = Vector2(15, 11)
 const CASILLA_VECINO_APARTADO: Vector2i = Vector2i(16, 18)
 
+## Postgame (historia.md, capítulo 6, escena 5): el tipo raro vuelve, frente a la cueva, donde se conocieron.
+const TEXTOS_TIPO_RARO_POSTGAME: Array[String] = [
+	"¡Ey! Me faltan cinco. ¡Solo cinco! Elasmosdraco y los legendarios. Con esos, mi Dinorecorder estará completa.",
+	"Y después… pues no sé. ¿Qué se hace después?",
+]
 const BANDERA_HUMO: StringName = &"senales_de_humo_vistas"
 const BANDERA_VUELTA: StringName = &"vuelta_a_casa"
 ## Donde baja la cinemática del vuelo a casa (VueloACasa.PUNTO_LLEGADA).
 const PUNTO_HOGUERA: StringName = &"Hoguera"
 const NOCHE: Color = Color(0.42, 0.45, 0.7)
+const ATARDECER: Color = Color(1.0, 0.8, 0.7)
+## Historia.md, capítulo 6, escenas 4a y 4b: al volver del final, mamá espera junto a la hoguera.
+const TEXTOS_MADRE_VUELTA: Array[String] = ["Has vuelto. Y con más dinos de los que caben en la cueva.",
+		"Cuéntamelo todo. Despacio. Tenemos toda la noche."]
+const TEXTOS_MADRE_LLEVAME: Array[String] = ["…¿Ya no está? ¿Lo venciste de verdad?",
+		"Entonces llévame allí. Quiero ver con mis ojos dónde acabó todo."]
 ## El fuego en el dibujo (casillas 13-16 × 10-11), en píxeles del mapa; la piel levantada, junto a la madre, y
 ## después tirada sobre la leña de al lado.
 const FUEGO: Vector2 = Vector2(240, 172)
@@ -83,9 +94,15 @@ func _ready() -> void:
 	add_child(atmosfera)
 	atmosfera.configurar(AtmosferaNivel.Bioma.TUNDRA, Rect2(Vector2.ZERO, Vector2(480, 320)))
 	# La hoguera casi apagada: una luz pequeña y débil. Cuando mamá llama con humo, la aviva.
+	var final: bool = con_cinematica and PantallaFinal.pendiente != &""
 	var llama: bool = madre_llama()
 	atmosfera.agregar_luz_fuego(CASILLA_HOGUERA * Jugador.TAM_CASILLA, 30.0 if llama else 14.0)
-	if llama:
+	if final:
+		var tarde: CanvasModulate = CanvasModulate.new()
+		tarde.color = ATARDECER
+		add_child(tarde)
+		_madre_final()
+	elif llama:
 		_hacer_humo()
 		madre.accion = func(_j: Node) -> void: await _escena_madre(false)
 		if con_cinematica:
@@ -103,6 +120,8 @@ func _ready() -> void:
 	_actualizar()
 	if not EstadoJuego.bandera(EstadoJuego.BANDERA_TIPO_RARO_VELECIUM):
 		_escena_tipo_raro()
+	elif EstadoJuego.traje_espejismo():
+		tipo_raro.accion = func(_j: Node) -> void: await tipo_raro.decir(TEXTOS_TIPO_RARO_POSTGAME)
 	else:
 		_quitar(tipo_raro)
 
@@ -217,6 +236,21 @@ func _bocanada() -> void:
 	sube.tween_property(nube, "modulate:a", 0.9, 0.3)
 	sube.chain().tween_property(nube, "modulate:a", 0.0, 0.7)
 	sube.chain().tween_callback(nube.queue_free)
+
+
+## Hito 34: tras el combate con Sekita, el vuelo baja aquí; mamá sale a recibirlo y luego, la pantalla final.
+func _madre_final() -> void:
+	await aterrizado
+	jugador.bloqueado = true
+	await get_tree().create_timer(0.3).timeout
+	await madre.caminar(Vector2i.DOWN)
+	madre.mirar(Vector2i.DOWN)
+	jugador.colocar(jugador.casilla, Vector2i.UP)
+	await madre.mostrar_emote(&"corazon", 0.8)
+	await madre.decir(TEXTOS_MADRE_VUELTA)
+	if PantallaFinal.pendiente == PantallaFinal.GANAR:
+		await madre.decir(TEXTOS_MADRE_LLEVAME)
+	await Transicion.cambiar_escena(PantallaFinal.ESCENA)
 
 
 ## Con la cinemática, la escena empieza sola cuando el dino deja al jugador junto a la hoguera.

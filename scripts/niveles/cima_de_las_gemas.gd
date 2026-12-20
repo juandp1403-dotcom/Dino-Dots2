@@ -112,6 +112,9 @@ func _ready() -> void:
 		rubi.accion = func(_j: Node) -> void: await hablar_rubi()
 	if EstadoJuego.bandera(BANDERA_SEKITA):
 		_poner_premios_al_pie()
+	elif EstadoJuego.bandera(BANDERA_PERDIO):
+		# Ganó la última vez: sigue esperando junto a la piedra, donde estaba. Hablarle es volver a retarlo.
+		_aparecer_sekita()
 
 
 ## Las gemas de la cima (píxeles del mapa de 480×320) y su color.
@@ -134,8 +137,12 @@ func hablar_rubi() -> void:
 	var resultado: int = await _combate_sekita()
 	if resultado == MotorCombate.Resultado.VICTORIA:
 		await _al_ganar()
-	else:
-		await _al_perder()
+		await PantallaFinal.empezar(PantallaFinal.GANAR)
+		return
+	await _al_perder()
+	if not EstadoJuego.bandera(PantallaFinal.BANDERA_FINAL):
+		await PantallaFinal.empezar(PantallaFinal.PERDER)
+		return
 	jugador.bloqueado = false
 
 
@@ -210,8 +217,9 @@ func _tender_hilos() -> void:
 
 ## Sekita aparece transparente delante de la piedra y tiembla, como el aire sobre la lava.
 func _aparecer_sekita() -> void:
+	if not sekita.visible:
+		sekita.modulate = Color(1.0, 0.85, 0.9, 0.0)
 	sekita.visible = true
-	sekita.modulate = Color(1.0, 0.85, 0.9, 0.0)
 	sekita.mirar(Vector2i.DOWN)
 	var aparece: Tween = create_tween()
 	aparece.tween_property(sekita, "modulate:a", ALFA_ESPEJISMO, 1.4).set_trans(Tween.TRANS_SINE)
@@ -289,7 +297,10 @@ func _al_perder() -> void:
 		cae.tween_property(premio, "modulate:a", 0.0, 0.5)
 	await Dialogo.decir(TEXTO_PREMIOS_VUELVEN)
 	_quitar_premios()
-	await _desvanecer_sekita()
+	# Sekita no se va: se queda esperando junto a la piedra.
+	for hilo: Line2D in _hilos:
+		hilo.queue_free()
+	_hilos.clear()
 
 
 ## Escena 4b: Sekita se despide y se desvanece; los premios bajan a las manos del jugador, ya transparentes, y él

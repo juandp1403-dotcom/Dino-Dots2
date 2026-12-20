@@ -126,7 +126,11 @@ const TEXTO_CAUDAL_CAMINO: String = "El río sigue más allá. Monta a un dino d
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste la ESCAMA DE RÍO, el trofeo de la tribu!"
 const TEXTO_APRENDE_MONTAR: String = "Caudal te enseñó a MONTAR un dino acuático. ¡Ya puedes cruzar los ríos!"
 ## La piedrita roja del premio: otra pista de los cristales de Sekita (historia.md, capítulo 5, escena 7).
-const TEXTO_CAUDAL_PIEDRA: String = "Mira: la piedra de la escama brilla más cerca de las otras. ¿Cuántas llevas ya? ¿Cuatro? Qué cosa tan rara."
+const TEXTO_CAUDAL_PIEDRA: Array[String] = [
+	"Mira: la piedra de la escama brilla más cerca de las otras. ¿Cuántas llevas ya? ¿Cuatro? Qué cosa tan rara.",
+	"Los ríos guardan lo que se les tira: piedras, huesos… historias. Esta la sacó mi bisabuela del fondo del Gran Lago.",
+	"Decía que estaba al lado de una estatua de un hombre sin cara. Que alguien le había borrado la cara a golpes, como para olvidarlo.",
+]
 
 ## Lo que se mira en el dibujo: la cabaña de Caudal y las dos cabañas sobre pilotes.
 const EXAMINABLES: Dictionary[Vector2i, String] = {
@@ -294,6 +298,8 @@ func se_van_los_estruendo() -> void:
 # ------------------------------------------------------------------ CAUDAL
 
 func _hablar_caudal(_j: Node) -> void:
+	if await revancha_lider(caudal, CAUDAL):
+		return
 	if caudal_vencido():
 		if not EstadoJuego.bandera(BANDERA_TROFEO):
 			await dar_trofeo()   # ganó, pero la entrega se cortó

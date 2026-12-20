@@ -125,7 +125,11 @@ const MELLIZOS: Array = [
 const TEXTO_OXIDO_RED: String = "Toma. Solo la forjamos aquí. No falla nunca."
 const TEXTO_RECIBE_RED: String = "¡Recibiste una RED METÁLICA!"
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el MARTILLO DE OBSIDIANA, el trofeo de la tribu!"
-const TEXTO_OXIDO_PIEDRA: String = "La piedra va en el mango, como manda la costumbre. Mi abuelo decía que un martillo sirve para construir o para romper. Depende de la mano que lo lleve."
+const TEXTO_OXIDO_PIEDRA: Array[String] = [
+	"La piedra va en el mango, como manda la costumbre. Mi abuelo decía que un martillo sirve para construir o para romper. Depende de la mano que lo lleve.",
+	"En el fondo de la Forja hay un molde viejísimo, de una piedra como esta pero enorme. No lo hicimos nosotros.",
+	"Dicen que lo trajeron de un pueblo escondido entre los volcanes, donde la gente se viste de gemas y habla de un espejismo en la cima.",
+]
 const TEXTO_OCRE_LUEGO: String = "El agua templa el hierro. Y el hierro guarda el agua. Así era antes."
 ## Dónde se ponen todos cuando llega Ocre.
 const SITIO_JUGADOR_MELLIZOS: Vector2i = Vector2i(17, 6)
@@ -385,6 +389,8 @@ func _hablar_herrero(_j: Node) -> void:
 # ------------------------------------------------------------------ ÓXIDO
 
 func _hablar_oxido(_j: Node) -> void:
+	if await revancha_lider(oxido, OXIDO):
+		return
 	if oxido_vencido():
 		if not EstadoJuego.bandera(BANDERA_MELLIZOS) or not EstadoJuego.bandera(BANDERA_TROFEO):
 			await escena_mellizos()   # ganó, pero la escena se cortó

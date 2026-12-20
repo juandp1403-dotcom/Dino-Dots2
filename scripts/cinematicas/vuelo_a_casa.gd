@@ -1,9 +1,13 @@
+class_name VueloACasa
 extends Node2D
 ## Historia.md, capítulo 5, escena 7 (Hito 28): el vuelo a casa. De noche y rápido, el pterosaurio del Vuelo
 ## lleva al jugador hacia el norte siguiendo las nubecitas de humo de mamá. Debajo pasan los mapas de verdad
 ## de cada zona, en orden inverso al viaje (volcanes, desierto, ríos, bosque y tundra), vistos desde lo alto y
 ## a oscuras: solo brillan la lava y, al final, la hoguera de Velecium, de donde sale el humo. Termina sobre la
 ## hoguera y el vuelo baja en Velecium (`Vuelo.aterrizar`), donde espera la madre.
+## En los finales (Hito 34, `PantallaFinal.pendiente`) sale de Pueblo Espejismo, al atardecer.
+
+const ESCENA: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 
 const VELECIUM: String = "res://scenes/niveles/velecium.tscn"
 const PUNTO_LLEGADA: StringName = &"Hoguera"
@@ -16,6 +20,7 @@ const ESCALA: float = 0.5
 const ALTO: float = 160.0
 const SEGUNDOS: float = 10.0
 const NOCHE: Color = Color(0.3, 0.33, 0.56)
+const ATARDECER: Color = Color(0.96, 0.74, 0.64)
 ## La hoguera de Velecium (casillas 13-16 × 10-11) en la tira.
 const HOGUERA: Vector2 = Vector2(120, 86)
 ## Las grietas de lava de Ciudad Ceniza (CiudadCeniza.GRIETAS_LAVA), en píxeles de su mapa.
@@ -27,6 +32,7 @@ const SITIO_AVE: Vector2 = Vector2(120, 128)
 signal termino
 
 var suelo: Node2D
+var mapas: PackedStringArray = MAPAS
 var ave: Sprite2D
 var _cielo: CanvasLayer
 var _sombra: Sprite2D
@@ -35,11 +41,14 @@ var _humo_cada: float = 0.0
 
 
 func _ready() -> void:
-	Sonido.musica(&"intro_invierno")
+	var final: bool = PantallaFinal.pendiente != &""
+	if final:
+		mapas = MAPAS + PackedStringArray(["pueblo_espejismo"])
+	Sonido.musica(&"final_feliz" if PantallaFinal.pendiente == PantallaFinal.GANAR else &"intro_invierno")
 	Sonido.ambiente(&"viento")
 	_poner_suelo()
 	var noche: CanvasModulate = CanvasModulate.new()
-	noche.color = NOCHE
+	noche.color = ATARDECER if final else NOCHE
 	add_child(noche)
 	_cielo = CanvasLayer.new()
 	_cielo.layer = 1
@@ -67,23 +76,23 @@ func _process(delta: float) -> void:
 func _poner_suelo() -> void:
 	suelo = Node2D.new()
 	suelo.name = "Suelo"
-	suelo.position.y = -ALTO * (MAPAS.size() - 1)
+	suelo.position.y = -ALTO * (mapas.size() - 1)
 	add_child(suelo)
-	for i: int in MAPAS.size():
+	for i: int in mapas.size():
 		var mapa: Sprite2D = Sprite2D.new()
-		mapa.name = MAPAS[i]
-		mapa.texture = TexturaHD.cargar(RUTA_MAPA % MAPAS[i])
+		mapa.name = mapas[i]
+		mapa.texture = TexturaHD.cargar(RUTA_MAPA % mapas[i])
 		TexturaHD.filtrar(mapa)
 		mapa.centered = false
 		mapa.scale = Vector2(ESCALA, ESCALA)
 		mapa.position.y = ALTO * i
 		suelo.add_child(mapa)
-	var ciudad: float = ALTO * (MAPAS.size() - 1)
+	var ciudad: float = ALTO * mapas.find("ciudad_ceniza")
 	for grieta: Vector2 in LAVA:
 		_luz(Vector2(0, ciudad) + grieta * ESCALA, Color("#FF5A1E"), 0.5, 1.1)
 	_luz(HOGUERA, Color("#FF9840"), 1.0, 1.4)
 	# Bancos de nubes de noche sobre cada cambio de zona: tapan la costura entre un mapa y otro.
-	for i: int in range(1, MAPAS.size()):
+	for i: int in range(1, mapas.size()):
 		for j: int in 11:
 			var nube: Sprite2D = Sprite2D.new()
 			nube.texture = EscenaViva.textura_humo()

@@ -102,6 +102,8 @@ const TEXTO_RECIBE_TROFEO: String = "¡Recibiste la BRASA ETERNA, el trofeo de l
 const TEXTO_PIEDRITAS: String = "(Las ocho piedritas de la mochila se encienden a la vez, solo un instante.)"
 const TEXTOS_LUMBRE_OCHO: Array[String] = [
 	"¿Lo has visto? Ocho. Nadie había juntado las ocho, nunca. Ojalá sepas lo que llevas.",
+	"Mi gente cuenta que el que rompió el mundo no murió del todo. Que se partió en ocho pedazos y nos los dio a guardar, a cada tribu uno.",
+	"Para que nadie los juntara. Y aquí estás tú, con los ocho.",
 	"Tova se está despertando. Si vas a subir… sube con todo.",
 ]
 const TEXTO_LUMBRE_HUMO: String = "¿Y eso? Humo en nubecitas… y viene del norte, de la tundra. Alguien te está llamando."
@@ -316,6 +318,8 @@ func _combate_rival() -> void:
 # ------------------------------------------------------------------ LUMBRE
 
 func hablar_lumbre() -> void:
+	if await revancha_lider(lumbre, LUMBRE):
+		return
 	if lumbre_vencida():
 		if not EstadoJuego.bandera(BANDERA_TROFEO):   # la partida se cortó antes del trofeo
 			await dar_trofeo()

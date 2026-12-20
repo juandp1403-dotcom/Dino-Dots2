@@ -17,7 +17,8 @@ func ejecutar() -> void:
 	estado.equipo[0].nivel = 30
 	for bandera: String in ["bolsa_abierta", "tutorial_hecho", "lider_lumbre_vencida", "trofeo_brasa_eterna",
 			"senales_de_humo_vistas", "vuelta_a_casa", "mapa_espejismo_marcado", "espejismo_alcanzado",
-			"rival_espejismo_hecho", "camino_alto_alcanzado", "guardian_gemas", "guardiana_gemas", "eco_del_espejismo_oido"]:
+			"rival_espejismo_hecho", "camino_alto_alcanzado", "guardian_gemas", "guardiana_gemas", "eco_del_espejismo_oido",
+			"final_visto"]:
 		estado.poner_bandera(StringName(bandera))
 	for premio: StringName in load("res://scripts/niveles/cima_de_las_gemas.gd").PREMIOS:
 		estado.agregar_objeto(premio)
@@ -66,6 +67,11 @@ func _pierde() -> void:
 		and not estado.bandera(&"sekita_vencido"), "Queda apuntado que Sekita ganó y que sigue esperando")
 	comprobar(estado.cantidad_objeto(Objetos.BRASA_ETERNA) == 1 and nivel._premios.is_empty(), "Los premios vuelven a la mochila")
 	comprobar(estado.equipo.all(func(d: RefCounted) -> bool: return d.ps_actual == d.ps_max()), "El equipo se cura")
+	comprobar(nivel.sekita.visible, "Sekita se queda esperando junto a la piedra")
+	estado.punto_entrada = &"Sur"
+	await _cargar_nivel(ESCENA_CIMA)
+	await _fisica(4)
+	comprobar(nivel.sekita.visible, "Al volver a la cima, Sekita sigue allí, donde estaba")
 
 
 ## Ganar: Sekita se desvanece y los ocho premios quedan al pie de la piedra.
@@ -73,12 +79,20 @@ func _gana() -> void:
 	nivel.resultados_entrenadores.clear()
 	_fuerza(true)
 	await _hablar_desde(nivel.CASILLA_ANTE_RUBI, Vector2i.UP)
-	comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "Se vence a Sekita")
-	await _hasta_libre()
+	comprobar(await _jugar_combate(&"resultados_entrenadores", true) == [MotorCombate.Resultado.VICTORIA], "Se vence a Sekita")
+	for i: int in 12000:
+		if current_scene != null and current_scene.scene_file_path.ends_with("vuelo_a_casa.tscn"):
+			break
+		if dialogo.activo:
+			await _tocar(&"aceptar")
+		await process_frame
 	comprobar(estado.bandera(&"sekita_vencido"), "Queda apuntado que se venció a Sekita")
-	comprobar(estado.cantidad_objeto(Objetos.BRASA_ETERNA) == 0 and nivel._premios.size() == 8,
-		"Los ocho premios quedan al pie de la piedra (%d)" % nivel._premios.size())
-	comprobar(not nivel.sekita.visible, "Sekita se desvaneció")
+	comprobar(estado.cantidad_objeto(Objetos.BRASA_ETERNA) == 0, "Los premios dejan la mochila")
+	comprobar(load("res://scripts/cinematicas/pantalla_final.gd").pendiente == &"ganar", "Empieza el final de ganar: el vuelo a casa")
+	load("res://scripts/cinematicas/pantalla_final.gd").pendiente = &""
+	estado.punto_entrada = &"Sur"
+	await _cargar_nivel(ESCENA_CIMA)
+	comprobar(not nivel.sekita.visible and nivel._premios.size() == 8, "Vencido Sekita, en la cima ya no hay nadie: solo los premios al pie")
 	estado.punto_entrada = &"Sur"
 	await _cargar_nivel(ESCENA_CIMA)
 	comprobar(nivel._premios.size() == 8, "Al volver, los premios siguen al pie de la piedra")

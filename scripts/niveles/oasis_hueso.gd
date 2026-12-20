@@ -169,7 +169,11 @@ const TEXTO_OCRE_SECO: String = "No lucho con forasteros. Y menos ahora. Mi trib
 const TEXTO_OCRE_GUERREROS: String = "Primero, mis guerreros. Aquí se gana el derecho a pisar la arena."
 const BANDERA_TROFEO: StringName = &"trofeo_sol_arena"
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el SOL DE ARENA, el trofeo de la tribu!"
-const TEXTO_OCRE_PIEDRA: String = "Los Buitres lo querían todo: el agua, los dinos… y esta piedra. Se la escondí. No te vuelvas como ellos."
+const TEXTO_OCRE_PIEDRA: Array[String] = [
+	"Los Buitres lo querían todo: el agua, los dinos… y esta piedra. Se la escondí. No te vuelvas como ellos.",
+	"¿Viste las jaulas del Cañón de los Huesos? No eran para cazar: eran para guardar. Alguien, hace mucho, quiso tener a todos los dinos para él solo.",
+	"Los viejos dicen que el mismo que hizo las jaulas repartió estas piedras. Que en ellas dejó algo suyo, para no irse nunca del todo.",
+]
 const TEXTO_TIEMBLA: String = "El suelo tiembla. A lo lejos, el volcán Tova echa humo."
 const TEXTO_OCRE_VOLAR: String = "Para llegar a donde viven, tendrás que volar. Mi tribu cruza el desierto por el aire: te enseñamos."
 const TEXTO_APRENDE_VOLAR: String = "¡La tribu de la Arena te enseñó a VOLAR en un dino! Con un dino Volador en el equipo, elige VOLAR en el menú."
@@ -595,6 +599,8 @@ func _temblar(segundos: float) -> void:
 # ------------------------------------------------------------------ OCRE
 
 func _hablar_ocre(_j: Node) -> void:
+	if await revancha_lider(ocre, OCRE):
+		return
 	if ocre_vencida():
 		if not EstadoJuego.bandera(BANDERA_TROFEO):
 			await dar_trofeo()   # ganó, pero la entrega se cortó

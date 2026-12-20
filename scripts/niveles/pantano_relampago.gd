@@ -110,7 +110,10 @@ const TEXTO_CENTELLA_OSCURO: String = "¡Agua clara! Con el pantano a oscuras na
 const TEXTO_CENTELLA_GUERREROS: String = "Primero, mis guerreros. Bajo la tormenta se lucha en orden."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el RAYO DE ÁMBAR, el trofeo de la tribu!"
 ## La piedrita roja del premio: otra pista de los cristales de Sekita (historia.md, capítulo 3, escena 6).
-const TEXTO_CENTELLA_PIEDRA: String = "¿Oyes eso? La piedrita zumba. Y con las otras, zumba más. Yo sé de ritmos… y ese no me gusta."
+const TEXTO_CENTELLA_PIEDRA: Array[String] = [
+	"¿Oyes eso? La piedrita zumba. Y con las otras, zumba más. Yo sé de ritmos… y ese no me gusta.",
+	"No es el ritmo de una tormenta. Es como un corazón que late solo, sin cuerpo. Como si alguien, muy lejos, estuviera esperando.",
+]
 ## Delante de la cabaña de Centella se lucha con los relámpagos de fondo.
 const ZONA_CENTELLA: Rect2i = Rect2i(18, 6, 6, 4)
 
@@ -440,6 +443,8 @@ func replantar_hongos() -> void:
 # ------------------------------------------------------------------ CENTELLA
 
 func _hablar_centella(_j: Node) -> void:
+	if await revancha_lider(centella, CENTELLA):
+		return
 	if centella_vencida():
 		if not EstadoJuego.bandera(BANDERA_TROFEO):
 			await dar_trofeo()   # ganó, pero la entrega se cortó
