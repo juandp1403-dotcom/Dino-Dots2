@@ -50,7 +50,7 @@ func poner_gemas(gemas: Array[Array], capa: Node2D = null) -> Array[Sprite2D]:
 		else:
 			_sobre_el_fondo(brillo)
 		brillos.append(brillo)
-		var late: Tween = create_tween().set_loops()
+		var late: Tween = brillo.create_tween().set_loops()
 		late.tween_property(brillo, "modulate:a", 0.25, rng.randf_range(1.2, 2.4)).set_trans(Tween.TRANS_SINE)
 		late.tween_property(brillo, "modulate:a", 1.0, rng.randf_range(1.2, 2.4)).set_trans(Tween.TRANS_SINE)
 	return brillos

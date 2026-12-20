@@ -74,6 +74,8 @@ const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 29)
 ## El cráneo de capturado: a la derecha de la barra del rival (en HD, 80 px que se ven a 18).
 const POSICION_CRANEO: Vector2 = Vector2(85, 15)
 const LADO_CRANEO: float = 18.0
+## Los dinos de un espejismo (opción "espejismo", Sekita en la cima de las gemas): transparentes, con un tinte rosado.
+const COLOR_ESPEJISMO: Color = Color(1.0, 0.88, 0.95, 0.6)
 ## Con el cráneo puesto, el estado del rival baja a la fila de los puntos.
 const POSICION_ESTADO_CON_CRANEO: Vector2 = Vector2(64, 24)
 const Y_RETRATO: float = 4.0
@@ -301,6 +303,7 @@ func _actualizar_puntos() -> void:
 
 func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	sprite_rival.mostrar_especie(dino.especie)
+	sprite_rival.self_modulate = COLOR_ESPEJISMO if _opciones.get("espejismo", false) else Color.WHITE
 	$CajaRival.visible = true
 	puntos_rival.visible = true
 	nivel_rival.text = texto_nivel(dino.nivel)

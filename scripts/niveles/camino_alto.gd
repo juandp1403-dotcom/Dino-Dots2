@@ -13,7 +13,6 @@ const TEXTOS_ECO: Array[String] = [
 	"(Un eco baja por la cueva, de muy arriba…)",
 	"«…caerán… en caos…»",
 ]
-const TEXTO_CIMA_CERRADA: String = "Arriba se ve el cielo, y una luz roja que tiembla. (Próximamente)"
 
 const GUARDIAN: Array = [&"guardian_gemas", [[&"ankylomaza", 29], [&"stygiferro", 29]], {
 	"reto": "Ocho premios en una mochila… Las piedras no mienten. Pero yo tengo que ver si tú tampoco.",
@@ -67,9 +66,6 @@ func _ready() -> void:
 	_gemas.name = "Gemas"
 	_sobre_el_fondo(_gemas)
 	poner_gemas(GEMAS, _gemas)
-	var cima: Salida = get_node("Salidas/SalidaCima")
-	cima.mensaje_bloqueada = TEXTO_CIMA_CERRADA
-	cima.activa = false
 	_avivar_gemas()
 
 

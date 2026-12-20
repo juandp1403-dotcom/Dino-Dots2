@@ -61,6 +61,7 @@ const RUTA_SUBIDA_TOVA: String = "res://scenes/niveles/subida_tova.tscn"
 const RUTA_CRATER_TOVA: String = "res://scenes/niveles/crater_tova.tscn"
 const RUTA_PUEBLO_ESPEJISMO: String = "res://scenes/niveles/pueblo_espejismo.tscn"
 const RUTA_CAMINO_ALTO: String = "res://scenes/niveles/camino_alto.tscn"
+const RUTA_CIMA_GEMAS: String = "res://scenes/niveles/cima_de_las_gemas.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -2555,12 +2556,55 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaSur": [Vector2i(2, 15), RUTA_PUEBLO_ESPEJISMO, "CaminoAlto"],
 			"SalidaSur2": [Vector2i(3, 15), RUTA_PUEBLO_ESPEJISMO, "CaminoAlto"],
-			"SalidaCima": [Vector2i(14, 2), "", ""],
-			"SalidaCima2": [Vector2i(15, 2), "", ""],
+			"SalidaCima": [Vector2i(14, 2), RUTA_CIMA_GEMAS, "Sur"],
+			"SalidaCima2": [Vector2i(15, 2), RUTA_CIMA_GEMAS, "Sur"],
 		},
 		"npcs": {
 			"Guardian": [Vector2i(14, 14), "guardian_de_las_gemas", Vector2i.DOWN, "Guardián de las gemas"],
 			"Guardiana": [Vector2i(10, 11), "guardiana_de_las_gemas", Vector2i.RIGHT, "Guardiana de las gemas"],
+		},
+	},
+	{
+		"nombre": "CimaDeLasGemas",
+		"escena": RUTA_CIMA_GEMAS,
+		"script": "res://scripts/niveles/cima_de_las_gemas.gd",
+		# Cima de las gemas (mundo.md 13, mapa 3; historia.md cap. 6, escenas 3-4): se sale de la boca de la cueva
+		# (14-15,16), abajo en el centro. El suelo de abajo (9-25,17-19) lleva a la izquierda a la escalera de abajo
+		# (8-10,17-19), al rellano de la hoguera (4-8,15-17) y a la escalera de arriba (8-11,12-15), que sube a la plaza
+		# redonda (10-19,7-13). En el centro, la piedra que parece un rubí sobre su pedestal (14-15,5-9); detrás, el
+		# sendero de la cerca (12-17,4-6). A la izquierda, la escalera (9-10,6-8) y la terraza de la hoguera (3-9,7-10).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMM..MM..MMMMMMMMMMMM",
+			"MMMMMMMMMM....MM..MMMMMMMMMMMM",
+			"MMM.M.MMM.....MM...MMMMMMMMMMM",
+			"MMM.M.........MM....MMMMMMMMMM",
+			"MMM..MM.M.....MM....MMMMMMMMMM",
+			"MMM.....M...........MMMMMMMMMM",
+			"MMMMMMMMMM..........MMMMMMMMMM",
+			"MMMMMMMMMM..M......MMMMMMMMMMM",
+			"MMMMMMMMM..MM....MMMMMMMMMMMMM",
+			"MMMMMMMM..MMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....MMMMMMMMMMMMMMMMMMMM",
+			"MMMMM....MMMMM..MMMMM..MMMMMMM",
+			"MMMM..MM...M......MM....MMMMMM",
+			"MMMM..MMM..M......M.......MMMM",
+			"MMMMMMMMM................MMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 17), Vector2i.DOWN],
+			"Sur": [Vector2i(14, 17), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(14, 16), RUTA_CAMINO_ALTO, "Norte"],
+			"SalidaSur2": [Vector2i(15, 16), RUTA_CAMINO_ALTO, "Norte"],
+		},
+		"npcs": {
+			"Sekita": [Vector2i(14, 9), "sekita", Vector2i.DOWN, "Sekita"],
 		},
 	},
 	{
