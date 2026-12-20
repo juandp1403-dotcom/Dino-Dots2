@@ -73,24 +73,10 @@ const TEXTO_RIVAL_ADIOS: String = "Bueeeeeno. Voy a ver qué es. ¡Adiós!"
 const FILA_PASARELA: int = 12
 const SALIDA_RIVAL_X: int = 30
 
-## Don Cambalache (mundo.md 10.1): cambia una forma base de 330 o menos por otra del mismo nivel que le gana.
-const CAMBIOS: Dictionary[StringName, StringName] = {
-	&"t_rey": &"ictiorey", &"veloraz": &"dunkletipus", &"carnivex": &"ictiorey",
-	&"mozza": &"manglespino", &"dunkletipus": &"ferroboa", &"ictiorey": &"parasiphon",
-	&"trice": &"pterocatcher", &"parasiphon": &"veloraz", &"brontopress": &"carnivex",
-	&"manglespino": &"pterocatcher", &"ferroboa": &"carnivex",
-	&"voltardilla": &"mamuthus", &"truenolobo": &"saberbeast", &"criolophus": &"minmetal",
-	&"pachydomo": &"phorusrhacos", &"pterocatcher": &"voltardilla", &"phorusrhacos": &"voltardilla",
-	&"mamuthus": &"brontopress", &"saberbeast": &"manglespino", &"minmetal": &"veloraz",
-}
+## Don Cambalache (mundo.md 10.1): sus cambios están en DonCambalache.
+const CAMBIOS: Dictionary[StringName, StringName] = DonCambalache.CAMBIOS
 const PRESENTACION_CAMBALACHE: String = "¡Agua clara! Yo no vendo: cambio. Tú me das un dino y yo te doy otro que le gana. Mismo nivel, palabra."
-const TEXTO_CAMBALACHE_PREGUNTA: String = "¿Hacemos un cambio?"
-const TEXTO_CAMBALACHE_ELEGIR: String = "¿Qué dino me ofreces?"
-const TEXTO_CAMBALACHE_OFERTA: String = "Por tu %s te doy un %s de nivel %d. Es de %s: le gana al tuyo. ¿Trato?"
-const TEXTO_CAMBALACHE_NO_ACEPTA: String = "Ese es demasiado fuerte para mi balsa."
-const TEXTO_CAMBALACHE_HECHO: String = "¡Trato hecho! Las conchas no mienten."
 const TEXTO_CAMBALACHE_ADIOS: String = "¡Y corriente! Aquí estaré, con mis jaulas vacías."
-const SI_NO: PackedStringArray = ["SÍ", "NO"]
 
 @onready var rufina: Npc = $Entidades/Rufina
 @onready var harry: Npc = $Entidades/Harry
@@ -243,56 +229,12 @@ func _ruta_salida() -> Array[Vector2i]:
 # ------------------------------------------------------------------ DON CAMBALACHE
 
 func atender_cambalache() -> void:
-	await cambalache.presentarse()
-	while true:
-		if await cambalache.preguntar(TEXTO_CAMBALACHE_PREGUNTA, SI_NO) != 0:
-			break
-		var indice: int = await _elegir_dino_del_equipo()
-		if indice < 0:
-			continue
-		await ofrecer_cambio(indice)
-	await cambalache.decir(TEXTO_CAMBALACHE_ADIOS)
+	await DonCambalache.atender(self, cambalache, TEXTO_CAMBALACHE_ADIOS)
 
 
-func _elegir_dino_del_equipo() -> int:
-	var pantalla: PantallaEquipo = PantallaEquipo.new()
-	var capa: CanvasLayer = CanvasLayer.new()
-	capa.layer = 12
-	add_child(capa)
-	capa.add_child(pantalla)
-	pantalla.configurar(EstadoJuego.equipo)
-	var indice: int = await pantalla.elegir(TEXTO_CAMBALACHE_ELEGIR)
-	capa.queue_free()
-	return indice
-
-
-## Lo que daría por el dino `indice` del equipo; si el jugador acepta, se cambian (mismo nivel, vida llena).
-## Devuelve true si se cambió.
 func ofrecer_cambio(indice: int) -> bool:
-	var dino: DinoInstancia = EstadoJuego.equipo[indice]
-	var nuevo_id: StringName = que_da_por(dino.especie.id)
-	if nuevo_id == &"":
-		await cambalache.decir(TEXTO_CAMBALACHE_NO_ACEPTA)
-		return false
-	var especie: DinoEspecie = Catalogo.obtener_especie(nuevo_id)
-	var oferta: String = TEXTO_CAMBALACHE_OFERTA % [dino.nombre_mayusculas(), especie.nombre.to_upper(), dino.nivel,
-		especie.tipo]
-	if await cambalache.preguntar(oferta, SI_NO) != 0:
-		return false
-	cambiar_dino(indice, nuevo_id)
-	Sonido.efecto(&"se_une")
-	await cambalache.decir(TEXTO_CAMBALACHE_HECHO)
-	return true
+	return await DonCambalache.ofrecer(cambalache, indice)
 
 
-## El dino que da por una especie (vacío si no la acepta: evoluciones, formas base de 360, legendarios…).
 static func que_da_por(especie: StringName) -> StringName:
-	return CAMBIOS.get(especie, &"")
-
-
-## Cambia el dino del equipo por uno nuevo del mismo nivel (sus últimos ataques de ese nivel y la vida llena).
-static func cambiar_dino(indice: int, nuevo_id: StringName) -> void:
-	var nivel: int = EstadoJuego.equipo[indice].nivel
-	var nuevo: DinoInstancia = EstadoJuego.crear_dino(nuevo_id, nivel)
-	EstadoJuego.equipo[indice] = nuevo
-	EstadoJuego.anotar_capturado(nuevo_id)
+	return DonCambalache.que_da_por(especie)

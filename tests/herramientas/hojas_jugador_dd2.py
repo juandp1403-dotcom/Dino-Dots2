@@ -40,7 +40,7 @@ ALTO_FIGURA = 29
 ## Hojas con hilos de uno o dos píxeles (el sedal de la caña) que la apertura del recorte borraría.
 CON_HILOS: set[str] = {"pescador_del_muelle", "caudal", "tejedor_de_redes"}
 ## Hojas con palos muy finos que se quedaron rosados del fondo: lo muy magenta se quita y lo poco, se vuelve madera.
-SIN_ROSADO: set[str] = {"cazador_de_huesos"}
+SIN_ROSADO: set[str] = {"cazador_de_huesos", "guardian_de_la_lava"}
 
 
 def con_hilos(figura: np.ndarray, pix: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -154,6 +154,16 @@ DESIERTO: dict[str, int] = {
     "polvo": 26, "grava": 33, "ocre": 31, "guerrero_de_la_arena": 32, "guerrera_de_la_arena": 30,
     # Cañón de los Huesos (Hito 21): Espina, alta y flaca; Cardo, un chico; la Cazadora de huesos, fuerte.
     "salitre": 30, "cardo": 27, "espina": 33, "cazadora_de_huesos": 31, "cazador_de_huesos": 32,
+    # Forja de Obsidiana (Hito 22): el Aprendiz es un muchacho; Óxido y el Herrero, grandes.
+    "herrero": 32, "aprendiz": 28, "oxido": 32, "guerrero_de_la_forja": 32, "guerrera_de_la_forja": 30,
+}
+
+
+## Volcanes (Hito 23 en adelante). Gente presumida con poca ropa; el Bañista y el Guardián, fornidos.
+CARPETA_VOLCAN = CARPETA_TUNDRA.parent.parent / "Pj volcan" / "caminar"
+VOLCAN: dict[str, int] = {
+    # Campos de Ceniza (Hito 23). El Guardián de la lava es de Gemini (2026-12-19).
+    "banista": 32, "excursionista": 29, "guardian_de_la_lava": 32,
 }
 
 
@@ -249,6 +259,10 @@ def main() -> None:
     if "--desierto" in sys.argv:
         hechos = {n: a for n, a in DESIERTO.items() if (CARPETA_DESIERTO / f"{n}_caminar.png").exists()}
         tundra(vista, CARPETA_DESIERTO, hechos, {}, "hojas_desierto_x3.png")
+        return
+    if "--volcan" in sys.argv:
+        hechos = {n: a for n, a in VOLCAN.items() if (CARPETA_VOLCAN / f"{n}_caminar.png").exists()}
+        tundra(vista, CARPETA_VOLCAN, hechos, {}, "hojas_volcan_x3.png")
         return
     if "--ladera" in sys.argv:
         tundra(vista, CARPETA_LADERA, LADERA, {}, "hojas_ladera_x3.png")

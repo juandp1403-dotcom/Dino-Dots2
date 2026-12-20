@@ -152,7 +152,7 @@ func _crear_modulador() -> void:
 	var tinte: Color = Color.WHITE
 	match bioma:
 		Bioma.VOLCAN:
-			tinte = Color(0.96, 0.85, 0.78)
+			tinte = Color(0.98, 0.93, 0.89)   # calor sin perder el gris de la ceniza
 		Bioma.CUEVA:
 			tinte = Color(0.68, 0.72, 0.86)
 		Bioma.CIMA:

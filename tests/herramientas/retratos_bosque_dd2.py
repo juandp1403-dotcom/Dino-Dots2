@@ -1,7 +1,7 @@
 """Retratos de combate de la gente del bosque que lucha, desde los diseños del autor
 (`arte/referencias/personajes/bosque/`, de `referencias_bosque_dd2.py`; los guerreros, de su diseño de Gemini): 88 px de alto en el juego.
 
-    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio | --desierto]
+    python tests/herramientas/retratos_bosque_dd2.py [--ladera | --rio | --desierto | --volcan]
 
 - assets/sprites/personajes/retratos/<hoja>.png: por mayoría de color, paleta corta y contorno (como la tundra).
 - assets/sprites_hd/personajes/retratos/<hoja>.png: ×4, Lanczos con el borde duro.
@@ -48,7 +48,11 @@ LUCHAN_RIO = {"pescador_del_muelle": 88, "nina_de_las_balsas": 80, "caudal": 88,
 DISENOS_DESIERTO = DISENOS_RIO.parent.parent / "Pj desierto" / "disenos"
 LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86, "polvo": 78, "grava": 88, "ocre": 86,
                    "guerrero_de_la_arena": 88, "guerrera_de_la_arena": 84,
-                   "salitre": 84, "cardo": 80, "espina": 90, "cazador_de_huesos": 88}
+                   "salitre": 84, "cardo": 80, "espina": 90, "cazador_de_huesos": 88,
+                   "aprendiz": 82, "oxido": 88, "guerrero_de_la_forja": 88, "guerrera_de_la_forja": 84}
+## Volcanes (Hito 23 en adelante): desde su diseño de Gemini sobre magenta («Pj volcan/disenos»).
+DISENOS_VOLCAN = DISENOS_DESIERTO.parent.parent / "Pj volcan" / "disenos"
+LUCHAN_VOLCAN = {"banista": 88, "excursionista": 84, "guardian_de_la_lava": 88}
 ## Sin diseño suelto: el retrato sale de la figura de frente de su hoja de caminar (celdas de 288 px).
 CAMINAR_DESIERTO = DISENOS_DESIERTO.parent / "caminar"
 
@@ -71,15 +75,19 @@ def diseno(ruta: Path) -> np.ndarray:
 
 
 def main() -> None:
-    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO, **LUCHAN_DESIERTO}
+    todos = {**LUCHAN, **LUCHAN_LADERA, **LUCHAN_RIO, **LUCHAN_DESIERTO, **LUCHAN_VOLCAN}
     if "--ladera" in sys.argv:
         todos = LUCHAN_LADERA
     if "--rio" in sys.argv:
         todos = LUCHAN_RIO
     if "--desierto" in sys.argv:
         todos = LUCHAN_DESIERTO
+    if "--volcan" in sys.argv:
+        todos = LUCHAN_VOLCAN
     for hoja, alto in todos.items():
-        if hoja in LUCHAN_DESIERTO:
+        if hoja in LUCHAN_VOLCAN:
+            fig = limpia(diseno(DISENOS_VOLCAN / f"{hoja}.png"))
+        elif hoja in LUCHAN_DESIERTO:
             fig = limpia(diseno(DISENOS_DESIERTO / f"{hoja}.png"))
         elif hoja in LUCHAN_RIO and (DISENOS_RIO / f"{hoja}.png").exists():
             # Diseño de Gemini sobre magenta: para los que el fondo gris del autor no deja recortar bien.

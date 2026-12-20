@@ -79,6 +79,8 @@ const CASAS: Dictionary = {
 	"pantano_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.ANTIDOTO, &"casa_pantano_harry", false, Vector2.ZERO],
 	"oasis_carpa_rufina": [COSAS_TIENDA_DESIERTO, Vector2i(1, 3), Objetos.SUPERPOCION, &"casa_oasis_rufina", false, Vector2.ZERO],
 	"oasis_carpa_harry": [COSAS_ALMACEN_DESIERTO, Vector2i(3, 3), Objetos.AMBAR, &"casa_oasis_harry", false, Vector2.ZERO],
+	"forja_carpa_rufina": [COSAS_TIENDA_DESIERTO, Vector2i(1, 3), Objetos.UNGUENTO, &"casa_forja_rufina", false, Vector2.ZERO],
+	"forja_carpa_harry": [COSAS_ALMACEN_DESIERTO, Vector2i(3, 3), Objetos.RED_HUESO, &"casa_forja_harry", false, Vector2.ZERO],
 }
 
 
@@ -104,7 +106,7 @@ func _ready() -> void:
 
 func _zona() -> String:
 	var archivo: String = scene_file_path.get_file()
-	if archivo.begins_with("oasis_"):
+	if archivo.begins_with("oasis_") or archivo.begins_with("forja_"):
 		return "desierto"
 	if archivo.begins_with("puerto_") or archivo.begins_with("tres_rios_") or archivo.begins_with("pantano_"):
 		return "rios"
@@ -116,6 +118,8 @@ func _escenario_combate() -> String:
 	var archivo: String = scene_file_path.get_file()
 	if archivo.begins_with("oasis_"):
 		return "dunas"
+	if archivo.begins_with("forja_"):
+		return "oxido"
 	if archivo.begins_with("puerto_") or archivo.begins_with("tres_rios_"):
 		return "rio"
 	if archivo.begins_with("pantano_"):

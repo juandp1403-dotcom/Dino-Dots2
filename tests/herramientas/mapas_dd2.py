@@ -44,7 +44,9 @@ COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra"
             "combate_hondo": "Mapas bosque", "combate_rio": "Mapas rios", "combate_caudal": "Mapas rios",
             "combate_pantano": "Mapas rios", "combate_centella": "Mapas rios",
             "combate_dunas": "Mapas desierto", "combate_ocre": "Mapas desierto",
-            "combate_canon": "Mapas desierto"}
+            "combate_canon": "Mapas desierto", "combate_oxido": "Mapas desierto",
+            "combate_ceniza": "Mapas volcanes", "combate_cumbre": "Mapas santuarios",
+            "combate_encantado": "Mapas santuarios", "combate_piramide": "Mapas santuarios"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -81,7 +83,16 @@ MAPAS = {
     "oasis_hueso": "Mapas desierto",
     "canon_huesos": "Mapas desierto",
     "canon_huesos_abierto": "Mapas desierto",
+    "forja_obsidiana": "Mapas desierto",
+    "forja_obsidiana_fuego": "Mapas desierto",
     "oasis_hueso_agua": "Mapas desierto",
+    "campos_de_ceniza": "Mapas volcanes",
+    # Santuarios de los legendarios (tras el 6.º líder).
+    "lago_cumbre": "Mapas santuarios",
+    "cima_helada": "Mapas santuarios",
+    "bosque_encantado": "Mapas santuarios",
+    "piramide_lago": "Mapas santuarios",
+    "bosque_hondo_2_abierto": "Mapas bosque",
     # Interiores de las casas abiertas (Hito 11): el mismo dibujo sirve a varias puertas.
     "tienda_bosque": "Mapas interiores",
     "almacen_bosque": "Mapas interiores",

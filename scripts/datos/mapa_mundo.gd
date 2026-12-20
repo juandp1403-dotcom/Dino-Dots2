@@ -77,11 +77,11 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["canon_huesos"],
 		"texto": "Roca roja llena de huesos antiguos. Dicen que ahí se esconden los Buitres."},
 	&"forja": {"nombre": "Forja de Obsidiana", "tipo": Tipo.PUEBLO, "region": "Desierto", "pos": Vector2i(103, 145),
-		"escenas": ["forja_obsidiana"],
+		"escenas": ["forja_obsidiana", "forja_carpa_rufina", "forja_carpa_harry"], "aterrizaje": &"JuntoRufina",
 		"texto": "Un pueblo excavado en roca negra, con hornos enormes. Óxido trabaja el metal."},
 	# --- Volcanes
 	&"campos_ceniza": {"nombre": "Campos de Ceniza", "tipo": Tipo.RUTA, "region": "Volcanes", "pos": Vector2i(129, 148),
-		"escenas": ["campos_ceniza"],
+		"escenas": ["campos_de_ceniza"],
 		"texto": "Llanura gris donde llueve ceniza. Todos van camino de las termas."},
 	&"termas": {"nombre": "Termas del Vapor", "tipo": Tipo.PUEBLO, "region": "Volcanes", "pos": Vector2i(155, 139),
 		"escenas": ["termas_vapor"],
@@ -148,7 +148,10 @@ const GUIA: Array[Array] = [
 	[&"lider_ocre_vencida", "Con el agua de vuelta, vence a los guerreros de la Arena y a Ocre.", &"oasis"],
 	[&"canon_alcanzado", "Al este del oasis, entre rocas rojas, está el Cañón de los Huesos.", &"canon"],
 	[&"buitre_espina_vencida", "Los Buitres guardan los dinos robados al fondo del cañón: vence a Salitre, Cardo y Espina.", &"canon"],
-	[&"forja_alcanzada", "Al sur del cañón empieza la roca negra: la Forja de Obsidiana. (Próximamente)", &"forja"],
+	[&"forja_alcanzada", "Al este del cañón empieza la roca negra: la Forja de Obsidiana.", &"forja"],
+	[&"lider_oxido_vencido", "Los hornos de la Forja arden otra vez: vence a los guerreros de la Forja y a Óxido.", &"forja"],
+	[&"campos_ceniza_alcanzado", "Más allá de la Forja, el cielo se vuelve gris de ceniza: los Campos de Ceniza.", &"campos_ceniza"],
+	[&"termas_alcanzadas", "Todos van a las termas: sigue el camino de ceniza hasta las Termas del Vapor. (Próximamente)", &"termas"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

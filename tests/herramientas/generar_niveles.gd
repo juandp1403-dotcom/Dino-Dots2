@@ -45,6 +45,10 @@ const RUTA_OASIS: String = "res://scenes/niveles/oasis_hueso.tscn"
 const RUTA_OASIS_CARPA_RUFINA: String = "res://scenes/niveles/oasis_carpa_rufina.tscn"
 const RUTA_OASIS_CARPA_HARRY: String = "res://scenes/niveles/oasis_carpa_harry.tscn"
 const RUTA_CANON: String = "res://scenes/niveles/canon_huesos.tscn"
+const RUTA_FORJA: String = "res://scenes/niveles/forja_obsidiana.tscn"
+const RUTA_FORJA_CARPA_RUFINA: String = "res://scenes/niveles/forja_carpa_rufina.tscn"
+const RUTA_FORJA_CARPA_HARRY: String = "res://scenes/niveles/forja_carpa_harry.tscn"
+const RUTA_CAMPOS_CENIZA: String = "res://scenes/niveles/campos_de_ceniza.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -1607,7 +1611,7 @@ const NIVELES: Array[Dictionary] = [
 		"script": "res://scripts/niveles/oasis_hueso.gd",
 		# Oasis Hueso (mundo.md 11, mapa 2; historia.md, capítulo 4, escenas 2-4): tiendas color arena alrededor del
 		# oasis casi seco, bajo las costillas de un esqueleto gigante (11-18,4-9). Se llega de las dunas por el camino
-		# del norte (14-15,0) y se baja al pueblo por el paso entre las costillas y la tienda de la derecha (19,4-6). Arriba a la izquierda, la presa de rocas y troncos de los Buitres (2-6,1-4); el cauce
+		# del norte (14-15,0) y se baja al pueblo por la arena entre la palmera, la tienda de la izquierda y el cráneo del esqueleto (10-11,4-6; en seco cruza el cauce) o por el paso entre las costillas y la tienda de la derecha (19,4-6). Arriba a la izquierda, la presa de rocas y troncos de los Buitres (2-6,1-4); el cauce
 		# seco baja en diagonal (5,5 → 11,9) hasta la charca (12-17,11-12). Matorral seco junto a la presa (2-3,4-5 y
 		# 6-7,3-4). Tienda blanca de flecos rojos de Rufina (4-8,8-11; puerta 6,10), blanca de toldo verde de Harry
 		# (21-25,9-12; puerta 21-22,11). Al sur, el camino a las dunas (14-15,19); al este, entre rocas rojas, el
@@ -1621,11 +1625,11 @@ const NIVELES: Array[Dictionary] = [
 
 			"MMMMMMMwMMM...........MMMMMMMM",
 
-			"MMwwMMwwMMMM..MMM...MMMMMMMMMM",
+			"MMwwMMwwMMM...MMM...MMMMMMMMMM",
 
-			"MMww....MMMMMMMMMMM.MMMMMMMMMM",
+			"MMww....MM..MMMMMMM.MMMMMMMMMM",
 
-			"MM......MMMMMMMMMMM.MMMMMMMMMM",
+			"MM.........MMMMMMMM.MMMMMMMMMM",
 
 			"...........MMMMMMMM....MMMMMMM",
 
@@ -1696,7 +1700,7 @@ const NIVELES: Array[Dictionary] = [
 		# Se entra del oasis por el oeste (0,11-13); el sendero serpentea entre dos esqueletos (6-10,5-8 y 7-13,12-16)
 		# y sube por la rampa (19-20,9-10) a la guarida de los Buitres: cuatro jaulas de ramas (15-17,5-8; 18-20,4-6;
 		# 25-27,6-8; 25-27,9-11), la fogata (21-22,7-8), la cuerda de plumas (21-24,10-11) y la cueva (23-24,3-4).
-		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-8,15-18). Al sur, la Forja de Obsidiana (15-16,19).
+		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-8,15-18). Al este, por la meseta de abajo, la Forja de Obsidiana (29,17-18).
 		"mapa": [
 			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMM...MMMMMMMMMMMMMMMMMMMM",
@@ -1717,19 +1721,19 @@ const NIVELES: Array[Dictionary] = [
 			"MMMwMwwww..MMM.MMMMM.MMMMMMMMM",
 			"MMMMwwwww.M........M..........",
 			"MMMMM.ww......................",
-			"MMMMMMMMMMMMMMM..MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 12), Vector2i.RIGHT],
 			"Oeste": [Vector2i(1, 12), Vector2i.RIGHT],
-			"Sur": [Vector2i(15, 18), Vector2i.UP],
+			"Este": [Vector2i(28, 17), Vector2i.LEFT],
 		},
 		"salidas": {
 			"SalidaOeste": [Vector2i(0, 11), RUTA_OASIS, "Este"],
 			"SalidaOeste2": [Vector2i(0, 12), RUTA_OASIS, "Este"],
 			"SalidaOeste3": [Vector2i(0, 13), RUTA_OASIS, "Este"],
-			"SalidaSur": [Vector2i(15, 19), "", ""],
-			"SalidaSur2": [Vector2i(16, 19), "", ""],
+			"SalidaEste": [Vector2i(29, 17), RUTA_FORJA, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 18), RUTA_FORJA, "Oeste"],
 		},
 		"npcs": {
 			"Cazadora": [Vector2i(2, 13), "cazadora_de_huesos", Vector2i.RIGHT, "Cazadora de huesos"],
@@ -1738,6 +1742,168 @@ const NIVELES: Array[Dictionary] = [
 			"Salitre": [Vector2i(19, 7), "salitre", Vector2i.DOWN, "Salitre"],
 			"Cardo": [Vector2i(24, 6), "cardo", Vector2i.LEFT, "Cardo"],
 			"Espina": [Vector2i(23, 4), "espina", Vector2i.DOWN, "Espina"],
+		},
+	},
+	{
+		"nombre": "ForjaObsidiana",
+		"escena": RUTA_FORJA,
+		"script": "res://scripts/niveles/forja_obsidiana.gd",
+		# Forja de Obsidiana (mundo.md 11, mapa 4; historia.md, capítulo 4, escenas 6-7): pueblo excavado en roca
+		# negra. Arriba, la terraza de los cuatro hornos (10-20,1-5) con el yunque grande (14-15,6); se sube por tres
+		# escaleras (6-7,7-8; 13-16,7-8; 21-22,7-8). Casas-cueva con cortinas de piel (3-8,2-6 y 22-27,2-6). Abajo,
+		# herramientas (4-12,8-9), el pozo (16-17,10-12), la carreta (14-19,15-17), la tienda de Rufina (6-10,11-14;
+		# puerta 9,14) y la de Harry (21-25,8-11; puerta 22,11). Se llega del cañón por la arena roja del oeste
+		# (0,11-13); al este, entre matorral seco, el camino a los volcanes (29,16-18).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMM...MMMMMMMMMMM...MMMMMM",
+			"MMMMMM........MM.........MMMMM",
+			"MMMM....MMMMM....MMMM....MMMMM",
+			"MM..MM..MMMMM....MMM...MMMMMMM",
+			"MMM..MM..MMMM....MMM.MMMMMMMMM",
+			"MMMM............MM...MMMMMMMMM",
+			"......MMMMM.....MM..MM.MMMMMMM",
+			"......MMMMM.....MMM....MMMMMMM",
+			"......MMMMM.............MMMMMM",
+			"MMM..MMMM.M............MMMMMMM",
+			"MMMMMMMM.......MMMMM.....MMMMM",
+			"MMMMMM.........MMMMM......www.",
+			"MMMMMMMMMMM...MMMMMMwwww..www.",
+			"MMMMMMMMMMM........wwwww......",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 12), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 12), Vector2i.RIGHT],
+			"Este": [Vector2i(28, 17), Vector2i.LEFT],
+			"CarpaRufina": [Vector2i(9, 15), Vector2i.DOWN],
+			"CarpaHarry": [Vector2i(22, 12), Vector2i.DOWN],
+			"JuntoRufina": [Vector2i(9, 16), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 11), RUTA_CANON, "Este"],
+			"SalidaOeste2": [Vector2i(0, 12), RUTA_CANON, "Este"],
+			"SalidaOeste3": [Vector2i(0, 13), RUTA_CANON, "Este"],
+			"SalidaEste": [Vector2i(29, 16), RUTA_CAMPOS_CENIZA, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 17), RUTA_CAMPOS_CENIZA, "Oeste"],
+			"SalidaEste3": [Vector2i(29, 18), RUTA_CAMPOS_CENIZA, "Oeste"],
+			"PuertaRufina": [Vector2i(9, 14), RUTA_FORJA_CARPA_RUFINA, "Sur"],
+			"PuertaHarry": [Vector2i(22, 11), RUTA_FORJA_CARPA_HARRY, "Sur"],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(10, 15), "rufina_desierto", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(21, 12), "harry_desierto", Vector2i.DOWN, "Harry"],
+			"Herrero": [Vector2i(12, 10), "herrero", Vector2i.UP, "Herrero"],
+			"Aprendiz": [Vector2i(8, 9), "aprendiz", Vector2i.DOWN, "Aprendiz de la forja"],
+			"Cambalache": [Vector2i(19, 13), "don_cambalache", Vector2i.LEFT, "Don Cambalache"],
+			"Guerrero": [Vector2i(13, 6), "guerrero_de_la_forja", Vector2i.DOWN, "Guerrero de la Forja"],
+			"Guerrera": [Vector2i(22, 6), "guerrera_de_la_forja", Vector2i.LEFT, "Guerrera de la Forja"],
+			"Oxido": [Vector2i(16, 6), "oxido", Vector2i.DOWN, "Óxido"],
+			"Ocre": [Vector2i(15, 9), "ocre", Vector2i.UP, "Ocre"],
+		},
+	},
+	{
+		"nombre": "ForjaCarpaRufina",
+		"escena": RUTA_FORJA_CARPA_RUFINA,
+		"script": SCRIPT_CASA,
+		"fondo": "tienda_desierto",
+		# La tienda de Rufina en la Forja: la misma lona de flecos rojos del oasis.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MM.......MMMMMM",
+			"M.MMMM...MMMM.M",
+			"M.MMMM........M",
+			"MM.........MMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_FORJA, "CarpaRufina", 3],
+		},
+	},
+	{
+		"nombre": "ForjaCarpaHarry",
+		"escena": RUTA_FORJA_CARPA_HARRY,
+		"script": SCRIPT_CASA,
+		"fondo": "almacen_desierto",
+		# La tienda de Harry en la Forja: la misma lona de cuerdas verdes del oasis.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMM.MMMMM..MMM",
+			"MM...MMMMM....M",
+			"MM...........MM",
+			"MMMM......MMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_FORJA, "CarpaHarry", 3],
+		},
+	},
+	{
+		"nombre": "CamposDeCeniza",
+		"escena": RUTA_CAMPOS_CENIZA,
+		"script": "res://scripts/niveles/campos_de_ceniza.gd",
+		# Campos de Ceniza (mundo.md 12, mapa 1; historia.md cap. 5, escena 1): llanura gris con lluvia de ceniza,
+		# fumarolas (4-5,6; 16-17,5; 23-24,8; 8-9,17) y grietas de lava (19-20,7; 13-14,15). Al fondo, Tova. El camino
+		# entra de la Forja por el oeste (0,11-12) y sigue al este, a las Termas del Vapor (29,10-11). Tres parches de
+		# hierba de ceniza: arriba (9-14,6-7), a la derecha (18-22,9-11) y, escondido tras las rocas, a la izquierda
+		# (6-9,11-13). Letrero (7,7).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMM..............MMMMMMMM",
+			"MMMMMMMM.M.............MMMMMMM",
+			"MMMMM....M......MM.......MMMMM",
+			"MMMMMM...wwwwww...........MMMM",
+			"MMMM...M.wwwwww....MM.....MMMM",
+			"MMMM............MM.....MM.MMMM",
+			"MMMM............MM.www.....MMM",
+			"MMMM..............wwwww.......",
+			"......wwwwMM......wwwww.......",
+			"....MMwwwwMM................MM",
+			"MMMMMMMwww.................MMM",
+			"MMMM..M....................MMM",
+			"MMMM.........MM............MMM",
+			"MMMMMM...........MM.....M..MMM",
+			"MMMMMM..MM.......MM.....MMMMMM",
+			"MMMMMM...................MMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 11), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 11), Vector2i.RIGHT],
+			"Este": [Vector2i(28, 10), Vector2i.LEFT],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 11), RUTA_FORJA, "Este"],
+			"SalidaOeste2": [Vector2i(0, 12), RUTA_FORJA, "Este"],
+			"SalidaEste": [Vector2i(29, 10), "", ""],
+			"SalidaEste2": [Vector2i(29, 11), "", ""],
+		},
+		"npcs": {
+			"Banista": [Vector2i(13, 8), "banista", Vector2i.DOWN, "Bañista"],
+			"Excursionista": [Vector2i(22, 13), "excursionista", Vector2i.LEFT, "Excursionista"],
+			"Guardian": [Vector2i(21, 7), "guardian_de_la_lava", Vector2i.DOWN, "Guardián de la lava"],
 		},
 	},
 	{

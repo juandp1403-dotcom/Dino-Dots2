@@ -4,7 +4,7 @@ extends NivelDesierto
 ## Cazadora de huesos: le quitaron a su Hieratorei. Un cazador y un nómada retan de paso. Salitre y Cardo
 ## defienden la guarida; Espina solo lucha cuando caen los dos. Al perder, deja ir a los dinos: las jaulas se
 ## abren, los dinos salen corriendo hacia sus dueños y la Cazadora, con su Hieratorei, da la Red de hueso.
-## Al sur, la Forja de Obsidiana (próximamente).
+## Al este, por la meseta de abajo, la Forja de Obsidiana.
 
 const CAZADOR: Array = [&"entrenador_canon_cazador", [[&"titanis", 23]], {
 	"reto": ["Aquí abajo los huesos son de los que no miraron por dónde pisaban.", "Mira bien: ¡combate!"],
@@ -100,7 +100,6 @@ const CASILLAS_JAULA: Array[Array] = [
 ]
 const TEXTO_JAULA: String = "Una jaula de ramas atada con cuerdas. Dentro, un %s te mira sin moverse."
 const TEXTO_JAULA_ABIERTA: String = "La jaula, abierta y vacía. Las cuerdas, cortadas."
-const TEXTO_SALIDA_SUR: String = "Al sur, el cañón se abre a la roca negra: la Forja de Obsidiana. (Próximamente)"
 
 @onready var cazadora: Npc = $Entidades/Cazadora
 @onready var salitre: Npc = $Entidades/Salitre
@@ -125,10 +124,6 @@ func _ready() -> void:
 	cazadora.accion = _hablar_cazadora
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
-	for nombre: String in ["SalidaSur", "SalidaSur2"]:
-		var salida: Salida = get_node("Salidas/" + nombre)
-		salida.mensaje_bloqueada = TEXTO_SALIDA_SUR
-		salida.activa = false
 	if jaulas_abiertas():
 		_poner_abierto()
 	else:

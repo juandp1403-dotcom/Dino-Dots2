@@ -99,6 +99,10 @@ func _ocre_seco() -> void:
 	await _hablar_desde(Vector2i(19, 13), Vector2i.LEFT)
 	comprobar(_texto_dialogo().contains("forasteros"), "Con el oasis seco, Ocre no lucha (%s)" % _texto_dialogo())
 	await _cerrar_dialogo()
+	# La gente que solo habla (sus `textos`) también se oye: la Aguadora.
+	await _hablar_desde(Vector2i(16, 13), Vector2i.DOWN)
+	comprobar(_texto_dialogo().contains("El agua ya no llega"), "La Aguadora habla con el oasis seco (%s)" % _texto_dialogo())
+	await _cerrar_dialogo()
 
 
 ## Polvo y Grava en la presa; al vencerlos el agua vuelve y la Aguadora regala la Megapoción.

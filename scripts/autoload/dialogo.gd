@@ -105,7 +105,8 @@ func _ready() -> void:
 func decir(textos: Variant, quien: String = "", retrato: Texture2D = null, emisor: Node = null, emote: StringName = &"") -> void:
 	if emisor != null and emote != &"" and emisor.has_method(&"mostrar_emote"):
 		await emisor.mostrar_emote(emote)
-	var lista: Array = textos if textos is Array else [textos]
+	# Una lista de frases (también PackedStringArray, como los `textos` de un Npc) o una sola frase.
+	var lista: Array = textos if textos is Array else (Array(textos) if textos is PackedStringArray else [textos])
 	_abrir()
 	if retrato != null:
 		_retrato.texture = retrato

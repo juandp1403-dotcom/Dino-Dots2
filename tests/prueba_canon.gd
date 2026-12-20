@@ -2,7 +2,7 @@ extends PruebaNivel
 ## Hito 21 (Dino-dots 2): Cañón de los Huesos (historia.md, capítulo 4, escena 5; mundo.md 11, mapa 3). Se baja
 ## del oasis por el este (solo con el permiso de Ocre). La Cazadora de huesos pide su Hieratorei. Salitre y Cardo
 ## defienden la guarida; Espina no lucha hasta que caen los dos. Vencida, abre las jaulas: los dinos salen
-## corriendo y la Cazadora, con su Hieratorei, da la Red de hueso. Al sur, la Forja (próximamente).
+## corriendo y la Cazadora, con su Hieratorei, da la Red de hueso. Al este, la Forja.
 
 const ESCENA_OASIS: String = "res://scenes/niveles/oasis_hueso.tscn"
 const ESCENA_CANON: String = "res://scenes/niveles/canon_huesos.tscn"
@@ -66,7 +66,9 @@ func _llegada() -> void:
 		comprobar(nivel.retrato_de(nivel.get_node("Entidades/" + nombre)) != null, "%s tiene retrato de combate" % nombre)
 	comprobar(nivel.get_node_or_null("Jaulas") != null and nivel.get_node("Jaulas").get_child_count() == 5,
 		"En las jaulas hay cuatro dinos robados, tras sus barrotes")
-	comprobar(not nivel.get_node("Salidas/SalidaSur").activa, "Al sur, la Forja todavía no")
+	var este: Node = nivel.get_node("Salidas/SalidaEste")
+	comprobar(este.activa and este.destino == "res://scenes/niveles/forja_obsidiana.tscn" and este.punto_destino == &"Oeste",
+		"Al este se va a la Forja de Obsidiana")
 	await _hablar_con(CAZADORA)
 	comprobar(_texto_dialogo().contains("Hieratorei"), "La Cazadora pide su Hieratorei (%s)" % _texto_dialogo())
 	await _hasta_libre()

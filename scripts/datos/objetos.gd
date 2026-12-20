@@ -37,10 +37,11 @@ const PLUMA_VIENTO: StringName = &"pluma_viento"
 const ESCAMA_RIO: StringName = &"escama_rio"
 const RAYO_AMBAR: StringName = &"rayo_ambar"
 const SOL_ARENA: StringName = &"sol_arena"
+const MARTILLO_OBSIDIANA: StringName = &"martillo_obsidiana"
 const MAPA: StringName = &"mapa"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, SOL_ARENA, MAPA]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, SOL_ARENA, MARTILLO_OBSIDIANA, MAPA]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
 const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
@@ -81,6 +82,9 @@ const DATOS: Dictionary = {
 	SOL_ARENA: {"nombre": "Sol de arena", "cura": 0, "clave": true,
 			"descripcion": "Trofeo de la tribu de la Arena. Ocre lo da a quien la vence en Oasis Hueso. En el centro lleva una piedrita roja.",
 			"al_usar": "Está tibio, como la arena al atardecer. La piedrita roja late."},
+	MARTILLO_OBSIDIANA: {"nombre": "Martillo de obsidiana", "cura": 0, "clave": true,
+			"descripcion": "Trofeo de la tribu de la Forja. Óxido lo da a quien lo vence en la Forja de Obsidiana. La piedrita roja va en el mango.",
+			"al_usar": "Pesa más de lo que parece. La piedrita roja del mango está caliente, como recién salida del horno."},
 	MAPA: {"nombre": "Mapa", "cura": 0, "clave": true,
 			"descripcion": "El mapa que te dio mamá, en piel curtida: todo el territorio, sus pueblos y sus rutas. Úsalo para ver dónde estás y por dónde seguir."},
 }

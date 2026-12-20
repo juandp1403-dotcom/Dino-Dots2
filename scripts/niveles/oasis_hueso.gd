@@ -578,7 +578,7 @@ func _hablar_aguadora(_j: Node) -> void:
 		await Dialogo.decir(TEXTO_RECIBE_MEGAPOCION)
 		jugador.bloqueado = false
 		return
-	await aguadora.decir(aguadora.textos)
+	await aguadora.decir(Array(aguadora.textos))
 
 
 ## Tiembla la cámara (la presa que cede, Tova que despierta).

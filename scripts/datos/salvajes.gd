@@ -107,6 +107,32 @@ const TABLA_CANON: Dictionary = {
 		{"especie": &"ankylomaza", "peso": 5, "min": 23, "max": 26},
 	],
 }
+## Forja de Obsidiana, las afueras hacia los volcanes (mundo.md 11, mapa 4; 24-26): Ankylomaza, raro.
+const TABLA_FORJA: Dictionary = {
+	COMUN: [
+		{"especie": &"minmetal", "peso": 45, "min": 24, "max": 26},
+		{"especie": &"carnivex", "peso": 45, "min": 24, "max": 26},
+		{"especie": &"ankylomaza", "peso": 10, "min": 24, "max": 26},
+	],
+}
+## Campos de Ceniza (25–27): hierba de ceniza. Dracobeast común; Arctodus, Carnopress y Uthabite, menos;
+## Angusurus, raro, solo en el parche escondido tras las rocas de la izquierda.
+const TABLA_CAMPOS: Dictionary = {
+	COMUN: [
+		{"especie": &"dracobeast", "peso": 40, "min": 25, "max": 27},
+		{"especie": &"arctodus", "peso": 20, "min": 25, "max": 27},
+		{"especie": &"carnopress", "peso": 20, "min": 25, "max": 27},
+		{"especie": &"uthabite", "peso": 20, "min": 25, "max": 27},
+	],
+	"escondido": [
+		{"especie": &"dracobeast", "peso": 35, "min": 25, "max": 27},
+		{"especie": &"arctodus", "peso": 20, "min": 25, "max": 27},
+		{"especie": &"carnopress", "peso": 20, "min": 25, "max": 27},
+		{"especie": &"uthabite", "peso": 15, "min": 25, "max": 27},
+		{"especie": &"angusurus", "peso": 10, "min": 26, "max": 27},
+	],
+}
+
 const TABLA_DUNAS: Dictionary = {
 	COMUN: [
 		{"especie": &"phorusrhacos", "peso": 35, "min": 20, "max": 22},
@@ -195,6 +221,8 @@ const TABLAS: Dictionary = {
 	"dunas_blancas": TABLA_DUNAS,
 	"oasis_hueso": TABLA_OASIS,
 	"canon_huesos": TABLA_CANON,
+	"forja_obsidiana": TABLA_FORJA,
+	"campos_de_ceniza": TABLA_CAMPOS,
 }
 
 const PARCHES: Dictionary = {
@@ -209,6 +237,8 @@ const PARCHES: Dictionary = {
 	"risco_sendero": {"rocas": Rect2i(22, 2, 2, 2)},
 	# El matorral de arriba a la izquierda, escondido detrás de la carpa de los nómadas.
 	"dunas_blancas": {"escondido": Rect2i(3, 4, 7, 4)},
+	# La hierba de ceniza de la izquierda, escondida detrás de las rocas.
+	"campos_de_ceniza": {"escondido": Rect2i(6, 11, 4, 3)},
 }
 
 
