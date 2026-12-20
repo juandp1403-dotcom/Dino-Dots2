@@ -106,6 +106,14 @@ static func _aletear(ave: Sprite2D, segundos: float) -> Tween:
 ## Baja a recoger al jugador y se lo lleva hacia arriba; luego, el cambio de mapa con el jugador en el punto
 ## de llegada del lugar.
 static func despegar(nivel: Node2D, lugar: StringName) -> void:
+	await recoger(nivel)
+	EstadoJuego.punto_entrada = MapaMundo.punto_aterrizaje(lugar)
+	EstadoJuego.llega_volando = true
+	await Transicion.cambiar_escena(MapaMundo.escena_de(lugar))
+
+
+## El pterosaurio baja, agarra al jugador y sube con él hasta salir de la pantalla (también lo usa la vuelta a casa).
+static func recoger(nivel: Node2D) -> void:
 	var jugador: Jugador = nivel.jugador
 	jugador.bloqueado = true
 	jugador.colocar(jugador.casilla, Vector2i.DOWN)
@@ -133,9 +141,6 @@ static func despegar(nivel: Node2D, lugar: StringName) -> void:
 	subida.tween_property(ave, "position", pies - Vector2(0, ALTURA * 1.4), 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await subida.finished
 	aleteo.kill()
-	EstadoJuego.punto_entrada = MapaMundo.punto_aterrizaje(lugar)
-	EstadoJuego.llega_volando = true
-	await Transicion.cambiar_escena(MapaMundo.escena_de(lugar))
 
 
 ## En el mapa de llegada: el dino entra desde arriba con el jugador colgado, lo deja en su sitio y se va.

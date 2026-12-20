@@ -135,6 +135,7 @@ const GRIETAS_LAVA: Array[Vector2] = [
 	Vector2(210, 40), Vector2(260, 70), Vector2(300, 110), Vector2(345, 95), Vector2(420, 20), Vector2(280, 130),
 ]
 const CASILLA_CUEVA: Vector2i = Vector2i(3, 4)
+const RUTA_VUELO_A_CASA: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 
 @onready var rufina: Npc = $Entidades/Rufina
 @onready var harry: Npc = $Entidades/Harry
@@ -339,7 +340,9 @@ func dar_trofeo() -> void:
 	await lumbre.decir(Array(TEXTOS_LUMBRE_OCHO))
 	_abrir_cueva()
 	await _senales_de_humo()
-	jugador.bloqueado = false
+	# Escena 7 (Hito 28): el pterosaurio recoge al jugador y lo lleva de noche a Velecium, siguiendo el humo.
+	await Vuelo.recoger(self)
+	await Transicion.cambiar_escena(RUTA_VUELO_A_CASA)
 
 
 ## Las ocho piedritas rojas de los trofeos brillan a la vez alrededor del jugador y se apagan.

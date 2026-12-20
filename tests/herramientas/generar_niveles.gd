@@ -151,6 +151,8 @@ const NIVELES: Array[Dictionary] = [
 			"Cueva": [Vector2i(9, 5), Vector2i.DOWN],
 			"Tienda": [Vector2i(20, 13), Vector2i.DOWN],
 			"Sur": [Vector2i(14, 18), Vector2i.UP],
+			# La vuelta a casa (Hito 28): el vuelo baja junto a la hoguera, delante de la madre.
+			"Hoguera": [Vector2i(17, 13), Vector2i.DOWN],
 		},
 		"salidas": {
 			"PuertaCueva": [Vector2i(8, 4), RUTA_VELECIUM_CUEVA, "Sur"],
@@ -165,6 +167,8 @@ const NIVELES: Array[Dictionary] = [
 			"VecinaTejedora": [Vector2i(4, 8), "vecina_tejedora", Vector2i.DOWN, "Vecina tejedora"],
 			"NinoConMocos": [Vector2i(12, 12), "nino_con_mocos", Vector2i.RIGHT, "Niño"],
 			"VecinoSalida": [Vector2i(15, 18), "vecino_de_la_salida", Vector2i.UP, "Vecino"],
+			# Solo mientras llama con señales de humo (velecium.gd); si no, está en la cueva.
+			"Madre": [Vector2i(17, 11), "madre", Vector2i.LEFT, "Madre"],
 		},
 		# La punta de la yurta grande (tests/herramientas/techos_dd2.py): encima del jugador.
 		"techos": [Rect2i(20, 7, 5, 1)],

@@ -7,6 +7,9 @@ extends Nivel
 ##   HierbaAlta (TileMapLayer, oculta)  casillas donde salen salvajes (letra `w` en generar_niveles.gd)
 ## Los salvajes de cada mapa están en `Salvajes.TABLAS[<nombre de la escena>]`.
 
+## El dino de VOLAR dejó al jugador en el mapa (llegó volando) y se fue.
+signal aterrizado
+
 const TEXTO_VUELVE_DERROTADO: String = "Tus dinos estaban agotados. Ya descansaron, ¡ten más cuidado!"
 const RUTA_RETRATO: String = "res://assets/sprites/personajes/retratos/%s.png"
 ## La nieve que salta al pisar la hierba alta.
@@ -55,7 +58,13 @@ func _ready() -> void:
 			jugador.montar(false)   # llegó nadando (o se guardó en el agua)
 	if EstadoJuego.llega_volando:
 		EstadoJuego.llega_volando = false
-		Vuelo.aterrizar(self)
+		_aterrizar()
+
+
+## Llegando con VOLAR: el dino deja al jugador y se va; entonces avisa (`aterrizado`).
+func _aterrizar() -> void:
+	await Vuelo.aterrizar(self)
+	aterrizado.emit()
 
 
 ## VOLAR desde el menú del equipo (Vuelo): el dino se lleva al jugador al lugar elegido del Mapa.

@@ -7,6 +7,7 @@ extends PruebaNivel
 const ESCENA_RISCO: String = "res://scenes/niveles/risco_fumarolas.tscn"
 const ESCENA_CIUDAD: String = "res://scenes/niveles/ciudad_ceniza.tscn"
 const ESCENA_TERMAS: String = "res://scenes/niveles/termas_del_vapor.tscn"
+const ESCENA_VUELO: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 const RUTA_PRUEBA: String = "user://prueba_ciudad_ceniza.json"
 const LUMBRE: Vector2i = Vector2i(16, 5)
 
@@ -110,11 +111,19 @@ func _guerreros() -> void:
 func _lumbre() -> void:
 	_fuerza(true)
 	await _hablar_desde(Vector2i(15, 5), Vector2i.RIGHT)
-	comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "Se vence a Lumbre")
-	await _hasta_libre()
+	comprobar(await _jugar_combate(&"resultados_entrenadores", true) == [MotorCombate.Resultado.VICTORIA], "Se vence a Lumbre")
+	await _hasta_el_vuelo()
 	comprobar(estado.bandera(&"lider_lumbre_vencida") and estado.cantidad_objeto(Objetos.BRASA_ETERNA) == 1,
 		"Lumbre da la Brasa eterna")
 	comprobar(estado.bandera(&"senales_de_humo_vistas"), "Se ven las señales de humo del norte")
+	comprobar(current_scene != null and current_scene.scene_file_path == ESCENA_VUELO,
+		"Después, el pterosaurio lleva al jugador a casa (prueba_vuelta_a_casa)")
+	current_scene.queue_free()
+	current_scene = null
+	await _esperar(func() -> bool: return not transicion.ocupada)
+	estado.punto_entrada = &"Sur"
+	await _cargar_nivel(ESCENA_CIUDAD)
+	nivel.prob_encuentro = 0
 	comprobar(nivel.get_node("Fondo").texture == TexturaHD.cargar(nivel.RUTA_CON_CUEVA), "Se ve la cueva de los cristales")
 	comprobar((nivel.get_node("Obstaculos") as TileMapLayer).get_cell_source_id(nivel.CASILLA_CUEVA) == -1,
 		"La boca de la cueva ya no es roca")
@@ -138,6 +147,18 @@ func _termas_sin_lumbre() -> void:
 
 func _texto() -> String:
 	return _texto_dialogo().replace("\n", " ")
+
+
+## Pasa los diálogos del trofeo y de las señales de humo hasta que empieza la cinemática del vuelo.
+func _hasta_el_vuelo() -> void:
+	for i: int in 9000:
+		if current_scene != null and current_scene.scene_file_path == ESCENA_VUELO and not transicion.ocupada:
+			break
+		var combate: Node = current_scene.get_node_or_null("PantallaCombate") if is_instance_valid(current_scene) else null
+		if dialogo.activo or combate != null:
+			await _tocar(&"aceptar")
+		await process_frame
+	await _fisica(2)
 
 
 func _hasta_libre() -> void:

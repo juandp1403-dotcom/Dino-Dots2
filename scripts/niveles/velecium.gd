@@ -2,6 +2,10 @@ extends NivelDD2
 ## Mapa 1 · Pueblo Velecium, la ladera nevada (mundo.md 8.1; historia.md, escenas 1 y 5).
 ## El tipo raro espera al jugador a la salida de su cueva. El vecino no deja bajar a la tundra sin un
 ## dino. La hoguera del pueblo está casi apagada: los Tizones se llevaron la leña.
+## Hito 28 (historia.md, capítulo 5, escena 7): tras vencer a Lumbre, la madre llama con señales de humo. Aviva la
+## hoguera y la tapa y destapa con una piel mojada. Si el jugador llega con el vuelo de la cinemática (de noche,
+## junto a la hoguera), ella quita la piel y habla sola; si llega andando, espera a que le hablen. Cuenta lo de
+## Sekita, marca Pueblo Espejismo en el Mapa y vuelve a la cueva (amanece).
 
 const TEXTOS_TIPO_RARO_CHICO: Array[String] = [
 	"¡Venga, tonto! ¿A que hasta ahora sales?",
@@ -27,19 +31,71 @@ const RUTA_TIPO_RARO: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.
 const CASILLA_HOGUERA: Vector2 = Vector2(15, 11)
 const CASILLA_VECINO_APARTADO: Vector2i = Vector2i(16, 18)
 
+const BANDERA_HUMO: StringName = &"senales_de_humo_vistas"
+const BANDERA_VUELTA: StringName = &"vuelta_a_casa"
+## Donde baja la cinemática del vuelo a casa (VueloACasa.PUNTO_LLEGADA).
+const PUNTO_HOGUERA: StringName = &"Hoguera"
+const NOCHE: Color = Color(0.42, 0.45, 0.7)
+## El fuego en el dibujo (casillas 13-16 × 10-11), en píxeles del mapa; la piel levantada, junto a la madre, y
+## después tirada sobre la leña de al lado.
+const FUEGO: Vector2 = Vector2(240, 172)
+const PIEL_ARRIBA: Vector2 = Vector2(262, 160)
+const PIEL_EN_EL_SUELO: Vector2 = Vector2(264, 151)
+const TEXTOS_MADRE_INICIO: Dictionary[String, Array] = {
+	"hombre": ["Vaya, ya tienes los premios de cada líder.", "¡Me impresionas, hijo!", "¡Estoy orgullosa de ti!",
+			"Bien, te contaré algo…"],
+	"mujer": ["Vaya, ya tienes los premios de cada líder.", "¡Me impresionas, hija!", "¡Estoy orgullosa de ti!",
+			"Bien, te contaré algo…"],
+}
+const TEXTOS_MADRE_SEKITA: Array[String] = [
+	"Hace miles de años vivió un hombre al que llamaban el profesor Sekita. Estudiaba a los dinos… pero no los quería. Los quería para él.",
+	"Primero quiso un dino. Luego todos. Luego las bestias. Y cuanto más tenía, más le faltaba.",
+	"En la cima de un volcán le quitó su bestia a un muchacho, y con ella rompió el mundo. Lo que él guardaba para sí lo pagaron todos: la lava, la ceniza, el invierno.",
+	"Hasta que Arctodus se levantó, solo. No quería su poder ni su trono. Solo quería que los suyos vivieran libres.",
+	"Ese día se acabó su reinado. Pero Sekita no supo soltar ni eso: escondió parte de su energía en unos cristales.",
+	"Mientras esa energía duerma, nunca se irá. Por eso los premios de las tribus llevan una piedra de esos cristales. Cada tribu guarda una.",
+	"Si se juntan todos y se llevan a Pueblo Espejismo, la energía despierta… y se le puede vencer de una vez.",
+	"Mi madre me lo contó junto a esta misma hoguera. Creí que nunca tendría que contártelo a ti.",
+]
+const TEXTO_SACA_MAPA: String = "(Mamá saca tu MAPA y marca un punto entre los volcanes.)"
+const TEXTO_AQUI: String = "Aquí. Ve con cuidado."
+const TEXTO_MARCADO: String = "¡PUEBLO ESPEJISMO quedó marcado en tu MAPA!"
+const TEXTO_MADRE_FINAL: Dictionary[String, String] = {
+	"hombre": "Ve, hijo, y libera por fin a este mundo…",
+	"mujer": "Ve, hija, y libera por fin a este mundo…",
+}
+
 @onready var tipo_raro: Npc = $Entidades/TipoRaro
 @onready var vecina: Npc = $Entidades/VecinaTejedora
 @onready var nino: Npc = $Entidades/NinoConMocos
 @onready var vecino: Npc = $Entidades/VecinoSalida
+@onready var madre: Npc = $Entidades/Madre
+
+var _piel: Sprite2D
+var _tapando: Tween
+var _humo: Node2D
 
 
 func _ready() -> void:
+	var con_cinematica: bool = EstadoJuego.llega_volando and EstadoJuego.punto_entrada == PUNTO_HOGUERA
 	super()
 	var atmosfera: AtmosferaNivel = AtmosferaNivel.new()
 	add_child(atmosfera)
 	atmosfera.configurar(AtmosferaNivel.Bioma.TUNDRA, Rect2(Vector2.ZERO, Vector2(480, 320)))
-	# La hoguera casi apagada: una luz pequeña y débil.
-	atmosfera.agregar_luz_fuego(CASILLA_HOGUERA * Jugador.TAM_CASILLA, 14.0)
+	# La hoguera casi apagada: una luz pequeña y débil. Cuando mamá llama con humo, la aviva.
+	var llama: bool = madre_llama()
+	atmosfera.agregar_luz_fuego(CASILLA_HOGUERA * Jugador.TAM_CASILLA, 30.0 if llama else 14.0)
+	if llama:
+		_hacer_humo()
+		madre.accion = func(_j: Node) -> void: await _escena_madre(false)
+		if con_cinematica:
+			var noche: CanvasModulate = CanvasModulate.new()
+			noche.name = "Noche"
+			noche.color = NOCHE
+			add_child(noche)
+			_madre_al_aterrizar()
+	else:
+		_quitar(madre)
 	nino.textos = PackedStringArray([TEXTO_NINO])
 	vecina.accion = _hablar_vecina
 	vecino.accion = _hablar_vecino
@@ -91,3 +147,120 @@ func _quitar(npc: Npc) -> void:
 	npc.visible = false
 	npc.process_mode = Node.PROCESS_MODE_DISABLED
 	npc.colocar(Vector2i(-4, -4), Vector2i.DOWN)
+
+
+# ------------------------------------------------------------------ LA VUELTA A CASA (Hito 28)
+
+## Mamá llama con humo: se vieron las señales desde Ciudad Ceniza y aún no se ha vuelto a casa.
+static func madre_llama() -> bool:
+	return EstadoJuego.bandera(BANDERA_HUMO) and not EstadoJuego.bandera(BANDERA_VUELTA)
+
+
+## La hoguera viva (brasas) y la piel mojada: mamá la levanta tres veces (tres bocanadas) y la vuelve a poner.
+func _hacer_humo() -> void:
+	_humo = Node2D.new()
+	_humo.name = "Humo"
+	_humo.z_index = 6
+	add_child(_humo)
+	var brasas: CPUParticles2D = CPUParticles2D.new()
+	brasas.texture = EscenaViva.textura_punto()
+	brasas.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	brasas.position = FUEGO + Vector2(0, 4)
+	brasas.amount = 14
+	brasas.lifetime = 1.2
+	brasas.preprocess = 1.2
+	brasas.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	brasas.emission_rect_extents = Vector2(8, 2)
+	brasas.direction = Vector2.UP
+	brasas.spread = 24.0
+	brasas.gravity = Vector2(2, -6)
+	brasas.initial_velocity_min = 12.0
+	brasas.initial_velocity_max = 26.0
+	brasas.scale_amount_min = 0.2
+	brasas.scale_amount_max = 0.34
+	var degradado: Gradient = Gradient.new()
+	degradado.set_color(0, Color(1.8, 1.2, 0.5))
+	degradado.set_color(1, Color(0.9, 0.25, 0.1, 0.0))
+	brasas.color_ramp = degradado
+	var aditivo: CanvasItemMaterial = CanvasItemMaterial.new()
+	aditivo.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	brasas.material = aditivo
+	_humo.add_child(brasas)
+	_piel = Sprite2D.new()
+	_piel.name = "PielMojada"
+	_piel.texture = load("res://assets/sprites/mapas/objetos/piel_mojada.png")
+	_piel.position = FUEGO
+	_piel.scale = Vector2(1.3, 1.3)
+	_piel.z_index = 5
+	add_child(_piel)
+	_tapando = create_tween().set_loops()
+	for i: int in 3:
+		_tapando.tween_property(_piel, "position", PIEL_ARRIBA, 0.18).set_trans(Tween.TRANS_SINE)
+		_tapando.tween_callback(_bocanada)
+		_tapando.tween_interval(0.35)
+		_tapando.tween_property(_piel, "position", FUEGO, 0.18).set_trans(Tween.TRANS_SINE)
+		_tapando.tween_interval(0.3)
+	_tapando.tween_interval(1.6)
+
+
+func _bocanada() -> void:
+	var nube: Sprite2D = Sprite2D.new()
+	nube.texture = EscenaViva.textura_humo()
+	nube.position = FUEGO + Vector2(randf_range(-2, 2), -6)
+	nube.scale = Vector2.ONE * 14.0
+	nube.modulate = Color(0.92, 0.92, 0.95, 0.0)
+	_humo.add_child(nube)
+	var sube: Tween = nube.create_tween().set_parallel()
+	sube.tween_property(nube, "position:y", nube.position.y - 48.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	sube.tween_property(nube, "position:x", nube.position.x + 10.0, 2.4)
+	sube.tween_property(nube, "scale", nube.scale * 2.0, 2.4)
+	sube.tween_property(nube, "modulate:a", 0.9, 0.3)
+	sube.chain().tween_property(nube, "modulate:a", 0.0, 0.7)
+	sube.chain().tween_callback(nube.queue_free)
+
+
+## Con la cinemática, la escena empieza sola cuando el dino deja al jugador junto a la hoguera.
+func _madre_al_aterrizar() -> void:
+	await aterrizado
+	await _escena_madre(true)
+
+
+## Historia.md, escena 7: mamá quita la piel, cuenta lo de Sekita y marca Pueblo Espejismo en el Mapa. Luego
+## vuelve a la cueva (si era de noche, amanece).
+func _escena_madre(sola: bool) -> void:
+	jugador.bloqueado = true
+	_tapando.kill()
+	var quita: Tween = create_tween()
+	quita.tween_property(_piel, "position", PIEL_ARRIBA, 0.18)
+	quita.tween_property(_piel, "position", PIEL_EN_EL_SUELO, 0.35).set_trans(Tween.TRANS_QUAD) \
+		.set_ease(Tween.EASE_IN)
+	quita.parallel().tween_property(_piel, "rotation", 0.3, 0.35)
+	await quita.finished
+	# Sobre la leña, por debajo de la gente.
+	_piel.z_index = 0
+	move_child(_piel, $Entidades.get_index())
+	if sola:
+		await get_tree().create_timer(0.3).timeout
+		await madre.caminar(Vector2i.DOWN)
+		madre.mirar(Vector2i.DOWN)
+		jugador.colocar(jugador.casilla, Vector2i.UP)
+	var personaje: String = "mujer" if EstadoJuego.personaje_visible() == "mujer" else "hombre"
+	await madre.mostrar_emote(&"corazon", 0.8)
+	await madre.decir(TEXTOS_MADRE_INICIO[personaje])
+	await madre.decir(TEXTOS_MADRE_SEKITA)
+	await Dialogo.decir(TEXTO_SACA_MAPA)
+	await madre.decir(TEXTO_AQUI)
+	EstadoJuego.poner_bandera(MapaMundo.BANDERA_ESPEJISMO)
+	Sonido.efecto(&"objeto")
+	await Dialogo.decir(TEXTO_MARCADO)
+	await madre.decir(TEXTO_MADRE_FINAL[personaje])
+	EstadoJuego.poner_bandera(BANDERA_VUELTA)
+	await Transicion.a_negro()
+	for nombre: String in ["Noche", "Humo", "PielMojada"]:
+		var nodo: Node = get_node_or_null(nombre)
+		if nodo != null:
+			remove_child(nodo)
+			nodo.queue_free()
+	_quitar(madre)
+	await Transicion.desde_negro()
+	jugador.bloqueado = false

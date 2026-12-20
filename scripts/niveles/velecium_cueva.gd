@@ -16,6 +16,8 @@ const TEXTOS_MAPA_CHICA: Array[String] = [
 ]
 const TEXTO_RECIBE_MAPA: String = "¡Recibiste el MAPA!"
 const TEXTO_SIGUIENTES: String = "Los Tizones… Ten cuidado ahí fuera. Y vuelve antes de que se apague el fuego."
+## Después de la vuelta a casa (Hito 28; historia.md, capítulo 5, escena 7).
+const TEXTO_ESPEJISMO: String = "Pueblo Espejismo está entre los volcanes, tras la cueva de los cristales de Ciudad Ceniza. Lleva los premios de todos los líderes."
 const PUNTO_JUNTO_MADRE: StringName = &"JuntoMadre"
 const CASILLA_FOGATA: Vector2 = Vector2(10, 5)
 
@@ -32,6 +34,11 @@ func _ready() -> void:
 	atmosfera.configurar(AtmosferaNivel.Bioma.TUNDRA, Rect2(Vector2.ZERO, Vector2(240, 160)))
 	atmosfera.agregar_luz_fuego(CASILLA_FOGATA * Jugador.TAM_CASILLA, 18.0)
 	madre.accion = _hablar_madre
+	# Mientras llama con señales de humo, la madre está fuera, en la hoguera del pueblo (velecium.gd).
+	if EstadoJuego.bandera(&"senales_de_humo_vistas") and not EstadoJuego.bandera(&"vuelta_a_casa"):
+		madre.visible = false
+		madre.process_mode = Node.PROCESS_MODE_DISABLED
+		madre.colocar(Vector2i(-4, -4), Vector2i.DOWN)
 	recibir_derrotado(madre)
 
 
@@ -48,6 +55,8 @@ func _hablar_madre(_jugador: Node) -> void:
 		Sonido.efecto(&"objeto")
 		await Dialogo.decir(TEXTO_RECIBE_MAPA)
 		await madre.decir(textos[2])
+	elif EstadoJuego.bandera(&"vuelta_a_casa"):
+		await madre.decir(TEXTO_ESPEJISMO)
 	else:
 		await madre.decir(TEXTO_SIGUIENTES)
 	await curar()

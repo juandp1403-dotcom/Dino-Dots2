@@ -1,0 +1,206 @@
+extends Node2D
+## Historia.md, capítulo 5, escena 7 (Hito 28): el vuelo a casa. De noche y rápido, el pterosaurio del Vuelo
+## lleva al jugador hacia el norte siguiendo las nubecitas de humo de mamá. Debajo pasan los mapas de verdad
+## de cada zona, en orden inverso al viaje (volcanes, desierto, ríos, bosque y tundra), vistos desde lo alto y
+## a oscuras: solo brillan la lava y, al final, la hoguera de Velecium, de donde sale el humo. Termina sobre la
+## hoguera y el vuelo baja en Velecium (`Vuelo.aterrizar`), donde espera la madre.
+
+const VELECIUM: String = "res://scenes/niveles/velecium.tscn"
+const PUNTO_LLEGADA: StringName = &"Hoguera"
+const RUTA_MAPA: String = "res://assets/sprites/mapas/%s.png"
+## De norte (arriba) a sur: el vuelo empieza abajo, en Ciudad Ceniza, y sube.
+const MAPAS: PackedStringArray = ["velecium", "deshielo", "bosque_hondo_1", "rio_grande", "dunas_blancas",
+		"campos_de_ceniza", "ciudad_ceniza"]
+## Cada mapa (480×320) se ve entero en la pantalla: a la mitad.
+const ESCALA: float = 0.5
+const ALTO: float = 160.0
+const SEGUNDOS: float = 10.0
+const NOCHE: Color = Color(0.3, 0.33, 0.56)
+## La hoguera de Velecium (casillas 13-16 × 10-11) en la tira.
+const HOGUERA: Vector2 = Vector2(120, 86)
+## Las grietas de lava de Ciudad Ceniza (CiudadCeniza.GRIETAS_LAVA), en píxeles de su mapa.
+const LAVA: Array[Vector2] = [Vector2(210, 40), Vector2(260, 70), Vector2(300, 110), Vector2(345, 95), Vector2(420, 20),
+		Vector2(280, 130)]
+## Dónde va el pterosaurio en la pantalla (sus pies, con el jugador colgado).
+const SITIO_AVE: Vector2 = Vector2(120, 128)
+
+signal termino
+
+var suelo: Node2D
+var ave: Sprite2D
+var _cielo: CanvasLayer
+var _sombra: Sprite2D
+var _reloj: float = 0.0
+var _humo_cada: float = 0.0
+
+
+func _ready() -> void:
+	Sonido.musica(&"intro_invierno")
+	Sonido.ambiente(&"viento")
+	_poner_suelo()
+	var noche: CanvasModulate = CanvasModulate.new()
+	noche.color = NOCHE
+	add_child(noche)
+	_cielo = CanvasLayer.new()
+	_cielo.layer = 1
+	add_child(_cielo)
+	_poner_ave()
+	_poner_viento()
+	_volar()
+
+
+func _process(delta: float) -> void:
+	_reloj += delta
+	if ave != null:
+		ave.position.x = SITIO_AVE.x + sin(_reloj * 1.7) * 6.0
+		ave.position.y = SITIO_AVE.y + sin(_reloj * 2.3) * 2.0
+		ave.rotation = cos(_reloj * 1.7) * 0.05
+		_sombra.position = ave.position + Vector2(10, 18)
+	# Las señales de mamá: de tres en tres, desde la hoguera (o desde el borde de arriba mientras no se ve).
+	_humo_cada -= delta
+	if _humo_cada <= 0.0:
+		_humo_cada = 2.2
+		_tanda_de_humo()
+
+
+## Los mapas de cada zona, uno encima del otro; el primero (Velecium) arriba.
+func _poner_suelo() -> void:
+	suelo = Node2D.new()
+	suelo.name = "Suelo"
+	suelo.position.y = -ALTO * (MAPAS.size() - 1)
+	add_child(suelo)
+	for i: int in MAPAS.size():
+		var mapa: Sprite2D = Sprite2D.new()
+		mapa.name = MAPAS[i]
+		mapa.texture = TexturaHD.cargar(RUTA_MAPA % MAPAS[i])
+		TexturaHD.filtrar(mapa)
+		mapa.centered = false
+		mapa.scale = Vector2(ESCALA, ESCALA)
+		mapa.position.y = ALTO * i
+		suelo.add_child(mapa)
+	var ciudad: float = ALTO * (MAPAS.size() - 1)
+	for grieta: Vector2 in LAVA:
+		_luz(Vector2(0, ciudad) + grieta * ESCALA, Color("#FF5A1E"), 0.5, 1.1)
+	_luz(HOGUERA, Color("#FF9840"), 1.0, 1.4)
+	# Bancos de nubes de noche sobre cada cambio de zona: tapan la costura entre un mapa y otro.
+	for i: int in range(1, MAPAS.size()):
+		for j: int in 11:
+			var nube: Sprite2D = Sprite2D.new()
+			nube.texture = EscenaViva.textura_humo()
+			nube.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			nube.position = Vector2(-20.0 + j * 28.0 + randf_range(-6, 6), ALTO * i + randf_range(-7, 7))
+			nube.scale = Vector2(randf_range(52, 70), randf_range(34, 46))
+			nube.rotation = randf_range(-0.3, 0.3)
+			nube.self_modulate = Color(0.78, 0.8, 0.92, 0.95)
+			suelo.add_child(nube)
+			nube.create_tween().tween_property(nube, "position:x", nube.position.x - 30.0, SEGUNDOS)
+
+
+func _luz(sitio: Vector2, color: Color, energia: float, tamano: float) -> void:
+	var luz: PointLight2D = PointLight2D.new()
+	var degradado: Gradient = Gradient.new()
+	degradado.set_color(0, Color.WHITE)
+	degradado.set_color(1, Color(1, 1, 1, 0))
+	var textura: GradientTexture2D = GradientTexture2D.new()
+	textura.gradient = degradado
+	textura.fill = GradientTexture2D.FILL_RADIAL
+	textura.fill_from = Vector2(0.5, 0.5)
+	textura.fill_to = Vector2(1.0, 0.5)
+	textura.width = 48
+	textura.height = 48
+	luz.texture = textura
+	luz.texture_scale = tamano
+	luz.color = color
+	luz.energy = energia
+	luz.position = sitio
+	suelo.add_child(luz)
+	var tiembla: Tween = luz.create_tween().set_loops()
+	tiembla.tween_property(luz, "energy", energia * 0.75, randf_range(0.12, 0.2))
+	tiembla.tween_property(luz, "energy", energia, randf_range(0.12, 0.2))
+
+
+## El pterosaurio de espaldas (va hacia el norte) con el jugador colgado, y su sombra lejos, en el suelo.
+func _poner_ave() -> void:
+	_sombra = Sprite2D.new()
+	_sombra.texture = Vuelo.hoja()
+	TexturaHD.filtrar(_sombra)
+	_sombra.region_enabled = true
+	_sombra.region_rect = Rect2(Vuelo.LADO, 0, Vuelo.LADO, Vuelo.ALTO_DINO)
+	_sombra.scale = Vector2(0.45, 0.45)
+	_sombra.modulate = Color(0, 0, 0.05, 0.35)
+	_cielo.add_child(_sombra)
+	ave = Sprite2D.new()
+	ave.name = "Pterosaurio"
+	ave.texture = Vuelo.hoja()
+	TexturaHD.filtrar(ave)
+	ave.region_enabled = true
+	ave.region_rect = Rect2(Vuelo.LADO, 0, Vuelo.LADO, Vuelo.LADO)
+	ave.offset = Vector2(0, Vuelo.OFFSET.y + Vuelo.LADO / 2.0)
+	ave.position = SITIO_AVE
+	ave.modulate = Color(0.62, 0.66, 0.9)
+	_cielo.add_child(ave)
+	Vuelo._aletear(ave, SEGUNDOS + 2.0)
+
+
+## Rayas de viento que pasan hacia abajo: la velocidad.
+func _poner_viento() -> void:
+	var imagen: Image = Image.create(4, 32, false, Image.FORMAT_RGBA8)
+	for y: int in 32:
+		for x: int in 4:
+			imagen.set_pixel(x, y, Color(1, 1, 1, sin(PI * y / 31.0) * (1.0 if x in [1, 2] else 0.4)))
+	var raya: ImageTexture = ImageTexture.create_from_image(imagen)
+	raya.set_size_override(Vector2i(1, 8))
+	var viento: CPUParticles2D = CPUParticles2D.new()
+	viento.texture = raya
+	viento.position = Vector2(120, -10)
+	viento.amount = 18
+	viento.lifetime = 0.7
+	viento.preprocess = 0.7
+	viento.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	viento.emission_rect_extents = Vector2(130, 4)
+	viento.direction = Vector2.DOWN
+	viento.spread = 0.0
+	viento.gravity = Vector2.ZERO
+	viento.initial_velocity_min = 260.0
+	viento.initial_velocity_max = 340.0
+	viento.color = Color(0.8, 0.85, 1.0, 0.3)
+	_cielo.add_child(viento)
+
+
+## Tres bocanadas que suben de la hoguera y se abren. Mientras la hoguera está lejos, salen del borde de arriba,
+## pequeñas: es la columna que se ve a lo lejos.
+func _tanda_de_humo() -> void:
+	var sitio: Vector2 = suelo.position + HOGUERA
+	var lejos: bool = sitio.y < 14.0
+	sitio.y = maxf(sitio.y, 14.0)
+	for i: int in 3:
+		var nube: Sprite2D = Sprite2D.new()
+		nube.texture = EscenaViva.textura_humo()
+		nube.position = sitio + Vector2(randf_range(-3, 3), 0)
+		nube.scale = Vector2.ONE * (8.0 if lejos else 14.0)
+		nube.modulate = Color(0.72, 0.74, 0.84, 0.0)
+		_cielo.add_child(nube)
+		var sube: Tween = nube.create_tween().set_parallel()
+		sube.tween_property(nube, "position:y", sitio.y - 12.0, 1.8).set_delay(i * 0.4)
+		sube.tween_property(nube, "scale", nube.scale * 1.8, 1.8).set_delay(i * 0.4)
+		sube.tween_property(nube, "modulate:a", 0.85, 0.3).set_delay(i * 0.4)
+		sube.chain().tween_property(nube, "modulate:a", 0.0, 0.6)
+		sube.chain().tween_callback(nube.queue_free)
+
+
+func _volar() -> void:
+	Sonido.efecto(&"ataque_vuelo_veloz")
+	var viaje: Tween = create_tween()
+	viaje.tween_property(suelo, "position:y", 0.0, SEGUNDOS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await viaje.finished
+	await get_tree().create_timer(0.8).timeout
+	await terminar()
+
+
+## Baja en Velecium, en el punto junto a la hoguera.
+func terminar() -> void:
+	set_process(false)
+	EstadoJuego.punto_entrada = PUNTO_LLEGADA
+	EstadoJuego.llega_volando = true
+	termino.emit()
+	await Transicion.cambiar_escena(VELECIUM)

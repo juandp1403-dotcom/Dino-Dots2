@@ -156,7 +156,8 @@ const GUIA: Array[Array] = [
 	[&"risco_alcanzado", "Por la escalera de arriba de las Termas se sube al Risco de las Fumarolas.", &"fumarolas"],
 	[&"ciudad_ceniza_alcanzada", "En lo alto del Risco empieza el camino a Ciudad Ceniza.", &"fumarolas"],
 	[&"lider_lumbre_vencida", "En Ciudad Ceniza, vence a los guerreros de la Lava y a Lumbre en su terraza.", &"ciudad_ceniza"],
-	[&"vuelta_a_casa", "Señales de humo en el norte, sobre la tundra: es mamá. Vuela a casa. (Próximamente)", &"velecium"],
+	[&"vuelta_a_casa", "Señales de humo en el norte, sobre la tundra: es mamá. Vuelve a Velecium, a la hoguera.", &"velecium"],
+	[&"espejismo_alcanzado", "Lleva los premios de los líderes a Pueblo Espejismo, por la cueva de los cristales de Ciudad Ceniza. (Próximamente)", &"espejismo"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 
