@@ -157,6 +157,8 @@ func _hablar_guerrero(_j: Node, npc: Npc, datos: Array, texto_frio: String) -> v
 ## Nevra: sin fuego no lucha; con la leña en la mochila, la hoguera se enciende; después espera en el
 ## círculo de hielo a que el jugador venza a sus dos guerreros.
 func _hablar_nevra(_j: Node) -> void:
+	if await revancha_lider(nevra, NEVRA):
+		return
 	if not hoguera_encendida():
 		if tiene_lena():
 			await encender_hoguera()

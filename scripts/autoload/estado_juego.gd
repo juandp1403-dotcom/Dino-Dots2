@@ -204,6 +204,15 @@ func nombre_contraparte() -> String:
 
 
 ## Con quién se juega.
+## Hito 35 (el autor): tras ver un final (PantallaFinal), el protagonista y su madre visten la ropa de
+## Espejismo en todo el juego: la historia terminó y el mundo es libre.
+const BANDERA_FINAL_VISTO: StringName = &"final_visto"
+
+
+func traje_espejismo() -> bool:
+	return bandera(BANDERA_FINAL_VISTO)
+
+
 func personaje_visible() -> String:
 	return personaje
 

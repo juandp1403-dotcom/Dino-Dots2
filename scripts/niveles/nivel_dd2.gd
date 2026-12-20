@@ -323,6 +323,55 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 	return false
 
 
+# ------------------------------------------------------------------ POSTGAME (Hito 35)
+
+const BANDERA_SEKITA_VENCIDO: StringName = &"sekita_vencido"
+const TEXTO_PREMIO_ARRIBA: String = "Lo dejaste allá arriba, ¿verdad? Bien hecho. Hay cosas que pesan más de lo que brillan."
+const TEXTO_REVANCHA: String = "¿Revancha? Esta vez, con todo."
+const OPCIONES_REVANCHA: PackedStringArray = ["Sí", "No"]
+const TEXTO_SIN_REVANCHA: String = "Cuando quieras. Aquí estaré."
+const TEXTO_RETO_REVANCHA: String = "¡Con todo, entonces!"
+
+
+## Historia.md, capítulo 6, escena 5: vencido Sekita, empieza el postgame.
+static func postgame() -> bool:
+	return EstadoJuego.bandera(BANDERA_SEKITA_VENCIDO)
+
+
+## La última forma de una especie (evolucionando todas las veces que se pueda).
+static func ultima_evolucion(id: StringName) -> StringName:
+	var especie: DinoEspecie = Catalogo.obtener_especie(id)
+	while especie != null and especie.evoluciona() and Catalogo.existe_especie(especie.evoluciona_a):
+		especie = Catalogo.obtener_especie(especie.evoluciona_a)
+	return especie.id if especie != null else id
+
+
+## El equipo de la revancha: el mismo, todo en su última evolución y a nivel 30.
+static func equipo_revancha(equipo: Array) -> Array:
+	return equipo.map(func(par: Array) -> Array: return [ultima_evolucion(par[0]), Balance.NIVEL_MAXIMO])
+
+
+## La revancha de un líder ya vencido (`lider` = [bandera, equipo, textos]). Da monedas, no trofeo; se puede
+## repetir. Devuelve false si aún no es el postgame o el líder no está vencido (sigue su charla de siempre).
+func revancha_lider(npc: Npc, lider: Array) -> bool:
+	if not postgame() or not EstadoJuego.bandera(lider[0]):
+		return false
+	var dicho: StringName = StringName("%s_premio_arriba" % lider[0])
+	if not EstadoJuego.bandera(dicho):
+		await npc.decir(TEXTO_PREMIO_ARRIBA)
+		EstadoJuego.poner_bandera(dicho)
+	if await npc.preguntar(TEXTO_REVANCHA, OPCIONES_REVANCHA) != 0:
+		await npc.decir(TEXTO_SIN_REVANCHA)
+		return true
+	var bandera: StringName = StringName("%s_revancha" % lider[0])
+	EstadoJuego.poner_bandera(bandera, false)
+	var textos: Dictionary = (lider[2] as Dictionary).duplicate()
+	textos["reto"] = TEXTO_RETO_REVANCHA
+	npc.set_meta(&"ya_te_vio", true)
+	await luchar_entrenador(npc, bandera, equipo_revancha(lider[1]), textos, Balance.MONEDAS_LIDER, IaRival.MODO_LIDER)
+	return true
+
+
 static func _lista(valor: Variant) -> Array:
 	return (valor as Array).duplicate() if valor is Array else [valor]
 

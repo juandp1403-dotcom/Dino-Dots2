@@ -75,6 +75,11 @@ const TEXTOS_RIVAL_ADIOS: Array[String] = [
 	"Y si ves al fantasma, dile que yo también podía subir. Que no quise, nada más.",
 ]
 const TEXTO_RIVAL_ESPERANDO: String = "Tú sube, sube. Yo vigilo que no entre… nada."
+## Postgame: el rival se queda en el pueblo y se le puede retar cuando quieras.
+const TEXTO_RIVAL_POSTGAME: String = "¿Así que el fantasma era de verdad? …¿Y le ganaste? Vale. Vale, vale."
+const TEXTO_RIVAL_OTRA: String = "¿Otra? Ahora todos a nivel 30. Sin excusas."
+const OPCIONES_RIVAL: PackedStringArray = ["Sí", "No"]
+const TEXTO_RIVAL_NO: String = "Mejor. Así descanso… digo, así descansas tú."
 ## El rival espera junto a la boca de la cueva; las dos casillas de arena por las que hay que pasar.
 const SITIO_RIVAL: Vector2i = Vector2i(16, 18)
 const CAMINO_RIVAL: Array[Vector2i] = [Vector2i(14, 18), Vector2i(15, 18)]
@@ -147,7 +152,9 @@ func _preparar_rival() -> void:
 	rival.sprite.texture = rival.textura
 	rival.nombre = EstadoJuego.nombre_contraparte()
 	rival.colocar(SITIO_RIVAL, Vector2i.LEFT)
-	if EstadoJuego.bandera(BANDERA_RIVAL):
+	if EstadoJuego.bandera(BANDERA_RIVAL) and NivelDD2.postgame():
+		rival.accion = func(_j: Node) -> void: await revancha_rival()
+	elif EstadoJuego.bandera(BANDERA_RIVAL):
 		rival.accion = func(_j: Node) -> void: await rival.decir(TEXTO_RIVAL_ESPERANDO)
 	else:
 		rival.accion = func(_j: Node) -> void: await encuentro_rival()
@@ -182,6 +189,19 @@ func encuentro_rival() -> void:
 	jugador.bloqueado = false
 
 
+## Postgame: la revancha con el rival, las veces que quieras.
+func revancha_rival() -> void:
+	jugador.bloqueado = true
+	if not EstadoJuego.bandera(&"rival_postgame_hablado"):
+		await rival.decir(TEXTO_RIVAL_POSTGAME)
+		EstadoJuego.poner_bandera(&"rival_postgame_hablado")
+	if await rival.preguntar(TEXTO_RIVAL_OTRA, OPCIONES_RIVAL) == 0:
+		await _combate_rival(true)
+	else:
+		await rival.decir(TEXTO_RIVAL_NO)
+	jugador.bloqueado = false
+
+
 ## La dirección (de las cuatro) que más se acerca de `desde` a `hasta`.
 static func _hacia(desde: Vector2i, hasta: Vector2i) -> Vector2i:
 	var d: Vector2i = hasta - desde
@@ -210,8 +230,10 @@ static func evolucion_a(especie: StringName, nivel: int) -> StringName:
 
 
 ## Combate de la historia: si el jugador pierde no vuelve a curarse (el rival se queda igual); el equipo se cura.
-func _combate_rival() -> void:
+func _combate_rival(revancha: bool = false) -> void:
 	var equipo: Array = equipo_rival()
+	if revancha:
+		equipo = equipo.map(func(par: Array) -> Array: return [evolucion_a(par[0], Balance.NIVEL_MAXIMO), Balance.NIVEL_MAXIMO])
 	var rivales: Array[DinoInstancia] = []
 	for par: Array in equipo:
 		rivales.append(EstadoJuego.crear_dino(par[0], par[1]))

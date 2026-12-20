@@ -24,6 +24,9 @@ from dinos_hd_dd2 import fondo_magenta  # noqa: E402
 RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "objetos"
 HOJAS = {"vuelo_jugador": "vuelo_dino_chico_gemini.png", "vuelo_jugadora": "vuelo_dino_chica_gemini.png"}
+## Postgame (Hito 35): el mismo vuelo con la ropa de Espejismo (Gemini repintó solo la ropa).
+HOJAS.update({"vuelo_jugador_espejismo": "vuelo_dino_chico_espejismo_gemini.png",
+              "vuelo_jugadora_espejismo": "vuelo_dino_chica_espejismo_gemini.png"})
 ESCALA_HD = 4
 LADO, PIE = 64, 60
 ## Px HD por px del dibujo: el niño mide unos 240 px del dibujo y el jugador, unos 30 del juego (120 HD).
@@ -54,6 +57,9 @@ def main() -> None:
     lado_hd, pie_hd = LADO * ESCALA_HD, PIE * ESCALA_HD
     hechas = []
     for salida, archivo in HOJAS.items():
+        if not (ORIGEN / archivo).exists():
+            print(f"falta {archivo}")
+            continue
         dibujo = np.asarray(Image.open(ORIGEN / archivo).convert("RGB"))
         hoja = Image.new("RGBA", (lado_hd * 4, lado_hd), (0, 0, 0, 0))
         for indice, (col, fila) in enumerate(CUADROS):

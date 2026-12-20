@@ -197,6 +197,8 @@ func _ocultar(npc: Npc) -> void:
 # ------------------------------------------------------------------ AIRA
 
 func _hablar_aira(_j: Node) -> void:
+	if await revancha_lider(aira, AIRA):
+		return
 	if aira_vencida():
 		if not EstadoJuego.bandera(BANDERA_TROFEO):
 			await dar_trofeo()   # ganó, pero la entrega se cortó

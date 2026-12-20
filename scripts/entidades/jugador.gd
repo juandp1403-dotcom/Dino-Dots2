@@ -34,6 +34,9 @@ const TEXTURAS: Dictionary[String, Texture2D] = {
 	"hombre": preload("res://assets/sprites/personajes/jugador.png"),   # el chico de Dino-dots 2
 	"mujer": preload("res://assets/sprites/personajes/jugadora.png"),   # la chica de Dino-dots 2
 }
+## En el postgame (`EstadoJuego.traje_espejismo`), con la ropa de Espejismo.
+const RUTA_HOJA: String = "res://assets/sprites/personajes/%s.png"
+const HOJAS_ESPEJISMO: Dictionary[String, String] = {"hombre": "jugador_espejismo", "mujer": "jugadora_espejismo"}
 ## Reacciones en el mapa (tests/herramientas/reacciones_jugador_dd2.py): cuadros de 24×32 como los de caminar,
 ## filas FILA_SORPRESA y FILA_RETO (columnas: abajo, arriba, izquierda, derecha) y FILA_VICTORIA (4 cuadros).
 const REACCIONES: Dictionary[String, Texture2D] = {
@@ -101,7 +104,7 @@ var _tween_reaccion: Tween
 
 
 func _ready() -> void:
-	sprite.texture = TEXTURAS.get(EstadoJuego.personaje_visible(), TEXTURAS["hombre"])
+	sprite.texture = hoja_de_caminar()
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	# La hoja HD (cuatro veces más detalle a la misma medida) si la tiene: se le ven la cara y la ropa.
 	TexturaHD.usar_hd(sprite)
@@ -113,10 +116,27 @@ func _ready() -> void:
 	_mostrar_cuadro(0)
 
 
+## La hoja de caminar del personaje; en el postgame, la de Espejismo.
+static func hoja_de_caminar() -> Texture2D:
+	var quien: String = EstadoJuego.personaje_visible()
+	var espejismo: String = RUTA_HOJA % HOJAS_ESPEJISMO.get(quien, "jugador_espejismo")
+	if EstadoJuego.traje_espejismo() and ResourceLoader.exists(espejismo):
+		return load(espejismo)
+	return TEXTURAS.get(quien, TEXTURAS["hombre"])
+
+
+static func hoja_de_reacciones() -> Texture2D:
+	var quien: String = EstadoJuego.personaje_visible()
+	var espejismo: String = RUTA_HOJA % (HOJAS_ESPEJISMO.get(quien, "jugador_espejismo") + "_reacciones")
+	if EstadoJuego.traje_espejismo() and ResourceLoader.exists(espejismo):
+		return load(espejismo)
+	return REACCIONES.get(quien, REACCIONES["hombre"])
+
+
 func _crear_reaccion() -> void:
 	reaccion = Sprite2D.new()
 	reaccion.name = "Reaccion"
-	reaccion.texture = REACCIONES.get(EstadoJuego.personaje_visible(), REACCIONES["hombre"])
+	reaccion.texture = hoja_de_reacciones()
 	reaccion.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	reaccion.hframes = 4
 	reaccion.vframes = 3

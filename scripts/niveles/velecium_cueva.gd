@@ -21,6 +21,11 @@ const TEXTO_ESPEJISMO: String = "Pueblo Espejismo está entre los volcanes, tras
 const PUNTO_JUNTO_MADRE: StringName = &"JuntoMadre"
 const CASILLA_FOGATA: Vector2 = Vector2(10, 5)
 
+## Postgame: el mundo es libre; los líderes esperan revancha y Sekita, si ganó, sigue en la cima.
+const TEXTOS_POSTGAME: Array[String] = ["Me gusta cómo te queda la ropa de Espejismo. Pareces de allí.",
+		"Dicen que los líderes andan buscándote. Que quieren la revancha… con todo.",
+		"Ve, pero vuelve a cenar. Descansa un poco antes."]
+
 @onready var madre: Npc = $Entidades/Madre
 
 
@@ -34,6 +39,10 @@ func _ready() -> void:
 	atmosfera.configurar(AtmosferaNivel.Bioma.TUNDRA, Rect2(Vector2.ZERO, Vector2(240, 160)))
 	atmosfera.agregar_luz_fuego(CASILLA_FOGATA * Jugador.TAM_CASILLA, 18.0)
 	madre.accion = _hablar_madre
+	if EstadoJuego.traje_espejismo():
+		madre.textura = load("res://assets/sprites/personajes/madre_espejismo.png")
+		madre.sprite.texture = madre.textura
+		TexturaHD.usar_hd(madre.sprite)
 	# Mientras llama con señales de humo, la madre está fuera, en la hoguera del pueblo (velecium.gd).
 	if EstadoJuego.bandera(&"senales_de_humo_vistas") and not EstadoJuego.bandera(&"vuelta_a_casa"):
 		madre.visible = false
@@ -55,6 +64,8 @@ func _hablar_madre(_jugador: Node) -> void:
 		Sonido.efecto(&"objeto")
 		await Dialogo.decir(TEXTO_RECIBE_MAPA)
 		await madre.decir(textos[2])
+	elif EstadoJuego.traje_espejismo():
+		await madre.decir(TEXTOS_POSTGAME)
 	elif EstadoJuego.bandera(&"vuelta_a_casa"):
 		await madre.decir(TEXTO_ESPEJISMO)
 	else:

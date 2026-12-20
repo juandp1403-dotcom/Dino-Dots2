@@ -79,6 +79,8 @@ func olmo_vencido() -> bool:
 
 
 func _hablar_olmo(_j: Node) -> void:
+	if await revancha_lider(olmo, OLMO):
+		return
 	_dormitando = false
 	if olmo_vencido():
 		if not EstadoJuego.bandera(BANDERA_TROFEO):

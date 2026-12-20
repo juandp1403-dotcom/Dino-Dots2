@@ -29,11 +29,15 @@ from retratos_dd2 import a_mayoria, contorno  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 FUENTE = RAIZ / "arte" / "jugador" / "reacciones"
+## Postgame (Hito 35): las mismas poses con la ropa de Espejismo (Gemini repintó los dibujos del autor).
+FUENTE_ESPEJISMO = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion" / "Pj espejismo" / "reacciones"
 FILAS = ["sorpresa", "reto", "victoria"]
 CABEZA = {
     "jugadora": {"sorpresa": 177, "reto": 209, "victoria": 192},
     "jugador": {"sorpresa": 213, "reto": 219, "victoria": 224},
 }
+CABEZA["jugadora_espejismo"] = CABEZA["jugadora"]
+CABEZA["jugador_espejismo"] = CABEZA["jugador"]
 E = hd.ESCALA
 
 
@@ -72,7 +76,8 @@ def colocar(hoja: Image.Image, figura: np.ndarray, columna: int, fila: int, esca
 
 
 def hojas(personaje: str) -> tuple[Image.Image, Image.Image]:
-    dibujos = {fila: figuras(FUENTE / f"{personaje}_{fila}.png") for fila in FILAS}
+    fuente = FUENTE_ESPEJISMO if personaje.endswith("_espejismo") else FUENTE
+    dibujos = {fila: figuras(fuente / f"{personaje}_{fila}.png") for fila in FILAS}
     # Píxeles del juego por píxel de la imagen del autor, con la guardia de frente como medida.
     base = ALTO_FIGURA / dibujos["reto"][0].shape[0]
     normal = Image.new("RGBA", (CUADRO[0] * 4, CUADRO[1] * 3))
@@ -91,7 +96,8 @@ def main() -> None:
     if "--vista" in sys.argv:
         vista = Path(sys.argv[sys.argv.index("--vista") + 1])
         vista.mkdir(parents=True, exist_ok=True)
-    for personaje in CABEZA:
+    pedidos = [n for n in sys.argv[1:] if n in CABEZA] or list(CABEZA)
+    for personaje in pedidos:
         normal, grande = hojas(personaje)
         for carpeta, imagen in (("sprites", normal), ("sprites_hd", grande)):
             ruta = RAIZ / "assets" / carpeta / "personajes" / f"{personaje}_reacciones.png"

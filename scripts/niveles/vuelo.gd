@@ -73,7 +73,11 @@ static func impedimento(nivel: Node) -> String:
 
 
 static func hoja() -> Texture2D:
-	return TexturaHD.cargar(HOJAS.get(EstadoJuego.personaje_visible(), HOJAS["hombre"]))
+	var ruta: String = HOJAS.get(EstadoJuego.personaje_visible(), HOJAS["hombre"])
+	var espejismo: String = ruta.replace(".png", "_espejismo.png")
+	if EstadoJuego.traje_espejismo() and ResourceLoader.exists(espejismo):
+		ruta = espejismo
+	return TexturaHD.cargar(ruta)
 
 
 ## El pterosaurio con el jugador colgado (o sin él, con `solo_dino`), en el cuadro `cuadro`.
