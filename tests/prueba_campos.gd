@@ -2,7 +2,7 @@ extends PruebaNivel
 ## Hito 23 (Dino-dots 2): Campos de Ceniza (historia.md, capítulo 5, escena 1; mundo.md 12, mapa 1). Vencido
 ## Óxido, se sale de la Forja por el este. Llanura gris con ceniza, fumarolas que echan vapor y grietas de lava
 ## que laten. El Bañista, la Excursionista y el Guardián de la lava retan de paso. Tres parches de hierba de
-## ceniza; Angusurus, raro, solo en el escondido. Al este, las Termas del Vapor (próximamente).
+## ceniza; Angusurus, raro, solo en el escondido. Al este, las Termas del Vapor.
 
 const ESCENA_FORJA: String = "res://scenes/niveles/forja_obsidiana.tscn"
 const ESCENA_CAMPOS: String = "res://scenes/niveles/campos_de_ceniza.tscn"
@@ -63,7 +63,9 @@ func _llegada() -> void:
 			comprobar(npc.textura != null, "%s tiene su hoja" % npc.name)
 	for nombre: String in ["Banista", "Excursionista", "Guardian"]:
 		comprobar(nivel.retrato_de(nivel.get_node("Entidades/" + nombre)) != null, "%s tiene retrato de combate" % nombre)
-	comprobar(not nivel.get_node("Salidas/SalidaEste").activa, "Al este, las Termas del Vapor aún no se abren")
+	var este: Node = nivel.get_node("Salidas/SalidaEste")
+	comprobar(este.activa and este.destino == "res://scenes/niveles/termas_del_vapor.tscn" and este.punto_destino == &"Oeste",
+		"Al este se llega a las Termas del Vapor")
 	await _hablar_con(Vector2i(7, 7))
 	comprobar(_texto_dialogo().contains("Termas del Vapor"), "El letrero señala las termas (%s)" % _texto_dialogo())
 	await _hasta_libre()

@@ -84,7 +84,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["campos_de_ceniza"],
 		"texto": "Llanura gris donde llueve ceniza. Todos van camino de las termas."},
 	&"termas": {"nombre": "Termas del Vapor", "tipo": Tipo.PUEBLO, "region": "Volcanes", "pos": Vector2i(155, 139),
-		"escenas": ["termas_vapor"],
+		"escenas": ["termas_del_vapor"], "aterrizaje": &"JuntoRufina",
 		"texto": "Pozas calientes escalonadas, con toldos y hamacas en vez de tiendas."},
 	&"fumarolas": {"nombre": "Risco de las Fumarolas", "tipo": Tipo.RUTA, "region": "Volcanes", "pos": Vector2i(175, 120),
 		"escenas": ["risco_fumarolas"],
@@ -151,7 +151,8 @@ const GUIA: Array[Array] = [
 	[&"forja_alcanzada", "Al este del cañón empieza la roca negra: la Forja de Obsidiana.", &"forja"],
 	[&"lider_oxido_vencido", "Los hornos de la Forja arden otra vez: vence a los guerreros de la Forja y a Óxido.", &"forja"],
 	[&"campos_ceniza_alcanzado", "Más allá de la Forja, el cielo se vuelve gris de ceniza: los Campos de Ceniza.", &"campos_ceniza"],
-	[&"termas_alcanzadas", "Todos van a las termas: sigue el camino de ceniza hasta las Termas del Vapor. (Próximamente)", &"termas"],
+	[&"termas_alcanzadas", "Todos van a las termas: sigue el camino de ceniza hasta las Termas del Vapor.", &"termas"],
+	[&"termas_abiertas", "Los Vapores tapan las pozas de las Termas: vence a Toalla, Rodaja y Bruma en la Gran Terma.", &"termas"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

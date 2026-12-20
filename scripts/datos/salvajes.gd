@@ -132,6 +132,14 @@ const TABLA_CAMPOS: Dictionary = {
 		{"especie": &"angusurus", "peso": 10, "min": 26, "max": 27},
 	],
 }
+## Termas del Vapor (mundo.md 3.5, mapa 2): las afueras, entre las pozas de barro. Meganflow, raro.
+const TABLA_TERMAS: Dictionary = {
+	COMUN: [
+		{"especie": &"arctodus", "peso": 45, "min": 25, "max": 27},
+		{"especie": &"carnivex", "peso": 45, "min": 25, "max": 27},
+		{"especie": &"meganflow", "peso": 10, "min": 26, "max": 27},
+	],
+}
 ## Santuarios de los legendarios (mundo.md 5 y 16; tras el 6.º líder), del 26 al 29.
 ## Lago de la Cumbre: la hierba escarchada de las orillas; Beipiaosaurus, poco común.
 const TABLA_LAGO_CUMBRE: Dictionary = {
@@ -277,6 +285,7 @@ const TABLAS: Dictionary = {
 	"canon_huesos": TABLA_CANON,
 	"forja_obsidiana": TABLA_FORJA,
 	"campos_de_ceniza": TABLA_CAMPOS,
+	"termas_del_vapor": TABLA_TERMAS,
 	"lago_cumbre": TABLA_LAGO_CUMBRE,
 	"lago_cumbre_agua": TABLA_LAGO_CUMBRE_AGUA,
 	"cima_helada": TABLA_CIMA,

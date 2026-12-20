@@ -1,6 +1,7 @@
 extends SceneTree
 ## Herramienta: los santuarios (Hito 24). Captura un mapa en las casillas pedidas, con los santuarios abiertos.
-## Uso: godot --path . -s res://tests/herramientas/captura_santuarios.gd -- <carpeta> <escena> <punto> x,y[,abierto] ...
+## Uso: godot --path . -s res://tests/herramientas/captura_santuarios.gd -- <carpeta> <escena> <punto> x,y ... [cerrado]
+## [+bandera ...]. Sirve para cualquier mapa: `+bandera` la pone antes de cargarlo (p. ej. +termas_abiertas).
 
 var carpeta: String
 
@@ -17,6 +18,9 @@ func _initialize() -> void:
 	estado.equipo.append(estado.crear_dino(&"ictiorey", 20))
 	if not "cerrado" in args:
 		estado.poner_bandera(&"santuarios_abiertos")
+	for arg: String in args:
+		if arg.begins_with("+"):
+			estado.poner_bandera(StringName(arg.substr(1)))
 	estado.punto_entrada = StringName(args[2])
 	change_scene_to_file("res://scenes/niveles/%s.tscn" % args[1])
 	await _cuadros(60)
@@ -25,7 +29,7 @@ func _initialize() -> void:
 	var jugador: Node = nivel.get_node("Entidades/Jugador")
 	var n: int = 0
 	for sitio: String in args.slice(3):
-		if sitio == "cerrado":
+		if sitio == "cerrado" or sitio.begins_with("+"):
 			continue
 		var xy: PackedStringArray = sitio.split(",")
 		jugador.colocar(Vector2i(int(xy[0]), int(xy[1])), Vector2i.UP)

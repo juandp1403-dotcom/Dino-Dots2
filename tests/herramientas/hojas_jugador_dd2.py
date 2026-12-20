@@ -164,6 +164,9 @@ CARPETA_VOLCAN = CARPETA_TUNDRA.parent.parent / "Pj volcan" / "caminar"
 VOLCAN: dict[str, int] = {
     # Campos de Ceniza (Hito 23). El Guardián de la lava es de Gemini (2026-12-19).
     "banista": 32, "excursionista": 29, "guardian_de_la_lava": 32,
+    # Termas del Vapor (Hito 25): Rufina y Harry bajo sus toldos, la gente de las pozas, Lumbre y los Vapores.
+    "rufina_volcan": 28, "harry_volcan": 32, "vecino_arrugado": 29, "senora_del_espejo": 30, "lumbre": 33,
+    "bruma": 31, "toalla": 34, "rodaja": 29,
 }
 
 ## Santuarios de los legendarios (Hito 24). Diseños y hojas de Gemini (2026-12-20).

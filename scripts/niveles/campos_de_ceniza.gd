@@ -32,7 +32,6 @@ const GUARDIAN: Array = [&"entrenador_campos_guardian", [[&"carnopress", 26]], {
 	"gana": "Vuelve cuando tus dinos aguanten el calor.",
 }]
 
-const TEXTO_SALIDA_ESTE: String = "El camino sigue hacia las Termas del Vapor: se ve el humo de las pozas. (Próximamente)"
 const TEXTO_LETRERO: String = "← Forja de Obsidiana · Termas del Vapor →\nDebajo, alguien escribió: \"¡Rejuvenece!\""
 const TEXTO_FUMAROLA: String = "Una fumarola. Sale vapor caliente que huele a huevo podrido."
 const TEXTO_GRIETA: String = "Una grieta en el suelo. Abajo, la lava brilla y late como un corazón."
@@ -74,9 +73,5 @@ func _ready() -> void:
 	preparar_entrenador(guardian, GUARDIAN)
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
-	for nombre: String in ["SalidaEste", "SalidaEste2"]:
-		var salida: Salida = get_node("Salidas/" + nombre)
-		salida.mensaje_bloqueada = TEXTO_SALIDA_ESTE
-		salida.activa = false
 	poner_fumarolas(BOCAS_FUMAROLAS)
 	poner_lava(GRIETAS_LAVA)
