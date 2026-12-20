@@ -102,6 +102,8 @@ var experiencia_repartida: Array[int] = []
 var dino_capturado: DinoInstancia = null
 ## Redes de hierro lanzadas al salvaje en este combate (la décima atrapa seguro).
 var redes_hierro_lanzadas: int = 0
+## Postgame (el autor): la Red de hierro ya no falla nunca. Lo pone PantallaCombate.
+var red_hierro_segura: bool = false
 
 var _rivales_enviados: int = 0
 
@@ -453,6 +455,9 @@ func _huir() -> void:
 ## que hace MAXIMO_REDES_HIERRO en este combate atrapa seguro.
 func probabilidad_captura(id: StringName) -> float:
 	if id == Objetos.RED_METALICA and redes_hierro_lanzadas + 1 >= Objetos.MAXIMO_REDES_HIERRO:
+		return 1.0
+	# Postgame (el autor): la Red de hierro ya no falla nunca.
+	if id == Objetos.RED_METALICA and red_hierro_segura:
 		return 1.0
 	var red: float = Objetos.multiplicador_red(id)
 	var dino: DinoInstancia = rival.dino

@@ -238,6 +238,7 @@ const NIVELES: Array[Dictionary] = [
 		"npcs": {
 			"Farmsworth": [Vector2i(9, 4), "farmsworth", Vector2i.DOWN, "Profesor Farmsworth"],
 			"Rival": [Vector2i(-4, -4), "rival_chico", Vector2i.UP, "Rival"],
+			"TipoRaro": [Vector2i(11, 4), "tipo_raro", Vector2i.DOWN, "Tipo raro"],
 		},
 	},
 	{
@@ -2479,7 +2480,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMM...MMMMMM..MMMMMMMMM",
 			"MMMMMMMMMMM..MMMMMM..MMMMMMMMM",
 			"MMMMMMMMMMM...M.....MMMMMMMMMM",
-			"MMMMMMMMMMMM..M........M.MMMMM",
+			"MMMMMMMMMMMM...........M.MMMMM",
 			"MMMM...MMMMM..MM.MMMMM...MMMMM",
 			"MMMM..MMMMM...MM.MMMMMMM.MMMMM",
 			"MMMMM..MMMM..MMM..MMMMM.....MM",

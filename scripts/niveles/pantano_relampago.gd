@@ -122,7 +122,7 @@ const BANDERA_CONCIERTO: StringName = &"pantano_concierto_visto"
 const TEXTOS_CONCIERTO: Array[String] = ["¡¡FORASTERO!! ¡Esta canción va por ti!"]
 const TEXTO_SALUDO_BOMBO: String = "Bombo te hace el saludo del río, con la mano como un pez."
 const TEXTO_AGUA_CLARA: String = "¡Agua clara!"
-const TEXTO_DEVUELVES: String = "Le devuelves el saludo, con la mano como un pez: «¡Y corriente!»"
+const TEXTO_DEVUELVES: String = "Le devuelves el saludo, con la mano como un pez: \"¡Y corriente!\""
 const TEXTO_BAILAN: String = "Todo el pantano baila al ritmo de los Estruendo hasta que amanece."
 ## Dónde se pone cada uno en el concierto: los Estruendo en el escenario y el pueblo delante, en las pasarelas.
 const SITIOS_CONCIERTO: Dictionary[String, Array] = {

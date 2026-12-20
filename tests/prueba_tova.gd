@@ -94,7 +94,8 @@ func _crater() -> void:
 	comprobar(sur.destino == DIR % "subida_tova" and sur.punto_destino == &"Norte", "Bajando se vuelve a la subida, por arriba")
 	comprobar(nivel._escenario_combate() == "crater", "En el cráter se lucha sobre la lava")
 	var legendario: Node = nivel.get_node_or_null("Entidades/Legendario")
-	comprobar(legendario != null and legendario.cuerpo.region_enabled, "Lavasuchus nada medio hundido en la lava")
+	comprobar(legendario != null and legendario.pose != null and legendario.pose.visible and not legendario.cuerpo.visible,
+		"Lavasuchus nada sumergido en la lava (su pose del mapa)")
 	jugador.colocar(Vector2i(10, 8), Vector2i.LEFT)
 	await _fisica(2)
 	await _tocar(&"aceptar")

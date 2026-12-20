@@ -91,6 +91,8 @@ const PRECIO_RED: int = 40
 const PRECIO_RED_CUERO: int = 120
 const PRECIO_RED_HUESO: int = 300
 const PRECIO_RED_METALICA: int = 3000
+## En el postgame Harry vende la Red de hierro (que ya no falla) más barata.
+const PRECIO_RED_METALICA_POSTGAME: int = 1500
 ## Redes que regala el tipo raro en el Campamento del Deshielo (mundo.md 8).
 const REDES_DE_REGALO: int = 5
 

@@ -25,7 +25,7 @@ const TEXTO_ABRIR: Array = [
 const TEXTO_JAGUAR: String = "En la pirámide te esperan cuatro guardianes, uno detrás de otro. Y no hay tiempo para curarse entre medias."
 const TEXTO_AGUILA: String = "El Gran Lago es hondo. Si se te cansa el dino, vuelve al pantano a descansar."
 
-const TEXTO_LETRERO: String = "↑ Río Grande · → Pantano Relámpago · ← Gran Lago (paso de los guardianes)"
+const TEXTO_LETRERO: String = "Norte: Río Grande · Este: Pantano Relámpago · Oeste: Gran Lago (paso de los guardianes)"
 const TEXTO_PIRAMIDE: String = "A lo lejos, en medio del Gran Lago, una pirámide de piedra escalonada."
 const TEXTO_CANOA: String = "Canoas largas de madera, amarradas a los postes. Las antorchas no se apagan nunca."
 

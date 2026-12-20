@@ -1,91 +1,98 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/niveles/velecium_tienda.gd" id="1_svk5w"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mapas/velecium_tienda.png" id="2_lghvh"]
-[ext_resource type="TileSet" path="res://assets/sprites/tiles/prado.tres" id="3_ovnfe"]
-[ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="4_myieh"]
-[ext_resource type="PackedScene" path="res://scenes/entidades/npc.tscn" id="5_wqejv"]
-[ext_resource type="Texture2D" path="res://assets/sprites/personajes/farmsworth.png" id="6_v7oka"]
-[ext_resource type="Texture2D" path="res://assets/sprites/personajes/rival_chico.png" id="7_5djlf"]
-[ext_resource type="Script" path="res://scripts/entidades/salida.gd" id="8_6e240"]
+[ext_resource type="Script" path="res://scripts/niveles/velecium_tienda.gd" id="1_lghvh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mapas/velecium_tienda.png" id="2_ovnfe"]
+[ext_resource type="TileSet" path="res://assets/sprites/tiles/prado.tres" id="3_myieh"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="4_wqejv"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/npc.tscn" id="5_v7oka"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/farmsworth.png" id="6_5djlf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/rival_chico.png" id="7_6e240"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/tipo_raro.png" id="8_vo0bl"]
+[ext_resource type="Script" path="res://scripts/entidades/salida.gd" id="9_yi3ai"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vo0bl"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ukau"]
 size = Vector2(14, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yi3ai"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30rve"]
 size = Vector2(14, 14)
 
-[node name="VeleciumTienda" type="Node2D" unique_id=2115425555]
-script = ExtResource("1_svk5w")
+[node name="VeleciumTienda" type="Node2D" unique_id=794576849]
+script = ExtResource("1_lghvh")
 
-[node name="Fondo" type="Sprite2D" parent="." unique_id=869027056]
-texture = ExtResource("2_lghvh")
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1405354182]
+texture = ExtResource("2_ovnfe")
 centered = false
 
-[node name="Suelo" type="TileMapLayer" parent="." unique_id=1880459282]
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=1236482309]
 visible = false
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAACAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAACAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAACAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAACAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAACAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAACAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAACAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAACAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAACAAAAAAAOAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAACAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAACAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAACAAAAAAAAAAUAAAACAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAACAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAACAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAACAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAACAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAACAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAACAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAACAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAACAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAACAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAACAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAACAAAAAAAOAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAACAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAACAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAACAAAAAAA=")
-tile_set = ExtResource("3_ovnfe")
+tile_set = ExtResource("3_myieh")
 
-[node name="Obstaculos" type="TileMapLayer" parent="." unique_id=353930936]
+[node name="Obstaculos" type="TileMapLayer" parent="." unique_id=1241408292]
 visible = false
 tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAABAAAAAAAGAAAAAAACAAAAAAAGAAAAAAADAAAAAAAGAAAAAAAEAAAAAAAGAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAGAAAAAAAIAAAAAAAGAAAAAAAJAAAAAAAGAAAAAAAKAAAAAAAGAAAAAAALAAAAAAAGAAAAAAAMAAAAAAAGAAAAAAANAAAAAAAGAAAAAAAOAAAAAAAGAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAGAAAAAAACAAEAAAAGAAAAAAADAAEAAAAGAAAAAAAEAAEAAAAGAAAAAAAFAAEAAAAGAAAAAAAGAAEAAAAGAAAAAAAHAAEAAAAGAAAAAAAIAAEAAAAGAAAAAAAJAAEAAAAGAAAAAAAKAAEAAAAGAAAAAAALAAEAAAAGAAAAAAAMAAEAAAAGAAAAAAANAAEAAAAGAAAAAAAOAAEAAAAGAAAAAAAAAAIAAAAGAAAAAAABAAIAAAAGAAAAAAACAAIAAAAGAAAAAAADAAIAAAAGAAAAAAAEAAIAAAAGAAAAAAAFAAIAAAAGAAAAAAAGAAIAAAAGAAAAAAAHAAIAAAAGAAAAAAAIAAIAAAAGAAAAAAAJAAIAAAAGAAAAAAAKAAIAAAAGAAAAAAALAAIAAAAGAAAAAAAMAAIAAAAGAAAAAAANAAIAAAAGAAAAAAAOAAIAAAAGAAAAAAAAAAMAAAAGAAAAAAABAAMAAAAGAAAAAAACAAMAAAAGAAAAAAADAAMAAAAGAAAAAAAEAAMAAAAGAAAAAAAFAAMAAAAGAAAAAAAKAAMAAAAGAAAAAAALAAMAAAAGAAAAAAAMAAMAAAAGAAAAAAANAAMAAAAGAAAAAAAOAAMAAAAGAAAAAAAAAAQAAAAGAAAAAAABAAQAAAAGAAAAAAACAAQAAAAGAAAAAAADAAQAAAAGAAAAAAAEAAQAAAAGAAAAAAAFAAQAAAAGAAAAAAAGAAQAAAAGAAAAAAAHAAQAAAAGAAAAAAAIAAQAAAAGAAAAAAAMAAQAAAAGAAAAAAANAAQAAAAGAAAAAAAOAAQAAAAGAAAAAAAAAAUAAAAGAAAAAAABAAUAAAAGAAAAAAACAAUAAAAGAAAAAAAGAAUAAAAGAAAAAAAHAAUAAAAGAAAAAAAIAAUAAAAGAAAAAAAMAAUAAAAGAAAAAAANAAUAAAAGAAAAAAAOAAUAAAAGAAAAAAAAAAYAAAAGAAAAAAABAAYAAAAGAAAAAAACAAYAAAAGAAAAAAADAAYAAAAGAAAAAAANAAYAAAAGAAAAAAAOAAYAAAAGAAAAAAAAAAcAAAAGAAAAAAABAAcAAAAGAAAAAAACAAcAAAAGAAAAAAADAAcAAAAGAAAAAAANAAcAAAAGAAAAAAAOAAcAAAAGAAAAAAAAAAgAAAAGAAAAAAABAAgAAAAGAAAAAAACAAgAAAAGAAAAAAADAAgAAAAGAAAAAAAEAAgAAAAGAAAAAAAFAAgAAAAGAAAAAAAGAAgAAAAGAAAAAAAJAAgAAAAGAAAAAAAKAAgAAAAGAAAAAAALAAgAAAAGAAAAAAAMAAgAAAAGAAAAAAANAAgAAAAGAAAAAAAOAAgAAAAGAAAAAAAAAAkAAAAGAAAAAAABAAkAAAAGAAAAAAACAAkAAAAGAAAAAAADAAkAAAAGAAAAAAAEAAkAAAAGAAAAAAAFAAkAAAAGAAAAAAAGAAkAAAAGAAAAAAAJAAkAAAAGAAAAAAAKAAkAAAAGAAAAAAALAAkAAAAGAAAAAAAMAAkAAAAGAAAAAAANAAkAAAAGAAAAAAAOAAkAAAAGAAAAAAA=")
-tile_set = ExtResource("3_ovnfe")
+tile_set = ExtResource("3_myieh")
 
-[node name="Entidades" type="Node2D" parent="." unique_id=715083203]
+[node name="Entidades" type="Node2D" parent="." unique_id=183084022]
 y_sort_enabled = true
 
-[node name="Jugador" parent="Entidades" unique_id=1367446782 instance=ExtResource("4_myieh")]
+[node name="Jugador" parent="Entidades" unique_id=950659821 instance=ExtResource("4_wqejv")]
 position = Vector2(120, 136)
 
-[node name="Farmsworth" parent="Entidades" unique_id=1760447910 instance=ExtResource("5_wqejv")]
+[node name="Farmsworth" parent="Entidades" unique_id=1457513878 instance=ExtResource("5_v7oka")]
 position = Vector2(152, 72)
-textura = ExtResource("6_v7oka")
+textura = ExtResource("6_5djlf")
 nombre = "Profesor Farmsworth"
 textos = PackedStringArray()
 
-[node name="Rival" parent="Entidades" unique_id=1078484851 instance=ExtResource("5_wqejv")]
+[node name="Rival" parent="Entidades" unique_id=1993756494 instance=ExtResource("5_v7oka")]
 position = Vector2(-56, -56)
-textura = ExtResource("7_5djlf")
+textura = ExtResource("7_6e240")
 direccion = Vector2i(0, -1)
 nombre = "Rival"
 textos = PackedStringArray()
 
-[node name="PrimerPlano" type="Node2D" parent="." unique_id=1984344905]
+[node name="TipoRaro" parent="Entidades" unique_id=84388847 instance=ExtResource("5_v7oka")]
+position = Vector2(184, 72)
+textura = ExtResource("8_vo0bl")
+nombre = "Tipo raro"
+textos = PackedStringArray()
+
+[node name="PrimerPlano" type="Node2D" parent="." unique_id=1834818072]
 z_index = 6
 
-[node name="Puntos" type="Node2D" parent="." unique_id=1252718563]
+[node name="Puntos" type="Node2D" parent="." unique_id=1017735812]
 
-[node name="Inicio" type="Marker2D" parent="Puntos" unique_id=1770573324]
+[node name="Inicio" type="Marker2D" parent="Puntos" unique_id=1069947208]
 position = Vector2(120, 136)
 metadata/direccion = Vector2i(0, -1)
 
-[node name="Sur" type="Marker2D" parent="Puntos" unique_id=701540208]
+[node name="Sur" type="Marker2D" parent="Puntos" unique_id=1025143448]
 position = Vector2(120, 136)
 metadata/direccion = Vector2i(0, -1)
 
-[node name="Salidas" type="Node2D" parent="." unique_id=1991546009]
+[node name="Salidas" type="Node2D" parent="." unique_id=337757902]
 
-[node name="Salida" type="Area2D" parent="Salidas" unique_id=278137986]
+[node name="Salida" type="Area2D" parent="Salidas" unique_id=1094067448]
 position = Vector2(120, 152)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
-script = ExtResource("8_6e240")
+script = ExtResource("9_yi3ai")
 destino = "res://scenes/niveles/velecium.tscn"
 punto_destino = &"Tienda"
 
-[node name="Forma" type="CollisionShape2D" parent="Salidas/Salida" unique_id=1769206354]
-shape = SubResource("RectangleShape2D_vo0bl")
+[node name="Forma" type="CollisionShape2D" parent="Salidas/Salida" unique_id=1521425410]
+shape = SubResource("RectangleShape2D_7ukau")
 
-[node name="Salida2" type="Area2D" parent="Salidas" unique_id=451063722]
+[node name="Salida2" type="Area2D" parent="Salidas" unique_id=946982372]
 position = Vector2(136, 152)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
-script = ExtResource("8_6e240")
+script = ExtResource("9_yi3ai")
 destino = "res://scenes/niveles/velecium.tscn"
 punto_destino = &"Tienda"
 
-[node name="Forma" type="CollisionShape2D" parent="Salidas/Salida2" unique_id=895982121]
-shape = SubResource("RectangleShape2D_yi3ai")
+[node name="Forma" type="CollisionShape2D" parent="Salidas/Salida2" unique_id=475123775]
+shape = SubResource("RectangleShape2D_30rve")

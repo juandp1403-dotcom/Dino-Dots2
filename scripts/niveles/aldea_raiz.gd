@@ -63,7 +63,7 @@ const TEXTOS_ABUELO: Array[String] = [
 	"Si les hablas, crecen. Si les gritas, también, pero tristes.",
 	"A Olmo y a sus plantas no les gusta nada el fuego. Ni los picotazos.",
 ]
-const TEXTO_MUSICO: String = "♪… ¿Prisa? ¿Eso qué es?"
+const TEXTO_MUSICO: String = "(Tararea)… ¿Prisa? ¿Eso qué es?"
 const TEXTO_PARASIPHON: String = "El Parasiphon sopla por su cresta: ¡fuuu-uuu!"
 
 ## Por dónde sale Bellota de entre las tomateras: de su escondite en el huerto a su sitio, junto al camino.

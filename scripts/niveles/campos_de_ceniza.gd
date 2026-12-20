@@ -32,7 +32,7 @@ const GUARDIAN: Array = [&"entrenador_campos_guardian", [[&"carnopress", 26]], {
 	"gana": "Vuelve cuando tus dinos aguanten el calor.",
 }]
 
-const TEXTO_LETRERO: String = "← Forja de Obsidiana · Termas del Vapor →\nDebajo, alguien escribió: \"¡Rejuvenece!\""
+const TEXTO_LETRERO: String = "Oeste: Forja de Obsidiana · Este: Termas del Vapor\nDebajo, alguien escribió: \"¡Rejuvenece!\""
 const TEXTO_FUMAROLA: String = "Una fumarola. Sale vapor caliente que huele a huevo podrido."
 const TEXTO_GRIETA: String = "Una grieta en el suelo. Abajo, la lava brilla y late como un corazón."
 const TEXTO_ARBOL: String = "Un árbol seco, gris de ceniza. No le queda ni una hoja."

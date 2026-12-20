@@ -3,6 +3,8 @@
 Uso: python tests/herramientas/craneos_dd2.py
 Hoja 1 (3 filas) y hoja 2 (2 filas) en Imagenes evolucion/iconos/craneos_N.png.
 """
+# El cráneo de paquicefalosaurio (Pachydomo, Stygiferro) va suelto: iconos/craneo_paquicefalo.png (Gemini), recortado
+# igual a 80×80 en assets/sprites/ui/craneos/paquicefalo.png.
 import os
 from PIL import Image
 

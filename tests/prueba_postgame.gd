@@ -106,22 +106,71 @@ func _revancha_rival() -> void:
 	comprobar(not jugador.bloqueado, "El jugador queda libre")
 
 
-## El tipo raro vuelve, frente a la cueva del jugador.
+## Hito 36: al empezar el postgame el tipo raro sale solo a contar lo que le falta y se va a la tienda; allí, junto al
+## profesor, enseña ataques. El profesor evalúa la Dinorecorder.
 func _tipo_raro() -> void:
 	estado.punto_entrada = &"Cueva"
 	await _cargar_nivel(ESCENA_VELECIUM)
 	var tipo_raro: Node = nivel.get_node("Entidades/TipoRaro")
 	comprobar(tipo_raro.visible, "El tipo raro está en Velecium")
-	jugador.colocar(tipo_raro.casilla + Vector2i.UP, Vector2i.DOWN)
+	var texto: String = ""
+	for i: int in 600:
+		if dialogo.activo:
+			texto += _texto_dialogo() + " "
+			await _tocar(&"aceptar")
+			await _fisica(8)
+		else:
+			await process_frame
+		if estado.bandera(&"tipo_raro_postgame") and not dialogo.activo:
+			break
+	comprobar(texto.contains("Me faltan cinco"), "El tipo raro cuenta solo lo que le falta")
+	await _fisica(120)
+	comprobar(not is_instance_valid(tipo_raro) or not tipo_raro.visible, "Después se va a la tienda")
+	await _cargar_nivel(ESCENA_VELECIUM)
+	tipo_raro = nivel.get_node_or_null("Entidades/TipoRaro")
+	comprobar(tipo_raro == null or not tipo_raro.visible, "El aviso sale una sola vez")
+
+	estado.poner_bandera(&"entrenador_oasis_tipo_raro")
+	estado.punto_entrada = &"Sur"
+	await _cargar_nivel("res://scenes/niveles/velecium_tienda.tscn")
+	tipo_raro = nivel.get_node("Entidades/TipoRaro")
+	comprobar(tipo_raro.visible and tipo_raro.casilla == Vector2i(11, 4), "En la tienda, junto al profesor")
+	var dino: Variant = estado.equipo[0]
+	var tutor: GDScript = load("res://scripts/ui/pantalla_tutor.gd")
+	var linea: Array = tutor.ataques_de_linea(dino)
+	comprobar(not linea.is_empty() and linea.all(func(m: Variant) -> bool: return not dino.sabe(m)),
+			"La lista trae ataques de la línea que no sabe")
+	while dino.ataques.size() < 4:
+		dino.aprender(linea.pop_back())
+	jugador.colocar(tipo_raro.casilla + Vector2i.DOWN, Vector2i.UP)
 	await _fisica(2)
 	await _tocar(&"aceptar")
-	await _fisica(6)
-	var texto: String = ""
-	for i: int in 12:
-		texto += _texto_dialogo() + " "
-		await _tocar(&"aceptar")
-		await _fisica(8)
-	comprobar(texto.contains("Me faltan cinco"), "El tipo raro cuenta lo que le falta")
+	await _fisica(8)
+	texto = _texto_dialogo()
+	comprobar(texto.contains("le enseño a moverse"), "El tipo raro ofrece enseñar")
+	await _tocar(&"aceptar")
+	await _fisica(10)
+	await _tocar(&"aceptar")
+	await _fisica(10)
+	var pantalla: Node = get_first_node_in_group(&"pantalla_aprender")
+	comprobar(pantalla != null and pantalla.get_script() == tutor, "Sale la lista de ataques del tipo raro")
+	await _tocar(&"aceptar")
+	await _fisica(20)
+	comprobar(_texto_dialogo().contains("qué movimiento olvidamos"), "Pregunta qué movimiento olvidar")
+	var nuevo: Variant = linea[0]
+	await _tocar(&"aceptar")
+	await _fisica(10)
+	await _tocar(&"aceptar")
+	await _fisica(20)
+	await _hasta_libre()
+	comprobar(dino.sabe(nuevo) and dino.ataques.size() == 4, "Aprende el ataque y olvida otro")
+
+	var farmsworth: Node = nivel.get_node("Entidades/Farmsworth")
+	jugador.colocar(farmsworth.casilla + Vector2i.DOWN, Vector2i.UP)
+	await _fisica(2)
+	await _tocar(&"aceptar")
+	await _fisica(8)
+	comprobar(_texto_dialogo().contains("Llevas %d de" % estado.dinos_capturados.size()), "Farmsworth evalúa la Dinorecorder")
 	await _hasta_libre()
 
 

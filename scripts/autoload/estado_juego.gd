@@ -84,6 +84,8 @@ const LARGO_MAX_NOMBRE: int = 8
 const BANDERA_BOLSA_ABIERTA: StringName = &"bolsa_abierta"
 const BANDERA_TUTORIAL_HECHO: StringName = &"tutorial_hecho"
 const BANDERA_TIPO_RARO_VELECIUM: StringName = &"tipo_raro_velecium"
+## Hito 36: el aviso del tipo raro al empezar el postgame ("me faltan cinco…").
+const BANDERA_TIPO_RARO_POSTGAME: StringName = &"tipo_raro_postgame"
 const BANDERA_MAPA_DE_MADRE: StringName = &"mapa_de_madre"
 const BANDERA_REDES_TIPO_RARO: StringName = &"redes_tipo_raro"
 const BANDERA_RUFINA_CONOCIDA: StringName = &"rufina_conocida"

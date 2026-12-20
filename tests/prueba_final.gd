@@ -39,7 +39,7 @@ func _partida(personaje: String, sekita: String) -> void:
 	estado.dar_dino_inicial(&"trice")
 	for especie: StringName in [&"styleaf", &"pyrobeast", &"meganflow"]:
 		estado.equipo.append(estado.crear_dino(especie, 30))
-	for bandera: String in ["bolsa_abierta", "tutorial_hecho", "tipo_raro_velecium", "mapa_de_madre", "habilidad_volar",
+	for bandera: String in ["bolsa_abierta", "tutorial_hecho", "tipo_raro_velecium", "tipo_raro_postgame", "mapa_de_madre", "habilidad_volar",
 			"lider_lumbre_vencida", "senales_de_humo_vistas", "vuelta_a_casa", "espejismo_alcanzado", sekita]:
 		estado.poner_bandera(StringName(bandera))
 

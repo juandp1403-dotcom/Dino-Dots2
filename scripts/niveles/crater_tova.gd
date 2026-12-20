@@ -42,7 +42,8 @@ func _ready() -> void:
 		for casilla: Vector2i in CASILLAS_LAVASUCHUS:
 			poner_examinable(casilla, TEXTO_VACIO)
 		return
-	_nadar()
+	if lavasuchus.pose == null:   # sin el dibujo sumergido: el de combate, recortado
+		_nadar()
 
 
 func _escenario_combate() -> String:

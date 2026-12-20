@@ -39,7 +39,7 @@ const ANCIANO: Array[String] = [
 	"Pero antes de caer guardó un poco de sí mismo en la piedra roja de la cima. Por eso aquí nadie toca esa piedra.",
 ]
 const TEJEDORA: Array[String] = [
-	"«Este mundo y sus dinos caerán en caos…». Ya no duermo, niño.",
+	"\"Este mundo y sus dinos caerán en caos…\". Ya no duermo, niño.",
 	"(Toca las piedras de su collar.) Aquí todos juntamos piedras bonitas. Él también empezó así, dicen. Con una.",
 	"Por eso cada año regalamos la más bonita que tenemos. Para no olvidarlo.",
 ]

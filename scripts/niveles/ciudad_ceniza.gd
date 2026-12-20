@@ -10,7 +10,7 @@ extends NivelVolcan
 const BANDERA_LLEGADA: StringName = &"ciudad_ceniza_alcanzada"
 const RUTA_CON_CUEVA: String = "res://assets/sprites/mapas/ciudad_ceniza.png"
 const RUTA_SIN_CUEVA: String = "res://assets/sprites/mapas/ciudad_ceniza_sin_cueva.png"
-const TEXTO_SALIDA_TOVA: String = "Un guardián de la lava cierra el puente: «Hasta que Lumbre no te dé su brasa, a Tova no sube nadie.»"
+const TEXTO_SALIDA_TOVA: String = "Un guardián de la lava cierra el puente: \"Hasta que Lumbre no te dé su brasa, a Tova no sube nadie.\""
 const TEXTO_CUEVA_CERRADA: String = "Rocas recién caídas tapan una grieta. Por las rendijas se ven brillos de colores."
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
@@ -116,7 +116,7 @@ const TERRAZA: Rect2i = Rect2i(9, 4, 8, 3)
 const TEXTO_NIDO: String = "Un nido de ramas y piedra volcánica. El huevo es rojo, con vetas que brillan como lava. Está calentito: es de Pyrobeast."
 const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(5, 8): "Una puerta de madera. Dentro alguien ronca en una hamaca.",
-	Vector2i(6, 15): "Una puerta de madera. Un cartelito dice: «Se alquila hamaca».",
+	Vector2i(6, 15): "Una puerta de madera. Un cartelito dice: \"Se alquila hamaca\".",
 	Vector2i(21, 7): "Una puerta de madera. Detrás se oye chapotear: tienen su propia poza.",
 	Vector2i(23, 16): "Una puerta de madera. Está cerrada: todos están en la poza de la plaza.",
 	Vector2i(10, 13): "Una fogata. Aquí el fuego es para mirar, no para calentarse.",

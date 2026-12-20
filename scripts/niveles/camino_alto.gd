@@ -11,7 +11,7 @@ const BANDERA_ECO: StringName = &"eco_del_espejismo_oido"
 const FILA_ECO: int = 6
 const TEXTOS_ECO: Array[String] = [
 	"(Un eco baja por la cueva, de muy arriba…)",
-	"«…caerán… en caos…»",
+	"\"…caerán… en caos…\"",
 ]
 
 const GUARDIAN: Array = [&"guardian_gemas", [[&"ankylomaza", 29], [&"stygiferro", 29]], {

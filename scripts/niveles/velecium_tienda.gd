@@ -59,6 +59,28 @@ const TEXTOS_RIVAL_SE_VA: Array[String] = [
 const TEXTO_FARMSWORTH_LUEGO: String = "Cuida bien de tu dino y apunta todo en tu Dinorecorder, %s."
 const POCIONES_DEL_PROFESOR: int = 3
 
+## Hito 36 (el autor): después de dar el inicial, el profesor mira la Dinorecorder y la evalúa. El total de especies
+## se parte en 5 tramos; cada tramo tiene su comentario (el último, uno más si está completa).
+const TEXTO_EVALUA: String = "A ver esa Dinorecorder, %s… Llevas %d de %d dinos."
+const TEXTOS_TRAMOS: Array[String] = [
+	"Apenas empiezas. Sal a la hierba alta: cada dino que veas se dibuja solo.",
+	"Vas bien. Fíjate en los mapas: cada zona esconde dinos que no salen en otras.",
+	"¡La mitad del camino! Prueba en el agua y de noche… y no olvides los corrales.",
+	"Esto ya es trabajo de investigador. Pocos han visto tantos dinos juntos.",
+	"Increíble. Te faltan solo los más difíciles: busca en los santuarios y los lugares sagrados.",
+]
+const TEXTO_COMPLETA: String = "…¿Todos? ¿De verdad? ¡Has completado la Dinorecorder! Gracias, de corazón."
+
+## Hito 36 (el autor): tras perder en las dunas, el tipo raro vuelve a Velecium y se queda junto al profesor.
+## Enseña los ataques que aprende el dino elegido o su línea evolutiva.
+const BANDERA_TIPO_RARO_DUNAS: StringName = &"entrenador_oasis_tipo_raro"
+const CASILLA_TIPO_RARO: Vector2i = Vector2i(11, 4)
+const TEXTO_TUTOR: String = "Así como conocí dinos, aprendí ataques. ¿A qué dino tuyo le enseño a moverse?"
+const TEXTO_TUTOR_ELEGIR: String = "¿Qué dino aprende?"
+const TEXTO_TUTOR_NADA: String = "Ese ya sabe todo lo que le puedo enseñar."
+const TEXTO_TUTOR_OLVIDAR: String = "Bueno, ¿qué movimiento olvidamos?"
+const TEXTO_TUTOR_ADIOS: String = "Cuando quieras. Yo de aquí no me muevo."
+
 ## Por dónde entra el rival (la puerta) y dónde se pone a hablar.
 const ENTRADA_RIVAL: Vector2i = Vector2i(7, 9)
 const RUTA_RIVAL: Array[Vector2i] = [Vector2i.UP, Vector2i.UP, Vector2i.UP, Vector2i.RIGHT, Vector2i.RIGHT]
@@ -77,12 +99,19 @@ var redes_mesa: Dictionary[StringName, Node2D] = {}
 
 @onready var farmsworth: Npc = $Entidades/Farmsworth
 @onready var rival: Npc = $Entidades/Rival
+@onready var tipo_raro: Npc = $Entidades/TipoRaro
 
 
 func _ready() -> void:
 	super()
 	Sonido.ambiente(&"")
 	farmsworth.accion = _hablar_farmsworth
+	if tipo_raro_en_tienda():
+		tipo_raro.colocar(CASILLA_TIPO_RARO, Vector2i.DOWN)
+		tipo_raro.accion = _hablar_tipo_raro
+	else:
+		tipo_raro.visible = false
+		tipo_raro.process_mode = Node.PROCESS_MODE_DISABLED
 	rival.visible = false
 	rival.process_mode = Node.PROCESS_MODE_DISABLED
 	_poner_redes_mesa()
@@ -179,11 +208,68 @@ func _vaciar_red(id: StringName) -> void:
 
 func _hablar_farmsworth(_jugador: Node) -> void:
 	if EstadoJuego.bandera(EstadoJuego.BANDERA_TUTORIAL_HECHO):
-		await farmsworth.decir(TEXTO_FARMSWORTH_LUEGO % EstadoJuego.nombre_visible())
+		await farmsworth.decir(textos_evaluacion())
 		return
 	if not EstadoJuego.bandera(EstadoJuego.BANDERA_BOLSA_ABIERTA):
 		await _dar_inicial()
 	await _llega_el_rival()
+
+
+## La evaluación de la Dinorecorder: lo que lleva el jugador y el comentario de su tramo (de 5).
+static func textos_evaluacion() -> Array[String]:
+	var total: int = Catalogo.ids_especies().size()
+	var llevas: int = EstadoJuego.dinos_capturados.size()
+	var tramo: int = clampi(llevas * TEXTOS_TRAMOS.size() / maxi(total, 1), 0, TEXTOS_TRAMOS.size() - 1)
+	var textos: Array[String] = [TEXTO_EVALUA % [EstadoJuego.nombre_visible(), llevas, total], TEXTOS_TRAMOS[tramo]]
+	if llevas >= total:
+		textos.append(TEXTO_COMPLETA)
+	return textos
+
+
+## Está junto al profesor desde que el jugador le ganó en las dunas (en el postgame, después de su aviso en el
+## pueblo: velecium.gd).
+static func tipo_raro_en_tienda() -> bool:
+	if not EstadoJuego.bandera(BANDERA_TIPO_RARO_DUNAS):
+		return false
+	return not EstadoJuego.traje_espejismo() or EstadoJuego.bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME)
+
+
+func _hablar_tipo_raro(_jugador: Node) -> void:
+	await tipo_raro.decir(TEXTO_TUTOR)
+	var indice: int = await DonCambalache.elegir_dino_del_equipo(self, TEXTO_TUTOR_ELEGIR)
+	if indice < 0:
+		await tipo_raro.decir(TEXTO_TUTOR_ADIOS)
+		return
+	var dino: DinoInstancia = EstadoJuego.equipo[indice]
+	var ataques: Array[Movimiento] = PantallaTutor.ataques_de_linea(dino)
+	if ataques.is_empty():
+		await tipo_raro.decir(TEXTO_TUTOR_NADA)
+		return
+	var elegido: int = await PantallaTutor.elegir_ataque(dino, ataques)
+	if elegido < 0:
+		await tipo_raro.decir(TEXTO_TUTOR_ADIOS)
+		return
+	await ensenar(tipo_raro, dino, ataques[elegido])
+
+
+## Enseña `mov` al dino: si tiene hueco lo aprende; si no, el jugador elige cuál olvida.
+static func ensenar(npc: Npc, dino: DinoInstancia, mov: Movimiento) -> bool:
+	var nombre: String = dino.nombre_mayusculas()
+	var ataque: String = mov.nombre.to_upper()
+	if dino.aprender(mov):
+		Sonido.efecto(&"subir_nivel")
+		await Dialogo.decir("¡%s aprendió %s!" % [nombre, ataque])
+		return true
+	await npc.decir(TEXTO_TUTOR_OLVIDAR)
+	var olvidar: int = await PantallaAprender.elegir(dino, mov)
+	if olvidar < 0:
+		await npc.decir(TEXTO_TUTOR_ADIOS)
+		return false
+	var olvidado: String = dino.ataques[olvidar].nombre.to_upper()
+	dino.reemplazar_ataque(olvidar, mov)
+	Sonido.efecto(&"subir_nivel")
+	await Dialogo.decir(["1, 2 y… ¡listo!", "%s olvidó %s." % [nombre, olvidado], "Y… ¡%s aprendió %s!" % [nombre, ataque]])
+	return true
 
 
 ## Escena 2: la Dinorecorder y el inicial.

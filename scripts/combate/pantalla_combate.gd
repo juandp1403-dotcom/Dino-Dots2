@@ -72,12 +72,12 @@ const COLOR_TABLON_ELEGIDO: Color = Color(1.25, 1.2, 1.1)
 ## Los puntos del equipo van dentro de cada caja (interfaz.md 3), abajo a la izquierda.
 const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 29)
 ## El cráneo de capturado: a la derecha de la barra del rival (en HD, 80 px que se ven a 18).
-const POSICION_CRANEO: Vector2 = Vector2(85, 15)
-const LADO_CRANEO: float = 18.0
+const POSICION_CRANEO: Vector2 = Vector2(89, 13)
+const LADO_CRANEO: float = 10.0
 ## Los dinos de un espejismo (opción "espejismo", Sekita en la cima de las gemas): transparentes, con un tinte rosado.
-const COLOR_ESPEJISMO: Color = Color(1.0, 0.88, 0.95, 0.6)
+const COLOR_ESPEJISMO: Color = Color(1.0, 0.93, 0.97, 0.9)
 ## Con el cráneo puesto, el estado del rival baja a la fila de los puntos.
-const POSICION_ESTADO_CON_CRANEO: Vector2 = Vector2(64, 24)
+const POSICION_ESTADO_CON_CRANEO: Vector2 = Vector2(84, 23)
 const Y_RETRATO: float = 4.0
 const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(132, 95)
 const FIN_TEXTO_FALLO: String = "falló!"
@@ -196,6 +196,7 @@ func combatir(equipo: Array[DinoInstancia], rivales: Array[DinoInstancia], opcio
 	Sonido.musica(_opciones.get("musica", Sonido.musica_de_combate()))
 	Sonido.ambiente(&"")   # sin pájaros ni viento
 	motor = MotorCombate.new(equipo, rivales, opciones, rng)
+	motor.red_hierro_segura = EstadoJuego.traje_espejismo()   # postgame: la Red de hierro no falla
 	menu_acciones.configurar(ACCIONES_SALVAJE if motor.salvaje else ACCIONES, 2)
 	_tablones[Accion.HUIR].visible = motor.salvaje
 	_conectar_motor()
@@ -873,5 +874,6 @@ func _dibujar_fondo() -> void:
 	var ruta: String = RUTA_FONDO_ESCENARIO % _opciones.get("escenario", EstadoJuego.escena_actual.get_file().get_basename())
 	if not ResourceLoader.exists(ruta):
 		ruta = RUTA_FONDO_ESCENARIO % FONDO_DD2   # un mapa sin fondo propio
-	_textura_fondo = load(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
+	# En HD si lo hay (fondos_combate_hd_dd2.py): a 240×160 se veían demasiado pixelados junto a los dinos.
+	_textura_fondo = TexturaHD.cargar(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
 	fondo.draw_texture(_textura_fondo, Vector2(0, ALTURA_FONDO))

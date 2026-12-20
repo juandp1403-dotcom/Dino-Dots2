@@ -22,7 +22,7 @@ const FAMILIA: Dictionary = {
 	&"mamuthus": "mamut", &"tundruthus": "mamut",
 	&"spirokraken": "pulpo", &"gigactopus": "pulpo",
 	&"minmetal": "anquilosaurio", &"ankylomaza": "anquilosaurio", &"estegostrius": "anquilosaurio",
-	&"mirambique": "anquilosaurio", &"pachydomo": "anquilosaurio", &"stygiferro": "anquilosaurio",
+	&"mirambique": "anquilosaurio", &"pachydomo": "paquicefalo", &"stygiferro": "paquicefalo",
 	&"diploquake": "diplodocus",
 	&"lavasuchus": "cocodrilo",
 	&"komodo": "komodo", &"megalania": "komodo",

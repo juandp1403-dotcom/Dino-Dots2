@@ -244,3 +244,6 @@ func _mostrar_detalle(mov: Movimiento, pa: String) -> void:
 	efecto.clip_text = true
 	efecto.size = Vector2(ancho - 14, RECT_DETALLE.size.y - 84)
 	efecto.text = mov.describir()
+	# Si no cabe entero (dos efectos largos), pasa a letra chica antes que cortarse.
+	if efecto.get_line_count() > efecto.get_visible_line_count():
+		LetraChica.aplicar(efecto)

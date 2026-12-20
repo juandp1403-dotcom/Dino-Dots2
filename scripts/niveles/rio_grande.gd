@@ -36,7 +36,7 @@ const ALCANCE_BALSA: int = 1
 
 ## La pirámide del Gran Lago y las canoas de sus guardianes (se abrirá tras el 6.º líder).
 const TEXTO_PIRAMIDE: String = "Una pirámide de piedra en medio del Gran Lago. Por las escaleras crece musgo."
-const TEXTO_GUARDIAN: String = "Desde las canoas, un guardián grita: «¡Agua clara! A la pirámide no. Vuelve cuando seas fuerte de verdad.»"
+const TEXTO_GUARDIAN: String = "Desde las canoas, un guardián grita: \"¡Agua clara! A la pirámide no. Vuelve cuando seas fuerte de verdad.\""
 const CASILLAS_PIRAMIDE: Array[Vector2i] = [Vector2i(9, 14), Vector2i(4, 13), Vector2i(7, 13)]
 const CASILLAS_CANOAS: Array[Vector2i] = [Vector2i(12, 16), Vector2i(13, 15), Vector2i(10, 15)]
 

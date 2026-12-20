@@ -24,7 +24,7 @@ const TEXTO_VECINA: String = "Se llevaron la leña otra vez. Esta noche toca fr�
 const TEXTO_NINO: String = "¡Cuando sea mayor tendré cien dinos!"
 const TEXTO_VECINO_BLOQUEA: String = "¡No bajes sin un dino, la tundra es peligrosa!"
 const TEXTO_VECINO_DESPUES: String = "Ya tienes dino. Abajo está el Deshielo: cuidado con la hierba alta."
-const TEXTO_SALIDA_BLOQUEADA: String = "El vecino no te deja pasar: «¡No bajes sin un dino, la tundra es peligrosa!»"
+const TEXTO_SALIDA_BLOQUEADA: String = "El vecino no te deja pasar: \"¡No bajes sin un dino, la tundra es peligrosa!\""
 ## La tienda del profesor tiene la puerta en (20-21,12); el tipo raro se va por el camino del sur.
 const RUTA_TIPO_RARO: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN,
 		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN]
@@ -35,7 +35,12 @@ const CASILLA_VECINO_APARTADO: Vector2i = Vector2i(16, 18)
 const TEXTOS_TIPO_RARO_POSTGAME: Array[String] = [
 	"¡Ey! Me faltan cinco. ¡Solo cinco! Elasmosdraco y los legendarios. Con esos, mi Dinorecorder estará completa.",
 	"Y después… pues no sé. ¿Qué se hace después?",
+	"Bueno, me vuelvo con el profesor. Si quieres que tus dinos aprendan algo, ya sabes dónde encontrarme.",
 ]
+## Hito 36: del frente de la cueva (9,7) a la puerta de la tienda del profesor (20,12).
+const RUTA_TIPO_RARO_TIENDA: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN,
+		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT,
+		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT]
 const BANDERA_HUMO: StringName = &"senales_de_humo_vistas"
 const BANDERA_VUELTA: StringName = &"vuelta_a_casa"
 ## Donde baja la cinemática del vuelo a casa (VueloACasa.PUNTO_LLEGADA).
@@ -120,8 +125,9 @@ func _ready() -> void:
 	_actualizar()
 	if not EstadoJuego.bandera(EstadoJuego.BANDERA_TIPO_RARO_VELECIUM):
 		_escena_tipo_raro()
-	elif EstadoJuego.traje_espejismo():
-		tipo_raro.accion = func(_j: Node) -> void: await tipo_raro.decir(TEXTOS_TIPO_RARO_POSTGAME)
+	elif EstadoJuego.traje_espejismo() and not EstadoJuego.bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME) \
+			and not final:
+		_aviso_tipo_raro_postgame()
 	else:
 		_quitar(tipo_raro)
 
@@ -147,6 +153,20 @@ func _escena_tipo_raro() -> void:
 	await tipo_raro.seguir_ruta(RUTA_TIPO_RARO, true)
 	_quitar(tipo_raro)
 	jugador.bloqueado = false
+
+
+## Hito 36: al empezar el postgame el tipo raro sale a contar lo que le falta y se va a la tienda del profesor.
+func _aviso_tipo_raro_postgame() -> void:
+	jugador.bloqueado = true
+	while Transicion.ocupada:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.4).timeout
+	await tipo_raro.mostrar_emote(&"!", 0.7)
+	await tipo_raro.decir(TEXTOS_TIPO_RARO_POSTGAME)
+	EstadoJuego.poner_bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME)
+	jugador.bloqueado = false
+	await tipo_raro.seguir_ruta(RUTA_TIPO_RARO_TIENDA, true)
+	_quitar(tipo_raro)
 
 
 func _textos_tipo_raro() -> Array[String]:

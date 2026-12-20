@@ -34,14 +34,14 @@ static func atender(nivel: Node, npc: Npc, adios: String) -> void:
 	await npc.decir(adios)
 
 
-static func elegir_dino_del_equipo(nivel: Node) -> int:
+static func elegir_dino_del_equipo(nivel: Node, ayuda: String = TEXTO_ELEGIR) -> int:
 	var pantalla: PantallaEquipo = PantallaEquipo.new()
 	var capa: CanvasLayer = CanvasLayer.new()
 	capa.layer = 12
 	nivel.add_child(capa)
 	capa.add_child(pantalla)
 	pantalla.configurar(EstadoJuego.equipo)
-	var indice: int = await pantalla.elegir(TEXTO_ELEGIR)
+	var indice: int = await pantalla.elegir(ayuda)
 	capa.queue_free()
 	return indice
 

@@ -16,6 +16,8 @@ const RUTA_RETRATO: String = "res://assets/sprites/personajes/retratos/%s.png"
 const COLOR_SOPLO: Color = Color("#F4FAFF")
 ## Los objetos del suelo salen dentro de un cráneo humano (mundo.md 8.3; craneo_suelo_dd2.py).
 const RUTA_CRANEO: String = "res://assets/sprites/mapas/objetos/craneo_suelo.png"
+## Hito 36: un cartel de madera que no está en el dibujo del mapa (cartel_madera_dd2: Gemini).
+const RUTA_CARTEL: String = "res://assets/sprites/mapas/objetos/cartel_madera.png"
 const TEXTO_ENCUENTRA: String = "¡Encontraste %s %s dentro del cráneo!"
 const TEXTO_CRANEO_VACIO: String = "Un cráneo muy viejo. Ya está vacío."
 const TEXTO_RECIBE: String = "¡Encontraste %s %s!"
@@ -389,6 +391,20 @@ func poner_examinable(casilla: Vector2i, texto: String) -> Interactuable:
 	var cosa: Interactuable = _interactuable_en(casilla, "Cosa_%d_%d" % [casilla.x, casilla.y])
 	cosa.accion = func(_j: Node) -> void: await Dialogo.decir(texto)
 	return cosa
+
+
+## Un cartel de madera puesto encima del mapa: se lee al pulsar aceptar delante y tapa su casilla.
+func poner_cartel(casilla: Vector2i, texto: String) -> Interactuable:
+	var cartel: Interactuable = poner_examinable(casilla, texto)
+	cartel.name = "Cartel_%d_%d" % [casilla.x, casilla.y]
+	if ResourceLoader.exists(RUTA_CARTEL):
+		var sprite: Sprite2D = Sprite2D.new()
+		sprite.texture = TexturaHD.cargar(RUTA_CARTEL)
+		sprite.centered = false
+		sprite.offset = Vector2(-sprite.texture.get_width() / 2.0, 8.0 - sprite.texture.get_height())
+		TexturaHD.filtrar(sprite)
+		cartel.add_child(sprite)
+	return cartel
 
 
 ## Una vasija (o un paquete) del dibujo con un regalo dentro: la primera vez da `objeto` (bandera `bandera`);
