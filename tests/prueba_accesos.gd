@@ -27,6 +27,8 @@ func ejecutar() -> void:
 	# Los mapas se revisan enteros: con los caminos de los santuarios abiertos (cerrados, la cuerda de la Boca
 	# y la niebla del Bosque Hondo tapan a propósito su parte; eso lo prueba prueba_santuarios).
 	estado.poner_bandera(&"santuarios_abiertos")
+	# Con todo abierto: la cueva de los cristales de Ciudad Ceniza y el puente de Tova se abren al vencer a Lumbre.
+	estado.poner_bandera(&"lider_lumbre_vencida")
 	script_nivel_dd2 = load("res://scripts/niveles/nivel_dd2.gd")
 	script_npc = load("res://scripts/entidades/npc.gd")
 	script_interactuable = load("res://scripts/entidades/interactuable.gd")

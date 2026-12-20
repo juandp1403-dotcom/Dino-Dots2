@@ -159,6 +159,18 @@ const TABLA_CIUDAD_CENIZA: Dictionary = {
 		{"especie": &"carnopress", "peso": 20, "min": 27, "max": 28},
 	],
 }
+## Subida a Tova (mundo.md 12, mapa 5; 5, rutas legendarias): los tres parches de ceniza del camino al cráter. Solo
+## aquí salen Jabalodon (poco común) y Entherror (raro), que comparten el Fuego con Lavasuchus.
+const TABLA_SUBIDA_TOVA: Dictionary = {
+	COMUN: [
+		{"especie": &"dracobeast", "peso": 32, "min": 27, "max": 29},
+		{"especie": &"arctodus", "peso": 32, "min": 27, "max": 29},
+		{"especie": &"angusurus", "peso": 12, "min": 28, "max": 29},
+		{"especie": &"jabalodon", "peso": 14, "min": 27, "max": 29},
+		{"especie": &"pyrobeast", "peso": 5, "min": 29, "max": 30},
+		{"especie": &"entherror", "peso": 5, "min": 29, "max": 30},
+	],
+}
 const TABLA_TERMAS: Dictionary = {
 	COMUN: [
 		{"especie": &"arctodus", "peso": 45, "min": 25, "max": 27},
@@ -314,6 +326,7 @@ const TABLAS: Dictionary = {
 	"termas_del_vapor": TABLA_TERMAS,
 	"risco_fumarolas": TABLA_RISCO_FUMAROLAS,
 	"ciudad_ceniza": TABLA_CIUDAD_CENIZA,
+	"subida_tova": TABLA_SUBIDA_TOVA,
 	"lago_cumbre": TABLA_LAGO_CUMBRE,
 	"lago_cumbre_agua": TABLA_LAGO_CUMBRE_AGUA,
 	"cima_helada": TABLA_CIMA,

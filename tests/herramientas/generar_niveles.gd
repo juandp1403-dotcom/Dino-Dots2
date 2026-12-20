@@ -57,6 +57,8 @@ const RUTA_CAMPOS_CENIZA: String = "res://scenes/niveles/campos_de_ceniza.tscn"
 const RUTA_TERMAS: String = "res://scenes/niveles/termas_del_vapor.tscn"
 const RUTA_RISCO_FUMAROLAS: String = "res://scenes/niveles/risco_fumarolas.tscn"
 const RUTA_CIUDAD_CENIZA: String = "res://scenes/niveles/ciudad_ceniza.tscn"
+const RUTA_SUBIDA_TOVA: String = "res://scenes/niveles/subida_tova.tscn"
+const RUTA_CRATER_TOVA: String = "res://scenes/niveles/crater_tova.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -2336,8 +2338,8 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaSur": [Vector2i(15, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
 			"SalidaSur2": [Vector2i(16, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
-			"SalidaTova": [Vector2i(20, 0), "", ""],
-			"SalidaTova2": [Vector2i(21, 0), "", ""],
+			"SalidaTova": [Vector2i(20, 0), RUTA_SUBIDA_TOVA, "Sur"],
+			"SalidaTova2": [Vector2i(21, 0), RUTA_SUBIDA_TOVA, "Sur"],
 			"SalidaCueva": [Vector2i(3, 4), "", ""],
 		},
 		"npcs": {
@@ -2351,6 +2353,95 @@ const NIVELES: Array[Dictionary] = [
 			"Abuelo": [Vector2i(20, 16), "abuelo_hamaca", Vector2i.DOWN, "Abuelo de la hamaca"],
 			"Nina": [Vector2i(14, 10), "nina_de_las_pozas", Vector2i.DOWN, "Niña de las pozas"],
 		},
+	},
+	{
+		"nombre": "SubidaTova",
+		"escena": RUTA_SUBIDA_TOVA,
+		"script": "res://scripts/niveles/subida_tova.gd",
+		# Subida a Tova (mundo.md 12, mapa 5; historia.md cap. 5, escena 8): se entra por abajo, por el puente sobre la
+		# lava (16-18,17-19). El camino sube en zigzag: tramo de abajo (9-14,15-17) con el parche de ceniza de la
+		# izquierda (4-8,15-17), escalera (8-10,14), tramo del medio (6-19,11-12) con la escalera de la izquierda
+		# (4-7,10-12) y el parche de la derecha (21-25,10-11), puente de arriba (14-18,8-9) y tramo de arriba (10-14,4-7)
+		# con el parche junto a la palmera (8-9,6-7). Por la escalera de la derecha (20-22,8-9) se sube al refugio de
+		# Ceniza Vieja (19-28,5-8). Arriba, entre las dos rocas (14-15,2), se sale al cráter.
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM....MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM...MMMM..MMMMMM..M",
+			"MMMMMMMMww.....MMMM..MMM.MM..M",
+			"MMMMMMMMww.....MMMMM.....M...M",
+			"MMMMMMMMMMMMMM...MMMM........M",
+			"MMMMMMMMMMMMMMMM...M..MMMMMMMM",
+			"MMMM..MMMMMMMMM......wwwwwMMMM",
+			"MMMMM..MM............wwwwMMMMM",
+			"MMMMMM..M...........MMMMMMMMMM",
+			"MMMM......MMMMMMMMMMMMMMMMMMMM",
+			"MMMM.......MMMMMMMMMMMMMMMMMMM",
+			"MMMMwwwww..M...MMMMMMMMMMMMMMM",
+			"MM..wwwww......MMMMMMMMMMMMMMM",
+			"MMMMMwwww..........MMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMM.....MMMMMMMMM",
+			"MMMMMMMMMMMMMMMM.....MMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(17, 18), Vector2i.UP],
+			"Sur": [Vector2i(17, 18), Vector2i.UP],
+			"Norte": [Vector2i(14, 3), Vector2i.DOWN],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(17, 19), RUTA_CIUDAD_CENIZA, "Tova"],
+			"SalidaSur2": [Vector2i(18, 19), RUTA_CIUDAD_CENIZA, "Tova"],
+			"SalidaNorte": [Vector2i(14, 2), RUTA_CRATER_TOVA, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 2), RUTA_CRATER_TOVA, "Sur"],
+		},
+		"npcs": {
+			"Guardian1": [Vector2i(10, 17), "guardian_de_la_lava", Vector2i.UP, "Guardián de la lava"],
+			"Guardian2": [Vector2i(20, 11), "guardian_de_la_lava", Vector2i.LEFT, "Guardián de la lava"],
+			"Explorador": [Vector2i(10, 7), "explorador", Vector2i.RIGHT, "Explorador"],
+			"CenizaVieja": [Vector2i(22, 7), "ceniza_vieja", Vector2i.RIGHT, "Ceniza Vieja"],
+		},
+	},
+	{
+		"nombre": "CraterTova",
+		"escena": RUTA_CRATER_TOVA,
+		"script": "res://scripts/niveles/crater_tova.gd",
+		# Cráter de Tova (mundo.md 5 y 12; historia.md, leyenda de Ceniza Vieja): un lago de lava entre paredes negras.
+		# Se llega por la escalera de abajo (13-16,17-19); la calzada (14-15,10-14) lleva a la isla de las piedras
+		# (10-20,6-9). Lavasuchus nada en la lava del oeste (5-9,7-10): se le habla desde la orilla de la isla (10,7-9).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMM.M..M.MMMMMMMMMMMM",
+			"MMMMMMMMMM........M.MMMMMMMMMM",
+			"MMMMMMMMMM.MM....MM..MMMMMMMMM",
+			"MMMMMMMMMM..M........MMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"M....MMMMMMMMM..MMMMMMMM.....M",
+			"M....MM......................M",
+			"M......MM............MM......M",
+			"M......MM...............MM...M",
+			"MMMM....................MM...M",
+			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 18), Vector2i.UP],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(14, 19), RUTA_SUBIDA_TOVA, "Norte"],
+			"SalidaSur2": [Vector2i(15, 19), RUTA_SUBIDA_TOVA, "Norte"],
+		},
+		"npcs": {},
 	},
 	{
 		"nombre": "OasisCarpaRufina",

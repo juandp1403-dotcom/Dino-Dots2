@@ -48,7 +48,7 @@ COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra"
             "combate_ceniza": "Mapas volcanes", "combate_cumbre": "Mapas santuarios",
             "combate_encantado": "Mapas santuarios", "combate_piramide": "Mapas santuarios",
             "combate_termas": "Mapas volcanes", "combate_fumarolas": "Mapas volcanes",
-            "combate_lumbre": "Mapas volcanes"}
+            "combate_lumbre": "Mapas volcanes", "combate_crater": "Mapas volcanes"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -96,6 +96,8 @@ MAPAS = {
     "risco_fumarolas": "Mapas volcanes",
     "ciudad_ceniza": "Mapas volcanes",
     "ciudad_ceniza_sin_cueva": "Mapas volcanes",
+    "subida_tova": "Mapas volcanes",
+    "crater_tova": "Mapas volcanes",
     # Santuarios de los legendarios (tras el 6.º líder).
     "lago_cumbre": "Mapas santuarios",
     "cima_helada": "Mapas santuarios",

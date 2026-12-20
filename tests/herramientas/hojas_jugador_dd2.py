@@ -172,6 +172,8 @@ VOLCAN: dict[str, int] = {
     # Ciudad Ceniza (Hito 27): la gente de la plaza y los guerreros de la Lava.
     "joven_presumido": 30, "abuelo_hamaca": 28, "nina_de_las_pozas": 23, "guerrero_de_la_lava": 33,
     "guerrera_de_la_lava": 31,
+    # Subida a Tova (Hito 29): Ceniza Vieja, la sabia, menuda y encorvada.
+    "ceniza_vieja": 26,
 }
 
 ## Santuarios de los legendarios (Hito 24). Diseños y hojas de Gemini (2026-12-20).
