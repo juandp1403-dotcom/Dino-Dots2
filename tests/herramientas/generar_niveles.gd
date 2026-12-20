@@ -41,6 +41,10 @@ const RUTA_PANTANO: String = "res://scenes/niveles/pantano_relampago.tscn"
 const RUTA_PANTANO_CARPA_RUFINA: String = "res://scenes/niveles/pantano_carpa_rufina.tscn"
 const RUTA_PANTANO_CARPA_HARRY: String = "res://scenes/niveles/pantano_carpa_harry.tscn"
 const RUTA_DUNAS: String = "res://scenes/niveles/dunas_blancas.tscn"
+const RUTA_OASIS: String = "res://scenes/niveles/oasis_hueso.tscn"
+const RUTA_OASIS_CARPA_RUFINA: String = "res://scenes/niveles/oasis_carpa_rufina.tscn"
+const RUTA_OASIS_CARPA_HARRY: String = "res://scenes/niveles/oasis_carpa_harry.tscn"
+const RUTA_CANON: String = "res://scenes/niveles/canon_huesos.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -1586,8 +1590,8 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaNorte": [Vector2i(14, 0), RUTA_PANTANO, "Sur"],
 			"SalidaNorte2": [Vector2i(15, 0), RUTA_PANTANO, "Sur"],
-			"SalidaSur": [Vector2i(22, 19), "", ""],
-			"SalidaSur2": [Vector2i(23, 19), "", ""],
+			"SalidaSur": [Vector2i(22, 19), RUTA_OASIS, "Norte"],
+			"SalidaSur2": [Vector2i(23, 19), RUTA_OASIS, "Norte"],
 		},
 		"npcs": {
 			"Nomada": [Vector2i(16, 3), "nomada", Vector2i.LEFT, "Nómada"],
@@ -1595,6 +1599,198 @@ const NIVELES: Array[Dictionary] = [
 			"Cazador": [Vector2i(22, 4), "cazador_de_las_dunas", Vector2i.DOWN, "Cazador de las dunas"],
 			"MujerSinDino": [Vector2i(12, 8), "mujer_sin_dino", Vector2i.DOWN, "Mujer sin dino"],
 			"Rival": [Vector2i(17, 15), "rival_chico", Vector2i.UP, "Rival"],
+		},
+	},
+	{
+		"nombre": "OasisHueso",
+		"escena": RUTA_OASIS,
+		"script": "res://scripts/niveles/oasis_hueso.gd",
+		# Oasis Hueso (mundo.md 11, mapa 2; historia.md, capítulo 4, escenas 2-4): tiendas color arena alrededor del
+		# oasis casi seco, bajo las costillas de un esqueleto gigante (11-18,4-9). Se llega de las dunas por el camino
+		# del norte (14-15,0) y se baja al pueblo por el paso entre las costillas y la tienda de la derecha (19,4-6). Arriba a la izquierda, la presa de rocas y troncos de los Buitres (2-6,1-4); el cauce
+		# seco baja en diagonal (5,5 → 11,9) hasta la charca (12-17,11-12). Matorral seco junto a la presa (2-3,4-5 y
+		# 6-7,3-4). Tienda blanca de flecos rojos de Rufina (4-8,8-11; puerta 6,10), blanca de toldo verde de Harry
+		# (21-25,9-12; puerta 21-22,11). Al sur, el camino a las dunas (14-15,19); al este, entre rocas rojas, el
+		# camino al Cañón de los Huesos (29,12-13). Al abrir la presa, el cauce y el oasis se llenan (oasis_hueso.gd).
+		"mapa": [
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+
+			"MMMMMMMMMMM...........MMMMMMMM",
+
+			"MMMMMMMMMM............MMMMMMMM",
+
+			"MMMMMMMwMMM...........MMMMMMMM",
+
+			"MMwwMMwwMMMM..MMM...MMMMMMMMMM",
+
+			"MMww....MMMMMMMMMMM.MMMMMMMMMM",
+
+			"MM......MMMMMMMMMMM.MMMMMMMMMM",
+
+			"...........MMMMMMMM....MMMMMMM",
+
+			".....MMM...MMMMMMMM....MMMMMMM",
+
+			"MM.MMMMMM.......MM..M.MMMMMMMM",
+
+			"MM.MMM.MM...........MMMMMMMMMM",
+
+			"MM..MM.M....MMMMMM..M..MMM.MMM",
+
+			"MMM..........MMMM...M...M.....",
+
+			"MM...MMM...............MM.....",
+
+			"....MMMM...MMMMM..M.........MM",
+
+			"....MMMM....MMMM...........MMM",
+
+			"............MM.........MM.MMMM",
+
+			"........M...........MMMMMMMMMM",
+
+			"..........MM......MMMMMMMMMMMM",
+
+			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(14, 1), Vector2i.DOWN],
+			"Norte": [Vector2i(14, 1), Vector2i.DOWN],
+			"Este": [Vector2i(28, 12), Vector2i.LEFT],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+			"CarpaRufina": [Vector2i(6, 11), Vector2i.DOWN],
+			"CarpaHarry": [Vector2i(21, 12), Vector2i.DOWN],
+			"JuntoRufina": [Vector2i(8, 12), Vector2i.UP],
+			"TrasPresa": [Vector2i(3, 7), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaNorte": [Vector2i(14, 0), RUTA_DUNAS, "Sur"],
+			"SalidaNorte2": [Vector2i(15, 0), RUTA_DUNAS, "Sur"],
+			"SalidaSur": [Vector2i(14, 19), "", ""],
+			"SalidaSur2": [Vector2i(15, 19), "", ""],
+			"SalidaEste": [Vector2i(29, 12), RUTA_CANON, "Oeste"],
+			"SalidaEste2": [Vector2i(29, 13), RUTA_CANON, "Oeste"],
+			"PuertaRufina": [Vector2i(6, 10), RUTA_OASIS_CARPA_RUFINA, "Sur"],
+			"PuertaHarry": [Vector2i(21, 11), RUTA_OASIS_CARPA_HARRY, "Sur"],
+			"PuertaHarry2": [Vector2i(22, 11), RUTA_OASIS_CARPA_HARRY, "Sur"],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(8, 11), "rufina_desierto", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(20, 13), "harry_desierto", Vector2i.DOWN, "Harry"],
+			"TipoRaro": [Vector2i(16, 2), "tipo_raro", Vector2i.LEFT, "Tipo raro"],
+			"Abuela": [Vector2i(13, 9), "abuela_arena", Vector2i.DOWN, "Abuela Arena"],
+			"Aguadora": [Vector2i(16, 14), "aguadora", Vector2i.LEFT, "Aguadora"],
+			"Nino": [Vector2i(24, 14), "nino_del_oasis", Vector2i.LEFT, "Niño del oasis"],
+			"Polvo": [Vector2i(5, 5), "polvo", Vector2i.DOWN, "Polvo"],
+			"Grava": [Vector2i(3, 6), "grava", Vector2i.RIGHT, "Grava"],
+			"Ocre": [Vector2i(18, 13), "ocre", Vector2i.LEFT, "Ocre"],
+			"Guerrero": [Vector2i(20, 8), "guerrero_de_la_arena", Vector2i.LEFT, "Guerrero de la Arena"],
+			"Guerrera": [Vector2i(17, 15), "guerrera_de_la_arena", Vector2i.RIGHT, "Guerrera de la Arena"],
+		},
+	},
+	{
+		"nombre": "CanonHuesos",
+		"escena": RUTA_CANON,
+		"script": "res://scripts/niveles/canon_huesos.gd",
+		# Cañón de los Huesos (mundo.md 11, mapa 3; historia.md, capítulo 4, escena 5): roca roja y huesos antiguos.
+		# Se entra del oasis por el oeste (0,11-13); el sendero serpentea entre dos esqueletos (6-10,5-8 y 7-13,12-16)
+		# y sube por la rampa (19-20,9-10) a la guarida de los Buitres: cuatro jaulas de ramas (15-17,5-8; 18-20,4-6;
+		# 25-27,6-8; 25-27,9-11), la fogata (21-22,7-8), la cuerda de plumas (21-24,10-11) y la cueva (23-24,3-4).
+		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-8,15-18). Al sur, la Forja de Obsidiana (15-16,19).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMM...MMMMMMMMMMMMMMMMMMMM",
+			"MMMMMMM........MMMMMMMMMMMMMMM",
+			"MMMMMMM..M.wwwMMMMMMMMMMMMMMMM",
+			"MMMMMMM..MMwwwMMMMMMMMM..MMMMM",
+			"MMMMMMMMMMM.www.MMMMMM...MMMMM",
+			"MMMMMMMMMMM....MMMMMM....MMMMM",
+			"MMMMMMMMMMMMM.MMMM...MM.MMMMMM",
+			"MMMMMMMMMMMMM.MMMM...MM..MMMMM",
+			"MMMMMM.....M..MMMM.......MMMMM",
+			"MMMM.........MMMMMM..MMMMMMMMM",
+			"..............MMM...MMMMMMMMMM",
+			".......MMMMM........MMMMMMMMMM",
+			".......MMMMM..........MMMMMMMM",
+			"MMM....MMMMMMM....MMMMMMMMMMMM",
+			"MMMwMwwww..MMM.MMMMMMMMMMMMMMM",
+			"MMMwMwwww..MMM.MMMMM.MMMMMMMMM",
+			"MMMMwwwww.M........M..........",
+			"MMMMM.ww......................",
+			"MMMMMMMMMMMMMMM..MMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(1, 12), Vector2i.RIGHT],
+			"Oeste": [Vector2i(1, 12), Vector2i.RIGHT],
+			"Sur": [Vector2i(15, 18), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaOeste": [Vector2i(0, 11), RUTA_OASIS, "Este"],
+			"SalidaOeste2": [Vector2i(0, 12), RUTA_OASIS, "Este"],
+			"SalidaOeste3": [Vector2i(0, 13), RUTA_OASIS, "Este"],
+			"SalidaSur": [Vector2i(15, 19), "", ""],
+			"SalidaSur2": [Vector2i(16, 19), "", ""],
+		},
+		"npcs": {
+			"Cazadora": [Vector2i(2, 13), "cazadora_de_huesos", Vector2i.RIGHT, "Cazadora de huesos"],
+			"Cazador": [Vector2i(16, 13), "cazador_de_las_dunas", Vector2i.LEFT, "Cazador de huesos"],
+			"Nomada": [Vector2i(8, 2), "nomada", Vector2i.DOWN, "Nómada"],
+			"Salitre": [Vector2i(19, 7), "salitre", Vector2i.DOWN, "Salitre"],
+			"Cardo": [Vector2i(24, 6), "cardo", Vector2i.LEFT, "Cardo"],
+			"Espina": [Vector2i(23, 4), "espina", Vector2i.DOWN, "Espina"],
+		},
+	},
+	{
+		"nombre": "OasisCarpaRufina",
+		"escena": RUTA_OASIS_CARPA_RUFINA,
+		"script": SCRIPT_CASA,
+		"fondo": "tienda_desierto",
+		# La tienda de Rufina en el oasis: lona blanca de flecos rojos, alfombras y dos esteras (2-5,4-5), la mesa de
+		# curar (9-12,3-4), cántaros en los rincones.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MM.......MMMMMM",
+			"M.MMMM...MMMM.M",
+			"M.MMMM........M",
+			"MM.........MMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_OASIS, "CarpaRufina", 3],
+		},
+	},
+	{
+		"nombre": "OasisCarpaHarry",
+		"escena": RUTA_OASIS_CARPA_HARRY,
+		"script": SCRIPT_CASA,
+		"fondo": "almacen_desierto",
+		# La tienda de Harry en el oasis: lona blanca y cuerdas verdes, el mostrador (5-9,3-4), cajas, sacos y ánforas.
+		"mapa": [
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM",
+			"MMMM.MMMMM..MMM",
+			"MM...MMMMM....M",
+			"MM...........MM",
+			"MMMM......MMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+			"MMMMMM...MMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(7, 8), Vector2i.UP],
+			"Sur": [Vector2i(7, 8), Vector2i.UP],
+		},
+		"salidas": {
+			"Salida": [Vector2i(7, 9), RUTA_OASIS, "CarpaHarry", 3],
 		},
 	},
 ]

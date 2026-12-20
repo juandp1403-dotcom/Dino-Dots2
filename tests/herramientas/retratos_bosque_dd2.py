@@ -46,11 +46,22 @@ LUCHAN_RIO = {"pescador_del_muelle": 88, "nina_de_las_balsas": 80, "caudal": 88,
 
 ## Desierto (Hito 19): todos desde su diseño de Gemini sobre magenta («Pj desierto/disenos»).
 DISENOS_DESIERTO = DISENOS_RIO.parent.parent / "Pj desierto" / "disenos"
-LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86}
+LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86, "polvo": 78, "grava": 88, "ocre": 86,
+                   "guerrero_de_la_arena": 88, "guerrera_de_la_arena": 84,
+                   "salitre": 84, "cardo": 80, "espina": 90}
+## Sin diseño suelto: el retrato sale de la figura de frente de su hoja de caminar (celdas de 288 px).
+CAMINAR_DESIERTO = DISENOS_DESIERTO.parent / "caminar"
 
 
 def diseno(ruta: Path) -> np.ndarray:
     """El diseño en RGBA: sobre magenta (Gemini) o sobre el gris de las hojas del autor."""
+    if not ruta.exists():
+        from scipy import ndimage
+        hoja = np.asarray(Image.open(CAMINAR_DESIERTO / f"{ruta.stem}_caminar.png").convert("RGB")).astype(int)
+        pix = hoja[0:288, 288:576]
+        r, g, b = pix[..., 0], pix[..., 1], pix[..., 2]
+        figura = ndimage.binary_opening(~((r - g > 100) & (b - g > 100)), iterations=1)
+        return np.dstack([pix, np.where(figura, 255, 0)]).astype(np.uint8)
     pix = np.asarray(Image.open(ruta).convert("RGB")).astype(int)
     r, g, b = pix[2, 2]
     if r - g > 100 and b - g > 100:

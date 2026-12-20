@@ -141,6 +141,11 @@ RIO: dict[str, int] = {
 CARPETA_DESIERTO = CARPETA_TUNDRA.parent.parent / "Pj desierto" / "caminar"
 DESIERTO: dict[str, int] = {
     "nomada": 33, "mujer_sin_dino": 29, "cazador_de_las_dunas": 31,
+    # Oasis Hueso (Hito 20): la Abuela Arena es diminuta; Polvo, bajito; Grava, grandote; Ocre, ancha y fuerte.
+    "rufina_desierto": 28, "harry_desierto": 32, "abuela_arena": 23, "aguadora": 29, "nino_del_oasis": 22,
+    "polvo": 26, "grava": 33, "ocre": 31, "guerrero_de_la_arena": 32, "guerrera_de_la_arena": 30,
+    # Cañón de los Huesos (Hito 21): Espina, alta y flaca; Cardo, un chico; la Cazadora de huesos, fuerte.
+    "salitre": 30, "cardo": 27, "espina": 33, "cazadora_de_huesos": 31,
 }
 
 

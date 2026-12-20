@@ -28,7 +28,8 @@ SALIDA = RAIZ / "assets" / "sprites_hd" / "mapas"
 INTERIORES = {"velecium_cueva": "Mapas tundra", "velecium_tienda": "Mapas tundra", "tienda_bosque": "Mapas interiores",
               "almacen_bosque": "Mapas interiores", "tienda_risco": "Mapas interiores", "cueva_risco": "Mapas interiores",
               "cueva_risco_2": "Mapas interiores", "tienda_rio": "Mapas interiores",
-              "cabana_remo": "Mapas interiores"}
+              "cabana_remo": "Mapas interiores", "tienda_desierto": "Mapas interiores",
+              "almacen_desierto": "Mapas interiores"}
 EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco": "Mapas tundra",
               "colmillo_blanco": "Mapas tundra", "glaciar_1": "Mapas tundra", "glaciar_2": "Mapas tundra",
               "glaciar_3": "Mapas tundra", "raiz_afueras": "Mapas bosque", "aldea_raiz": "Mapas bosque", "gran_arbol_copa": "Mapas bosque",
@@ -36,7 +37,9 @@ EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco"
               "bosque_hondo_1": "Mapas bosque", "bosque_hondo_2": "Mapas bosque",
               "puerto_junco": "Mapas rios", "aldea_tres_rios": "Mapas rios", "rio_grande": "Mapas rios",
               "pantano_relampago": "Mapas rios",
-              "pantano_relampago_luz": "Mapas rios", "dunas_blancas": "Mapas desierto"}
+              "pantano_relampago_luz": "Mapas rios", "dunas_blancas": "Mapas desierto",
+              "oasis_hueso": "Mapas desierto", "oasis_hueso_agua": "Mapas desierto",
+              "canon_huesos": "Mapas desierto", "canon_huesos_abierto": "Mapas desierto"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).

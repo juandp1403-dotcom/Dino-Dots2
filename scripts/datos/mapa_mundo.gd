@@ -71,7 +71,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["dunas_blancas"],
 		"texto": "Dunas con viento que no para. La gente mira de reojo a los de fuera."},
 	&"oasis": {"nombre": "Oasis Hueso", "tipo": Tipo.PUEBLO, "region": "Desierto", "pos": Vector2i(42, 106),
-		"escenas": ["oasis_hueso"],
+		"escenas": ["oasis_hueso", "oasis_carpa_rufina", "oasis_carpa_harry"], "aterrizaje": &"JuntoRufina",
 		"texto": "Tiendas color arena bajo las costillas de un esqueleto gigante. Ocre guarda el agua."},
 	&"canon": {"nombre": "Cañón de los Huesos", "tipo": Tipo.RUTA, "region": "Desierto", "pos": Vector2i(60, 136),
 		"escenas": ["canon_huesos"],
@@ -143,7 +143,12 @@ const GUIA: Array[Array] = [
 	[&"pantano_hongos_replantados", "Monta en un dino de Agua y baja por el Río Grande hasta el Pantano Relámpago.", &"pantano"],
 	[&"lider_centella_vencida", "Con el pantano iluminado, vence a Centella ante su cabaña.", &"pantano"],
 	[&"rival_dunas_hecho", "Sal del pantano por la orilla del sur y cruza las Dunas Blancas.", &"dunas"],
-	[&"oasis_alcanzado", "Al sur de las dunas está Oasis Hueso. (Próximamente)", &"oasis"],
+	[&"oasis_alcanzado", "Al sur de las dunas está Oasis Hueso.", &"oasis"],
+	[&"oasis_presa_abierta", "Los Buitres cerraron el oasis río arriba: vence a Polvo y Grava en la presa.", &"oasis"],
+	[&"lider_ocre_vencida", "Con el agua de vuelta, vence a los guerreros de la Arena y a Ocre.", &"oasis"],
+	[&"canon_alcanzado", "Al este del oasis, entre rocas rojas, está el Cañón de los Huesos.", &"canon"],
+	[&"buitre_espina_vencida", "Los Buitres guardan los dinos robados al fondo del cañón: vence a Salitre, Cardo y Espina.", &"canon"],
+	[&"forja_alcanzada", "Al sur del cañón empieza la roca negra: la Forja de Obsidiana. (Próximamente)", &"forja"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

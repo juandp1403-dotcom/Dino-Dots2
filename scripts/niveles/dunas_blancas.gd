@@ -3,7 +3,7 @@ extends NivelDesierto
 ## la arena; el viento no para y la gente no sonríe. Dos nómadas y el Cazador de las dunas retan al verte pasar.
 ## La Mujer sin dino perdió a su Phorusrhacos a manos de los Buitres. A mitad del camino espera el rival
 ## (4.ª batalla, mundo.md 6.3): al pisar el camino a su altura, sube hasta el jugador, lucha y se va al sur.
-## Al sur, Oasis Hueso (próximamente).
+## Al sur, Oasis Hueso.
 
 const NOMADA: Array = [&"entrenador_dunas_nomada", [[&"phorusrhacos", 20], [&"phorusrhacos", 21]], {
 	"reto": ["¿Qué miras? Aquí no regalamos nada.", "Ni el paso."],
@@ -41,7 +41,6 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(6, 16): "Un cráneo enorme mira hacia el norte. Como si aún esperara algo.",
 	Vector2i(7, 16): "Un cráneo enorme mira hacia el norte. Como si aún esperara algo.",
 }
-const TEXTO_SALIDA_SUR: String = "Al sur, entre las dunas, se ve el verde de un oasis. (Próximamente)"
 
 ## El rival (4.ª batalla, mundo.md 6.3): 4 dinos, as 23. Sus dos de antes ya evolucionaron, atrapó un
 ## Phorusrhacos en las dunas y su inicial es el as.
@@ -82,10 +81,6 @@ func _ready() -> void:
 	mujer.textos = TEXTOS_MUJER
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
-	for nombre: String in ["SalidaSur", "SalidaSur2"]:
-		var sur: Salida = get_node("Salidas/" + nombre)
-		sur.mensaje_bloqueada = TEXTO_SALIDA_SUR
-		sur.activa = false
 	if EstadoJuego.bandera(BANDERA_RIVAL):
 		rival.queue_free()
 	else:

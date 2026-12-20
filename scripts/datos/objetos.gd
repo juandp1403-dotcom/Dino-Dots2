@@ -4,6 +4,8 @@ extends RefCounted
 
 const POCION: StringName = &"pocion"
 const SUPERPOCION: StringName = &"superpocion"
+## Cura todos los PS (objetos.md). La regala la Aguadora de Oasis Hueso.
+const MEGAPOCION: StringName = &"megapocion"
 ## Restaura los PA de un ataque.
 const HIERBA: StringName = &"hierba_med"
 ## Curas de estado (objetos.md): cada una quita un estado. Paralizado y envenenado duran hasta curarlos;
@@ -34,16 +36,18 @@ const HOJA_ROBLE: StringName = &"hoja_roble"
 const PLUMA_VIENTO: StringName = &"pluma_viento"
 const ESCAMA_RIO: StringName = &"escama_rio"
 const RAYO_AMBAR: StringName = &"rayo_ambar"
+const SOL_ARENA: StringName = &"sol_arena"
 const MAPA: StringName = &"mapa"
 
 ## Orden en que se muestran en la mochila.
-const ORDEN: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, MAPA]
+const ORDEN: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA, AMBAR, LENA_TRIBU, COLMILLO_HIELO, HOJA_ROBLE, PLUMA_VIENTO, ESCAMA_RIO, RAYO_AMBAR, SOL_ARENA, MAPA]
 ## Los que se pueden usar en combate, en el orden de la mochila de combate.
-const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
+const EN_COMBATE: Array[StringName] = [POCION, SUPERPOCION, MEGAPOCION, HIERBA, HOJA_CALMANTE, UNGUENTO, ANTIDOTO, RED, RED_CUERO, RED_HUESO, RED_METALICA]
 
 const DATOS: Dictionary = {
 	POCION: {"nombre": "Poción", "cura": Balance.CURA_POCION, "descripcion": "Cura 20 PS."},
 	SUPERPOCION: {"nombre": "Superpoción", "cura": Balance.CURA_SUPERPOCION, "descripcion": "Cura 40 PS."},
+	MEGAPOCION: {"nombre": "Megapoción", "cura": Balance.CURA_MEGAPOCION, "descripcion": "Agua del oasis en un ánfora sellada. Cura todos los PS."},
 	HIERBA: {"nombre": "Hierba Med.", "cura": 0, "descripcion": "Restaura los PA de un ataque."},
 	HOJA_CALMANTE: {"nombre": "Hoja calmante", "cura": 0, "estado": "paralizado", "articulo": "una",
 			"descripcion": "Hoja fresca que relaja los músculos. Cura la parálisis."},
@@ -74,6 +78,9 @@ const DATOS: Dictionary = {
 	RAYO_AMBAR: {"nombre": "Rayo de ámbar", "cura": 0, "clave": true,
 			"descripcion": "Trofeo de la tribu de la Tormenta. Centella lo da a quien la vence en el Pantano Relámpago. En el centro lleva una piedrita roja.",
 			"al_usar": "Zumba bajito, como una tormenta lejana. Con las otras piedritas, zumba más."},
+	SOL_ARENA: {"nombre": "Sol de arena", "cura": 0, "clave": true,
+			"descripcion": "Trofeo de la tribu de la Arena. Ocre lo da a quien la vence en Oasis Hueso. En el centro lleva una piedrita roja.",
+			"al_usar": "Está tibio, como la arena al atardecer. La piedrita roja late."},
 	MAPA: {"nombre": "Mapa", "cura": 0, "clave": true,
 			"descripcion": "El mapa que te dio mamá, en piel curtida: todo el territorio, sus pueblos y sus rutas. Úsalo para ver dónde estás y por dónde seguir."},
 }

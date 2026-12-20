@@ -18,7 +18,8 @@ from redes_hd import guardar
 
 RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = Path("C:/Users/ASUS/Pictures/Imagenes Dino-dots/Imagenes evolucion/objetos")
-ICONOS = ["hoja_calmante", "unguento_caliente", "antidoto", "colmillo_hielo", "hoja_roble", "pluma_viento", "escama_rio", "rayo_ambar", "mapa"]
+ICONOS = ["hoja_calmante", "unguento_caliente", "antidoto", "colmillo_hielo", "hoja_roble", "pluma_viento", "escama_rio", "rayo_ambar", "mapa",
+          "superpocion", "ambar", "megapocion", "sol_arena"]
 ## Aire alrededor del objeto, en fracción del lado.
 MARGEN = 0.05
 

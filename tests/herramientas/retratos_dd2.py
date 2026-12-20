@@ -86,7 +86,9 @@ def contorno(pix: np.ndarray) -> np.ndarray:
 
 ## Retratos de combate de la tundra: nombre de la referencia → alto en px (los hermanos menores de Brasa son bajos).
 NPC_TUNDRA = {"rival_chico": 88, "nevra": 88, "brasa": 88, "chispa": 72, "hollin": 72, "pastor_de_mamuts": 88,
-              "cazadora_de_paso": 88, "guardian_del_glaciar": 88}
+              "cazadora_de_paso": 88, "guardian_del_glaciar": 88,
+              # El tipo raro lucha en Oasis Hueso (Hito 20).
+              "tipo_raro": 88}
 
 
 COLORES_RETRATO = 64

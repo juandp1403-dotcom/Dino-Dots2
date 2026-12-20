@@ -43,7 +43,8 @@ COMBATES = {"combate_tundra": "Mapas tundra", "combate_barranco": "Mapas tundra"
             "combate_risco": "Mapas bosque", "combate_aira": "Mapas bosque",
             "combate_hondo": "Mapas bosque", "combate_rio": "Mapas rios", "combate_caudal": "Mapas rios",
             "combate_pantano": "Mapas rios", "combate_centella": "Mapas rios",
-            "combate_dunas": "Mapas desierto"}
+            "combate_dunas": "Mapas desierto", "combate_ocre": "Mapas desierto",
+            "combate_canon": "Mapas desierto"}
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
 SALIDA = RAIZ / "assets" / "sprites" / "mapas"
 TAMANO = (480, 320)
@@ -77,6 +78,10 @@ MAPAS = {
     "pantano_relampago": "Mapas rios",
     "pantano_relampago_luz": "Mapas rios",
     "dunas_blancas": "Mapas desierto",
+    "oasis_hueso": "Mapas desierto",
+    "canon_huesos": "Mapas desierto",
+    "canon_huesos_abierto": "Mapas desierto",
+    "oasis_hueso_agua": "Mapas desierto",
     # Interiores de las casas abiertas (Hito 11): el mismo dibujo sirve a varias puertas.
     "tienda_bosque": "Mapas interiores",
     "almacen_bosque": "Mapas interiores",
@@ -85,12 +90,15 @@ MAPAS = {
     "cueva_risco_2": "Mapas interiores",
     "tienda_rio": "Mapas interiores",
     "cabana_remo": "Mapas interiores",
+    "tienda_desierto": "Mapas interiores",
+    "almacen_desierto": "Mapas interiores",
 }
 ## Mapas que no van al tamaño normal: nombre → (ancho, alto) en px, múltiplos de 16 y en 3:2.
 ## Interiores: 240×160 (una pantalla fija). Exteriores grandes: hasta 720×480.
 TAMANOS: dict[str, tuple] = {"velecium_cueva": (240, 160), "velecium_tienda": (240, 160), "tienda_bosque": (240, 160),
                              "almacen_bosque": (240, 160), "tienda_risco": (240, 160), "cueva_risco": (240, 160),
-                             "cueva_risco_2": (240, 160), "tienda_rio": (240, 160), "cabana_remo": (240, 160)}
+                             "cueva_risco_2": (240, 160), "tienda_rio": (240, 160), "cabana_remo": (240, 160),
+                             "tienda_desierto": (240, 160), "almacen_desierto": (240, 160)}
 ## Dibujos con mucho detalle fino (líneas de 1-2 px de juego): votar por mayoría borra esas líneas y deja manchas;
 ## se reducen con Lanczos, un poco de nitidez y la paleta corta sin tramado (los anillos y tablones siguen nítidos).
 DETALLADOS = {"combate_olmo"}

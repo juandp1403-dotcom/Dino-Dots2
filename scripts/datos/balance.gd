@@ -76,6 +76,7 @@ const MONEDAS_POR_NIVEL_ENTRENADOR: int = 10
 const MONEDAS_POR_NIVEL_JEFE: int = 20
 const MONEDAS_POR_NIVEL_LIDER: int = 40
 const PRECIO_POCION: int = 50
+const PRECIO_MEGAPOCION: int = 900
 const PRECIO_SUPERPOCION: int = 150
 const PRECIO_HIERBA: int = 75
 ## Curas de estado y Ámbar (objetos.md).
@@ -108,6 +109,8 @@ const PROB_ENCUENTRO: int = 10
 const POCIONES_INICIALES: int = 5
 const CURA_POCION: int = 20
 const CURA_SUPERPOCION: int = 40
+## La Megapoción siempre llena la vida (objetos.md): cura más de lo que tiene cualquier dino.
+const CURA_MEGAPOCION: int = 9999
 
 # --- Niveles y experiencia (Dino-dots 2, GDD 6.1) ---
 const NIVEL_MINIMO: int = 5

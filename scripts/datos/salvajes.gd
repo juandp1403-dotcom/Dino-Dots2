@@ -89,6 +89,24 @@ const TABLA_PANTANO_AGUA: Dictionary = {
 	],
 }
 ## Dunas Blancas (20–23): matorral seco. Hieratorei y Titanis, raros, en el parche escondido tras la carpa.
+## Oasis Hueso (mundo.md 3.4): el matorral seco de las afueras, junto a la presa.
+const TABLA_OASIS: Dictionary = {
+	COMUN: [
+		{"especie": &"phorusrhacos", "peso": 40, "min": 21, "max": 23},
+		{"especie": &"minmetal", "peso": 40, "min": 21, "max": 23},
+		{"especie": &"carnivex", "peso": 20, "min": 21, "max": 23},
+	],
+}
+## Cañón de los Huesos (mundo.md 11, mapa 3; 23-26): dos parches entre los huesos; Meganflow y Ankylomaza, raros.
+const TABLA_CANON: Dictionary = {
+	COMUN: [
+		{"especie": &"carnivex", "peso": 40, "min": 23, "max": 26},
+		{"especie": &"titanis", "peso": 35, "min": 23, "max": 26},
+		{"especie": &"hieratorei", "peso": 15, "min": 23, "max": 26},
+		{"especie": &"meganflow", "peso": 5, "min": 23, "max": 26},
+		{"especie": &"ankylomaza", "peso": 5, "min": 23, "max": 26},
+	],
+}
 const TABLA_DUNAS: Dictionary = {
 	COMUN: [
 		{"especie": &"phorusrhacos", "peso": 35, "min": 20, "max": 22},
@@ -175,6 +193,8 @@ const TABLAS: Dictionary = {
 	"pantano_relampago": TABLA_PANTANO,
 	"pantano_relampago_agua": TABLA_PANTANO_AGUA,
 	"dunas_blancas": TABLA_DUNAS,
+	"oasis_hueso": TABLA_OASIS,
+	"canon_huesos": TABLA_CANON,
 }
 
 const PARCHES: Dictionary = {

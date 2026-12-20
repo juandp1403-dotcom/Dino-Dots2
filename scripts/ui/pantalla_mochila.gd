@@ -13,7 +13,7 @@ const NOMBRES_BOLSILLO: PackedStringArray = ["CURAS", "REDES", "OBJETOS"]
 const ICONOS_BOLSILLO: PackedStringArray = ["hoja", "red", "colmillo"]
 ## Lo que guarda cada bolsillo, en orden (objetos.md).
 const CONTENIDO: Array[Array] = [
-	[Objetos.POCION, Objetos.SUPERPOCION, Objetos.HIERBA, Objetos.HOJA_CALMANTE, Objetos.UNGUENTO, Objetos.ANTIDOTO],
+	[Objetos.POCION, Objetos.SUPERPOCION, Objetos.MEGAPOCION, Objetos.HIERBA, Objetos.HOJA_CALMANTE, Objetos.UNGUENTO, Objetos.ANTIDOTO],
 	[Objetos.RED, Objetos.RED_CUERO, Objetos.RED_HUESO, Objetos.RED_METALICA],
 	[Objetos.MAPA, Objetos.AMBAR, Objetos.LENA_TRIBU, Objetos.COLMILLO_HIELO, Objetos.HOJA_ROBLE, Objetos.PLUMA_VIENTO, Objetos.ESCAMA_RIO, Objetos.RAYO_AMBAR],
 ]

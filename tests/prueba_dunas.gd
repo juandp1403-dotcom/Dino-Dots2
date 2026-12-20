@@ -108,15 +108,12 @@ func _entrenadores() -> void:
 	await _cerrar_dialogo()
 
 
-## Al sur, Oasis Hueso todavía no; al norte se vuelve al Pantano.
+## Al sur se baja a Oasis Hueso; al norte se vuelve al Pantano.
 func _salidas() -> void:
-	jugador.colocar(Vector2i(22, 18), Vector2i.DOWN)
-	await _fisica(2)
-	await _mantener(&"mover_abajo", 2)
-	await _esperar(func() -> bool: return dialogo.activo, 300)
-	comprobar(dialogo.activo and _texto_dialogo().contains("oasis"), "Al sur, el oasis: próximamente (%s)" % _texto_dialogo())
-	await _cerrar_dialogo()
-	comprobar(current_scene.scene_file_path == ESCENA_DUNAS, "…y no se sale del mapa")
+	for nombre: String in ["SalidaSur", "SalidaSur2"]:
+		var sur: Node = nivel.get_node("Salidas/" + nombre)
+		comprobar(sur.activa and String(sur.destino).ends_with("oasis_hueso.tscn") and sur.punto_destino == &"Norte",
+			"%s baja a Oasis Hueso" % nombre)
 	var norte: Node = nivel.get_node("Salidas/SalidaNorte")
 	comprobar(norte.destino == ESCENA_PANTANO and norte.punto_destino == &"Sur", "Al norte se vuelve a la orilla del Pantano")
 

@@ -50,6 +50,17 @@ const COSAS_CABANA_REMO: Array = [
 	[Vector2i(6, 5), "Un fogón de piedras, apagado. Las cenizas aún están tibias."],
 	[Vector2i(8, 3), "Remos de hueso con rayitas talladas: una por cada crecida. Hay muchísimas."],
 ]
+const COSAS_TIENDA_DESIERTO: Array = [
+	[Vector2i(3, 4), "Esteras de palma con mantas rojas. A la sombra de la lona se duerme fresco."],
+	[Vector2i(10, 4), "Un mortero, cuencos y hierbas secas del desierto. Huelen a sol."],
+	[Vector2i(5, 2), "Plumas y huesos colgados de los postes. Suenan cuando sopla el viento."],
+	[Vector2i(12, 6), "Cántaros de barro. Casi vacíos: el agua no llega."],
+]
+const COSAS_ALMACEN_DESIERTO: Array = [
+	[Vector2i(7, 4), "Frascos de colores, calabazas y redes. Harry lo tiene todo contado."],
+	[Vector2i(2, 3), "Cajas de madera con el sello de Harry. Pesan como si dentro hubiera piedras."],
+	[Vector2i(11, 6), "Una cesta de dátiles secos. Mejor no tocar la mercancía."],
+]
 ## Por escena: [cosas, casilla del regalo, objeto, bandera, es paquete, luz del fuego (px, o ZERO)].
 const CASAS: Dictionary = {
 	"aldea_carpa_rufina": [COSAS_CARPA_BOSQUE, Vector2i(5, 3), Objetos.HOJA_CALMANTE, &"casa_aldea_rufina", false, Vector2(176, 100)],
@@ -66,6 +77,8 @@ const CASAS: Dictionary = {
 	"tres_rios_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.RED_CUERO, &"casa_tres_rios_harry", false, Vector2.ZERO],
 	"pantano_carpa_rufina": [COSAS_CARPA_RIO, Vector2i(5, 3), Objetos.SUPERPOCION, &"casa_pantano_rufina", false, Vector2.ZERO],
 	"pantano_carpa_harry": [COSAS_ALMACEN, Vector2i(5, 3), Objetos.ANTIDOTO, &"casa_pantano_harry", false, Vector2.ZERO],
+	"oasis_carpa_rufina": [COSAS_TIENDA_DESIERTO, Vector2i(1, 3), Objetos.SUPERPOCION, &"casa_oasis_rufina", false, Vector2.ZERO],
+	"oasis_carpa_harry": [COSAS_ALMACEN_DESIERTO, Vector2i(3, 3), Objetos.AMBAR, &"casa_oasis_harry", false, Vector2.ZERO],
 }
 
 
@@ -90,11 +103,21 @@ func _ready() -> void:
 
 
 func _zona() -> String:
-	return "rios" if scene_file_path.get_file().begins_with("puerto_") else "bosque"
+	var archivo: String = scene_file_path.get_file()
+	if archivo.begins_with("oasis_"):
+		return "desierto"
+	if archivo.begins_with("puerto_") or archivo.begins_with("tres_rios_") or archivo.begins_with("pantano_"):
+		return "rios"
+	return "bosque"
 
 
 ## Las casas del Refugio están en la ladera.
 func _escenario_combate() -> String:
-	if scene_file_path.get_file().begins_with("puerto_"):
+	var archivo: String = scene_file_path.get_file()
+	if archivo.begins_with("oasis_"):
+		return "dunas"
+	if archivo.begins_with("puerto_") or archivo.begins_with("tres_rios_"):
 		return "rio"
-	return "risco" if scene_file_path.get_file().begins_with("refugio_") else "bosque"
+	if archivo.begins_with("pantano_"):
+		return "pantano"
+	return "risco" if archivo.begins_with("refugio_") else "bosque"
