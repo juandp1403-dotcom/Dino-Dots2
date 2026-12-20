@@ -32,7 +32,7 @@ func ejecutar() -> void:
 func _datos() -> void:
 	comprobar(String(estado.ESCENARIOS.get("canon_huesos", "")).begins_with("Desierto · "), "El cañón tiene nombre para Continuar")
 	for imagen: String in ["mapas/canon_huesos", "mapas/canon_huesos_abierto", "mapas/canon_huesos_barrotes",
-			"ui/combate_canon", "personajes/cazadora_de_huesos", "personajes/salitre", "personajes/cardo", "personajes/espina"]:
+			"ui/combate_canon", "personajes/cazadora_de_huesos", "personajes/cazador_de_huesos", "personajes/salitre", "personajes/cardo", "personajes/espina"]:
 		comprobar(ResourceLoader.exists("res://assets/sprites/%s.png" % imagen), "Existe %s" % imagen)
 	var especies: Array = Salvajes.tabla("canon_huesos", Vector2i(12, 4)).map(func(e: Dictionary) -> StringName: return e["especie"])
 	comprobar(&"carnivex" in especies and &"titanis" in especies and &"meganflow" in especies and &"ankylomaza" in especies,

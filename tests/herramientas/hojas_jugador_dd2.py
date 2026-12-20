@@ -145,7 +145,7 @@ DESIERTO: dict[str, int] = {
     "rufina_desierto": 28, "harry_desierto": 32, "abuela_arena": 23, "aguadora": 29, "nino_del_oasis": 22,
     "polvo": 26, "grava": 33, "ocre": 31, "guerrero_de_la_arena": 32, "guerrera_de_la_arena": 30,
     # Cañón de los Huesos (Hito 21): Espina, alta y flaca; Cardo, un chico; la Cazadora de huesos, fuerte.
-    "salitre": 30, "cardo": 27, "espina": 33, "cazadora_de_huesos": 31,
+    "salitre": 30, "cardo": 27, "espina": 33, "cazadora_de_huesos": 31, "cazador_de_huesos": 32,
 }
 
 

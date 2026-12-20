@@ -1733,7 +1733,7 @@ const NIVELES: Array[Dictionary] = [
 		},
 		"npcs": {
 			"Cazadora": [Vector2i(2, 13), "cazadora_de_huesos", Vector2i.RIGHT, "Cazadora de huesos"],
-			"Cazador": [Vector2i(16, 13), "cazador_de_las_dunas", Vector2i.LEFT, "Cazador de huesos"],
+			"Cazador": [Vector2i(16, 13), "cazador_de_huesos", Vector2i.LEFT, "Cazador de huesos"],
 			"Nomada": [Vector2i(8, 2), "nomada", Vector2i.DOWN, "Nómada"],
 			"Salitre": [Vector2i(19, 7), "salitre", Vector2i.DOWN, "Salitre"],
 			"Cardo": [Vector2i(24, 6), "cardo", Vector2i.LEFT, "Cardo"],

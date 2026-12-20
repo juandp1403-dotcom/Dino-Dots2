@@ -48,7 +48,7 @@ LUCHAN_RIO = {"pescador_del_muelle": 88, "nina_de_las_balsas": 80, "caudal": 88,
 DISENOS_DESIERTO = DISENOS_RIO.parent.parent / "Pj desierto" / "disenos"
 LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86, "polvo": 78, "grava": 88, "ocre": 86,
                    "guerrero_de_la_arena": 88, "guerrera_de_la_arena": 84,
-                   "salitre": 84, "cardo": 80, "espina": 90}
+                   "salitre": 84, "cardo": 80, "espina": 90, "cazador_de_huesos": 88}
 ## Sin diseño suelto: el retrato sale de la figura de frente de su hoja de caminar (celdas de 288 px).
 CAMINAR_DESIERTO = DISENOS_DESIERTO.parent / "caminar"
 
