@@ -87,9 +87,6 @@ const POZAS: Array[Vector2i] = [
 const GRAN_TERMA: Array[Vector2i] = [Vector2i(13, 6), Vector2i(15, 6), Vector2i(16, 6)]
 const TEXTO_POZA_TAPADA: String = "Una poza tapada con tablones y una toalla. Debajo se oye hervir el agua."
 const TEXTO_GRAN_TERMA: String = "La Gran Terma. El vapor no deja ver el fondo… ni a nadie más que a los Vapores."
-const TEXTO_BANO_PREGUNTA: String = "El agua humea. ¿Te das un baño con tus dinos?"
-const TEXTOS_BANO: Array[String] = ["Te metes despacio en el agua caliente…", "¡Ahhh! Tus dinos salen como nuevos."]
-const SI_NO: PackedStringArray = ["SÍ", "NO"]
 
 ## La poza de barro de Greda (se le habla desde el camino de arriba) y dónde asoma ella (píxeles del mapa).
 const BARRO: Array[Vector2i] = [Vector2i(7, 16), Vector2i(8, 16), Vector2i(9, 16)]
@@ -144,6 +141,8 @@ func _ready() -> void:
 	vecino.accion = func(_j: Node) -> void: await vecino.decir(VECINO_DESPUES if termas_abiertas() else VECINO_ANTES)
 	senora.accion = func(_j: Node) -> void: await senora.decir(SENORA_DESPUES if termas_abiertas() else SENORA_ANTES)
 	lumbre.accion = func(_j: Node) -> void: await lumbre.decir(LUMBRE_DESPUES if termas_abiertas() else LUMBRE_ANTES)
+	if EstadoJuego.bandera(&"ciudad_ceniza_alcanzada"):   # ya espera en su templo de Ciudad Ceniza
+		lumbre.queue_free()
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
 	_poner_greda()
@@ -240,21 +239,8 @@ func _poner_banos() -> void:
 		tapa.name += "_vieja"
 		tapa.queue_free()
 	_tapas.clear()
-	for casilla: Vector2i in POZAS + GRAN_TERMA:
-		var bano: Interactuable = _interactuable_en(casilla, "Bano_%d_%d" % [casilla.x, casilla.y])
-		bano.accion = func(_j: Node) -> void: await banarse()
+	poner_banos(POZAS + GRAN_TERMA)
 	poner_fumarolas(VAPOR_POZAS)
-
-
-func banarse() -> void:
-	if await Dialogo.preguntar(TEXTO_BANO_PREGUNTA, SI_NO) != 0:
-		return
-	await Dialogo.decir(TEXTOS_BANO[0])
-	var curacion: Curacion = Curacion.new()
-	add_child(curacion)
-	await curacion.curar()
-	curacion.queue_free()
-	await Dialogo.decir(TEXTOS_BANO[1])
 
 
 # ------------------------------------------------------------------ GREDA

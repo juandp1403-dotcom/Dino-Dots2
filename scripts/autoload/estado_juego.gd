@@ -61,6 +61,7 @@ const ESCENARIOS: Dictionary[String, String] = {
 	"campos_de_ceniza": "Volcanes · Campos de Ceniza",
 	"termas_del_vapor": "Volcanes · Termas del Vapor",
 	"risco_fumarolas": "Volcanes · Risco de las Fumarolas",
+	"ciudad_ceniza": "Volcanes · Ciudad Ceniza",
 	"lago_cumbre": "Cumbre · Lago de la Cumbre",
 	"cima_helada": "Cumbre · Cima helada",
 	"bosque_encantado": "Bosque · Bosque encantado",

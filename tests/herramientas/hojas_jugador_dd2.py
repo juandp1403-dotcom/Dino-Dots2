@@ -169,6 +169,9 @@ VOLCAN: dict[str, int] = {
     "bruma": 31, "toalla": 34, "rodaja": 29,
     # Risco de las Fumarolas (Hito 26): el Domador, el Vigía, la Bañista del risco y Céfira.
     "domador_del_viento": 31, "vigia_fumarolas": 32, "banista_risco": 30, "cefira": 30,
+    # Ciudad Ceniza (Hito 27): la gente de la plaza y los guerreros de la Lava.
+    "joven_presumido": 30, "abuelo_hamaca": 28, "nina_de_las_pozas": 23, "guerrero_de_la_lava": 33,
+    "guerrera_de_la_lava": 31,
 }
 
 ## Santuarios de los legendarios (Hito 24). Diseños y hojas de Gemini (2026-12-20).

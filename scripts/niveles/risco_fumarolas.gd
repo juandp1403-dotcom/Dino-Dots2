@@ -7,7 +7,6 @@ extends NivelVolcan
 
 ## Al llegar se apunta para la guía del mapa de mamá.
 const BANDERA_LLEGADA: StringName = &"risco_alcanzado"
-const TEXTO_SALIDA_NORTE: String = "La escalera sigue subiendo hacia Ciudad Ceniza. (Próximamente)"
 
 ## Entrenadores del risco (mundo.md 12, mapa 3): [bandera, equipo, textos].
 const DOMADOR: Array = [&"risco_domador", [[&"argelenken", 27]], {
@@ -95,10 +94,6 @@ func _ready() -> void:
 	cefira.accion = func(_j: Node) -> void: await hablar_cefira()
 	for casilla: Vector2i in EXAMINABLES:
 		poner_examinable(casilla, EXAMINABLES[casilla])
-	for nombre: String in ["SalidaNorte", "SalidaNorte2"]:
-		var salida: Salida = get_node("Salidas/" + nombre)
-		salida.mensaje_bloqueada = TEXTO_SALIDA_NORTE
-		salida.activa = false
 	poner_fumarolas(BOCAS_FUMAROLAS)
 	_poner_voladores()
 

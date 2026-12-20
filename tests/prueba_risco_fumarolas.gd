@@ -2,7 +2,7 @@ extends PruebaNivel
 ## Hito 26 (Dino-dots 2): Risco de las Fumarolas (historia.md, capítulo 5, escena 4; mundo.md 12, mapa 3). Se sube
 ## desde la escalera de arriba de las Termas y se llega por el camino de abajo. Tres entrenadores vigilan la subida;
 ## Céfira, arriba en la meseta, lucha solo si se lo pides y regala una Raíz vigorosa. Los voladores juegan en el
-## aire de las fumarolas. Arriba a la derecha, Ciudad Ceniza (próximamente).
+## aire de las fumarolas. Arriba a la derecha, Ciudad Ceniza.
 
 const ESCENA_TERMAS: String = "res://scenes/niveles/termas_del_vapor.tscn"
 const ESCENA_RISCO: String = "res://scenes/niveles/risco_fumarolas.tscn"
@@ -71,7 +71,9 @@ func _llegada() -> void:
 	nivel.prob_encuentro = 0
 	var sur: Node = nivel.get_node("Salidas/SalidaSur")
 	comprobar(sur.destino == ESCENA_TERMAS and sur.punto_destino == &"Norte", "Por abajo se vuelve a las Termas, por su escalera")
-	comprobar(not nivel.get_node("Salidas/SalidaNorte").activa, "Arriba, Ciudad Ceniza, aún no")
+	var norte: Node = nivel.get_node("Salidas/SalidaNorte")
+	comprobar(norte.activa and norte.destino == "res://scenes/niveles/ciudad_ceniza.tscn" and norte.punto_destino == &"Sur",
+		"Arriba se sube a Ciudad Ceniza y se llega por abajo")
 	for npc: Node in nivel.get_node("Entidades").get_children():
 		if npc.name != "Jugador" and "textura" in npc:
 			comprobar(npc.textura != null, "%s tiene su hoja" % npc.name)

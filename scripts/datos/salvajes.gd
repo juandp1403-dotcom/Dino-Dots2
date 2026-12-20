@@ -151,6 +151,14 @@ const TABLA_RISCO_FUMAROLAS: Dictionary = {
 	"fumarola_oeste": RISCO_FUMAROLAS_VAPOR,
 	"fumarola_este": RISCO_FUMAROLAS_VAPOR,
 }
+## Ciudad Ceniza (mundo.md 12, mapa 4): el parche de las afueras, camino de Tova.
+const TABLA_CIUDAD_CENIZA: Dictionary = {
+	COMUN: [
+		{"especie": &"dracobeast", "peso": 40, "min": 27, "max": 28},
+		{"especie": &"arctodus", "peso": 40, "min": 27, "max": 28},
+		{"especie": &"carnopress", "peso": 20, "min": 27, "max": 28},
+	],
+}
 const TABLA_TERMAS: Dictionary = {
 	COMUN: [
 		{"especie": &"arctodus", "peso": 45, "min": 25, "max": 27},
@@ -305,6 +313,7 @@ const TABLAS: Dictionary = {
 	"campos_de_ceniza": TABLA_CAMPOS,
 	"termas_del_vapor": TABLA_TERMAS,
 	"risco_fumarolas": TABLA_RISCO_FUMAROLAS,
+	"ciudad_ceniza": TABLA_CIUDAD_CENIZA,
 	"lago_cumbre": TABLA_LAGO_CUMBRE,
 	"lago_cumbre_agua": TABLA_LAGO_CUMBRE_AGUA,
 	"cima_helada": TABLA_CIMA,

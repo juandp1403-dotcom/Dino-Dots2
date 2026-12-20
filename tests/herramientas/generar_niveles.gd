@@ -56,6 +56,7 @@ const RUTA_FORJA_CARPA_HARRY: String = "res://scenes/niveles/forja_carpa_harry.t
 const RUTA_CAMPOS_CENIZA: String = "res://scenes/niveles/campos_de_ceniza.tscn"
 const RUTA_TERMAS: String = "res://scenes/niveles/termas_del_vapor.tscn"
 const RUTA_RISCO_FUMAROLAS: String = "res://scenes/niveles/risco_fumarolas.tscn"
+const RUTA_CIUDAD_CENIZA: String = "res://scenes/niveles/ciudad_ceniza.tscn"
 ## Interiores de las casas abiertas (Hito 11): carpas de Rufina y Harry y las cuevas del refugio.
 const RUTA_ALDEA_CARPA_RUFINA: String = "res://scenes/niveles/aldea_carpa_rufina.tscn"
 const RUTA_ALDEA_CARPA_HARRY: String = "res://scenes/niveles/aldea_carpa_harry.tscn"
@@ -2279,14 +2280,72 @@ const NIVELES: Array[Dictionary] = [
 		"salidas": {
 			"SalidaSur": [Vector2i(4, 19), RUTA_TERMAS, "Norte"],
 			"SalidaSur2": [Vector2i(5, 19), RUTA_TERMAS, "Norte"],
-			"SalidaNorte": [Vector2i(27, 0), "", ""],
-			"SalidaNorte2": [Vector2i(28, 0), "", ""],
+			"SalidaNorte": [Vector2i(27, 0), RUTA_CIUDAD_CENIZA, "Sur"],
+			"SalidaNorte2": [Vector2i(28, 0), RUTA_CIUDAD_CENIZA, "Sur"],
 		},
 		"npcs": {
 			"Domador": [Vector2i(25, 8), "domador_del_viento", Vector2i.LEFT, "Domador del viento"],
 			"Vigia": [Vector2i(19, 13), "vigia_fumarolas", Vector2i.LEFT, "Vigía de las fumarolas"],
 			"Banista": [Vector2i(25, 15), "banista_risco", Vector2i.LEFT, "Bañista"],
 			"Cefira": [Vector2i(9, 4), "cefira", Vector2i.DOWN, "Céfira"],
+		},
+	},
+	{
+		"nombre": "CiudadCeniza",
+		"escena": RUTA_CIUDAD_CENIZA,
+		"script": "res://scripts/niveles/ciudad_ceniza.gd",
+		# Ciudad Ceniza (mundo.md 12, mapa 4; historia.md cap. 5, escenas 5-7): plaza de piedra con la poza del centro
+		# (12-17,11-13), el toldo de Rufina (7-10,9-12) y el de Harry (18-22,9-12). La escalera grande (10-13,5-8) sube
+		# al templo de Lumbre (6-11,1-4) y a su terraza sobre el río de lava (13-16,4-6). Junto a la casa de la
+		# izquierda, una escalera (6-7,6-8) sube a la cueva de los cristales (3,4), tapada hasta vencer a Lumbre. Por
+		# la derecha, entre las casas, se sube al puente sobre la lava (20-26,1-3) y a la Subida a Tova (20-21,0); al
+		# lado, el parche de hierba de las afueras (27-29,1-5). Abajo, la escalera baja al Risco (15-16,19).
+		"mapa": [
+			"MMMMMMMMMMMMMMMMMMMM..MMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMM.....MMwww",
+			"MMMMMMMMMMMMMMMMMMMMMMM....www",
+			"MMMMMMMMMMMMMMMMMMMMMMMMM..www",
+			"MMM...MMMM..M.MMMMMMMMMMM...ww",
+			"MMMM...MMM.......MMMMMMMM...ww",
+			"MMMMMM..MMM......MMMMMMMM..MMM",
+			"MMMMMM..MMM...MMMMMMMMMM..MMMM",
+			"MMMMMM..MMMM..MMMMMMMM....MMMM",
+			"MMMM.......M.....M......MMMMMM",
+			"MMMMM.............MMMMM..MMMMM",
+			"MMMM..M.MM..MMMMMMMMMMM.....MM",
+			"M....MMMMMM.MMMMMM.MMMM..MMMMM",
+			"M..MMMM..MM.MMMMMM......MMMMMM",
+			"MMMMMMM.............M...MMMMMM",
+			"MMMMMMM.MMM.M....M.M....MMMMMM",
+			"MMMMMMM.MMMMM....MMM..MMMMMMMM",
+			"MMMMMMMMMMMMMM...MMM...MMMMMMM",
+			"MMMMMMMMMMMMMM....MMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMM..MMMMMMMMMMMMM",
+		],
+		"puntos": {
+			"Inicio": [Vector2i(15, 18), Vector2i.UP],
+			"Sur": [Vector2i(15, 18), Vector2i.UP],
+			"Tova": [Vector2i(20, 1), Vector2i.DOWN],
+			"Cueva": [Vector2i(4, 5), Vector2i.DOWN],
+			"JuntoRufina": [Vector2i(7, 14), Vector2i.UP],
+		},
+		"salidas": {
+			"SalidaSur": [Vector2i(15, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaSur2": [Vector2i(16, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaTova": [Vector2i(20, 0), "", ""],
+			"SalidaTova2": [Vector2i(21, 0), "", ""],
+			"SalidaCueva": [Vector2i(3, 4), "", ""],
+		},
+		"npcs": {
+			"Rufina": [Vector2i(7, 13), "rufina_volcan", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(18, 12), "harry_volcan", Vector2i.DOWN, "Harry"],
+			"Rival": [Vector2i(13, 8), "rival_chico", Vector2i.DOWN, "Rival"],
+			"Guerrero": [Vector2i(11, 4), "guerrero_de_la_lava", Vector2i.DOWN, "Guerrero de la Lava"],
+			"Guerrera": [Vector2i(14, 6), "guerrera_de_la_lava", Vector2i.LEFT, "Guerrera de la Lava"],
+			"Lumbre": [Vector2i(16, 5), "lumbre", Vector2i.LEFT, "Lumbre"],
+			"Joven": [Vector2i(27, 11), "joven_presumido", Vector2i.DOWN, "Joven presumido"],
+			"Abuelo": [Vector2i(20, 16), "abuelo_hamaca", Vector2i.DOWN, "Abuelo de la hamaca"],
+			"Nina": [Vector2i(14, 10), "nina_de_las_pozas", Vector2i.DOWN, "Niña de las pozas"],
 		},
 	},
 	{

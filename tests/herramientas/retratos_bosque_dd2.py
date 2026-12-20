@@ -53,7 +53,8 @@ LUCHAN_DESIERTO = {"nomada": 88, "cazador_de_las_dunas": 86, "polvo": 78, "grava
 ## Volcanes (Hito 23 en adelante): desde su diseño de Gemini sobre magenta («Pj volcan/disenos»).
 DISENOS_VOLCAN = DISENOS_DESIERTO.parent.parent / "Pj volcan" / "disenos"
 LUCHAN_VOLCAN = {"banista": 88, "excursionista": 84, "guardian_de_la_lava": 88, "bruma": 86, "toalla": 90, "rodaja": 82,
-                 "lumbre": 88, "domador_del_viento": 86, "vigia_fumarolas": 90, "banista_risco": 84, "cefira": 86}
+                 "lumbre": 88, "domador_del_viento": 86, "vigia_fumarolas": 90, "banista_risco": 84, "cefira": 86,
+                 "guerrero_de_la_lava": 90, "guerrera_de_la_lava": 86}
 ## Santuarios (Hito 24): los guardianes de la pirámide («Pj santuarios/disenos»).
 DISENOS_SANTUARIOS = DISENOS_VOLCAN.parent.parent / "Pj santuarios" / "disenos"
 LUCHAN_SANTUARIOS = {"guardian_jaguar": 88, "guardian_aguila": 84, "recolector": 86, "recolectora_de_savia": 84}

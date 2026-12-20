@@ -90,7 +90,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"escenas": ["risco_fumarolas"],
 		"texto": "Columnas de vapor que empujan hacia arriba. Desde lo alto se ve Tova."},
 	&"ciudad_ceniza": {"nombre": "Ciudad Ceniza", "tipo": Tipo.PUEBLO, "region": "Volcanes", "pos": Vector2i(189, 141),
-		"escenas": ["ciudad_ceniza"],
+		"escenas": ["ciudad_ceniza"], "aterrizaje": &"JuntoRufina",
 		"texto": "La ciudad más grande del viaje, de piedra volcánica. Lumbre, junto al río de lava."},
 	&"tova": {"nombre": "Subida a Tova", "tipo": Tipo.SANTUARIO, "region": "Volcanes", "pos": Vector2i(199, 127),
 		"escenas": ["subida_tova", "crater_tova"],
@@ -154,7 +154,9 @@ const GUIA: Array[Array] = [
 	[&"termas_alcanzadas", "Todos van a las termas: sigue el camino de ceniza hasta las Termas del Vapor.", &"termas"],
 	[&"termas_abiertas", "Los Vapores tapan las pozas de las Termas: vence a Toalla, Rodaja y Bruma en la Gran Terma.", &"termas"],
 	[&"risco_alcanzado", "Por la escalera de arriba de las Termas se sube al Risco de las Fumarolas.", &"fumarolas"],
-	[&"ciudad_ceniza_alcanzada", "En lo alto del Risco empieza el camino a Ciudad Ceniza. (Próximamente)", &"fumarolas"],
+	[&"ciudad_ceniza_alcanzada", "En lo alto del Risco empieza el camino a Ciudad Ceniza.", &"fumarolas"],
+	[&"lider_lumbre_vencida", "En Ciudad Ceniza, vence a los guerreros de la Lava y a Lumbre en su terraza.", &"ciudad_ceniza"],
+	[&"vuelta_a_casa", "Señales de humo en el norte, sobre la tundra: es mamá. Vuela a casa. (Próximamente)", &"velecium"],
 ]
 const GUIA_FIN: String = "Explora a tu ritmo."
 

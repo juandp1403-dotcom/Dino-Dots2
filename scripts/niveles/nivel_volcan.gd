@@ -9,6 +9,11 @@ const COLOR_VAPOR: Color = Color(0.86, 0.86, 0.84, 0.55)
 ## La lava de las grietas: un resplandor que sube y baja despacio.
 const COLOR_LAVA: Color = Color(1.0, 0.4, 0.12, 0.7)
 
+## Las pozas de las Termas (abiertas) y de Ciudad Ceniza curan al equipo (mundo.md 12, lugares donde se cura).
+const TEXTO_BANO_PREGUNTA: String = "El agua humea. ¿Te das un baño con tus dinos?"
+const TEXTOS_BANO: Array[String] = ["Te metes despacio en el agua caliente…", "¡Ahhh! Tus dinos salen como nuevos."]
+const SI_NO_BANO: PackedStringArray = ["SÍ", "NO"]
+
 
 func _bioma() -> AtmosferaNivel.Bioma:
 	return AtmosferaNivel.Bioma.VOLCAN
@@ -98,3 +103,22 @@ func _sobre_el_fondo(nodo: Node2D) -> void:
 		return
 	nodo.z_index = fondo.z_index
 	fondo.add_sibling(nodo)
+
+
+## Cada casilla de agua de una poza se puede mirar para bañarse.
+func poner_banos(casillas: Array) -> void:
+	for casilla: Vector2i in casillas:
+		var bano: Interactuable = _interactuable_en(casilla, "Bano_%d_%d" % [casilla.x, casilla.y])
+		bano.accion = func(_j: Node) -> void: await banarse()
+
+
+## Bañarse cura al equipo (PS, PA y estados), como Rufina.
+func banarse() -> void:
+	if await Dialogo.preguntar(TEXTO_BANO_PREGUNTA, SI_NO_BANO) != 0:
+		return
+	await Dialogo.decir(TEXTOS_BANO[0])
+	var curacion: Curacion = Curacion.new()
+	add_child(curacion)
+	await curacion.curar()
+	curacion.queue_free()
+	await Dialogo.decir(TEXTOS_BANO[1])
