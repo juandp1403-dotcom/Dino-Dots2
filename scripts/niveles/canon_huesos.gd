@@ -89,9 +89,7 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(23, 10): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
 	Vector2i(12, 7): "Un cráneo enorme, con los dientes todavía afilados.",
 	Vector2i(10, 6): "Las costillas de un dino que ya era viejo cuando el cañón era río.",
-	Vector2i(13, 15): "Otro cráneo, con cuernos. Mira hacia la rampa, como si vigilara.",
-	Vector2i(15, 14): "Una columna de vértebras tan grandes como piedras.",
-	Vector2i(16, 14): "Una columna de vértebras tan grandes como piedras.",
+	Vector2i(18, 14): "Unas costillas sueltas, medio enterradas. El viento las ha dejado blancas.",
 }
 ## Las jaulas se miran desde donde se puede llegar; el texto cambia al abrirlas.
 const CASILLAS_JAULA: Array[Array] = [

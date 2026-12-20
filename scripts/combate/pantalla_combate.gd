@@ -71,6 +71,11 @@ const TAMANO_TABLON: Vector2 = Vector2(56, 15)
 const COLOR_TABLON_ELEGIDO: Color = Color(1.25, 1.2, 1.1)
 ## Los puntos del equipo van dentro de cada caja (interfaz.md 3), abajo a la izquierda.
 const POSICION_PUNTOS_RIVAL: Vector2 = Vector2(12, 29)
+## El cráneo de capturado: a la derecha de la barra del rival (en HD, 80 px que se ven a 18).
+const POSICION_CRANEO: Vector2 = Vector2(85, 15)
+const LADO_CRANEO: float = 18.0
+## Con el cráneo puesto, el estado del rival baja a la fila de los puntos.
+const POSICION_ESTADO_CON_CRANEO: Vector2 = Vector2(64, 24)
 const Y_RETRATO: float = 4.0
 const POSICION_PUNTOS_JUGADOR: Vector2 = Vector2(132, 95)
 const FIN_TEXTO_FALLO: String = "falló!"
@@ -301,8 +306,31 @@ func _mostrar_dino_rival(dino: DinoInstancia) -> void:
 	nivel_rival.text = texto_nivel(dino.nivel)
 	poner_nombre(nombre_rival, nivel_rival, dino.nombre_mayusculas())
 	barra_rival.fijar(dino.ps_actual, dino.ps_max())
+	_poner_craneo(dino)
 	_mostrar_estado(quemado_rival, dino.estado)
 	EstadoJuego.anotar_visto(dino.especie.id)   # la Dinorecorder lo dibuja (GDD 6.3.3)
+
+
+## Si la especie del rival ya se capturó, su cráneo sale en el recuadro (Craneos).
+func _poner_craneo(dino: DinoInstancia) -> void:
+	var craneo: TextureRect = $CajaRival.get_node_or_null("Craneo")
+	if craneo == null:
+		craneo = TextureRect.new()
+		craneo.name = "Craneo"
+		craneo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		craneo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		craneo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		craneo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		craneo.position = POSICION_CRANEO
+		craneo.size = Vector2(LADO_CRANEO, LADO_CRANEO)
+		$CajaRival.add_child(craneo)
+		$CajaRival.move_child(craneo, quemado_rival.get_index())
+	craneo.texture = Craneos.de(dino.especie.id) if EstadoJuego.dino_capturado(dino.especie.id) else null
+	craneo.visible = craneo.texture != null
+	if craneo.visible:
+		quemado_rival.position = POSICION_ESTADO_CON_CRANEO
+	else:
+		quemado_rival.position = Vector2(81, 15)
 
 
 ## Cada acción sobre su tablón de madera (interfaz.md 3); el elegido se aclara.

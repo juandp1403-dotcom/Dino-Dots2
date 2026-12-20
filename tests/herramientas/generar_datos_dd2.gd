@@ -60,7 +60,7 @@ static func efectos() -> Dictionary:
 		"ramoneo": [_e("curar", {"porcentaje": 30})],
 		"savia_letal": [_prob("envenenar", 40)],
 		# Tierra
-		"rompehuesos": [_prob("aturdir", 15), _e("robo_vida", {"porcentaje": 10})],
+		"rompehuesos": [_prob("aturdir", 15), _e("robo_vida", {"porcentaje": 40})],
 		"cornada_subterranea": [_e("ignora_defensa"), _etapa(rival, "def", -1, 30)],
 		"sismo": [_e("infalible")],
 		"grito_de_la_montana": [_etapa(rival, "atq", -1)],

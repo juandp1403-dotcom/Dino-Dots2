@@ -34,6 +34,7 @@ func ejecutar() -> void:
 	_prueba_especies(dinos, ataques)
 	_prueba_aprendizaje(dinos, ataques, lectura)
 	_prueba_base_de_datos()
+	_prueba_craneos()
 	_imprimir()
 
 
@@ -261,3 +262,12 @@ func _imprimir() -> void:
 		print("%2d %-13s %-17s total %d%s" % [esp.numero, esp.nombre, esp.texto_tipos(), esp.total_stats, extra])
 	print("%d especies y %d ataques" % [ids.size(), catalogo.ids_movimientos().size()])
 	print("")
+
+
+## Cada especie tiene el cráneo de su familia para el recuadro del rival (Craneos).
+func _prueba_craneos() -> void:
+	var sin_craneo: Array[StringName] = []
+	for id: StringName in catalogo.ids_especies():
+		if not Craneos.FAMILIA.has(id) or Craneos.de(id) == null:
+			sin_craneo.append(id)
+	comprobar(sin_craneo.is_empty(), "Todas las especies tienen su cráneo de capturado (faltan: %s)" % [sin_craneo])

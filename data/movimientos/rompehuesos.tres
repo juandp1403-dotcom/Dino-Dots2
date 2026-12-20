@@ -15,5 +15,5 @@ efectos = Array[Dictionary]([{
 "prob": 15
 }, {
 "efecto": "robo_vida",
-"porcentaje": 10
+"porcentaje": 40
 }])

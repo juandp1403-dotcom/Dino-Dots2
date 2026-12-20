@@ -1,6 +1,6 @@
 extends SceneTree
 ## Herramienta: abre un combate, pulsa una secuencia de teclas y guarda capturas.
-## Uso: godot --path . -s res://tests/herramientas/captura_combate.gd -- <carpeta_salida>
+## Uso: godot --path . -s res://tests/herramientas/captura_combate.gd -- <carpeta_salida> [especie_rival [capturado]]
 
 ## [cuadro, acción a pulsar ("" = ninguna), nombre de captura ("" = ninguna)]
 const GUION: Array = [
@@ -34,9 +34,12 @@ func _initialize() -> void:
 	estado.dino_principal().ps_actual -= 30
 	estado.agregar_objeto(&"superpocion")
 	estado.agregar_objeto(&"hierba_med")
+	var rival_id: StringName = StringName(OS.get_cmdline_user_args()[1]) if OS.get_cmdline_user_args().size() > 1 else &"brontopress"
+	if OS.get_cmdline_user_args().size() > 2:
+		estado.anotar_capturado(rival_id)
 	var pantalla: Node = (load("res://scenes/combate/pantalla_combate.tscn") as PackedScene).instantiate()
 	root.add_child(pantalla)
-	pantalla.combatir(estado.equipo, [estado.crear_dino(&"brontopress")] as Array[DinoInstancia],
+	pantalla.combatir(estado.equipo, [estado.crear_dino(rival_id)] as Array[DinoInstancia],
 		{"modo_ia": "suave"}, rng)
 	var cuadro: int = 0
 	var pendientes: Array = GUION.duplicate()

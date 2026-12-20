@@ -1978,12 +1978,14 @@ const NIVELES: Array[Dictionary] = [
 		"escena": RUTA_CANON,
 		"script": "res://scripts/niveles/canon_huesos.gd",
 		# Cañón de los Huesos (mundo.md 11, mapa 3; historia.md, capítulo 4, escena 5): roca roja y huesos antiguos.
-		# Se entra del oasis por el oeste (0,11-13); el sendero serpentea entre dos esqueletos (6-10,5-8 y 7-13,12-16)
+		# Se entra del oasis por el oeste (0,11-13); el sendero pasa junto al esqueleto de arriba (6-10,5-8)
 		# y sube por la rampa (19-20,9-10) a la guarida de los Buitres: cuatro jaulas de ramas (15-17,5-8; 18-20,4-6;
 		# 25-27,6-8; 25-27,9-11), la fogata (21-22,7-8), la cuerda de plumas (21-24,10-11) y la cueva (23-24,3-4).
-		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-8,15-18). Al este, un sendero de carretas con un letrero (poste 28,17-18) sale a la Forja de Obsidiana (29,15-16).
+		# Matorral seco arriba (11-14,3-5) y abajo a la izquierda (3-7,14-18). Del sendero principal baja en curva el de
+		# las carretas (8-27,13-18), entre huesos sueltos y unas costillas (18-20,13-15), hasta el letrero (poste 28,17-18)
+		# y la salida a la Forja de Obsidiana (29,15-16).
 		"mapa": [
-			"MMM...MMMMMMM....MMMMMMM..MMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMM...MMMMMMMMMMMMMMMMMMMM",
 			"MMMMMMM........MMMMMMMMMMMMMMM",
 			"MMMMMMM..M.wwwMMMMMMMMMMMMMMMM",
@@ -1993,16 +1995,16 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMMMM.MMMM...MM.MMMMMM",
 			"MMMMMMMMMMMMM.MMMM...MM..MMMMM",
 			"MMMMMM.....M..MMMM.......MMMMM",
-			"MMMM.........MMMMMM..MMMMMMMMM",
-			"..............MMM...MMMMMMMMMM",
-			".......MMMMM........MMMMMMMMMM",
-			".......MMMMM..........MMMMMMMM",
-			"MMM....MMMMMMM....MMMMMMMMMMMM",
-			"MMMwMwwww..MMM.MMMMMMMMMMMM...",
-			"MMMwMwwww..MMM.MMMMM..........",
-			"MMMMwwwww.M........M........MM",
-			"MMMMM.ww....................MM",
-			"MMM...MMMMMMM....MMMMMMM..MMMM",
+			"MMMM..........MMMM...MMMMMMMMM",
+			"..............MMMM.MMMMMMMMMMM",
+			"...................MMMMMMMMMMM",
+			"..................MMMMMMMMMMMM",
+			"MM.wwww...........MMMMMMMMMMMM",
+			"MMMwwwww..........MMMMMMMMM...",
+			"MMMwwwww......................",
+			"MMMwwwww...................MMM",
+			"MMMMwww..MMMM...............MM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 12), Vector2i.RIGHT],
@@ -2300,58 +2302,67 @@ const NIVELES: Array[Dictionary] = [
 		"nombre": "CiudadCeniza",
 		"escena": RUTA_CIUDAD_CENIZA,
 		"script": "res://scripts/niveles/ciudad_ceniza.gd",
-		# Ciudad Ceniza (mundo.md 12, mapa 4; historia.md cap. 5, escenas 5-7): plaza de piedra con la poza del centro
-		# (12-17,11-13), el toldo de Rufina (7-10,9-12) y el de Harry (18-22,9-12). La escalera grande (10-13,5-8) sube
-		# al templo de Lumbre (6-11,1-4) y a su terraza sobre el río de lava (13-16,4-6). Junto a la casa de la
-		# izquierda, una escalera (6-7,6-8) sube a la cueva de los cristales (3,4), tapada hasta vencer a Lumbre. Por
-		# la derecha, entre las casas, se sube al puente sobre la lava (20-26,1-3) y a la Subida a Tova (20-21,0); al
-		# lado, el parche de hierba de las afueras (27-29,1-5). Abajo, la escalera baja al Risco (15-16,19).
+		# Ciudad Ceniza (mundo.md 12, mapa 4; historia.md, cap. 5, escenas 5-7): plaza de losas con la poza termal del centro
+		# (13-16,11-13), el toldo rojo de Rufina (7-10,10-12) con su fogata (10,13) y el verde de Harry (19-21,9-12).
+		# Arriba a la izquierda, la escalera grande (11-13,5-9) sube al templo de Lumbre (7-12,1-4) y a su terraza sobre
+		# el río de lava (13-16,5-6); por la plataforma del templo se llega al nido con el huevo de Pyrobeast (3-5,3-4).
+		# Cuatro casas con su puerta a ras de suelo: arriba a la izquierda (puerta 5,8), la del abuelo con la hamaca
+		# (puerta 6,15; hamaca 8-9,15), arriba a la derecha (puerta 21,7) y abajo a la derecha (puerta 23,16), a la
+		# que se baja por su escalera (19-21,17-18). A la derecha, la escalera (23-25,11-12) sube a la explanada de la
+		# cueva de los cristales (28,8), camino de Pueblo Espejismo y tapada hasta vencer a Lumbre; y de ahí la
+		# escalera entre la casa y la cueva (24-25,5-8) sube al puente sobre la lava (17-26,1-4), que sale por arriba
+		# a la Subida a Tova (17-18,0). Al lado del puente, la hierba de las afueras (27-29,1-4). Abajo, la escalera
+		# central (13-16,15-17) baja al Risco (12-17,19).
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMM..MMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMM.....MMwww",
-			"MMMMMMMMMMMMMMMMMMMMMMM....www",
+			"MMMMMMMMMMMMMMMMM..MMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMM.......MMMMww",
+			"MMMMMMMMMMMMMMMMMMMMMMM...Mwww",
 			"MMMMMMMMMMMMMMMMMMMMMMMMM..www",
-			"MMM...MMMM..M.MMMMMMMMMMM...ww",
-			"MMMM...MMM.......MMMMMMMM...ww",
-			"MMMMMM..MMM......MMMMMMMM..MMM",
-			"MMMMMM..MMM...MMMMMMMMMM..MMMM",
-			"MMMMMM..MMMM..MMMMMMMM....MMMM",
-			"MMMM.......M.....M......MMMMMM",
-			"MMMMM.............MMMMM..MMMMM",
-			"MMMM..M.MM..MMMMMMMMMMM.....MM",
-			"M....MMMMMM.MMMMMM.MMMM..MMMMM",
-			"M..MMMM..MM.MMMMMM......MMMMMM",
-			"MMMMMMM.............M...MMMMMM",
-			"MMMMMMM.MMM.M....M.M....MMMMMM",
-			"MMMMMMM.MMMMM....MMM..MMMMMMMM",
-			"MMMMMMMMMMMMMM...MMM...MMMMMMM",
-			"MMMMMMMMMMMMMM....MMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMM..MMMMMMMMMMMMM",
+			"MMMMMMMMMMMMMMMMMMMMMMMMM..www",
+			"MMMM.............MMMMMMMM.....",
+			"MMMMMMMMMMM....MMMMMMMMMM.MMMM",
+			"MMMMMMMMMMM..MMMMMMMMMMM..MMMM",
+			"MMMMMMMMMMMM..M..MM....M..MM.M",
+			"MMMM...MMMMM.....MMMMM....M..M",
+			"MMM...MMMMM.......MMMMMM......",
+			"MMMMM.MMMMM..MMMM..MMMMM...MMM",
+			"MMMMM.....M..MMMMM.MMMM..MMMMM",
+			"MMMMMMMM..M..MMMM.......MMMMMM",
+			"MMMMMMMMM...M....M....MMMMMMMM",
+			"MMMMMMMMMMM.M....M..M.MMMMMMMM",
+			"MMMMMM....M......MMMMMMMMMMMMM",
+			"MMMMMMM...MMM....MMM....MMMMMM",
+			"MMMMMMMMM............MMMMMMMMM",
+			"MMMMMMMMMMMM......MMMMMMMMMMMM",
 		],
 		"puntos": {
-			"Inicio": [Vector2i(15, 18), Vector2i.UP],
-			"Sur": [Vector2i(15, 18), Vector2i.UP],
-			"Tova": [Vector2i(20, 1), Vector2i.DOWN],
-			"Cueva": [Vector2i(4, 5), Vector2i.DOWN],
-			"JuntoRufina": [Vector2i(7, 14), Vector2i.UP],
+			"Inicio": [Vector2i(14, 18), Vector2i.UP],
+			"Sur": [Vector2i(14, 18), Vector2i.UP],
+			"Tova": [Vector2i(17, 1), Vector2i.DOWN],
+			"Cueva": [Vector2i(28, 9), Vector2i.DOWN],
+			"JuntoRufina": [Vector2i(9, 13), Vector2i.UP],
 		},
 		"salidas": {
-			"SalidaSur": [Vector2i(15, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
-			"SalidaSur2": [Vector2i(16, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
-			"SalidaTova": [Vector2i(20, 0), RUTA_SUBIDA_TOVA, "Sur"],
-			"SalidaTova2": [Vector2i(21, 0), RUTA_SUBIDA_TOVA, "Sur"],
-			"SalidaCueva": [Vector2i(3, 4), "", ""],
+			"SalidaSur": [Vector2i(12, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaSur2": [Vector2i(13, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaSur3": [Vector2i(14, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaSur4": [Vector2i(15, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaSur5": [Vector2i(16, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaSur6": [Vector2i(17, 19), RUTA_RISCO_FUMAROLAS, "Norte"],
+			"SalidaTova": [Vector2i(17, 0), RUTA_SUBIDA_TOVA, "Sur"],
+			"SalidaTova2": [Vector2i(18, 0), RUTA_SUBIDA_TOVA, "Sur"],
+			"SalidaCueva": [Vector2i(28, 8), "", ""],
 		},
 		"npcs": {
-			"Rufina": [Vector2i(7, 13), "rufina_volcan", Vector2i.DOWN, "Rufina"],
-			"Harry": [Vector2i(18, 12), "harry_volcan", Vector2i.DOWN, "Harry"],
+			"Rufina": [Vector2i(9, 12), "rufina_volcan", Vector2i.DOWN, "Rufina"],
+			"Harry": [Vector2i(19, 13), "harry_volcan", Vector2i.DOWN, "Harry"],
 			"Rival": [Vector2i(13, 8), "rival_chico", Vector2i.DOWN, "Rival"],
-			"Guerrero": [Vector2i(11, 4), "guerrero_de_la_lava", Vector2i.DOWN, "Guerrero de la Lava"],
+			"Guerrero": [Vector2i(11, 7), "guerrero_de_la_lava", Vector2i.RIGHT, "Guerrero de la Lava"],
 			"Guerrera": [Vector2i(14, 6), "guerrera_de_la_lava", Vector2i.LEFT, "Guerrera de la Lava"],
-			"Lumbre": [Vector2i(16, 5), "lumbre", Vector2i.LEFT, "Lumbre"],
-			"Joven": [Vector2i(27, 11), "joven_presumido", Vector2i.DOWN, "Joven presumido"],
-			"Abuelo": [Vector2i(20, 16), "abuelo_hamaca", Vector2i.DOWN, "Abuelo de la hamaca"],
-			"Nina": [Vector2i(14, 10), "nina_de_las_pozas", Vector2i.DOWN, "Niña de las pozas"],
+			"Lumbre": [Vector2i(15, 5), "lumbre", Vector2i.LEFT, "Lumbre"],
+			"Joven": [Vector2i(29, 10), "joven_presumido", Vector2i.LEFT, "Joven presumido"],
+			"Abuelo": [Vector2i(9, 16), "abuelo_hamaca", Vector2i.LEFT, "Abuelo de la hamaca"],
+			"Nina": [Vector2i(12, 13), "nina_de_las_pozas", Vector2i.RIGHT, "Niña de las pozas"],
 		},
 	},
 	{

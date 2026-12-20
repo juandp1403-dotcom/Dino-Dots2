@@ -106,35 +106,38 @@ const TEXTOS_LUMBRE_OCHO: Array[String] = [
 ]
 const TEXTO_LUMBRE_HUMO: String = "¿Y eso? Humo en nubecitas… y viene del norte, de la tundra. Alguien te está llamando."
 ## Lumbre sale al borde de la terraza para señalar al cielo del norte.
-const SITIO_LUMBRE_BORDE: Vector2i = Vector2i(16, 6)
+const SITIO_LUMBRE_BORDE: Vector2i = Vector2i(16, 5)
 ## La terraza de Lumbre: ahí los combates son sobre el río de lava.
-const TERRAZA: Rect2i = Rect2i(9, 3, 9, 4)
+const TERRAZA: Rect2i = Rect2i(9, 4, 8, 3)
 
+## El nido de la plataforma del templo, con su huevo de Pyrobeast.
+const TEXTO_NIDO: String = "Un nido de ramas y piedra volcánica. El huevo es rojo, con vetas que brillan como lava. Está calentito: es de Pyrobeast."
 const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(5, 8): "Una puerta de madera. Dentro alguien ronca en una hamaca.",
-	Vector2i(6, 15): "Una puerta de madera. Huele a aceite de flores y a ceniza.",
-	Vector2i(22, 7): "Una puerta de madera. Detrás se oye chapotear: tienen su propia poza.",
-	Vector2i(26, 10): "Una puerta de madera. Un cartelito dice: «Se alquila hamaca».",
-	Vector2i(23, 17): "Una puerta de madera. Está cerrada: todos están en la poza de la plaza.",
-	Vector2i(9, 13): "Una fogata. Aquí el fuego es para mirar, no para calentarse.",
+	Vector2i(6, 15): "Una puerta de madera. Un cartelito dice: «Se alquila hamaca».",
+	Vector2i(21, 7): "Una puerta de madera. Detrás se oye chapotear: tienen su propia poza.",
+	Vector2i(23, 16): "Una puerta de madera. Está cerrada: todos están en la poza de la plaza.",
 	Vector2i(10, 13): "Una fogata. Aquí el fuego es para mirar, no para calentarse.",
 	Vector2i(8, 15): "Una hamaca de tela roja. Aún está tibia.",
-	Vector2i(10, 9): "Leña apilada para las antorchas del templo.",
-	Vector2i(20, 14): "Una palmera. Nadie sabe cómo crece con tanta ceniza.",
-	Vector2i(19, 15): "Una palmera. Nadie sabe cómo crece con tanta ceniza.",
+	Vector2i(21, 16): "Otra hamaca, colgada entre una palmera y un poste. Huele a aceite de flores.",
+	Vector2i(3, 9): "Leña apilada para las antorchas del templo.",
+	Vector2i(20, 15): "Una palmera. Nadie sabe cómo crece con tanta ceniza.",
+	Vector2i(19, 16): "Una palmera. Nadie sabe cómo crece con tanta ceniza.",
 	Vector2i(10, 4): "La puerta del templo de Lumbre. Dentro, un espejo enorme y cien frascos de aceite.",
+	Vector2i(4, 4): TEXTO_NIDO,
+	Vector2i(5, 4): TEXTO_NIDO,
 }
 ## Las casillas de la poza de la plaza, para bañarse.
 const POZA: Array[Vector2i] = [
-	Vector2i(12, 11), Vector2i(13, 11), Vector2i(15, 11), Vector2i(16, 11), Vector2i(17, 11), Vector2i(12, 12),
-	Vector2i(12, 13), Vector2i(13, 13), Vector2i(14, 13), Vector2i(15, 13), Vector2i(16, 13), Vector2i(17, 13),
+	Vector2i(13, 11), Vector2i(14, 11), Vector2i(15, 11), Vector2i(16, 11), Vector2i(13, 12),
+	Vector2i(17, 12), Vector2i(13, 13), Vector2i(14, 13), Vector2i(15, 13), Vector2i(16, 13),
 ]
 ## Vapor de la poza y resplandor del río de lava (píxeles del mapa de 480×320).
-const VAPOR_POZA: Array[Vector2] = [Vector2(226, 186), Vector2(252, 178)]
+const VAPOR_POZA: Array[Vector2] = [Vector2(234, 190), Vector2(256, 184)]
 const GRIETAS_LAVA: Array[Vector2] = [
-	Vector2(210, 40), Vector2(260, 70), Vector2(300, 110), Vector2(345, 95), Vector2(420, 20), Vector2(280, 130),
+	Vector2(219, 54), Vector2(267, 68), Vector2(295, 100), Vector2(332, 80), Vector2(417, 33), Vector2(447, 20),
 ]
-const CASILLA_CUEVA: Vector2i = Vector2i(3, 4)
+const CASILLA_CUEVA: Vector2i = Vector2i(28, 8)
 const RUTA_VUELO_A_CASA: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 
 @onready var rufina: Npc = $Entidades/Rufina

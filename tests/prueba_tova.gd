@@ -51,7 +51,7 @@ func _puente() -> void:
 	var salida: Node = nivel.get_node("Salidas/SalidaTova")
 	comprobar(salida.activa and salida.destino == DIR % "subida_tova" and salida.punto_destino == &"Sur",
 		"Vencida Lumbre, el puente lleva a la Subida a Tova")
-	jugador.colocar(Vector2i(20, 1), Vector2i.UP)
+	jugador.colocar(Vector2i(17, 1), Vector2i.UP)
 	await _fisica(2)
 	await _salir_hacia(&"mover_arriba")
 	comprobar(nivel.scene_file_path == DIR % "subida_tova" and jugador.casilla == Vector2i(17, 18),

@@ -50,9 +50,9 @@ const MOVIMIENTOS: Array = [
 		[{"efecto": "etapa", "objetivo": "usuario", "stat": "atq", "cambio": 1, "prob": 20}]],
 	["cuello_hoja", "Cuello hoja", "Planta", "Dano", 60, 10, 80, [{"efecto": "retroceso_al_fallar", "potencia": 30}]],
 	["placas_vitales", "Placas vitales", "Planta", "Dano", 50, 10, 100, [{"efecto": "robo_vida", "porcentaje": 40}]],
-	["sables_de_historia", "Sables de historia", "Tierra", "Dano", 30, 20, 100, [{"efecto": "robo_vida", "porcentaje": 20}]],
+	["sables_de_historia", "Sables de historia", "Tierra", "Dano", 30, 20, 100, [{"efecto": "robo_vida", "porcentaje": 50}]],
 	["mordida_certera", "Mordida certera", "Tierra", "Dano", 90, 5, 75, [
-		{"efecto": "robo_vida", "porcentaje": 30},
+		{"efecto": "robo_vida", "porcentaje": 50},
 		{"efecto": "etapa", "objetivo": "usuario", "stat": "atq", "cambio": 1, "prob": 100}]],
 	["trompada", "Trompada", "Normal", "Dano", 35, 10, 100, []],
 	["plancha_terrestre", "Plancha terrestre", "Tierra", "Dano", 45, 10, 100,

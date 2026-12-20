@@ -43,7 +43,8 @@ func _ready() -> void:
 	poner_examinable(Vector2i(6, 12), TEXTO_CANOA)
 	guardian_norte.accion = func(_j: Node) -> void: await guardian_norte.decir(TEXTO_JAGUAR if abierto() else TEXTO_CERRADO)
 	guardian_sur.accion = func(_j: Node) -> void: await guardian_sur.decir(TEXTO_AGUILA if abierto() else TEXTO_CERRADO)
-	for casilla: Vector2i in CASILLAS_BARRERA + [CASILLA_PUERTA]:
+	# La cuerda del medio solo se revisa mientras está puesta: abierta, un Interactuable ahí taparía el paso.
+	for casilla: Vector2i in CASILLAS_BARRERA + ([] if abierto() else [CASILLA_PUERTA]):
 		var barrera: Interactuable = _interactuable_en(casilla, "Barrera_%d_%d" % [casilla.x, casilla.y])
 		barrera.accion = func(_j: Node) -> void: await hablar_en_la_barrera()
 	if abierto():
@@ -72,7 +73,8 @@ func _abrir_paso() -> void:
 
 
 func paso_abierto() -> bool:
-	return ($Obstaculos as TileMapLayer).get_cell_source_id(CASILLA_PUERTA) == -1
+	return ($Obstaculos as TileMapLayer).get_cell_source_id(CASILLA_PUERTA) == -1 \
+			and not has_node("Entidades/Barrera_%d_%d" % [CASILLA_PUERTA.x, CASILLA_PUERTA.y])
 
 
 func hablar_en_la_barrera() -> void:

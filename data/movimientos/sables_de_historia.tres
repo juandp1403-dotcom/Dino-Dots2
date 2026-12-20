@@ -12,5 +12,5 @@ potencia = 30
 pa_max = 20
 efectos = Array[Dictionary]([{
 "efecto": "robo_vida",
-"porcentaje": 20
+"porcentaje": 50
 }])

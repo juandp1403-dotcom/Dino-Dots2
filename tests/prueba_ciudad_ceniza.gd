@@ -9,7 +9,7 @@ const ESCENA_CIUDAD: String = "res://scenes/niveles/ciudad_ceniza.tscn"
 const ESCENA_TERMAS: String = "res://scenes/niveles/termas_del_vapor.tscn"
 const ESCENA_VUELO: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 const RUTA_PRUEBA: String = "user://prueba_ciudad_ceniza.json"
-const LUMBRE: Vector2i = Vector2i(16, 5)
+const LUMBRE: Vector2i = Vector2i(15, 5)
 
 
 func ejecutar() -> void:
@@ -53,7 +53,7 @@ func _llegada() -> void:
 	jugador.colocar(Vector2i(27, 1), Vector2i.UP)
 	await _fisica(2)
 	await _salir_hacia(&"mover_arriba")
-	comprobar(current_scene.scene_file_path == ESCENA_CIUDAD and jugador.casilla == Vector2i(15, 18),
+	comprobar(current_scene.scene_file_path == ESCENA_CIUDAD and jugador.casilla == Vector2i(14, 18),
 		"Del Risco se sube a Ciudad Ceniza y se llega por abajo (%s %s)" % [current_scene.scene_file_path.get_file(), jugador.casilla])
 	comprobar(estado.bandera(&"ciudad_ceniza_alcanzada"), "Queda apuntado que se llegó a la ciudad")
 	nivel.prob_encuentro = 0
@@ -98,10 +98,10 @@ func _rival() -> void:
 
 
 func _guerreros() -> void:
-	await _hablar_desde(Vector2i(15, 5), Vector2i.RIGHT)
+	await _hablar_desde(Vector2i(14, 5), Vector2i.RIGHT)
 	comprobar(_texto().contains("guerreros"), "Lumbre no lucha antes que sus guerreros (%s)" % _texto_dialogo())
 	await _hasta_libre()
-	for datos: Array in [[Vector2i(11, 5), Vector2i.UP, &"lava_guerrero"], [Vector2i(13, 6), Vector2i.RIGHT, &"lava_guerrera"]]:
+	for datos: Array in [[Vector2i(12, 7), Vector2i.LEFT, &"lava_guerrero"], [Vector2i(13, 6), Vector2i.RIGHT, &"lava_guerrera"]]:
 		await _hablar_desde(datos[0], datos[1])
 		comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "Se vence a %s" % datos[2])
 		await _hasta_libre()
@@ -110,7 +110,7 @@ func _guerreros() -> void:
 
 func _lumbre() -> void:
 	_fuerza(true)
-	await _hablar_desde(Vector2i(15, 5), Vector2i.RIGHT)
+	await _hablar_desde(Vector2i(14, 5), Vector2i.RIGHT)
 	comprobar(await _jugar_combate(&"resultados_entrenadores", true) == [MotorCombate.Resultado.VICTORIA], "Se vence a Lumbre")
 	await _hasta_el_vuelo()
 	comprobar(estado.bandera(&"lider_lumbre_vencida") and estado.cantidad_objeto(Objetos.BRASA_ETERNA) == 1,
@@ -130,7 +130,7 @@ func _lumbre() -> void:
 	var mapa: GDScript = load("res://scripts/datos/mapa_mundo.gd")
 	var pasos: Array = mapa.GUIA.map(func(paso: Array) -> StringName: return paso[0])
 	comprobar(pasos.find(&"vuelta_a_casa") == pasos.find(&"lider_lumbre_vencida") + 1, "Tras Lumbre, la guía manda volver a casa")
-	await _hablar_desde(Vector2i(15, 5), Vector2i.RIGHT)
+	await _hablar_desde(Vector2i(14, 5), Vector2i.RIGHT)
 	comprobar(_texto().contains("Tova"), "Después, Lumbre habla de Tova (%s)" % _texto_dialogo())
 	await _hasta_libre()
 	comprobar(estado.cantidad_objeto(Objetos.BRASA_ETERNA) == 1, "El trofeo se da una sola vez")
