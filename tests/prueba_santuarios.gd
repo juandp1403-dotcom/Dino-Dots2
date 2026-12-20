@@ -26,6 +26,7 @@ func ejecutar() -> void:
 	_datos()
 	await _cerrados()
 	estado.poner_bandera(&"santuarios_abiertos")
+	estado.poner_bandera(&"rio_encantado_visto")
 	await _caminos()
 	await _piramide()
 	await _cumbre()

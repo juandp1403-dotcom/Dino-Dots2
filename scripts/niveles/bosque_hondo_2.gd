@@ -28,6 +28,7 @@ const RUTA_ABIERTO: String = "res://assets/sprites/mapas/bosque_hondo_2_abierto.
 ## Con niebla, el agua desde esta columna es muro: no se entra en la niebla.
 const COLUMNA_NIEBLA: int = 24
 const TEXTO_ABIERTO: String = "La niebla se ha levantado. El río sigue entre raíces enormes, hacia un bosque que brilla."
+const TEXTO_SUBIR: String = "(Desde la orilla, mirando al río, puedes subirte a un dino de Agua y seguirlo.)"
 
 @onready var nina: Npc = $Entidades/Nina
 @onready var recolectora: Npc = $Entidades/Recolectora
@@ -38,12 +39,25 @@ func _ready() -> void:
 	preparar_entrenador(nina, NINA)
 	preparar_entrenador(recolectora, RECOLECTORA)
 	if niebla_levantada():
-		poner_examinable(CASILLA_NIEBLA, TEXTO_ABIERTO)
+		# Sin examinable en la orilla: mirando al río, aceptar ofrece montar en el dino de Agua.
 		_levantar_niebla()
+		_avisar_rio_abierto()
 	else:
 		poner_examinable(CASILLA_NIEBLA, TEXTO_NIEBLA)
 		_poner_niebla()
 		_cerrar_rio()
+
+
+## La primera vez que se vuelve con la niebla levantada, se cuenta (una sola vez).
+func _avisar_rio_abierto() -> void:
+	if EstadoJuego.bandera(&"rio_encantado_visto"):
+		return
+	EstadoJuego.poner_bandera(&"rio_encantado_visto")
+	while Transicion.ocupada:
+		await get_tree().process_frame
+	jugador.bloqueado = true
+	await Dialogo.decir([TEXTO_ABIERTO, TEXTO_SUBIR])
+	jugador.bloqueado = false
 
 
 func niebla_levantada() -> bool:
