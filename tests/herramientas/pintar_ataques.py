@@ -576,42 +576,6 @@ def cuerno():
 	return sombreada(mascara(22, 48, lambda d: poli(d, curva(pts, lambda t: 7 * (1 - t) ** 0.8 + 0.4))), MARFIL)
 
 
-def fauce_lava():
-	"""Media fauce de cocodrilo de fuego, de pie (Emboscada de magma): sale de la lava con la bisagra abajo y
-	los dientes hacia dentro (a la derecha). La otra mitad es la misma reflejada. Obsidiana con grietas de
-	lava, como las escamas de Lavasuchus."""
-	w, h = 28, 72
-	# El hocico se estrecha hacia la punta y acaba en el bulto de la nariz.
-	cuerpo = [(1.5, 71), (1, 58), (3, 42), (6, 26), (8.5, 14), (9.5, 8), (16.5, 6), (16.5, 71)]
-	def d_(d):
-		poli(d, cuerpo)
-		for i, y in enumerate(range(16, 70, 6)):   # escudos del lomo
-			ovalo(d, 8.4 - (y - 16) * 0.13, y, 2.0, 2.4)
-		ovalo(d, 12.2, 6.2, 5.2, 4.8)   # el bulto de la nariz
-	m = mascara(w, h, d_)
-	img = sombreada(m, OBSIDIANA)
-	grietas = mascara(w, h, lambda d: [poli(d, curva(pts, lambda t: 0.6)) for pts in (
-		[(5, 66), (8, 60), (6, 53), (10, 46)], [(9, 40), (12, 34), (10, 28)], [(11.5, 23), (13.5, 17)],
-		[(13.5, 64), (12.5, 55)], [(14, 45), (13, 39)])]) & m
-	img[grietas] = rgb(LAVA[2]) + (255,)
-	img[grietas & ~movida(grietas, 0, 1)] = rgb(LAVA[3]) + (255,)
-	nariz = mascara(w, h, lambda d: ovalo(d, 12, 4.6, 1.4, 1.1)) & m
-	img[nariz] = rgb(OBSIDIANA[0]) + (255,)
-	ojo = mascara(w, h, lambda d: ovalo(d, 6.5, 62, 1.8, 1.5)) & m
-	img[ojo] = rgb("#FFD040") + (255,)
-	img[mascara(w, h, lambda d: ovalo(d, 6.5, 62, 0.5, 1.2)) & ojo] = rgb(OBSIDIANA[0]) + (255,)
-	encia = mascara(w, h, lambda d: poli(d, [(15, 8), (17.5, 8), (17.5, 71), (15.5, 71)]))
-	img[encia] = rgb(LAVA[1]) + (255,)
-	img[encia & ~movida(encia, -1, 0)] = rgb(LAVA[2]) + (255,)
-	# Dientes cónicos hacia dentro, de distinto largo, como los de un cocodrilo.
-	for y, largo in zip(range(11, 70, 5), (4, 6, 4, 7, 5, 8, 5, 7, 6, 8, 5, 6)):
-		diente = mascara(w, h, lambda d: poli(d, [(16.5, y - 1.8), (16.5, y + 1.8), (17 + largo, y + 0.9)]))
-		img[diente] = rgb(MARFIL[3]) + (255,)
-		img[diente & ~movida(diente, 0, 1)] = rgb(MARFIL[2]) + (255,)
-		img[diente & ~movida(diente, 0, -1)] = rgb(MARFIL[1]) + (255,)
-	return img
-
-
 def charco_lava(k):
 	"""Charco de lava que burbujea donde se hundió el dino (tres cuadros)."""
 	w, h = 48, 14
@@ -627,7 +591,6 @@ def charco_lava(k):
 
 
 def pintar_dd2():
-	guardar("fauce_lava", fauce_lava())
 	guardar("charco_lava", *[charco_lava(k) for k in (0, 1, 2)])
 	for nombre, tonos in (("tajo_hielo", HIELO), ("tajo_rayo", RAYO), ("tajo_hierro", ACERO), ("tajo_oro", ORO), ("tajo_dragon", DRAGON)):
 		guardar(nombre, *[tajo(tonos, p) for p in (0.35, 0.7, 1)])

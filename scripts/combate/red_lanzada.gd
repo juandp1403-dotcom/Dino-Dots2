@@ -214,7 +214,8 @@ func _quemar() -> void:
 	ceniza.chain().tween_property(_red, "modulate:a", 0.0, 0.15)
 	await get_tree().create_timer(0.2).timeout
 	await _salir()
-	await ceniza.finished
+	if ceniza.is_running():
+		await ceniza.finished
 
 
 func _empapar() -> void:
@@ -232,7 +233,8 @@ func _empapar() -> void:
 	mojada.tween_property(_red, "modulate:a", 0.0, 0.25).set_delay(0.3)
 	await get_tree().create_timer(0.1).timeout
 	await _salir()
-	await mojada.finished
+	if mojada.is_running():
+		await mojada.finished
 
 
 func _congelar() -> void:
@@ -267,7 +269,8 @@ func _chamuscar() -> void:
 	humo.tween_property(_red, "modulate", Color(0.12, 0.12, 0.14, 0.0), 0.3)
 	humo.tween_property(_red, "scale", _red.scale * 1.15, 0.3)
 	await _salir()
-	await humo.finished
+	if humo.is_running():
+		await humo.finished
 
 
 func _reventar_hojas() -> void:
@@ -326,7 +329,8 @@ func _llevarse_al_viento() -> void:
 	viento.tween_property(_red, "scale", _red.scale * 0.6, 0.5)
 	viento.tween_property(_red, "modulate:a", 0.0, 0.3).set_delay(0.2)
 	await _salir()
-	await viento.finished
+	if viento.is_running():
+		await viento.finished
 
 
 ## Lucha: la rasga en dos mitades que salen volando.
@@ -378,7 +382,8 @@ func _deshacer() -> void:
 	deshacer.tween_property(_red, "modulate", Color(1.2, 0.8, 1.8, 0.0), 0.35)
 	deshacer.tween_property(_red, "scale", _red.scale * 1.4, 0.35)
 	await _salir()
-	await deshacer.finished
+	if deshacer.is_running():
+		await deshacer.finished
 	onda.queue_free()
 
 

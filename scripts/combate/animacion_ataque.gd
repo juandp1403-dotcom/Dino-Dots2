@@ -39,7 +39,7 @@ const MINERAL: Color = Color(1.2, 1.1, 1.55)
 const ANCESTRAL: Color = Color(1.5, 1.2, 0.7)
 const TINTE_BAJA: Color = Color(0.55, 0.55, 0.85)
 ## Emboscada de magma: la bisagra de la media fauce (fauce_lava.png, la de la izquierda) y cuánto se abre.
-const BISAGRA_FAUCE: Vector2 = Vector2(16.5, 71)
+const BISAGRA_FAUCE: Vector2 = Vector2(24.5, 79)
 const ABIERTA_FAUCE: float = 0.55
 ## Una estadística que sube o baja tiñe al dino de su color (el Ataque, de rojo, como siempre).
 const COLORES_ETAPA: Dictionary[String, Color] = {
@@ -825,7 +825,9 @@ func _giro_de_lava() -> void:
 	for i: int in 8:
 		_apagar(_pieza("lava", _rival + Vector2.from_angle(i * 0.8) * 30.0), 0.3)
 		await _espera(0.085)
-	await girar.finished
+	# Las chispas duran lo mismo que el giro: si ya acabó, esperarlo dejaría el combate pegado.
+	if girar.is_running():
+		await girar.finished
 	_objetivo.scale.x = 1.0
 	_objetivo.pivot_offset = pivote
 	_tween().tween_property(boca, "modulate:a", 0.0, 0.15)
@@ -1094,7 +1096,7 @@ func _emboscada_de_magma() -> void:
 	recorte.size = Vector2(ESCENARIO.x, pies.y + 3.0)
 	add_child(recorte)
 	move_child(recorte, 0)
-	var mitades: Array[Sprite2D] = _fauces(recorte, pies + Vector2(0, 76))
+	var mitades: Array[Sprite2D] = _fauces(recorte, pies + Vector2(0, 84))
 	var subir: Tween = _tween().set_parallel()
 	for mitad: Sprite2D in mitades:
 		subir.tween_property(mitad, "position:y", pies.y + 3.0, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
@@ -1110,7 +1112,7 @@ func _emboscada_de_magma() -> void:
 	await _espera(0.35)
 	var bajar: Tween = _tween().set_parallel()
 	for mitad: Sprite2D in mitades:
-		bajar.tween_property(mitad, "position:y", pies.y + 80.0, 0.25).set_ease(Tween.EASE_IN)
+		bajar.tween_property(mitad, "position:y", pies.y + 88.0, 0.25).set_ease(Tween.EASE_IN)
 	bajar.tween_property(charco, "scale:x", 0.0, 0.2).set_delay(0.15)
 	await bajar.finished
 	# El dino vuelve a salir de su charco.
