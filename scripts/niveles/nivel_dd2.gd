@@ -133,6 +133,25 @@ func _tapa_al_jugador(objeto: Sprite2D) -> bool:
 	return tapados >= 8
 
 
+## El camino más corto a pie entre dos casillas, en pasos (vacío si no lo hay), sin atravesar a nadie.
+func ruta_a_pie(desde: Vector2i, hasta: Vector2i) -> Array[Vector2i]:
+	var vino: Dictionary[Vector2i, Vector2i] = {desde: Vector2i.ZERO}
+	var cola: Array[Vector2i] = [desde]
+	while not cola.is_empty() and not vino.has(hasta):
+		var c: Vector2i = cola.pop_front()
+		for paso: Vector2i in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
+			var otra: Vector2i = c + paso
+			if not vino.has(otra) and otra != jugador.casilla and jugador.casilla_libre(otra):
+				vino[otra] = paso
+				cola.append(otra)
+	var pasos: Array[Vector2i] = []
+	var atras: Vector2i = hasta
+	while vino.has(atras) and atras != desde:
+		pasos.push_front(vino[atras])
+		atras -= vino[atras]
+	return pasos
+
+
 ## El mapa cambia de dibujo (vuelve el agua, se encienden los hornos…): también los objetos por los que se pasa por
 ## detrás, que son recortes suyos (objetos_mapa_dd2.py, VERSIONES).
 func cambiar_dibujo(ruta: String) -> void:

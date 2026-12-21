@@ -41,7 +41,27 @@ func ejecutar() -> void:
 		obstaculos = escena.get_node("Obstaculos")
 		comprobar(MUROS[mapa].all(func(c: Vector2i) -> bool: return obstaculos.get_cell_source_id(c) != -1), "%s: el muro de tierra bloquea" % mapa)
 		escena.free()
+	await _quien_habla_se_ve()
 	_limpiar(RUTA_PRUEBA)
+
+
+## Abajo del todo del mapa la cámara ya no baja más: quien habla ahí quedaba debajo de la caja de texto.
+func _quien_habla_se_ve() -> void:
+	await _cargar_nivel("res://scenes/niveles/velecium.tscn")
+	nivel.prob_encuentro = 0
+	var vecino: Node = nivel.get_node("Entidades/VecinoSalida")
+	jugador.colocar(vecino.casilla + Vector2i.LEFT, Vector2i.RIGHT)
+	await _fisica(10)
+	vecino.decir("Hola.")
+	await _esperar(func() -> bool: return dialogo.activo, 60)
+	await _fisica(24)
+	var y: float = vecino.get_global_transform_with_canvas().origin.y
+	comprobar(y <= 105.0, "Quien habla se ve por encima de la caja de texto (y %d)" % y)
+	while dialogo.activo:
+		await _tocar(&"aceptar")
+		await _fisica(8)
+	await _fisica(24)
+	comprobar(jugador.camara.offset == Vector2.ZERO, "Al terminar, la cámara vuelve a su sitio")
 
 
 func _tapan(mapa: String) -> void:

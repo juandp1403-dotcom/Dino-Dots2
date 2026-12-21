@@ -37,10 +37,10 @@ const TEXTOS_TIPO_RARO_POSTGAME: Array[String] = [
 	"Y después… pues no sé. ¿Qué se hace después?",
 	"Bueno, me vuelvo con el profesor. Si quieres que tus dinos aprendan algo, ya sabes dónde encontrarme.",
 ]
-## Del frente de la cueva (9,7) a la puerta de la tienda del profesor (20,12).
-const RUTA_TIPO_RARO_TIENDA: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN,
-		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT,
-		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT]
+## Delante de la puerta de la tienda del profesor, adonde se va después.
+const CASILLA_FRENTE_TIENDA: Vector2i = Vector2i(20, 12)
+## Lo que se le ve correr al llegar (fuera de la pantalla ya venía corriendo).
+const PASOS_LLEGADA: int = 10
 ## Postgame (el autor): si el jugador vuelve con un legendario que el rival no ha visto, el rival llega y lo reta.
 const RUTA_NPC: String = "res://scenes/entidades/npc.tscn"
 const TEXTOS_RIVAL_LEGENDARIO: Array[String] = [
@@ -181,12 +181,36 @@ func _aviso_tipo_raro_postgame() -> void:
 	while jugador.bloqueado or Dialogo.activo:
 		await get_tree().process_frame
 	jugador.bloqueado = true
+	await _tipo_raro_llega()
 	await tipo_raro.mostrar_emote(&"!", 0.7)
 	await tipo_raro.decir(TEXTOS_TIPO_RARO_POSTGAME)
 	EstadoJuego.poner_bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME)
 	jugador.bloqueado = false
-	await tipo_raro.seguir_ruta(RUTA_TIPO_RARO_TIENDA, true)
+	await tipo_raro.seguir_ruta(ruta_a_pie(tipo_raro.casilla, CASILLA_FRENTE_TIENDA), true)
 	_quitar(tipo_raro)
+
+
+## Se puede volver al pueblo por cualquier lado (volando, por el sur…): el tipo raro llega corriendo hasta el jugador
+## y se queda a su lado (mejor a la izquierda, a la derecha o arriba que abajo, junto a la caja de texto).
+func _tipo_raro_llega() -> void:
+	var mejor: Array[Vector2i] = []
+	var lados: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+	if tipo_raro.casilla - jugador.casilla in lados:
+		lados.clear()
+	for lado: Vector2i in lados:
+		var ruta: Array[Vector2i] = ruta_a_pie(tipo_raro.casilla, jugador.casilla + lado)
+		if not ruta.is_empty():
+			mejor = ruta
+			break
+	if mejor.size() > PASOS_LLEGADA:
+		# De lejos solo se ve el final de la carrera.
+		for paso: Vector2i in mejor.slice(0, mejor.size() - PASOS_LLEGADA):
+			tipo_raro.colocar(tipo_raro.casilla + paso, paso)
+		mejor = mejor.slice(mejor.size() - PASOS_LLEGADA)
+	await tipo_raro.seguir_ruta(mejor, true)
+	var hacia: Vector2i = jugador.casilla - tipo_raro.casilla
+	tipo_raro.mirar(hacia)
+	jugador.colocar(jugador.casilla, -hacia)
 
 
 ## El rival llega corriendo a ver el legendario del jugador y lo reta (una vez por legendario).

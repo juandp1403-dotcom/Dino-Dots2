@@ -114,7 +114,16 @@ func _tipo_raro() -> void:
 	await _cargar_nivel(ESCENA_VELECIUM)
 	var tipo_raro: Node = nivel.get_node("Entidades/TipoRaro")
 	comprobar(tipo_raro.visible, "El tipo raro está en Velecium")
+	# Lejos de la cueva, como al volver volando o por el sur: llega corriendo y se le ve mientras habla.
+	jugador.colocar(Vector2i(14, 15), Vector2i.UP)
 	var texto: String = ""
+	await _esperar(func() -> bool: return dialogo.activo, 900)
+	await _fisica(24)
+	comprobar((tipo_raro.casilla - jugador.casilla).length() == 1.0, "Llega corriendo hasta el jugador (%s)" % tipo_raro.casilla)
+	var en_pantalla: Vector2 = tipo_raro.get_global_transform_with_canvas().origin
+	comprobar(Rect2(8, 8, 224, 97).has_point(en_pantalla), "Se ve al que habla, por encima de la caja de texto %s" % en_pantalla)
+	if DisplayServer.get_name() != "headless" and not OS.get_cmdline_user_args().is_empty():
+		root.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0] + "/raro.png")
 	for i: int in 600:
 		if dialogo.activo:
 			texto += _texto_dialogo() + " "

@@ -9,6 +9,11 @@ extends Interactuable
 const TAM_CASILLA: int = 16
 const SEGUNDOS_POR_CASILLA: float = 0.25
 const SEGUNDOS_CORRER: float = 0.12
+## Donde se ve bien a quien habla: dentro de la pantalla y por encima de la caja de texto (Dialogo.RECT_CAJA).
+const ZONA_VISIBLE: Rect2 = Rect2(8, 8, 224, 96)
+const CORRIDO_MAXIMO: float = 64.0
+const SEGUNDOS_ENCUADRE: float = 0.25
+const META_ENCUADRE: StringName = &"encuadre"
 const FILA_DIRECCION: Dictionary[Vector2i, int] = {
 	Vector2i.DOWN: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.RIGHT: 3,
 }
@@ -208,13 +213,55 @@ func interactuar(jugador: Node) -> void:
 
 
 func decir(lineas: Variant) -> void:
+	_encuadrar()
 	await presentarse()
 	await Dialogo.decir(lineas, nombre, retrato, self, emote_al_hablar)
+	_soltar_encuadre()
 
 
 func preguntar(texto: String, opciones: PackedStringArray) -> int:
+	_encuadrar()
 	await presentarse()
-	return await Dialogo.preguntar(texto, opciones, true, nombre)
+	var eleccion: int = await Dialogo.preguntar(texto, opciones, true, nombre)
+	_soltar_encuadre()
+	return eleccion
+
+
+## Quien habla siempre se ve: si queda debajo de la caja de texto (o casi fuera de la pantalla), la cámara se corre
+## lo justo mientras habla. Si está lejos (una voz) o una escena ya mueve la cámara, no se toca.
+func _encuadrar() -> void:
+	var camara: Camera2D = get_viewport().get_camera_2d() if is_inside_tree() else null
+	if camara == null or not is_visible_in_tree():
+		return
+	var actual: Vector2 = camara.offset
+	if actual != Vector2.ZERO and not camara.has_meta(META_ENCUADRE):
+		return
+	var medio: Vector2 = get_viewport_rect().size / camara.zoom / 2.0
+	var p: Vector2 = global_position - (camara.get_screen_center_position() - actual) + medio
+	var a: Vector2 = p.clamp(ZONA_VISIBLE.position, ZONA_VISIBLE.end)
+	var corrido: Vector2 = (p - a).round()
+	if absf(corrido.x) > CORRIDO_MAXIMO or absf(corrido.y) > CORRIDO_MAXIMO:
+		corrido = Vector2.ZERO
+	if corrido != actual:
+		_correr_camara(camara, corrido)
+
+
+func _soltar_encuadre() -> void:
+	var camara: Camera2D = get_viewport().get_camera_2d() if is_inside_tree() else null
+	if camara != null and camara.has_meta(META_ENCUADRE):
+		_correr_camara(camara, Vector2.ZERO)
+
+
+## El tween queda en la cámara (no en el NPC, que puede irse mientras tanto).
+static func _correr_camara(camara: Camera2D, hasta: Vector2) -> void:
+	var antes: Tween = camara.get_meta(META_ENCUADRE) if camara.has_meta(META_ENCUADRE) else null
+	if antes != null and antes.is_valid():
+		antes.kill()
+	var tween: Tween = camara.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	camara.set_meta(META_ENCUADRE, tween)
+	tween.tween_property(camara, "offset", hasta, SEGUNDOS_ENCUADRE)
+	if hasta == Vector2.ZERO:
+		tween.tween_callback(camara.remove_meta.bind(META_ENCUADRE))
 
 
 ## Dice su presentación si todavía no lo ha hecho en esta partida. True si la dijo ahora.
