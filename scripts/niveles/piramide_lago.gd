@@ -52,7 +52,7 @@ const DESPUES: Array = ["Los guardianes no dejan subir a cualquiera.", "Cuatro c
 const DESPUES_ATRAPADO: String = "La pirámide sigue en pie. Ahora tú lo cuidas a él. …Hazlo bien."
 
 const PIE_GIGANTOPITLAN: Vector2 = Vector2(240, 94)
-const CASILLAS_GIGANTOPITLAN: Array[Vector2i] = [Vector2i(13, 5), Vector2i(14, 5), Vector2i(15, 5), Vector2i(16, 5)]
+const CASILLAS_GIGANTOPITLAN: Array[Vector2i] = [Vector2i(14, 5), Vector2i(15, 5)]
 const PRESENTACION: Array = [
 	"Delante del templo, un simio gigantesco está sentado sobre la piedra, con los brazos cruzados.",
 	"Te mira sin moverse. Como si llevara siglos esperando a alguien.",

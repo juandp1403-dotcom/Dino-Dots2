@@ -80,7 +80,7 @@ const LUMBRE_DESPUES: String = "Mi baño. Por fin. Ve a Ciudad Ceniza: allí te 
 const POZAS: Array[Vector2i] = [
 	Vector2i(7, 10), Vector2i(8, 10), Vector2i(9, 10), Vector2i(10, 10),
 	Vector2i(13, 10), Vector2i(14, 10), Vector2i(15, 10), Vector2i(16, 10), Vector2i(17, 10),
-	Vector2i(20, 11), Vector2i(21, 11), Vector2i(22, 11), Vector2i(23, 11),
+	Vector2i(21, 11), Vector2i(22, 11), Vector2i(23, 11),
 	Vector2i(13, 15), Vector2i(14, 15), Vector2i(15, 15), Vector2i(16, 15),
 ]
 ## La orilla de la Gran Terma (Bruma está en el medio, en 14,6).
@@ -104,7 +104,6 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(18, 17): "Un banco para secarse al sol después del baño.",
 	Vector2i(19, 17): "Un banco para secarse al sol después del baño.",
 	Vector2i(16, 18): "Leña apilada para calentar las pozas en las noches frías.",
-	Vector2i(17, 18): "Leña apilada para calentar las pozas en las noches frías.",
 	Vector2i(18, 10): "Leña apilada junto a la poza.",
 	Vector2i(19, 10): "Leña apilada junto a la poza.",
 }

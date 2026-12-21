@@ -84,9 +84,9 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(24, 3): "La cueva de los Buitres. Dentro huele a humo y a sacos viejos.",
 	Vector2i(21, 8): "Una fogata de los Buitres, todavía tibia.",
 	Vector2i(22, 8): "Una fogata de los Buitres, todavía tibia.",
-	Vector2i(21, 10): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
-	Vector2i(22, 10): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
-	Vector2i(23, 10): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
+	Vector2i(21, 11): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
+	Vector2i(22, 11): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
+	Vector2i(23, 11): "Plumas negras y huesos colgados de una cuerda: la marca de los Buitres.",
 	Vector2i(12, 7): "Un cráneo enorme, con los dientes todavía afilados.",
 	Vector2i(10, 6): "Las costillas de un dino que ya era viejo cuando el cañón era río.",
 	Vector2i(18, 14): "Unas costillas sueltas, medio enterradas. El viento las ha dejado blancas.",
@@ -178,9 +178,7 @@ func _dino(especie: StringName) -> Sprite2D:
 
 ## Después: el dibujo de las jaulas abiertas, sin dinos dentro, y la Cazadora con su Hieratorei.
 func _poner_abierto() -> void:
-	var fondo: Sprite2D = $Fondo as Sprite2D
-	fondo.texture = TexturaHD.cargar(RUTA_ABIERTO)
-	TexturaHD.filtrar(fondo)
+	cambiar_dibujo(RUTA_ABIERTO)
 	if _jaulas != null:
 		_jaulas.queue_free()
 		_jaulas = null

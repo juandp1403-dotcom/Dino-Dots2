@@ -48,7 +48,7 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(23, 6): "La fogata de Ceniza Vieja. Arde sin leña: le basta el calor que sube de la roca.",
 	Vector2i(24, 5): "El refugio de piedra negra, con techo de pieles. Dentro solo hay una estera y muchas máscaras.",
 	Vector2i(21, 6): "Cajas de madera llenas de piedras de obsidiana pulida.",
-	Vector2i(26, 6): "Cántaros de barro. Uno huele a hierbas; otro, a azufre.",
+	Vector2i(25, 6): "Cántaros de barro. Uno huele a hierbas; otro, a azufre.",
 	Vector2i(25, 7): "Una caja de madera. Tiene grabado un cocodrilo.",
 	Vector2i(16, 3): "Una antorcha clavada en la roca. Marca el camino al cráter.",
 	Vector2i(19, 9): "Una antorcha clavada en la roca. Marca el camino al refugio.",

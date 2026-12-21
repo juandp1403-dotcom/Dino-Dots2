@@ -29,6 +29,8 @@ const TEXTO_SIN_DINO_AGUA: String = "El agua es profunda. Hace falta un dino de 
 const SI_NO_MONTAR: PackedStringArray = ["SÍ", "NO"]
 ## Sufijo de la tabla de salvajes del agua profunda (Salvajes.TABLAS["<mapa>_agua"]).
 const SUFIJO_AGUA: String = "_agua"
+## Transparencia de un objeto grande mientras tapa al jugador (la misma de los techos).
+const ALFA_OBJETO: float = 0.45
 
 ## Para las pruebas: probabilidad de encuentro por paso (%) y el último salvaje que salió.
 var prob_encuentro: int = Balance.PROB_ENCUENTRO
@@ -38,6 +40,9 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var vigias: Dictionary[Npc, Array] = {}
 ## Para las pruebas: el resultado de cada combate contra un entrenador, en orden.
 var resultados_entrenadores: Array[int] = []
+## Los objetos del dibujo por los que se pasa por detrás (Entidades/Objeto…) y su hoja, para saber si tapan al jugador.
+var _objetos: Array[Sprite2D] = []
+var _hoja_objetos: Image = null
 
 @onready var hierba_alta: TileMapLayer = get_node_or_null("HierbaAlta") as TileMapLayer
 ## Casillas de hielo resbaladizo (letra `i`): el jugador patina sobre ellas (Jugador.resbala).
@@ -94,7 +99,54 @@ func _fondo_hd() -> void:
 	# Y los objetos por los que se pasa por detrás (antorchas, hamacas, palmeras).
 	for objeto: Node in get_node(^"Entidades").get_children():
 		if objeto is Sprite2D:
+			if String(objeto.name).begins_with("Objeto"):
+				_objetos.append(objeto)
+				if _hoja_objetos == null:
+					_hoja_objetos = (objeto as Sprite2D).texture.get_image()
 			TexturaHD.usar_hd(objeto as Sprite2D)
+
+
+## Quien pasa por detrás de algo grande (una carpa, la copa de un árbol) no se pierde de vista: cuando le tapa casi
+## todo el cuerpo, ese objeto se aclara, como los techos.
+func _process(delta: float) -> void:
+	super(delta)
+	if jugador == null:
+		return
+	for objeto: Sprite2D in _objetos:
+		var alfa: float = ALFA_OBJETO if _tapa_al_jugador(objeto) else 1.0
+		if objeto.modulate.a != alfa:
+			objeto.modulate.a = move_toward(objeto.modulate.a, alfa, delta * 4.0)
+
+
+func _tapa_al_jugador(objeto: Sprite2D) -> bool:
+	if objeto.position.y <= jugador.position.y:
+		return false
+	var rect: Rect2 = Rect2(objeto.position + objeto.offset, objeto.region_rect.size)
+	if not rect.intersects(Rect2(jugador.position - Vector2(6, 16), Vector2(12, 22))):
+		return false
+	var tapados: int = 0
+	for y: int in [-14, -8, -2, 4]:
+		for x: int in [-4, 0, 4]:
+			var punto: Vector2 = jugador.position + Vector2(x, y)
+			if rect.has_point(punto) and _hoja_objetos.get_pixelv(Vector2i(objeto.region_rect.position + punto - rect.position)).a > 0.5:
+				tapados += 1
+	return tapados >= 8
+
+
+## El mapa cambia de dibujo (vuelve el agua, se encienden los hornos…): también los objetos por los que se pasa por
+## detrás, que son recortes suyos (objetos_mapa_dd2.py, VERSIONES).
+func cambiar_dibujo(ruta: String) -> void:
+	var fondo: Sprite2D = get_node_or_null(^"Fondo") as Sprite2D
+	if fondo == null:
+		return
+	fondo.texture = TexturaHD.cargar(ruta)
+	TexturaHD.filtrar(fondo)
+	var ruta_objetos: String = ruta.replace(".png", "_objetos.png")
+	if not ResourceLoader.exists(ruta_objetos):
+		return
+	for objeto: Node in get_node(^"Entidades").get_children():
+		if objeto is Sprite2D and String(objeto.name).begins_with("Objeto"):
+			(objeto as Sprite2D).texture = TexturaHD.cargar(ruta_objetos)
 
 
 func _zona() -> String:

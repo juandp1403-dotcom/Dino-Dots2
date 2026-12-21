@@ -152,12 +152,14 @@ func _volver_con_agua() -> void:
 	nivel.prob_encuentro = 0
 	comprobar(nivel.en_agua(Vector2i(14, 11)) and not nivel.en_agua(Vector2i(14, 13 + 1)), "El oasis sigue lleno")
 	comprobar(nivel.get_node("Fondo").texture == TexturaHD.cargar("res://assets/sprites/mapas/oasis_hueso_agua.png"), "…con el dibujo del agua")
-	# Lo que queda al otro lado del arroyo deja de pisarse; el oeste se alcanza por el borde del acantilado.
+	# Lo que queda al otro lado del arroyo deja de pisarse; el oeste se alcanza por detrás de la carpa de Rufina.
 	var obstaculos: TileMapLayer = nivel.get_node("Obstaculos")
 	comprobar(nivel.CASILLAS_CORTADAS.all(func(c: Vector2i) -> bool: return obstaculos.get_cell_source_id(c) != -1),
 		"Las orillas cortadas por el agua son obstáculo")
-	comprobar(obstaculos.get_cell_source_id(Vector2i(2, 11)) == -1 and obstaculos.get_cell_source_id(Vector2i(3, 12)) == -1,
-		"…y el paso junto al acantilado sigue abierto")
+	comprobar(obstaculos.get_cell_source_id(Vector2i(6, 8)) == -1 and obstaculos.get_cell_source_id(Vector2i(8, 9)) == -1,
+		"…y se sigue pasando por detrás de la carpa de Rufina")
+	comprobar(TexturaHD.ruta_de(nivel.get_node("Entidades/Objeto1").texture).ends_with("oasis_hueso_agua_objetos.png"),
+		"Las palmeras por las que se pasa por detrás también reverdecen")
 	comprobar(nivel.abuela.casilla == nivel.SITIO_ABUELA_AGUA, "La Abuela se sienta en la orilla seca")
 	comprobar(not nivel.get_node("Salidas/SalidaSur").activa, "Al sur todavía no se va")
 	var este: Node = nivel.get_node("Salidas/SalidaEste")

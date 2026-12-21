@@ -75,11 +75,11 @@ func _subida() -> void:
 	comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "Se vence al guardián de abajo")
 	comprobar(estado.bandera(&"tova_guardian_1"), "Queda apuntado el guardián vencido")
 	# Ceniza Vieja, junto a su fogata.
-	await _hablar_desde(Vector2i(23, 7), Vector2i.LEFT)
+	await _hablar_desde(Vector2i(22, 7), Vector2i.UP)
 	var leyenda: String = await _leer_hasta_libre()
 	comprobar(leyenda.contains("cocodrilo de fuego") and estado.bandera(&"leyenda_ceniza_vieja_oida"),
 		"Ceniza Vieja cuenta la leyenda de Lavasuchus")
-	await _hablar_desde(Vector2i(23, 7), Vector2i.LEFT)
+	await _hablar_desde(Vector2i(22, 7), Vector2i.UP)
 	comprobar((await _leer_hasta_libre()).contains("cráter"), "Después indica el camino al cráter")
 	jugador.colocar(Vector2i(14, 3), Vector2i.UP)
 	await _fisica(2)
@@ -119,7 +119,7 @@ func _crater() -> void:
 	comprobar(nivel.get_node_or_null("Entidades/Legendario") == null, "Atrapado Lavasuchus, el cráter queda vacío")
 	estado.punto_entrada = &"Norte"
 	await _cargar_nivel(DIR % "subida_tova")
-	await _hablar_desde(Vector2i(23, 7), Vector2i.LEFT)
+	await _hablar_desde(Vector2i(22, 7), Vector2i.UP)
 	comprobar((await _leer_hasta_libre()).contains("Va contigo"), "Ceniza Vieja sabe que Lavasuchus va contigo")
 
 

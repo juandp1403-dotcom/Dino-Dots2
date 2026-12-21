@@ -303,10 +303,7 @@ func _poner_luz() -> void:
 
 
 func _cambiar_fondo() -> void:
-	var fondo: Sprite2D = get_node_or_null(^"Fondo") as Sprite2D
-	if fondo != null:
-		fondo.texture = TexturaHD.cargar(RUTA_LUZ)
-		TexturaHD.filtrar(fondo)
+	cambiar_dibujo(RUTA_LUZ)
 
 
 ## Una capa del tamaño del mapa encima del fondo (debajo de la gente), con el shader que la hace aparecer.

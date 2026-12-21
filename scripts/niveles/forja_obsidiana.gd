@@ -266,10 +266,7 @@ func _poner_fuego() -> void:
 	_letreros_hornos.clear()
 	for casilla: Vector2i in CASILLAS_HORNOS:
 		poner_examinable(casilla, TEXTO_HORNOS)
-	var fondo: Sprite2D = get_node_or_null(^"Fondo") as Sprite2D
-	if fondo != null:
-		fondo.texture = TexturaHD.cargar(RUTA_FUEGO)
-		TexturaHD.filtrar(fondo)
+	cambiar_dibujo(RUTA_FUEGO)
 	herrero.textos = TEXTOS_HERRERO_LUEGO if EstadoJuego.bandera(BANDERA_HERRERO) else TEXTOS_HERRERO_FUEGO
 	vigilar(guerrero, GUERRERO[0])
 	vigilar(guerrera, GUERRERA[0])

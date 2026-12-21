@@ -187,8 +187,8 @@ const TEXTO_SALIDA_ESTE: String = "Entre las rocas rojas, el camino baja al Cañ
 
 ## Lo que se mira en el dibujo.
 const EXAMINABLES: Dictionary[Vector2i, String] = {
-	Vector2i(15, 8): "Las costillas de un dino gigantesco. Dicen que ya estaba aquí antes que el oasis.",
-	Vector2i(14, 8): "Las costillas de un dino gigantesco. Dicen que ya estaba aquí antes que el oasis.",
+	Vector2i(15, 9): "Las costillas de un dino gigantesco. Dicen que ya estaba aquí antes que el oasis.",
+	Vector2i(14, 7): "Las costillas de un dino gigantesco. Dicen que ya estaba aquí antes que el oasis.",
 	Vector2i(18, 8): "Las costillas de un dino gigantesco. Dicen que ya estaba aquí antes que el oasis.",
 	Vector2i(11, 14): "Los cántaros de la Aguadora, puestos en fila junto a la piedra.",
 	Vector2i(12, 14): "Los cántaros de la Aguadora, puestos en fila junto a la piedra.",
@@ -353,10 +353,7 @@ func _poner_agua() -> void:
 
 
 func _cambiar_fondo() -> void:
-	var fondo: Sprite2D = get_node_or_null(^"Fondo") as Sprite2D
-	if fondo != null:
-		fondo.texture = TexturaHD.cargar(RUTA_AGUA)
-		TexturaHD.filtrar(fondo)
+	cambiar_dibujo(RUTA_AGUA)
 
 
 ## Las casillas del cauce y del oasis pasan a ser agua (el charco deja de ser obstáculo: ahora es agua).

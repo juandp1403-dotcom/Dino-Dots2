@@ -35,7 +35,6 @@ const TEXTO_CANOA: String = "Canoas largas de madera, amarradas a los postes. La
 
 func _ready() -> void:
 	super()
-	poner_examinable(Vector2i(13, 16), TEXTO_LETRERO)
 	poner_examinable(Vector2i(13, 17), TEXTO_LETRERO)
 	poner_examinable(Vector2i(1, 3), TEXTO_PIRAMIDE)
 	# Las canoas se miran desde el agua de entre ellas (cuando ya se puede pasar).

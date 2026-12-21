@@ -44,7 +44,7 @@ func _mapa() -> void:
 	vigilan.sort()
 	comprobar(vigilan == ["Chispa", "Hollin", "PastorDeMamuts"], "Chispa, Hollín y el pastor vigilan; Brasa espera junto al fuego (%s)" % [vigilan])
 	for npc: Node in nivel.get_node("Entidades").get_children():
-		if npc.name != "Jugador":
+		if npc.name != "Jugador" and not npc is Sprite2D:
 			comprobar(npc.textura != null and nivel.retrato_de(npc) != null, "%s tiene su hoja y su retrato" % npc.name)
 	comprobar(nivel.get_node("Puntos").has_node("Oeste") and nivel.get_node("Puntos").has_node("Este"), "Tiene entradas por el oeste y el este")
 	var oeste: Node = nivel.get_node("Salidas/SalidaOeste")
