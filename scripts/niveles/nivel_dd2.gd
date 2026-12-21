@@ -91,6 +91,10 @@ func _fondo_hd() -> void:
 		for techo: Node in primer_plano.get_children():
 			if techo is Sprite2D:
 				TexturaHD.usar_hd(techo as Sprite2D)
+	# Y los objetos por los que se pasa por detrás (antorchas, hamacas, palmeras).
+	for objeto: Node in get_node(^"Entidades").get_children():
+		if objeto is Sprite2D:
+			TexturaHD.usar_hd(objeto as Sprite2D)
 
 
 func _zona() -> String:

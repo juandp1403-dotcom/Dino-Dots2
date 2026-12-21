@@ -134,7 +134,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMMM..MMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMM..MMMMMM.MMMMM...MMMMM",
 			"MMMMMMMM..MM.............MMMMM",
 			"MMMMMMMM..............M..MMMMM",
@@ -499,8 +499,8 @@ const NIVELES: Array[Dictionary] = [
 		# las rocas (6-13,7-10), y a la derecha (16-24,10-12). El rival espera a la salida (14,3).
 		"mapa": [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
-			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMMMMMM......MMMMMMMMMMMM",
 			"MMMMMMMMMMM........MMMMMMMMMMM",
 			"MMMMMMMMMMMM.......MMMMMMMMMMM",
@@ -516,7 +516,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMM..........MMMMMMMMM",
 			"MMMMMMMMMM...........MMMMMMMMM",
 			"MMMMMMMMMM........MMMMMMMMMMMM",
-			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 		],
 		"puntos": {
@@ -597,8 +597,8 @@ const NIVELES: Array[Dictionary] = [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
-			"MMMMMMMMM.MMMM..MMMM.MMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MM........MMMM..MMMM........MM",
 			"MM........MMMM..MMMM........MM",
 			"MM.M......MMMM..MMMM..........",
@@ -1009,8 +1009,8 @@ const NIVELES: Array[Dictionary] = [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMM..MMMM..MMMMMMMMMMMMMMM",
-			"MMMMMMM.MMMMMM.MMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMM........MMMMMMMMMMMMMMM",
 			"MMMMMMMMM...MMMMM.......MMMMMM",
 			"MMMMMMMMM...MMMMM.......MMMMMM",
@@ -1023,9 +1023,9 @@ const NIVELES: Array[Dictionary] = [
 			"M.........MMMMMMMM.......MMMMM",
 			"MM.......................MMMMM",
 			"MMMM...........MM.....MMMMMMMM",
-			"MMMMMM..MMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMM..MMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMM..MMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(6, 17), Vector2i.UP],
@@ -1108,8 +1108,8 @@ const NIVELES: Array[Dictionary] = [
 		# caído de abajo tapan el paso.
 		"mapa": [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMMMMMMM....MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMM.....MMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMM.MMMM.......MMMMMMMMMMM",
 			"MMMM....www...MMMMMMMMMMMMMMMM",
 			"MMMMM...wwww..MMMMMMaaMMMMMMMM",
@@ -1163,7 +1163,7 @@ const NIVELES: Array[Dictionary] = [
 		# final, la balsa de conchas de Don Cambalache (16-18,17). Las tres casas están abiertas.
 		"mapa": [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMMMMMMM....MMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMMMMMM......MMMMMMMMMMMM",
 			"MMMMMMMM..........MMMMMMMMMMMM",
 			"MMMMMMMMwwww.....wwwwwww.MMMMM",
@@ -1333,7 +1333,7 @@ const NIVELES: Array[Dictionary] = [
 			"wwwwwww.....aaaaaa....wwwwwwww",
 			"wwwwwww.....aaaaa.....wwwwwwww",
 			"wwwwwww....aaaaaaa....wwwwwwww",
-			"MMMMMMMMMMMMaaaaaMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
@@ -1749,7 +1749,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
 			"MMM...MMMMMMM....MMMMMMM..MMMM",
-			"MMMMMMMMMMMM...MMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMM..MM...MMMMMM..MMMMMMM",
 			"MMMMMMMM.....MMMMMMMM..MMMMMMM",
 			"ddaaMMMMM...MMww......MMMMMMMM",
@@ -2000,8 +2000,8 @@ const NIVELES: Array[Dictionary] = [
 		# las carretas (8-27,13-18), entre huesos sueltos y unas costillas (18-20,13-15), hasta el letrero (poste 28,17-18)
 		# y la salida a la Forja de Obsidiana (29,15-16).
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMM...MMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMM........MMMMMMMMMMMMMMM",
 			"MMMMMMM..M.wwwMMMMMMMMMMMMMMMM",
 			"MMMMMMM..MMwwwMMMMMMMMM..MMMMM",
@@ -2019,7 +2019,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMMwwwww......................",
 			"MMMwwwww...................MMM",
 			"MMMMwww..MMMM...............MM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 12), Vector2i.RIGHT],
@@ -2236,7 +2236,7 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMMM...........MMMMMMMM",
 			"MMMMMMMMMMM......MMM.....M.MMM",
 			"MMMMMMMMMMMM....MM...MM....MMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(1, 10), Vector2i.RIGHT],
@@ -2328,6 +2328,12 @@ const NIVELES: Array[Dictionary] = [
 		# escalera entre la casa y la cueva (24-25,5-8) sube al puente sobre la lava (17-26,1-4), que sale por arriba
 		# a la Subida a Tova (17-18,0). Al lado del puente, la hierba de las afueras (27-29,1-4). Abajo, la escalera
 		# central (13-16,15-17) baja al Risco (12-17,19).
+		# Las antorchas, la fogata, las hamacas y las palmeras de la plaza solo bloquean su base: se pasa por detrás.
+		"objetos": [
+			[Rect2i(12, 14, 2, 2), 247], [Rect2i(16, 14, 2, 2), 247], [Rect2i(9, 12, 3, 2), 214],
+			[Rect2i(8, 14, 2, 3), 263], [Rect2i(20, 15, 3, 3), 279],
+			[Rect2i(9, 14, 4, 4), 279], [Rect2i(18, 14, 3, 4), 263], [Rect2i(19, 13, 3, 4), 255],
+		],
 		"mapa": [
 			"MMMMMMMMMMMMMMMMM..MMMMMMMMMMM",
 			"MMMMMMMMMMMMMMMMM.......MMMMww",
@@ -2341,11 +2347,11 @@ const NIVELES: Array[Dictionary] = [
 			"MMMM...MMMMM.....MMMMM....M..M",
 			"MMM...MMMMM.......MMMMMM......",
 			"MMMMM.MMMMM..MMMM..MMMMM...MMM",
-			"MMMMM.....M..MMMMM.MMMM..MMMMM",
+			"MMMMM........MMMMM.MMMM..MMMMM",
 			"MMMMMMMM..M..MMMM.......MMMMMM",
-			"MMMMMMMMM...M....M....MMMMMMMM",
-			"MMMMMMMMMMM.M....M..M.MMMMMMMM",
-			"MMMMMM....M......MMMMMMMMMMMMM",
+			"MMMMMMMM..............MMMMMMMM",
+			"MMMMMMMM....M....M..M.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMM...MMM....MMM....MMMMMM",
 			"MMMMMMMMM............MMMMMMMMM",
 			"MMMMMMMMMMMM......MMMMMMMMMMMM",
@@ -2391,11 +2397,11 @@ const NIVELES: Array[Dictionary] = [
 		# con el parche junto a la palmera (8-9,6-7). Por la escalera de la derecha (20-22,8-9) se sube al refugio de
 		# Ceniza Vieja (19-28,5-8). Arriba, entre las dos rocas (14-15,2), se sale al cráter.
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMM...MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMM....MMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMMMMMM...MMMM..MMMMMM..M",
 			"MMMMMMMMww.....MMMM..MMM.MM..M",
 			"MMMMMMMMww.....MMMMM.....M...M",
@@ -2438,26 +2444,26 @@ const NIVELES: Array[Dictionary] = [
 		# Se llega por la escalera de abajo (13-16,17-19); la calzada (14-15,10-14) lleva a la isla de las piedras
 		# (10-20,6-9). Lavasuchus nada en la lava del oeste (5-9,7-10): se le habla desde la orilla de la isla (10,7-9).
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMMMMMM.M..M.MMMMMMMMMMMM",
 			"MMMMMMMMMM........M.MMMMMMMMMM",
 			"MMMMMMMMMM.MM....MM..MMMMMMMMM",
 			"MMMMMMMMMM..M........MMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"M....MMMMMMMMM..MMMMMMMM.....M",
 			"M....MM......................M",
 			"M......MM............MM......M",
 			"M......MM...............MM...M",
 			"MMMM....................MM...M",
-			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
-			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 		],
 		"puntos": {
 			"Inicio": [Vector2i(14, 18), Vector2i.UP],
@@ -2483,10 +2489,10 @@ const NIVELES: Array[Dictionary] = [
 		# a la casa de arriba a la derecha (puerta 22,7) y, por la escalera (19-20,5-6), al túnel (21,3), que sube al
 		# Camino alto. A la derecha, la escalera (22-24,10-13) sube a la casa del pulidor (puerta 25,10) y su poza (26,12).
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMMMMMMMMMMMMMM...MMMMMMM",
 			"MMMMMMMMMM...MMMMMM..MMMMMMMMM",
 			"MMMMMMMMMMM..MMMMMM..MMMMMMMMM",
@@ -2539,12 +2545,12 @@ const NIVELES: Array[Dictionary] = [
 		# (11-16,4-6) llevan a la salida de la cima (14-15,2), entre el cristal azul y el morado. Abajo a la derecha,
 		# un sendero (9-21,18-19) llega hasta la poza.
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM..MMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMM...MMMMMMMMMMMMM",
-			"MMMMMMMwwwM......MMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMwww..M...MMMMMMMMMMMMMM",
 			"MMMMMMMMM...MMMMMMMMMMMMMMMMMM",
 			"MMMMMMMMM...MMMMMMMMMMMMMMMMMM",
@@ -2586,11 +2592,11 @@ const NIVELES: Array[Dictionary] = [
 		# redonda (10-19,7-13). En el centro, la piedra que parece un rubí sobre su pedestal (14-15,5-9); detrás, el
 		# sendero de la cerca (12-17,4-6). A la izquierda, la escalera (9-10,6-8) y la terraza de la hoguera (3-9,7-10).
 		"mapa": [
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-			"MMMMMMMMMMMMM....MMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMMMMMMMMM..MM..MMMMMMMMMMMM",
 			"MMMMMMMMMM....MM..MMMMMMMMMMMM",
 			"MMM.M.MMM.....MM...MMMMMMMMMMM",
@@ -2600,8 +2606,8 @@ const NIVELES: Array[Dictionary] = [
 			"MMMMMMMMMM..........MMMMMMMMMM",
 			"MMMMMMMMMM..M......MMMMMMMMMMM",
 			"MMMMMMMMM..MM....MMMMMMMMMMMMM",
-			"MMMMMMMM..MMMMMMMMMMMMMMMMMMMM",
-			"MMMMMM....MMMMMMMMMMMMMMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
+			"MMMMMM....M......MMMM.MMMMMMMM",
 			"MMMMM....MMMMM..MMMMM..MMMMMMM",
 			"MMMM..MM...M......MM....MMMMMM",
 			"MMMM..MMM..M......M.......MMMM",
@@ -2847,6 +2853,22 @@ func _crear_nivel(datos: Dictionary, tileset: TileSet) -> Node2D:
 		techo.region_rect = Rect2(zona.position * T, zona.size * T)
 		techo.position = Vector2(zona.position * T)
 		_hijo(primer_plano, techo, "Techo%d" % (i + 1), raiz)
+	# Objetos (tests/herramientas/objetos_mapa_dd2.py): recortes del dibujo entre la gente, ordenados por la Y de su
+	# base; quien está más arriba queda detrás y quien está más abajo, delante. [Rect2i en casillas, y de la base].
+	var x_hoja: int = 0
+	var objetos: Array = datos.get("objetos", [])
+	for i: int in objetos.size():
+		var zona: Rect2i = objetos[i][0]
+		var base: float = objetos[i][1]
+		var objeto: Sprite2D = Sprite2D.new()
+		objeto.texture = load(RUTA_FONDOS % (dibujo + "_objetos"))
+		objeto.centered = false
+		objeto.region_enabled = true
+		objeto.region_rect = Rect2(Vector2(x_hoja, 0), zona.size * T)
+		objeto.position = Vector2(zona.position.x * T, base)
+		objeto.offset = Vector2(0, zona.position.y * T - base)
+		_hijo(entidades, objeto, "Objeto%d" % (i + 1), raiz)
+		x_hoja += zona.size.x * T
 	# Vallas: como los techos, pero no se vuelven transparentes (una baranda delante de quien pasa por detrás).
 	var vallas: Array = datos.get("vallas", [])
 	for i: int in vallas.size():
