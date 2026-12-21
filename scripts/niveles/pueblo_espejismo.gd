@@ -85,6 +85,15 @@ const TEXTO_RIVAL_POSTGAME: String = "¿Así que el fantasma era de verdad? …�
 const TEXTO_RIVAL_OTRA: String = "¿Otra? Ahora todos a nivel 30. Sin excusas."
 const OPCIONES_RIVAL: PackedStringArray = ["Sí", "No"]
 const TEXTO_RIVAL_NO: String = "Mejor. Así descanso… digo, así descansas tú."
+## Postgame: después del primer legendario (visto en Velecium), cada uno nuevo que se traiga al pueblo.
+const TEXTOS_RIVAL_OTRO: Array[String] = [
+	"¡Ey, ey, ey! ¿Qué traes ahí? …¿%s?",
+	"¿OTRO legendario? Bueeeeeno… ¡a probarlo!",
+]
+const TEXTOS_RIVAL_OTRO_ADIOS: Array[String] = [
+	"Qué bárbaro. ¿Cuántos más hay por ahí?",
+	"Si encuentras otro, ya sabes dónde estoy.",
+]
 ## El rival espera junto a la boca de la cueva; las dos casillas de arena por las que hay que pasar.
 const SITIO_RIVAL: Vector2i = Vector2i(16, 18)
 const CAMINO_RIVAL: Array[Vector2i] = [Vector2i(14, 18), Vector2i(15, 18)]
@@ -147,6 +156,9 @@ func _ready() -> void:
 	poner_gemas(GEMAS)
 	_preparar_rival()
 	recibir_derrotado(rufina)
+	if EstadoJuego.bandera(BANDERA_RIVAL) and NivelDD2.postgame() and Legendario.alguno_visto_por_el_rival() \
+			and not Legendario.sin_ver_por_el_rival(true).is_empty():
+		otro_legendario()
 
 
 # ------------------------------------------------------------------ EL RIVAL, EN LA ENTRADA
@@ -206,6 +218,28 @@ func revancha_rival() -> void:
 		await _combate_rival(true)
 	else:
 		await rival.decir(TEXTO_RIVAL_NO)
+	jugador.bloqueado = false
+
+
+## Postgame: llegas con un legendario que el rival no ha visto (ya vio otro): lo llama y reta otra vez.
+func otro_legendario() -> void:
+	while Transicion.ocupada:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.6).timeout
+	while jugador.bloqueado or Dialogo.activo:
+		await get_tree().process_frame
+	jugador.bloqueado = true
+	var ids: Array[StringName] = Legendario.sin_ver_por_el_rival(true)
+	await rival.mostrar_emote(&"!", 0.7)
+	rival.mirar(_hacia(rival.casilla, jugador.casilla))
+	var textos: Array[String] = TEXTOS_RIVAL_OTRO.duplicate()
+	textos[0] = textos[0] % Catalogo.obtener_especie(ids[0]).nombre.to_upper()
+	await rival.decir(textos)
+	await _combate_rival(true)
+	for id: StringName in ids:
+		EstadoJuego.poner_bandera(Legendario.bandera_rival_vio(id))
+	await rival.decir(TEXTOS_RIVAL_OTRO_ADIOS)
+	rival.mirar(Vector2i.LEFT)
 	jugador.bloqueado = false
 
 

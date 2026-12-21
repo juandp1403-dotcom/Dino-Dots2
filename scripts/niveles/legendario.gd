@@ -56,6 +56,11 @@ static func sin_ver_por_el_rival(en_equipo: bool) -> Array[StringName]:
 	return lista
 
 
+## Si el rival ya vio algún legendario (la primera vez lo pide en Velecium; las demás, en Pueblo Espejismo).
+static func alguno_visto_por_el_rival() -> bool:
+	return IDS.any(func(id: StringName) -> bool: return EstadoJuego.bandera(bandera_rival_vio(id)))
+
+
 static func bandera_de(id: StringName) -> StringName:
 	return StringName("legendario_%s_atrapado" % id)
 

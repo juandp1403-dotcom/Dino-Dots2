@@ -736,7 +736,7 @@ A la entrada del templo de Lumbre espera el **rival** (5.ª batalla):
 > **Rival:** ¡Ey, ey, ey! Qué calor, ¿no? Me he bañado cinco veces. ¿Me ves más fuerte?
 > *(Combate.)*
 > ✅ **Rival:** Oye… ya tengo mucho de la historia. Y es algo triste. Resulta que hubo un héroe, pero… cayó ante Sekita, y Sekita hundió al mundo en el caos. … Después de que Arctodus lo enfrentó empezó el invierno, y humanos y dinos evolucionamos para adaptarnos. … Y entre esos cambios surgió algo impresionante: los LEGENDARIOS. Viven escondidos en esta tierra: en templos, montes, bosques… ¡Qué loco! Quiero ver uno, jajajaja.
-> **Rival:** Bueeeeeno. Esa Lumbre es dura. ¡Suerte!
+> **Rival:** Bueeeeeno. Esa Lumbre es dura. ¡Suerte! *(Después se va de la ciudad: sigue explorando.)*
 > 🟡 **Rival:** Yo me voy a bañar otra vez. Para pensar. Y porque huelo a dino quemado.
 
 ### Escena 6 · Lumbre, la líder 8 (Fuego)
@@ -815,7 +815,7 @@ En la entrada espera el **rival** (6.ª y última batalla):
 > 🟡 **Rival:** Y si ves al fantasma, dile que yo también podía subir. Que no quise, nada más.
 > ✅ **Rival** *(el autor)*: Sabes… aquí termina la leyenda. Oye, ¿qué le pasa a tu mochila? Está como… moviéndose. Debe ser un presagio del caos que viene… Suerte, [NOMBRE].
 
-✅ **Postgame** (el autor): si se vuelve a Velecium con un legendario en el equipo, el rival llega y reta a un combate para verlo; si Farmsworth ve uno en la Dinorecorder, grita tan fuerte que el rival entra a la tienda y pide que se lo traigan. Una sola vez por legendario.
+✅ **Postgame** (el autor): si se vuelve a Velecium con un legendario en el equipo, el rival llega y reta a un combate para verlo; si Farmsworth ve uno en la Dinorecorder, grita tan fuerte que el rival entra a la tienda y pide que se lo traigan. Una sola vez por legendario. Después el rival se queda en Pueblo Espejismo: si se llega con un legendario que no ha visto, dice "¿OTRO legendario? Bueeeeeno… ¡a probarlo!" y reta otra vez.
 
 ### Escena 2 · Pueblo Espejismo ✅
 ✅ Un pueblo dentro de una cueva llena de rocas brillantes. Sus habitantes **se ven sabios y mayores**, y tienen **buen gusto para adornar con piedras preciosas**: las llevan en la ropa, en el pelo y en las paredes de sus casas.

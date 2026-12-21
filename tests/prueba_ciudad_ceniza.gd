@@ -80,7 +80,7 @@ func _bano() -> void:
 	comprobar(estado.equipo.all(func(d: RefCounted) -> bool: return d.ps_actual == d.ps_max()), "Bañarse en la poza cura al equipo")
 
 
-## El rival ve al jugador al pie de la escalera del templo; después se va a bañar.
+## El rival ve al jugador al pie de la escalera del templo; después se va de la ciudad.
 func _rival() -> void:
 	var equipo: Array = nivel.equipo_rival()
 	var catalogo: Node = autoload("Catalogo")
@@ -93,8 +93,8 @@ func _rival() -> void:
 	_tecla(&"mover_arriba", false)
 	comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "Se vence al rival")
 	await _hasta_libre()
-	comprobar(estado.bandera(&"rival_ceniza_hecho") and nivel.rival.casilla == nivel.SITIO_RIVAL_BANO,
-		"El rival se va a bañar a la poza (%s)" % nivel.rival.casilla)
+	comprobar(estado.bandera(&"rival_ceniza_hecho") and not nivel.rival.visible and jugador.casilla_libre(Vector2i(15, 14)),
+		"El rival se va de la ciudad y no corta el paso")
 
 
 func _guerreros() -> void:

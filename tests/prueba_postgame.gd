@@ -207,6 +207,23 @@ func _legendarios() -> void:
 	await _fisica(120)
 	comprobar(nivel.get_node_or_null("Entidades/Rival") == null and not dialogo.activo, "Con el mismo legendario no vuelve a retar")
 
+	# Con otro legendario: en Velecium ya no viene; espera en Pueblo Espejismo, dice «¿otro?» y reta otra vez.
+	estado.equipo.append(estado.crear_dino(&"silvatherium", 30))
+	await _cargar_nivel(ESCENA_VELECIUM)
+	await _fisica(120)
+	comprobar(nivel.get_node_or_null("Entidades/Rival") == null and not dialogo.activo, "Con el segundo legendario el rival ya no va a Velecium")
+	estado.punto_entrada = &"Sur"
+	await _cargar_nivel(ESCENA_PUEBLO)
+	nivel.prob_encuentro = 0
+	await _esperar(func() -> bool: return dialogo.activo, 600)
+	comprobar(_texto_dialogo().contains("SILVATHERIUM"), "En Pueblo Espejismo el rival ve el legendario nuevo (%s)" % _texto_dialogo())
+	comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "…y reta otra vez")
+	await _hasta_libre()
+	comprobar(estado.bandera(&"rival_vio_silvatherium"), "El rival ya vio el Silvatherium")
+	await _cargar_nivel(ESCENA_PUEBLO)
+	await _fisica(120)
+	comprobar(not dialogo.activo and not jugador.bloqueado, "Sin legendarios nuevos no vuelve a retar al llegar")
+
 
 func _leer_hasta_libre() -> String:
 	var texto: String = ""

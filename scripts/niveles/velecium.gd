@@ -53,7 +53,7 @@ const TEXTO_RIVAL_LEGENDARIO_PIERDE: String = "¡Qué loco! Es todavía más imp
 const TEXTO_RIVAL_LEGENDARIO_GANA: String = "¡Ja! Ni con un legendario. …Pero qué bonito es, ¿eh?"
 const TEXTOS_RIVAL_LEGENDARIO_ADIOS: Array[String] = [
 	"Bueeeeeno. Me vuelvo a Pueblo Espejismo.",
-	"¡Si atrapas otro, tráemelo! Quiero verlos todos.",
+	"¡Si atrapas otro, tráemelo allá! Quiero verlos todos.",
 ]
 const BANDERA_HUMO: StringName = &"senales_de_humo_vistas"
 const BANDERA_VUELTA: StringName = &"vuelta_a_casa"
@@ -145,7 +145,7 @@ func _ready() -> void:
 	else:
 		_quitar(tipo_raro)
 	if EstadoJuego.traje_espejismo() and EstadoJuego.bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME) and not final \
-			and not Legendario.sin_ver_por_el_rival(true).is_empty():
+			and not Legendario.alguno_visto_por_el_rival() and not Legendario.sin_ver_por_el_rival(true).is_empty():
 		rival_quiere_ver()
 
 

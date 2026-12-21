@@ -71,13 +71,12 @@ const TEXTOS_RIVAL_ADIOS: Array[String] = [
 	"Viven escondidos en esta tierra: en templos, montes, bosques…",
 	"¡Qué loco! Quiero ver uno, jajajaja.",
 	"Bueeeeeno. Esa Lumbre es dura. ¡Suerte!",
-	"Yo me voy a bañar otra vez. Para pensar. Y porque huelo a dino quemado.",
+	"Yo me voy a bañar otra vez. Para pensar. Y porque huelo a dino quemado. ¡Nos vemos más adelante!",
 ]
-const TEXTO_RIVAL_BANANDOSE: String = "Baño número seis. Ya casi pienso con claridad."
-## Dónde espera (en la escalera del templo), dónde lo ve el jugador y adónde se va a bañar.
+## Dónde espera (en la escalera del templo) y dónde lo ve el jugador. Después del combate se va de la ciudad
+## (sigue explorando: su próxima parada es Pueblo Espejismo) y no vuelve a cortar el paso.
 const SITIO_RIVAL: Vector2i = Vector2i(13, 8)
 const CAMINO_RIVAL: Array[Vector2i] = [Vector2i(12, 9), Vector2i(13, 9)]
-const SITIO_RIVAL_BANO: Vector2i = Vector2i(15, 14)
 
 # ------------------------------------------------------------------ LUMBRE Y SUS GUERREROS
 
@@ -240,8 +239,7 @@ func _preparar_rival() -> void:
 	rival.sprite.texture = rival.textura
 	rival.nombre = EstadoJuego.nombre_contraparte()
 	if EstadoJuego.bandera(BANDERA_RIVAL):
-		rival.colocar(SITIO_RIVAL_BANO, Vector2i.UP)
-		rival.accion = func(_j: Node) -> void: await rival.decir(TEXTO_RIVAL_BANANDOSE)
+		_quitar_rival()
 	else:
 		rival.colocar(SITIO_RIVAL, Vector2i.DOWN)
 		rival.accion = func(_j: Node) -> void: await encuentro_rival()
@@ -258,7 +256,7 @@ func _rival_esperando() -> bool:
 	return is_instance_valid(rival) and not EstadoJuego.bandera(BANDERA_RIVAL)
 
 
-## Escena 5: el "!", baja hasta el jugador, reta, luchan y, gane o pierda, se va a bañar a la poza.
+## Escena 5: el "!", baja hasta el jugador, reta, luchan y, gane o pierda, cuenta la leyenda y se va de la ciudad.
 func encuentro_rival() -> void:
 	if not _rival_esperando():
 		return
@@ -272,12 +270,18 @@ func encuentro_rival() -> void:
 	await _combate_rival()
 	await rival.decir(TEXTOS_RIVAL_ADIOS)
 	EstadoJuego.poner_bandera(BANDERA_RIVAL)
-	# Rodea al jugador por la plaza hasta la orilla de abajo de la poza.
+	# Se va de la ciudad: un fundido y ya no está.
 	await Transicion.a_negro()
-	rival.colocar(SITIO_RIVAL_BANO, Vector2i.UP)
-	rival.accion = func(_j: Node) -> void: await rival.decir(TEXTO_RIVAL_BANANDOSE)
+	_quitar_rival()
 	await Transicion.desde_negro()
 	jugador.bloqueado = false
+
+
+## Saca al rival del mapa (sin colisión ni dibujo).
+func _quitar_rival() -> void:
+	rival.visible = false
+	rival.process_mode = Node.PROCESS_MODE_DISABLED
+	rival.colocar(Vector2i(-4, -4), Vector2i.DOWN)
 
 
 ## Su equipo: los cuatro de OTROS_RIVAL según el inicial del jugador (ya evolucionados si toca) y su inicial,
