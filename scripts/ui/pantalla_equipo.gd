@@ -15,7 +15,8 @@ const ANCHO_DINO: float = 36.0
 ## Seis filas caben encima de la ayuda (Dino-dots 2: equipo de 6).
 const ALTO_FILA: float = 20.0
 const CAJA_DINO: Vector2 = Vector2(36, 18)
-## Altura de la segunda línea de cada fila (PS, barra y nivel).
+## Altura de la segunda línea de cada fila (barra, PS, tipo y nivel). El tipo va aquí: arriba, un nombre largo
+## (THERIZINOSAURUS) se le montaba.
 const Y_LINEA_2: float = 8.0
 const MARGEN_SUPERIOR: float = 4.0
 const RECT_AYUDA: Rect2 = Rect2(0, 128, 240, 32)
@@ -157,18 +158,17 @@ func _crear_fila(dino: DinoInstancia, i: int) -> Panel:
 	var dibujo: DinoFino = DinoFino.new()
 	fila.add_child(dibujo)
 	dibujo.mostrar(dino.especie, Vector2(20, ALTO_FILA - 2.0), CAJA_DINO)
-	_etiqueta(fila, dino.tipo(), Vector2(122, 0)).add_theme_color_override(&"font_color", CartaDino.color_de_tipo(dino.tipo()).darkened(0.2))
+	_etiqueta(fila, dino.tipo(), Vector2(156, Y_LINEA_2)).add_theme_color_override(&"font_color", CartaDino.color_de_tipo(dino.tipo()).darkened(0.2))
 	var estado: String = TEXTO_DEBILITADO if dino.esta_debilitado() else (TEXTO_LUCHANDO if i == indice_activo else "")
 	var etiqueta_estado: Label = _etiqueta(fila, estado, Vector2(160, 0))
 	etiqueta_estado.size = Vector2(66, 13)
 	etiqueta_estado.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_etiqueta(fila, "PS", Vector2(ANCHO_DINO + 7.0, Y_LINEA_2))
 	var barra: BarraPS = BarraPS.new()
-	barra.position = Vector2(ANCHO_DINO + 22.0, Y_LINEA_2 + 4.0)
-	barra.size = Vector2(78, 5)
+	barra.position = Vector2(ANCHO_DINO + 9.0, Y_LINEA_2 + 3.0)
+	barra.size = Vector2(68, 7)
 	fila.add_child(barra)
 	barra.fijar(dino.ps_actual, dino.ps_max())
-	_etiqueta(fila, "%d/%d" % [dino.ps_actual, dino.ps_max()], Vector2(ANCHO_DINO + 106.0, Y_LINEA_2))
+	_etiqueta(fila, "%d/%d" % [dino.ps_actual, dino.ps_max()], Vector2(ANCHO_DINO + 80.0, Y_LINEA_2))
 	var nivel: Label = _etiqueta(fila, "Nv%d" % dino.nivel, Vector2(196, Y_LINEA_2))
 	nivel.size = Vector2(30, 13)
 	nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

@@ -229,9 +229,9 @@
 		"frase": "Felino del trueno",
 		"altura": "2,2 m",
 		"peso": "320 kg",
-		"habitat": "Cañones secos y laderas del volcán, donde las tormentas de ceniza traen rayos",
+		"habitat": "Cañones y laderas del volcán con tormentas de ceniza",
 		"dieta": "Carne fresca",
-		"biologia": "Al correr arrastra los sables por la arena y se carga de estática. Es más delgado que SaberBeast, pero mucho más veloz."
+		"biologia": "Arrastra los sables por la arena y se carga de estática. Más veloz que SaberBeast."
 	},
 	"mamuthus": {
 		"numero": 27,

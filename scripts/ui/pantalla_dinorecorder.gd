@@ -322,7 +322,7 @@ func _notas(especie: DinoEspecie, visto: bool, capturado: bool, notas: Dictionar
 		_parrafo(TEXTO_SIN_NOTAS, Vector2(x, 46), ancho, 4)
 		return
 	var y: float = 40.0
-	for apartado: Array in [["HÁBITAT", "habitat", 2], ["DIETA", "dieta", 2], ["BIOLOGÍA", "biologia", 0]]:
+	for apartado: Array in [["HÁBITAT", "habitat", 3], ["DIETA", "dieta", 2], ["BIOLOGÍA", "biologia", 0]]:
 		_texto(_hoja, apartado[0], Vector2(x, y), &"", LETRA_PEQUENA, COLOR_TITULO_NOTA)
 		y += 9.0
 		# La biología usa todo lo que quede de página.

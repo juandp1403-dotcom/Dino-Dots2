@@ -1,13 +1,12 @@
 class_name PantallaTutor
 extends PantallaAprender
 ## El tipo raro enseña ataques: a la izquierda, los ataques que aprende el dino elegido o su
-## línea evolutiva (con su tipo), en una lista que se desplaza; a la derecha, lo que hace el señalado (tipo, clase,
+## línea evolutiva (con el color de su tipo), en una lista que se desplaza; a la derecha, lo que hace el señalado (tipo, clase,
 ## potencia, precisión, PA y efectos), como en PantallaAprender.
 ## Uso:  var i: int = await PantallaTutor.elegir_ataque(dino, ataques)   # índice en `ataques`, o -1 si vuelve
 
 const FILAS_VISIBLES: int = 6
 const Y_LISTA: float = 30.0
-const ANCHO_TIPO: float = 34.0
 const AYUDA_TUTOR: String = "Z: enseñar   X: atrás"
 
 var _ataques: Array[Movimiento] = []
@@ -57,10 +56,9 @@ func mostrar_lista(dino: DinoInstancia, ataques: Array[Movimiento]) -> void:
 	var color: Color = CartaDino.color_de_tipo(dino.tipo())
 	HojaDino._banda(self, Rect2(6, 6, ANCHO_LISTA, 20), color)
 	var nombre: Label = HojaDino._etiqueta(self, dino.nombre_mayusculas(), Vector2(10, 9), COLOR_CLARO)
-	nombre.size = Vector2(ANCHO_LISTA - 8, 13)
-	nombre.clip_text = true
+	LetraChica.ajustar(nombre, ANCHO_LISTA - 8.0)
 	for i: int in mini(FILAS_VISIBLES, ataques.size()):
-		_filas.append(_fila(ataques[i], "", Vector2(6, Y_LISTA + i * ALTO_FILA)))
+		_filas.append(_fila(ataques[i], Vector2(6, Y_LISTA + i * ALTO_FILA)))
 	_flecha_arriba = HojaDino._etiqueta(self, "▲", Vector2(ANCHO_LISTA - 2, Y_LISTA - 9))
 	_flecha_abajo = HojaDino._etiqueta(self, "▼", Vector2(ANCHO_LISTA - 2, Y_LISTA + FILAS_VISIBLES * ALTO_FILA - 4))
 	_ayuda = HojaDino._etiqueta(self, Movil.ayuda(AYUDA_TUTOR), Vector2(8, 140))
@@ -72,28 +70,6 @@ func mostrar_lista(dino: DinoInstancia, ataques: Array[Movimiento]) -> void:
 	_señalar_tutor(0)
 
 
-## Cada fila lleva, a la derecha y en letra chica, el tipo del ataque (en su color).
-func _fila(mov: Movimiento, derecha: String, posicion: Vector2) -> Control:
-	var fila: Control = super(mov, derecha, posicion)
-	var hueco: float = ANCHO_LISTA - 24.0 - ANCHO_TIPO
-	for hijo: Node in fila.get_children():
-		if hijo is Label and (hijo as Label).text == mov.nombre:
-			var nombre: Label = hijo
-			nombre.size.x = hueco
-			if _ancho_texto(nombre, mov.nombre) > hueco:
-				LetraChica.aplicar(nombre)
-				nombre.position.y = 3
-	var tipo: Label = HojaDino._etiqueta(fila, "", Vector2(ANCHO_LISTA - ANCHO_TIPO - 3.0, 3))
-	LetraChica.aplicar(tipo)
-	tipo.clip_text = true
-	tipo.size = Vector2(ANCHO_TIPO, 9)
-	tipo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	tipo.text = mov.tipo.to_upper()
-	tipo.add_theme_color_override(&"font_color", CartaDino.color_de_tipo(mov.tipo).darkened(0.3))
-	tipo.add_theme_color_override(&"font_shadow_color", Color.TRANSPARENT)
-	return fila
-
-
 ## Rehace las filas visibles desde `_primera`.
 func _refrescar_filas() -> void:
 	for fila: Control in _filas:
@@ -101,7 +77,7 @@ func _refrescar_filas() -> void:
 	_filas.clear()
 	for i: int in mini(FILAS_VISIBLES, _ataques.size() - _primera):
 		var mov: Movimiento = _ataques[_primera + i]
-		_filas.append(_fila(mov, "", Vector2(6, Y_LISTA + i * ALTO_FILA)))
+		_filas.append(_fila(mov, Vector2(6, Y_LISTA + i * ALTO_FILA)))
 	# Las filas nuevas quedan encima del cursor: se sube otra vez.
 	if _cursor != null:
 		move_child(_cursor, -1)

@@ -81,6 +81,8 @@ func mostrar(dino: DinoInstancia) -> void:
 	lista.alto_fila = ALTO_ATAQUE
 	add_child(lista)
 	lista.configurar(nombres, 1)
+	for i: int in movimientos.size():
+		lista.letra_chica_si_no_cabe(i, ANCHO - 44.0 - 13.0)
 
 	for i: int in ESTADISTICAS.size():
 		var stat: String = ESTADISTICAS[i]

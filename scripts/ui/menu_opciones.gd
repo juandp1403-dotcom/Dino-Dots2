@@ -38,6 +38,8 @@ var activo: bool = false
 var _opciones: PackedStringArray = []
 var _habilitadas: Array[bool] = []
 var _etiquetas: Array[Label] = []
+## Lo que baja cada opción que pasó a letra chica, para quedar en la misma base que las demás.
+var _bajar: Dictionary[int, float] = {}
 var _cursor: TextureRect
 var _resultado: int = SIN_RESULTADO
 ## Cuadro en que se activó: la pulsación que cerró el texto anterior no debe elegir nada.
@@ -62,6 +64,7 @@ func configurar(opciones: PackedStringArray, p_columnas: int = -1, habilitadas: 
 	for etiqueta: Label in _etiquetas:
 		etiqueta.queue_free()
 	_etiquetas.clear()
+	_bajar.clear()
 	for i: int in _opciones.size():
 		var etiqueta: Label = Label.new()
 		etiqueta.text = _opciones[i]
@@ -79,6 +82,13 @@ func configurar(opciones: PackedStringArray, p_columnas: int = -1, habilitadas: 
 
 func cambiar_texto(i: int, texto: String) -> void:
 	_etiquetas[i].text = texto
+
+
+## Pasa la opción `i` a letra chica si no cabe en `ancho` (p. ej. un ataque de nombre largo junto a sus PA).
+func letra_chica_si_no_cabe(i: int, ancho: float) -> void:
+	var antes: float = _etiquetas[i].position.y
+	LetraChica.ajustar(_etiquetas[i], ancho)
+	_bajar[i] = _etiquetas[i].position.y - antes
 
 
 ## Activa el menú y espera una elección. Devuelve el índice o -1 si se canceló.
@@ -187,7 +197,7 @@ func _actualizar_cursor() -> void:
 		var fila: int = indice / columnas
 		_primera_fila = clampi(_primera_fila, fila - filas_visibles + 1, fila)
 	for i: int in _etiquetas.size():
-		_etiquetas[i].position = _posicion(i) + Vector2(ANCHO_CURSOR + sangria, 0)
+		_etiquetas[i].position = _posicion(i) + Vector2(ANCHO_CURSOR + sangria, _bajar.get(i, 0.0))
 		_etiquetas[i].visible = _a_la_vista(i)
 	if _cursor != null:
 		_cursor.position = _posicion(indice) + DESPLAZAMIENTO_CURSOR

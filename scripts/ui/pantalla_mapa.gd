@@ -13,6 +13,10 @@ signal cerrada(lugar: StringName)
 
 const RUTA_DIBUJO: String = "res://assets/sprites/ui/mapa_mundo.png"
 const ALTO_CAJA: float = 43.0
+## La ventana de la meta en la franja de arriba, y cómo corre el texto si no cabe (píxeles y segundos).
+const ANCHO_OBJETIVO: float = 218.0
+const VELOCIDAD_OBJETIVO: float = 28.0
+const PAUSA_OBJETIVO: float = 1.6
 const ALTO_FRANJA: float = 13.0
 ## El dibujo del mundo (240×160) reducido entre la franja y la caja; a su derecha, la leyenda.
 const ESCALA: float = 0.65
@@ -61,6 +65,9 @@ var _ayuda: Label
 var _leyenda: Array[Label] = []
 
 
+var _tiempo_objetivo: float = 0.0
+
+
 func _ready() -> void:
 	position = Vector2.ZERO
 	size = Vector2(240, 160)
@@ -92,16 +99,20 @@ func _construir() -> void:
 	_franja.theme_type_variation = &"Tablon"
 	_franja.size = Vector2(240, ALTO_FRANJA)
 	add_child(_franja)
-	_objetivo = _etiqueta(_franja, "", Vector2(16, 1), true)
+	var ventana: Control = Control.new()
+	ventana.position = Vector2(16, 1)
+	ventana.size = Vector2(ANCHO_OBJETIVO, 11)
+	ventana.clip_contents = true
+	ventana.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_franja.add_child(ventana)
+	_objetivo = _etiqueta(ventana, "", Vector2.ZERO, true)
 	_objetivo.theme_type_variation = &"TextoTabla"
-	_objetivo.size = Vector2(220, 11)
 	# La estrella de la meta, también en la franja: se lee qué marca.
 	var estrella: Control = Control.new()
 	estrella.position = Vector2(8, 6.5)
 	estrella.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	estrella.draw.connect(func() -> void: _estrella(estrella, Vector2.ZERO, 4.5, COLOR_META))
 	_franja.add_child(estrella)
-	_objetivo.clip_text = true
 
 	_caja = Panel.new()
 	_caja.size = Vector2(240, ALTO_CAJA)
@@ -117,6 +128,13 @@ func _construir() -> void:
 	_ayuda.size = Vector2(226, 10)
 	_ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_ayuda.modulate.a = 0.55
+
+
+## La meta que no cabe en la franja corre despacio hacia la izquierda, espera al final y vuelve a empezar.
+func _correr_objetivo(delta: float) -> void:
+	var sobra: float = maxf(0.0, ceilf(LetraChica.ancho(_objetivo.text)) - ANCHO_OBJETIVO + 2.0)
+	_tiempo_objetivo = fmod(_tiempo_objetivo + delta, sobra / VELOCIDAD_OBJETIVO + 2.0 * PAUSA_OBJETIVO)
+	_objetivo.position.x = -roundf(clampf((_tiempo_objetivo - PAUSA_OBJETIVO) * VELOCIDAD_OBJETIVO, 0.0, sobra))
 
 
 ## La leyenda, a la derecha del dibujo: una muestra de cada marca y qué es.
@@ -172,6 +190,7 @@ func _abrir() -> StringName:
 	var objetivo: Array = MapaMundo.objetivo()
 	meta = objetivo[1]
 	_objetivo.text = objetivo[0]
+	_tiempo_objetivo = 0.0
 	cursor = aqui if aqui in lugares else lugares[0]
 	var textos: PackedStringArray = LEYENDA_VOLAR if modo_volar else LEYENDA
 	for i: int in _leyenda.size():
@@ -192,6 +211,7 @@ func esta_abierta() -> bool:
 
 func _process(delta: float) -> void:
 	_tiempo += delta
+	_correr_objetivo(delta)
 	_trazos.queue_redraw()
 	if not _abierta or Engine.get_process_frames() <= _cuadro_apertura:
 		return

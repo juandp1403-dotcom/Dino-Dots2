@@ -258,6 +258,11 @@ func _al_senalar(indice: int) -> void:
 	else:
 		_titulo.text = NOMBRES_BOLSILLO[bolsillo]
 		_descripcion.text = TEXTO_VACIO
+	# La de los premios tiene tres líneas: en letra chica cabe entera.
+	_descripcion.remove_theme_font_override(&"font")
+	_descripcion.remove_theme_font_size_override(&"font_size")
+	if _descripcion.get_line_count() > 2:
+		LetraChica.aplicar(_descripcion)
 	# Un nombre largo (LEÑA DE LA TRIBU) taparía la ayuda: entonces la ayuda se aparta.
 	var libre: float = _ayuda.size.x - _titulo.get_minimum_size().x - 6.0
 	_ayuda.visible = _ayuda.get_minimum_size().x <= libre

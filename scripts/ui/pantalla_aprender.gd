@@ -74,21 +74,20 @@ func mostrar(dino: DinoInstancia, mov: Movimiento) -> void:
 	var color: Color = CartaDino.color_de_tipo(dino.tipo())
 	HojaDino._banda(self, Rect2(6, 6, ANCHO_LISTA, 20), color)
 	var nombre: Label = HojaDino._etiqueta(self, dino.nombre_mayusculas(), Vector2(10, 9), COLOR_CLARO)
-	nombre.size = Vector2(ANCHO_LISTA - 36, 13)
-	nombre.clip_text = true
+	LetraChica.ajustar(nombre, ANCHO_LISTA - 36.0)
 	var nivel: Label = HojaDino._etiqueta(self, "Nv%d" % dino.nivel, Vector2(ANCHO_LISTA - 30, 9), COLOR_CLARO)
 	nivel.size = Vector2(30, 13)
 	nivel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	var ataques: Array[Movimiento] = dino.movimientos()
 	for i: int in ataques.size():
-		_filas.append(_fila(ataques[i], "%d/%d" % [dino.pa_actuales[i], ataques[i].pa_max], Vector2(6, Y_FILAS + i * ALTO_FILA)))
+		_filas.append(_fila(ataques[i], Vector2(6, Y_FILAS + i * ALTO_FILA)))
 	var aviso: Label = HojaDino._etiqueta(self, TEXTO_AVISO, Vector2(8, Y_NUEVO - 13), COLOR_NUEVO.darkened(0.35))
 	LetraChica.aplicar(aviso)
 	aviso.modulate.a = 0.9
 	# El nuevo, aparte y con marco dorado.
 	HojaDino._banda(self, Rect2(4, Y_NUEVO - 2, ANCHO_LISTA + 4, ALTO_FILA + 3), COLOR_NUEVO)
-	_filas.append(_fila(mov, "", Vector2(6, Y_NUEVO)))
+	_filas.append(_fila(mov, Vector2(6, Y_NUEVO)))
 	_globo = _crear_globo()
 
 	_ayuda = HojaDino._etiqueta(self, "", Vector2(8, 140))
@@ -109,29 +108,15 @@ func esperar() -> int:
 	return _resultado
 
 
-func _fila(mov: Movimiento, derecha: String, posicion: Vector2) -> Control:
+## Solo el color del tipo y el nombre, entero: los PA salen en el detalle, y aquí cortaban los nombres largos.
+func _fila(mov: Movimiento, posicion: Vector2) -> Control:
 	var fila: Panel = Panel.new()
 	fila.theme_type_variation = &"Fila"
 	fila.position = posicion
 	fila.size = Vector2(ANCHO_LISTA, ALTO_FILA - 1.0)
 	add_child(fila)
 	HojaDino._banda(fila, Rect2(1, 1, 4, ALTO_FILA - 3.0), CartaDino.color_de_tipo(mov.tipo))
-	var nombre: Label = HojaDino._etiqueta(fila, "", Vector2(20, 1))
-	nombre.clip_text = true
-	var hueco: float = ANCHO_LISTA - 24.0
-	if not derecha.is_empty():
-		var pa: Label = HojaDino._etiqueta(fila, "", Vector2(ANCHO_LISTA - 44, 1))
-		pa.clip_text = true
-		pa.size = Vector2(40, 13)
-		pa.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		pa.text = derecha
-		hueco = ANCHO_LISTA - 4.0 - _ancho_texto(pa, derecha) - 3.0 - 20.0
-	nombre.size = Vector2(hueco, 13)
-	nombre.text = mov.nombre
-	# Un nombre largo que no cabe junto a sus PA («Explosión de almas 5/5») pasa a letra chica en vez de cortarse.
-	if _ancho_texto(nombre, mov.nombre) > hueco:
-		LetraChica.aplicar(nombre)
-		nombre.position.y = 3
+	LetraChica.ajustar(HojaDino._etiqueta(fila, mov.nombre, Vector2(20, 1)), ANCHO_LISTA - 24.0)
 	return fila
 
 
@@ -227,12 +212,12 @@ func _mostrar_detalle(mov: Movimiento, pa: String) -> void:
 	var ancho: float = RECT_DETALLE.size.x
 	HojaDino._banda(detalle, Rect2(5, 5, ancho - 10, 15), CartaDino.color_de_tipo(mov.tipo))
 	var titulo: Label = HojaDino._etiqueta(detalle, mov.nombre.to_upper(), Vector2(8, 6), COLOR_CLARO)
-	titulo.size = Vector2(ancho - 16, 13)
-	titulo.clip_text = true
-	# Los nombres largos («EXPLOSIÓN DE ALMAS») pasan a letra chica para caber enteros en la banda.
-	if _ancho_texto(titulo, titulo.text) > ancho - 16:
-		LetraChica.aplicar(titulo)
-		titulo.position.y = 8
+	# Los nombres largos («EXPLOSIÓN DE ALMAS») pasan a letra chica para caber enteros en la banda, y los más
+	# largos («Constricción de corriente»), además, a minúsculas.
+	if _ancho_texto(titulo, titulo.text) > ancho - 16.0 and LetraChica.ancho(titulo.text) > ancho - 14.0:
+		titulo.text = mov.nombre
+		titulo.position.x = 7
+	LetraChica.ajustar(titulo, ancho - 16.0)
 	HojaDino.insignia(detalle, mov.tipo, Vector2(6, 23), 46)
 	HojaDino._etiqueta(detalle, NOMBRE_CATEGORIA.get(mov.categoria, mov.categoria), Vector2(56, 22))
 	HojaDino._etiqueta(detalle, "Potencia %s" % (str(mov.potencia) if mov.potencia > 0 else "--"), Vector2(7, 37))

@@ -66,6 +66,7 @@ const TEXTO_ESTADO: Dictionary[String, String] = {
 const COLOR_ESTADO: Dictionary[String, Color] = {
 	"quemado": Color("#C83C28"), "paralizado": Color("#C89B10"), "congelado": Color("#3C8CB4"), "envenenado": Color("#8A3CA0"),
 }
+const ALTO_PLACA_ESTADO: float = 10.0
 const POSICION_TABLON: Vector2 = Vector2(-4, -1)
 const TAMANO_TABLON: Vector2 = Vector2(56, 15)
 const COLOR_TABLON_ELEGIDO: Color = Color(1.25, 1.2, 1.1)
@@ -335,7 +336,7 @@ func _poner_craneo(dino: DinoInstancia) -> void:
 	if craneo.visible:
 		quemado_rival.position = POSICION_ESTADO_CON_CRANEO
 	else:
-		quemado_rival.position = Vector2(81, 15)
+		quemado_rival.position = Vector2(81, 14)
 
 
 ## Cada acción sobre su tablón de madera (interfaz.md 3); el elegido se aclara.
@@ -363,6 +364,9 @@ func _poner_tablones() -> void:
 func _mostrar_estado(etiqueta: Label, estado: String) -> void:
 	etiqueta.visible = TEXTO_ESTADO.has(estado)
 	if etiqueta.visible:
+		# En letra chica: con la normal, la placa tapaba los PS y se salía del recuadro.
+		LetraChica.aplicar(etiqueta)
+		etiqueta.size.y = ALTO_PLACA_ESTADO
 		etiqueta.text = TEXTO_ESTADO[estado]
 		etiqueta.add_theme_stylebox_override(&"normal", _placa_estado(COLOR_ESTADO[estado]))
 
@@ -659,6 +663,9 @@ static func poner_nombre(etiqueta: Label, nivel: Label, texto: String) -> void:
 	var cabe: bool = etiqueta.position.x + ancho + 2.0 <= nivel.position.x + nivel.size.x - ancho_nivel
 	if not cabe:
 		LetraChica.aplicar(etiqueta)
+		# THERIZINOSAURUS no cabe ni así: pasa a minúsculas.
+		if etiqueta.position.x + LetraChica.ancho(texto) + 2.0 > nivel.position.x + nivel.size.x - ancho_nivel:
+			etiqueta.text = texto.left(1) + texto.substr(1).to_lower()
 	etiqueta.position.y = float(etiqueta.get_meta(&"y_base")) + (0.0 if cabe else 2.0)
 
 

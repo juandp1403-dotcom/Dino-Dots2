@@ -29,7 +29,7 @@
 | 23 | estegostrius | Dino placas | 2,5 m | 1,0 t | Orillas del río en Puerto Junco | Helechos y plantas bajas | Sus placas guardan sol y lo usan para curarse. Es gentil, pero su cola tiene púas. |
 | 24 | mirambique | Dino rayo verde | 6,0 m | 2,0 t | Claros húmedos del bosque encantado | Plantas bajas y hongos brillantes | Sus púas acumulan electricidad. Antes de una tormenta, su cuello largo chisporrotea. |
 | 25 | saberbeast | Dientes de sable | 1,8 m | 300 kg | Matorrales del bosque y el Risco | Carne de presas grandes | Sus colmillos son tan largos que no puede cerrar la boca. Caza al acecho y muerde una vez. |
-| 26 | meganflow | Felino del trueno | 2,2 m | 320 kg | Cañones secos y laderas del volcán, donde las tormentas de ceniza traen rayos | Carne fresca | Al correr arrastra los sables por la arena y se carga de estática. Es más delgado que SaberBeast, pero mucho más veloz. |
+| 26 | meganflow | Felino del trueno | 2,2 m | 320 kg | Cañones y laderas del volcán con tormentas de ceniza | Carne fresca | Arrastra los sables por la arena y se carga de estática. Más veloz que SaberBeast. |
 | 27 | mamuthus | Mamut lanudo | 3,0 m | 5,0 t | Llanos nevados de la tundra | Pasto, cortezas y raíces bajo la nieve | Su pelo lo protege del invierno volcánico. Con la trompa aparta la nieve para comer. |
 | 28 | tundruthus | Mamut glaciar | 4,0 m | 8,0 t | Cumbres nevadas del glaciar | Pasto helado y líquenes | Sus colmillos están cubiertos de hielo que nunca se derrite. Canta con su trompa al viento. |
 | 29 | arctodus | Oso de cara corta | 2,0 m | 700 kg | Campos de Ceniza y Termas, en el volcán | Carne, raíces y miel | Se para en dos patas para verse más grande. Lleva rocas pegadas al pelo de tanto rodar. |

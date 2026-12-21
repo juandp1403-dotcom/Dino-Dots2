@@ -15,6 +15,15 @@ static func aplicar(etiqueta: Control) -> void:
 	etiqueta.add_theme_font_size_override(&"font_size", TAMANO)
 
 
+## Un texto de una línea que no cabe en `ancho` con su letra pasa a letra chica, apoyado en la misma base.
+static func ajustar(etiqueta: Label, ancho_libre: float) -> void:
+	var mide: float = etiqueta.get_theme_font(&"font").get_string_size(etiqueta.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			etiqueta.get_theme_font_size(&"font_size")).x
+	if mide > ancho_libre:
+		aplicar(etiqueta)
+		etiqueta.position.y += 2.0
+
+
 ## Lo que mide un texto en letra chica.
 static func ancho(texto: String) -> float:
 	return FUENTE.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO).x
