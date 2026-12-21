@@ -877,3 +877,8 @@ func _dibujar_fondo() -> void:
 	# En HD si lo hay (fondos_combate_hd_dd2.py): a 240×160 se veían demasiado pixelados junto a los dinos.
 	_textura_fondo = TexturaHD.cargar(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
 	fondo.draw_texture(_textura_fondo, Vector2(0, ALTURA_FONDO))
+	# Subido ALTURA_FONDO, abajo queda una franja sin fondo por la que se veía el mapa (los pies del rival): se
+	# rellena estirando la última fila del dibujo.
+	var tam: Vector2 = _textura_fondo.get_size()
+	fondo.draw_texture_rect_region(_textura_fondo, Rect2(0, tam.y + ALTURA_FONDO, tam.x, -ALTURA_FONDO + 1),
+			Rect2(0, tam.y - 1, tam.x, 1))
