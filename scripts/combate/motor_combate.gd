@@ -104,10 +104,6 @@ var salvaje: bool = false
 var experiencia_repartida: Array[int] = []
 ## El salvaje atrapado con una red (resultado CAPTURA), o null.
 var dino_capturado: DinoInstancia = null
-## Redes de hierro lanzadas al salvaje en este combate (la décima atrapa seguro).
-var redes_hierro_lanzadas: int = 0
-## Postgame (el autor): la Red de hierro ya no falla nunca. Lo pone PantallaCombate.
-var red_hierro_segura: bool = false
 
 var _rivales_enviados: int = 0
 
@@ -456,12 +452,9 @@ func _huir() -> void:
 
 
 ## objetos.md, Redes: dificultad de la especie × red × vida × estado (máximo 1). La Red de hierro
-## que hace MAXIMO_REDES_HIERRO en este combate atrapa seguro.
+## no falla nunca, en la historia y en el postgame (el autor).
 func probabilidad_captura(id: StringName) -> float:
-	if id == Objetos.RED_METALICA and redes_hierro_lanzadas + 1 >= Objetos.MAXIMO_REDES_HIERRO:
-		return 1.0
-	# Postgame (el autor): la Red de hierro ya no falla nunca.
-	if id == Objetos.RED_METALICA and red_hierro_segura:
+	if id == Objetos.RED_METALICA:
 		return 1.0
 	var red: float = Objetos.multiplicador_red(id)
 	var dino: DinoInstancia = rival.dino
@@ -500,8 +493,6 @@ func _lanzar_red(id: StringName) -> void:
 	objeto_usado.emit(id)
 	mensaje.emit("¡Lanzaste una %s!" % Objetos.nombre(id).to_upper())
 	var probabilidad: float = probabilidad_captura(id)
-	if id == Objetos.RED_METALICA:
-		redes_hierro_lanzadas += 1
 	var atrapado: bool = probabilidad >= 1.0 or rng.randf() < probabilidad
 	# Cuanto más cerca estuvo, más aguanta la red antes de romperse.
 	var sacudidas: int = 3 if atrapado else clampi(int(probabilidad * 4.0 + rng.randf()), 0, 2)

@@ -71,7 +71,7 @@ func atender_harry(harry: Npc, pregunta: String, adios: String, articulos: Array
 		tienda.vendedor = harry.nombre
 		add_child(tienda)
 		var lista: Array[Dictionary] = articulos.duplicate()
-		# Postgame: la Red de hierro, que ya no falla, en todas las tiendas de Harry.
+		# Postgame: la Red de hierro, más barata, en todas las tiendas de Harry.
 		if EstadoJuego.traje_espejismo():
 			lista = lista.filter(func(a: Dictionary) -> bool: return a["id"] != Objetos.RED_METALICA)
 			lista.append({"id": Objetos.RED_METALICA, "precio": Balance.PRECIO_RED_METALICA_POSTGAME})

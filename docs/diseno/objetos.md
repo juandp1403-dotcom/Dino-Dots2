@@ -72,14 +72,14 @@ Objetos que afectan a los ataques (PA).
 
 ## Redes ✅/🟡
 
-✅ **Cada red es más potente que la anterior** (diseño del autor, 2026-12-12: arte/ui/referencias/3.png). ✅ La **Red de hierro** es muy potente: no asegura la captura, pero **la décima que se le lanza a un dino en el mismo combate lo atrapa seguro**, aunque sea legendario.
+✅ **Cada red es más potente que la anterior** (diseño del autor, 2026-12-12: arte/ui/referencias/3.png). ✅ La **Red de hierro** **no falla nunca** (100 %), ni con un legendario con la vida llena, igual en la historia que en el postgame (el autor, 2026-12-21; antes solo aseguraba la décima).
 
 | Objeto (id) | Cómo atrapa (multiplicador) | Precio | Dónde se consigue | Desde | Aspecto ✅ |
 |---|---|---|---|---|---|
 | **Red básica** (`red`) | ×1 | **40** | Harry; 5 de regalo del tipo raro; cráneos | El principio | Red simple de cuero, con lazos en las esquinas |
 | **Red resistente** (`red_cuero`) | ×1.75 | **120** | Harry; cráneos | 3.er líder | Reforzada con palos de madera atados |
 | **Red potente** (`red_hueso`) | ×2.5 | **300** | Harry; cráneos; ✅ regalo de la Cazadora de huesos (Cañón de los Huesos) | 6.º líder | Marco de palos con acabados de piedra |
-| **Red de hierro** (`red_metalica`) | ×4, y la décima atrapa seguro | **3000** 🟡 | 🟡 Premio del **7.º líder**, Óxido (la Forja, la única tribu que trabaja el metal); después, Harry la vende | 7.º líder | Malla de hierro gris |
+| **Red de hierro** (`red_metalica`) | Atrapa siempre (100 %) | **3000** 🟡 | 🟡 Premio del **7.º líder**, Óxido (la Forja, la única tribu que trabaja el metal); después, Harry la vende | 7.º líder | Malla de hierro gris |
 
 - **Al lanzarla:** vuela girando, cae sobre el dino y se cierra: se ve la red con un bulto oscuro dentro que se sacude.
 - **Si el dino la rompe, lo hace a su manera, según su tipo:** el fuego la quema, el agua la empapa y la arrastra, el hielo la congela y la parte en esquirlas, el rayo la chamusca, la planta la revienta con hojas, la tierra la sacude en polvo, el viento se la lleva, la lucha la rasga en dos, el hierro la corta en pedazos y el dragón la deshace con energía.
@@ -105,8 +105,8 @@ Objetos que afectan a los ataques (PA).
   | Base de 280–330 (Voltardilla, Criolophus…) | 0.60 | 20 % | 60 % |
   | Base de 360 (Spirokraken, Hieratorei…) | 0.45 | 15 % | 45 % |
   | Evolución salvaje (460–540) | 0.25 | 8 % | 25 % (62 % con Red potente) |
-  | Elasmodraco (500, muy raro) | 0.12 | 4 % | 12 % (48 % con Red de hierro) |
-  | Legendario (600) | 0.05 | 2 % (7 % con Red de hierro) | 5 % (30 % con Red de hierro y paralizado); la 10.ª Red de hierro atrapa seguro |
+  | Elasmodraco (500, muy raro) | 0.12 | 4 % | 12 % (30 % con Red potente) |
+  | Legendario (600) | 0.05 | 2 % (4 % con Red potente) | 5 % (19 % con Red potente y paralizado) |
 
 - **Al fallar:** "¡El dino rompió la red!". Se gasta la red y el turno, y el salvaje ataca.
 - **Al atrapar:**

@@ -113,7 +113,6 @@ func _redes_y_captura() -> void:
 	comprobar(_redes.size() == intentos and _redes[-1][2] and _redes[-1][1] == 3, "Cada red avisa; la que atrapa aguanta 3 sacudidas")
 
 
-## La Red de hierro no asegura, pero un legendario con la vida llena cae a la décima como mucho.
 ## La pantalla del corral: tomar con Z y soltar en otro sitio, entre el equipo y los 5 corrales.
 func _corral_pantalla() -> void:
 	_estado.equipo.append(_estado.crear_dino(&"mozza", 5))
@@ -154,7 +153,9 @@ func _corral_pantalla() -> void:
 	corral.queue_free()
 
 
+## La Red de hierro no falla nunca, tampoco en la historia: un legendario con la vida llena cae a la primera.
 func _red_de_hierro() -> void:
+	comprobar(not _estado.traje_espejismo(), "La prueba de la Red de hierro es en plena historia, no en el postgame")
 	for semilla: int in 20:
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = semilla
@@ -163,18 +164,10 @@ func _red_de_hierro() -> void:
 		var motor: MotorCombate = MotorCombate.new([propio] as Array[DinoInstancia], [legendario] as Array[DinoInstancia], {"salvaje": true, "criticos": false}, rng)
 		motor.iniciar()
 		if semilla == 0:
-			var p: float = motor.probabilidad_captura(Objetos.RED_METALICA)
-			comprobar(p < 1.0 and p > motor.probabilidad_captura(Objetos.RED_HUESO), "La Red de hierro no asegura al legendario, pero es la mejor (%.2f)" % p)
-		var lanzadas: int = 0
-		while not motor.ha_terminado() and lanzadas < 15:
-			motor.jugador.dino.ps_actual = motor.jugador.dino.ps_max()
-			motor.rival.dino.ps_actual = motor.rival.dino.ps_max()
-			motor.elegir_accion({"tipo": MotorCombate.ACCION_OBJETO, "id": Objetos.RED_METALICA})
-			lanzadas += 1
-		if not comprobar(motor.estado == MotorCombate.Estado.CAPTURA and lanzadas <= Objetos.MAXIMO_REDES_HIERRO,
-				"Semilla %d: el legendario cae con %d redes de hierro (máx. %d)" % [semilla, lanzadas, Objetos.MAXIMO_REDES_HIERRO]):
+			comprobar(motor.probabilidad_captura(Objetos.RED_HUESO) < 1.0, "Las demás redes sí pueden fallar con un legendario")
+		motor.elegir_accion({"tipo": MotorCombate.ACCION_OBJETO, "id": Objetos.RED_METALICA})
+		if not comprobar(motor.estado == MotorCombate.Estado.CAPTURA, "Semilla %d: el legendario cae con la primera Red de hierro" % semilla):
 			return
-	comprobar(true, "En 20 combates, el legendario siempre cae a la décima Red de hierro como mucho")
 
 
 func _corral_y_guardado() -> void:

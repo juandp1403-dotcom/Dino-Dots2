@@ -199,7 +199,6 @@ func combatir(equipo: Array[DinoInstancia], rivales: Array[DinoInstancia], opcio
 	Sonido.musica(_opciones.get("musica", Sonido.musica_de_combate()))
 	Sonido.ambiente(&"")   # sin pájaros ni viento
 	motor = MotorCombate.new(equipo, rivales, opciones, rng)
-	motor.red_hierro_segura = EstadoJuego.traje_espejismo()   # postgame: la Red de hierro no falla
 	menu_acciones.configurar(ACCIONES_SALVAJE if motor.salvaje else ACCIONES, 2)
 	_tablones[Accion.HUIR].visible = motor.salvaje
 	_conectar_motor()

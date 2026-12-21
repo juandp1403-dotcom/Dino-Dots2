@@ -21,15 +21,12 @@ const AMBAR: StringName = &"ambar"
 ## Redes (objetos.md, Redes; GDD 6.3.1): atrapan dinos salvajes. Cada una más potente que la anterior
 ## (imagen de referencia del autor, arte/ui/referencias/3.png). Los id son los de antes, por las partidas
 ## guardadas: red = Red básica (cuero), red_cuero = Red resistente (madera), red_hueso = Red potente
-## (piedra), red_metalica = Red de hierro.
+## (piedra), red_metalica = Red de hierro (no falla nunca).
 const RED: StringName = &"red"
 const RED_CUERO: StringName = &"red_cuero"
 const RED_HUESO: StringName = &"red_hueso"
 const RED_METALICA: StringName = &"red_metalica"
 const REDES: Array[StringName] = [RED, RED_CUERO, RED_HUESO, RED_METALICA]
-## La Red de hierro no asegura la captura, pero ningún dino (ni un legendario) aguanta más: la
-## décima que se le lanza en el mismo combate lo atrapa seguro.
-const MAXIMO_REDES_HIERRO: int = 10
 ## Objetos clave (objetos.md): no se venden ni se gastan; se llevan a alguien. La Leña de la tribu
 ## la dan los Tizones en el Barranco Humeante y se entrega en Colmillo Blanco.
 const LENA_TRIBU: StringName = &"lena_tribu"
@@ -66,7 +63,7 @@ const DATOS: Dictionary = {
 	RED: {"nombre": "Red básica", "cura": 0, "red": 1.0, "descripcion": "Red simple de cuero. Atrapa dinos salvajes."},
 	RED_CUERO: {"nombre": "Red resistente", "cura": 0, "red": 1.75, "descripcion": "Reforzada con palos. Atrapa mejor que la básica."},
 	RED_HUESO: {"nombre": "Red potente", "cura": 0, "red": 2.5, "descripcion": "Con acabados de piedra. Atrapa mucho mejor."},
-	RED_METALICA: {"nombre": "Red de hierro", "cura": 0, "red": 4.0, "descripcion": "La más potente. Ningún dino aguanta diez."},
+	RED_METALICA: {"nombre": "Red de hierro", "cura": 0, "red": 4.0, "descripcion": "La más potente. No falla nunca."},
 	LENA_TRIBU: {"nombre": "Leña de la tribu", "cura": 0, "clave": true,
 			"descripcion": "Leña seca de los Tizones. Para el fuego del campamento de Colmillo Blanco.",
 			"al_usar": "Hay que llevarla al campamento de Colmillo Blanco. Allí la esperan."},
