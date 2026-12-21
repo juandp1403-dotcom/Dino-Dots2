@@ -240,6 +240,7 @@ func _conectar_motor() -> void:
 	motor.ps_cambiado.connect(func(l: int, ps: int, maximo: int) -> void: _cola.append({"tipo": "ps", "lado": l, "ps": ps, "max": maximo}))
 	motor.golpe_recibido.connect(func(l: int, d: int, _a: int, _b: int, m: int) -> void: _cola.append({"tipo": "golpe", "lado": l, "fuerte": d >= m * PARTE_GOLPE_FUERTE}))
 	motor.movimiento_usado.connect(func(l: int, m: Movimiento) -> void: _cola.append({"tipo": "movimiento", "lado": l, "id": m.id, "ataque": m.tipo}))
+	motor.sumergido_cambiado.connect(func(l: int, abajo: bool) -> void: _cola.append({"tipo": "sumergido", "lado": l, "abajo": abajo}))
 	motor.estado_cambiado.connect(func(l: int, e: String) -> void: _cola.append({"tipo": "estado", "lado": l, "estado": e}))
 	motor.etapa_cambiada.connect(func(l: int, stat: String, _e: float, cambio: float) -> void:
 		_cola.append({"tipo": "etapa", "lado": l, "stat": stat, "cambio": cambio}))
@@ -575,10 +576,20 @@ func _procesar_cola() -> void:
 				_movimiento = evento["id"]
 				if not _cola.is_empty() and String(_cola[0].get("texto", "")).ends_with(FIN_TEXTO_FALLO):
 					_movimiento = &""
-					Sonido.efecto(&"ataque_fallo")
-					await _embestir(evento["lado"])
+					if _sprite(evento["lado"]).hundido > 0.0:
+						# Emboscada de magma que falla: sale de la lava sin morder.
+						await _animacion.salir_de_la_lava(_sprite(evento["lado"]))
+					else:
+						Sonido.efecto(&"ataque_fallo")
+						await _embestir(evento["lado"])
 				elif _movimiento not in AnimacionAtaque.POR_GOLPE:
 					await _animar_ataque(evento["lado"])
+			"sumergido":
+				# Emboscada de magma: se hunde en la lava o sale de ella sin atacar.
+				if evento["abajo"]:
+					await _animacion.sumergirse(_sprite(evento["lado"]))
+				elif _sprite(evento["lado"]).hundido > 0.0:
+					await _animacion.salir_de_la_lava(_sprite(evento["lado"]))
 			"golpe":
 				if _movimiento in AnimacionAtaque.POR_GOLPE:
 					await _animar_ataque(_otro(evento["lado"]))

@@ -27,6 +27,8 @@ signal ps_cambiado(lado: int, ps_actual: int, ps_max: int)
 ## Cada golpe de un movimiento (no la quemadura ni el retroceso de Forcejeo).
 signal golpe_recibido(lado: int, dano: int, ps_antes: int, ps_despues: int, ps_max: int)
 signal movimiento_usado(lado: int, movimiento: Movimiento)
+## Emboscada de magma: el dino se hunde en la lava (true) o sale de ella sin atacar (false).
+signal sumergido_cambiado(lado: int, sumergido: bool)
 ## `estado`: "" (se curó), "quemado", "paralizado", "congelado" o "envenenado" (Luchador.estado()).
 signal estado_cambiado(lado: int, estado: String)
 ## `cambio` > 0 si subió (la pantalla de combate lo anima antes del mensaje).
@@ -68,6 +70,8 @@ const ACCION_FORCEJEO: String = "forcejeo"
 ## Solo contra salvajes.
 const ACCION_HUIR: String = "huir"
 const TEXTO_YA_TIENE_DUENO: String = "¡Ese dino ya tiene dueño!"
+## Lanzar una red al salvaje que está bajo la lava (Emboscada de magma).
+const TEXTO_RED_BAJO_LAVA: String = "¡%s está bajo la lava! La red no lo alcanza."
 
 const NOMBRES_STATS_LARGOS: Dictionary[String, String] = {
 	"atq": "el Ataque", "def": "la Defensa", "atqe": "el Ataque Especial",
@@ -406,7 +410,7 @@ func _no_puede_moverse(luchador: Luchador) -> bool:
 		mensaje.emit("¡%s está paralizado y no puede moverse!" % luchador.etiqueta)
 	else:
 		return false
-	luchador.soltar_carga()
+	_soltar_carga(luchador)
 	return true
 
 
@@ -489,6 +493,10 @@ static func multiplicador_estado_captura(estado_dino: String) -> float:
 
 ## Se gasta la red. Si falla, el salvaje la rompe y el turno sigue (él ataca).
 func _lanzar_red(id: StringName) -> void:
+	if rival.sumergido:
+		# Bajo la lava no se le alcanza: la red no se gasta, pero el turno sí.
+		mensaje.emit(TEXTO_RED_BAJO_LAVA % rival.etiqueta)
+		return
 	objeto_usado.emit(id)
 	mensaje.emit("¡Lanzaste una %s!" % Objetos.nombre(id).to_upper())
 	var probabilidad: float = probabilidad_captura(id)
@@ -508,6 +516,7 @@ func _lanzar_red(id: StringName) -> void:
 
 ## Cambio voluntario: el dino activo vuelve y entra el elegido.
 func _cambiar_jugador(indice: int) -> void:
+	_soltar_carga(jugador)
 	mensaje.emit("¡Vuelve, %s!" % jugador.etiqueta)
 	jugador_retirado.emit(jugador)
 	_enviar_jugador(indice)
@@ -532,8 +541,15 @@ func _al_salir(luchador: Luchador) -> void:
 	luchador.bloqueado = &""
 	luchador.no_consecutivo_este_turno = &""
 	luchador.aturdido = false
-	luchador.soltar_carga()
+	_soltar_carga(luchador)
 	_liberar(luchador)
+
+
+## Pierde el ataque que cargaba. Si estaba bajo la lava (Emboscada de magma), sale sin atacar.
+func _soltar_carga(luchador: Luchador) -> void:
+	if luchador.sumergido:
+		sumergido_cambiado.emit(luchador.lado, false)
+	luchador.soltar_carga()
 
 
 ## `soltando`: segundo turno de un ataque de carga (ya gastó sus PA al prepararlo).
@@ -546,6 +562,7 @@ func _usar_movimiento(usuario: Luchador, objetivo: Luchador, mov: Movimiento, in
 		usuario.cargando = mov
 		usuario.sumergido = bool(carga.get("sumergido", false))
 		if usuario.sumergido:
+			sumergido_cambiado.emit(usuario.lado, true)
 			mensaje.emit("¡%s se sumergió y no se le puede golpear!" % usuario.etiqueta)
 		else:
 			mensaje.emit("¡%s se prepara para usar %s!" % [usuario.etiqueta, mov.nombre.to_upper()])
@@ -755,7 +772,7 @@ func _intentar_estado(objetivo: Luchador, efecto: String) -> void:
 			texto = "¡%s se quemó!"
 		Movimiento.EFECTO_CONGELAR:
 			objetivo.congelado_turnos = Balance.CONGELADO_TURNOS
-			objetivo.soltar_carga()
+			_soltar_carga(objetivo)
 			texto = "¡%s se congeló!"
 		Movimiento.EFECTO_PARALIZAR:
 			objetivo.dino.estado = Luchador.ESTADO_PARALIZADO
@@ -968,6 +985,7 @@ func _anunciar_debilitados() -> void:
 	for luchador: Luchador in [jugador, rival]:
 		if luchador.esta_debilitado() and not luchador.debilitado_anunciado:
 			luchador.debilitado_anunciado = true
+			_soltar_carga(luchador)
 			dino_debilitado.emit(luchador.lado)
 			mensaje.emit("¡%s se debilitó!" % luchador.etiqueta)
 			if luchador.lado == RIVAL:

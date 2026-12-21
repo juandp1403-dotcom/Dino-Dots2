@@ -536,6 +536,10 @@ EFECTOS = {
 	# piedra, el estallido con un coro torcido, su carcajada con eco y la despedida que se apaga.
 	"sekita_premios": lambda: juntar(*[(i * 0.16, chip.litofono(chip.hz(n), 1), 0.55) for i, n in enumerate(["D5", "G#5", "C#6", "D6", "G#4", "A5", "D#6", "C#5"])],
 			(0, eco(barrido(2.6, [73, 70], [0, 0.5, 0.8, 0.6], triangulo) + barrido(2.6, [77.8, 75], [0, 0.4, 0.7, 0.5], triangulo), 0.3, 0.4), 0.7)),
+	# Emboscada de magma: el dino se hunde en un charco de lava (gorgoteo grave que se traga) y sale de él.
+	"sumergirse_lava": lambda: juntar((0, burbujas(0.35, 7, 70, 180), 0.9), (0.1, retumbo(0.5, 200), 0.8),
+		(0.25, soplo(0.9, 90, 600, [(0, 0), (0.2, 1), (0.7, 0.6), (1, 0)], 3000), 1.1), (0.3, burbujas(0.9, 16, 45, 120), 1.1), (1.0, tambor(120, 40, 0.4, 0.7), 0.8)),
+	"salir_lava": lambda: juntar((0, burbujas(0.3, 8, 60, 160), 1), (0.1, soplo(0.5, 150, 900, [(0, 0), (0.3, 1), (1, 0)], 4500), 1), (0.1, retumbo(0.4, 220), 0.6)),
 	"sekita_retumbo": lambda: juntar((0, rugido_tierra(2.6, [0, 0.3, 0.8, 1, 0.2]), 1.1),
 			(0, barrido(2.6, [36.7, 34], [0, 0.4, 0.9, 1, 0], pulso), 0.35), (0, barrido(2.6, [38.9, 36], [0, 0.4, 0.9, 1, 0], pulso), 0.3),
 			(0.4, soplo(2.0, 300, 1800, [(0, 0), (0.8, 0.6), (1, 0)], 6000), 0.4)),
@@ -994,7 +998,10 @@ ATAQUES_DD2 = {
 	"grito_de_la_montana": lambda: juntar((0, retumbo(0.9), 1), *[(1.22 + i * 0.07, pisoton(), 0.6) for i in range(6)], (1.22, crujido(0.5, 12, 500), 0.8), (1.6, bajada(), 0.7)),
 	"patadon_terrestre": lambda: juntar((0, silbar(0.2, [300, 700]), 0.5), (0.24, choque(1.3), 1.2), (0.24, pisoton(), 1), (0.26, crujido(0.3, 10, 400), 0.7)),
 	"marea_de_lodo": lambda: juntar((0, retumbo(0.5), 0.8), (0, lodo(0.5), 1), (0.5, lodo(0.6), 1.4), (0.5, salpicon(0.5), 0.6)),
-	"emboscada_de_magma": lambda: juntar((0, retumbo(0.3), 1), (0, burbujas(0.3, 8, 60, 150), 1), (0.25, llamarada(0.5, [1, 0.8, 0]), 1), (0.25, chorro(0.3), 0.6), (0.55, explosion(0.8), 1.3)),
+	# Se abre la lava bajo el rival, suben las fauces de fuego, muerden (0.7 s) y vuelve a salir el dino (1.35 s).
+	"emboscada_de_magma": lambda: juntar((0, retumbo(0.9), 1), (0, burbujas(0.6, 12, 55, 150), 1), (0.3, chorro(0.3), 0.7),
+		(0.3, llamarada(0.4, [0, 1, 0.6]), 0.8), (0.55, silbar(0.15, [400, 900]), 0.4), (0.7, dentellada(), 1.6), (0.7, explosion(0.8), 1.2),
+		(1.1, burbujas(0.4, 6, 50, 120), 0.8), (1.35, soplo(0.5, 120, 700, [(0, 0), (0.3, 1), (1, 0)], 4000), 1), (1.35, burbujas(0.5, 8, 60, 160), 0.9)),
 	"escamas_de_obsidiana": lambda: juntar((0, crujido(0.42, 14, 700), 0.9), *[(i * 0.14, yunque(), 0.35) for i in range(3)], (0.42, crepitar(0.3, 30), 0.4), (0.5, subida(), 1)),
 	"pisoton_colosal": lambda: juntar((0, silbar(0.25, [200, 500]), 0.5), (0.33, pisoton(), 1.6), (0.33, explosion(0.7), 1.1), (0.35, crujido(0.4, 14, 400), 0.9)),
 	"bloque_de_piramide": lambda: juntar((0, crujido(0.3, 14, 350), 0.9), (0, estirar(0.3, 70, 50), 0.4), (0.4, silbar(0.3, [300, 700, 400]), 0.6), (0.7, explosion(0.7), 1.3), (0.72, crujido(0.4, 14, 500), 1)),

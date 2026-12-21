@@ -38,6 +38,9 @@ const MINERAL: Color = Color(1.2, 1.1, 1.55)
 ## El tono ámbar de lo "ancestral".
 const ANCESTRAL: Color = Color(1.5, 1.2, 0.7)
 const TINTE_BAJA: Color = Color(0.55, 0.55, 0.85)
+## Emboscada de magma: la bisagra de la media fauce (fauce_lava.png, la de la izquierda) y cuánto se abre.
+const BISAGRA_FAUCE: Vector2 = Vector2(16.5, 71)
+const ABIERTA_FAUCE: float = 0.55
 ## Una estadística que sube o baja tiñe al dino de su color (el Ataque, de rojo, como siempre).
 const COLORES_ETAPA: Dictionary[String, Color] = {
 	"atq": ROJO, "def": HIERRO, "vel": VERDE, "atqe": DRAGON, "defe": HIELO, "prec": AMARILLO,
@@ -793,17 +796,40 @@ func _mandibula_volcanica() -> void:
 
 
 func _giro_de_lava() -> void:
-	# Lo atrapa y gira con él dentro de la lava.
-	await _morder("mandibula_lava")
-	var giro: Sprite2D = _pieza("remolino", _rival)
-	giro.modulate = FUEGO
-	_animada(giro, 0.05)
+	# Las fauces de un cocodrilo de fuego, de pie, lo atrapan y dan dos vueltas con él (el giro de la muerte).
+	var boca: Node2D = Node2D.new()
+	boca.position = _rival
+	boca.scale = Vector2(0.3, 0.3)
+	boca.modulate.a = 0.0
+	add_child(boca)
+	var mitades: Array[Sprite2D] = _fauces(boca, Vector2(0, BISAGRA_FAUCE.y / 2.0))
+	var aparecer: Tween = _tween().set_parallel()
+	aparecer.tween_property(boca, "scale", Vector2.ONE, 0.15).set_ease(Tween.EASE_OUT)
+	aparecer.tween_property(boca, "modulate:a", 1.0, 0.1)
+	await aparecer.finished
+	await _cerrar_fauces(mitades)
+	_sacudir(_objetivo, 0.2)
+	_saltan("lava", _rival, 6, 34.0, 100.0)
+	await _espera(0.23)
+	# Rueda sobre su eje (de pie, así que el eje es vertical): fauces y rival se voltean juntos, dos vueltas.
+	var pivote: Vector2 = _objetivo.pivot_offset
+	_objetivo.pivot_offset = _rival - _objetivo.position
+	var rodar: Callable = func(vueltas: float) -> void:
+		var ancho: float = cos(vueltas * TAU)
+		var sombra: float = 0.6 + 0.4 * absf(ancho)
+		boca.scale.x = ancho
+		boca.modulate = Color(sombra, sombra, sombra)
+		_objetivo.scale.x = ancho
+	var girar: Tween = _tween()
+	girar.tween_method(rodar, 0.0, 2.0, 0.68).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	for i: int in 8:
-		_objetivo.position.x = _sitios[_objetivo].x + (3.0 if i % 2 == 0 else -3.0)
 		_apagar(_pieza("lava", _rival + Vector2.from_angle(i * 0.8) * 30.0), 0.3)
-		await _espera(0.08)
-	_objetivo.position.x = _sitios[_objetivo].x
-	giro.visible = false
+		await _espera(0.085)
+	await girar.finished
+	_objetivo.scale.x = 1.0
+	_objetivo.pivot_offset = pivote
+	_tween().tween_property(boca, "modulate:a", 0.0, 0.15)
+	_tenir(_objetivo, FUEGO, 0.6)
 	await _estallar("explosion", _rival)
 
 
@@ -1052,18 +1078,105 @@ func _marea_de_lodo() -> void:
 
 
 func _emboscada_de_magma() -> void:
-	# Estaba sumergido en la lava (el turno anterior): sale bajo el rival.
-	_terremoto(0.5)
-	_saltan("lava", _pies(_objetivo), 6, 30.0)
-	await _espera(0.25)
-	var lava: Sprite2D = _pieza("columna_lava", Vector2(_rival.x, _pies(_objetivo).y - 40))
-	_tween().tween_property(_objetivo, "position:y", _sitios[_objetivo].y - 12.0, 0.12)
-	await _pasar_cuadros(lava, 0.28)
-	_estallar("explosion", _rival)
-	_tenir(_objetivo, FUEGO, 0.6)
-	await _ir(_objetivo, Vector2.ZERO, 0.15)
+	# Estaba bajo la lava (el turno anterior). Bajo el rival se abre otro charco y de él salen, de pie, las
+	# fauces de un cocodrilo de fuego que se cierran sobre él. Luego el dino sale de su charco.
+	var pies: Vector2 = _pies(_objetivo)
+	_terremoto(0.9)
+	var charco: Sprite2D = _pieza("charco_lava", pies + Vector2(0, 2))
+	_animada(charco, 0.12)
+	charco.scale = Vector2(0.0, 1.0)
+	_tween().tween_property(charco, "scale:x", 1.5, 0.2)
+	_saltan("lava", pies, 5, 26.0, 90.0)
+	await _espera(0.3)
+	# Las dos mitades giran sobre la bisagra, en la lava; lo que aún está bajo el suelo no se ve.
+	var recorte: Control = Control.new()
+	recorte.clip_contents = true
+	recorte.size = Vector2(ESCENARIO.x, pies.y + 3.0)
+	add_child(recorte)
+	move_child(recorte, 0)
+	var mitades: Array[Sprite2D] = _fauces(recorte, pies + Vector2(0, 76))
+	var subir: Tween = _tween().set_parallel()
+	for mitad: Sprite2D in mitades:
+		subir.tween_property(mitad, "position:y", pies.y + 3.0, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	await subir.finished
+	_sacudir(_objetivo, 0.15)
 	await _espera(0.15)
-	lava.visible = false
+	# ¡Muerde!
+	await _cerrar_fauces(mitades)
+	_estallar("explosion", _rival)
+	_saltan("lava", _rival, 8, 40.0, 120.0)
+	_sacudir(_objetivo, 0.35)
+	_tenir(_objetivo, FUEGO, 0.6)
+	await _espera(0.35)
+	var bajar: Tween = _tween().set_parallel()
+	for mitad: Sprite2D in mitades:
+		bajar.tween_property(mitad, "position:y", pies.y + 80.0, 0.25).set_ease(Tween.EASE_IN)
+	bajar.tween_property(charco, "scale:x", 0.0, 0.2).set_delay(0.15)
+	await bajar.finished
+	# El dino vuelve a salir de su charco.
+	if _usuario.hundido > 0.0:
+		await _salir(_usuario)
+
+
+## Las dos mitades de las fauces de un cocodrilo de fuego (fauce_lava.png), de pie y abiertas, con la bisagra
+## abajo, en `bisagra` de `padre`.
+func _fauces(padre: Node, bisagra: Vector2) -> Array[Sprite2D]:
+	var mitades: Array[Sprite2D] = []
+	for lado: float in [-1.0, 1.0]:
+		var mitad: Sprite2D = Sprite2D.new()
+		mitad.texture = load(RUTA % "fauce_lava")
+		mitad.centered = false
+		mitad.flip_h = lado > 0.0
+		mitad.offset = -Vector2(BISAGRA_FAUCE.x if lado < 0.0 else mitad.texture.get_width() - BISAGRA_FAUCE.x, BISAGRA_FAUCE.y)
+		mitad.position = bisagra
+		mitad.rotation = lado * ABIERTA_FAUCE
+		padre.add_child(mitad)
+		mitades.append(mitad)
+	return mitades
+
+
+## ¡Muerden!
+func _cerrar_fauces(mitades: Array[Sprite2D]) -> void:
+	var morder: Tween = _tween().set_parallel()
+	for mitad: Sprite2D in mitades:
+		morder.tween_property(mitad, "rotation", 0.0, 0.07).set_ease(Tween.EASE_IN)
+	await morder.finished
+
+
+## Emboscada de magma, primer turno: un charco de lava se abre a sus pies y el dino se hunde en él. Se queda
+## abajo (hundido) hasta que ataca o algo lo saca (`salir_de_la_lava`).
+func sumergirse(sprite: SpriteDino) -> void:
+	_sitios = {sprite: sprite.position}
+	Sonido.efecto(&"sumergirse_lava")
+	var abrir: Tween = _tween()
+	abrir.tween_property(sprite, "charco", 1.0, 0.25)
+	await abrir.finished
+	_saltan("lava", _pies(sprite), 5, 28.0, 110.0)
+	_sacudir(sprite, 0.7)
+	_tenir(sprite, FUEGO, 0.8)
+	var hundir: Tween = _tween()
+	hundir.tween_property(sprite, "hundido", 1.0, 0.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await hundir.finished
+	_saltan("lava", _pies(sprite), 4, 22.0, 90.0)
+	await _espera(0.35)
+	_limpiar()
+
+
+## Sale de la lava sin atacar (lo paralizaron o congelaron, vuelve al equipo o se debilitó).
+func salir_de_la_lava(sprite: SpriteDino) -> void:
+	_sitios = {sprite: sprite.position}
+	Sonido.efecto(&"salir_lava")
+	await _salir(sprite)
+	_limpiar()
+
+
+func _salir(sprite: SpriteDino) -> void:
+	_saltan("lava", _pies(sprite), 5, 30.0, 110.0)
+	_tenir(sprite, FUEGO, 0.6)
+	var tween: Tween = _tween()
+	tween.tween_property(sprite, "hundido", 0.0, 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(sprite, "charco", 0.0, 0.25)
+	await tween.finished
 
 
 func _escamas_de_obsidiana() -> void:
