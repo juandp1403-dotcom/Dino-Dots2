@@ -36,6 +36,8 @@ const FONDO_COMBATE: Texture2D = preload("res://assets/sprites/ui/combate_tundra
 ## Las plataformas ya van pintadas en el fondo: generar_ui.py lee estas medidas.
 ## El fondo sube un poco para que la plataforma del rival quede encima de la caja del jugador.
 const ALTURA_FONDO: float = -8.0
+## Fila del fondo donde ya acabó la plataforma del jugador: de ahí para abajo solo hay suelo.
+const SUELO_DELANTERO: float = 124.0
 const CENTRO_PLATAFORMA_RIVAL: Vector2 = Vector2(186, 64)
 const RADIOS_PLATAFORMA_RIVAL: Vector2 = Vector2(46, 10)
 const CENTRO_PLATAFORMA_JUGADOR: Vector2 = Vector2(58, 101)
@@ -894,9 +896,11 @@ func _dibujar_fondo() -> void:
 		ruta = RUTA_FONDO_ESCENARIO % FONDO_DD2   # un mapa sin fondo propio
 	# En HD si lo hay (fondos_combate_hd_dd2.py): a 240×160 se veían demasiado pixelados junto a los dinos.
 	_textura_fondo = TexturaHD.cargar(ruta) if ResourceLoader.exists(ruta) else FONDO_COMBATE
-	fondo.draw_texture(_textura_fondo, Vector2(0, ALTURA_FONDO))
-	# Subido ALTURA_FONDO, abajo queda una franja sin fondo por la que se veía el mapa (los pies del rival): se
-	# rellena estirando la última fila del dibujo.
+	# Subido ALTURA_FONDO, abajo quedaría una franja sin fondo por la que se veía el mapa: el suelo de delante de las
+	# plataformas (desde SUELO_DELANTERO) se alarga un poco hasta el borde. Repetir la última fila dejaba rayas.
 	var tam: Vector2 = _textura_fondo.get_size()
-	fondo.draw_texture_rect_region(_textura_fondo, Rect2(0, tam.y + ALTURA_FONDO, tam.x, -ALTURA_FONDO + 1),
-			Rect2(0, tam.y - 1, tam.x, 1))
+	fondo.draw_texture_rect_region(_textura_fondo, Rect2(0, ALTURA_FONDO, tam.x, SUELO_DELANTERO),
+			Rect2(0, 0, tam.x, SUELO_DELANTERO))
+	fondo.draw_texture_rect_region(_textura_fondo,
+			Rect2(0, SUELO_DELANTERO + ALTURA_FONDO, tam.x, tam.y - SUELO_DELANTERO - ALTURA_FONDO),
+			Rect2(0, SUELO_DELANTERO, tam.x, tam.y - SUELO_DELANTERO))
