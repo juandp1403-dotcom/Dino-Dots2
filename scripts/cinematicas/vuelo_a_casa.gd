@@ -6,6 +6,8 @@ extends Node2D
 ## a oscuras: solo brillan la lava y, al final, la hoguera de Velecium, de donde sale el humo. Termina sobre la
 ## hoguera y el vuelo baja en Velecium (`Vuelo.aterrizar`), donde espera la madre.
 ## En los finales (`PantallaFinal.pendiente`) sale de Pueblo Espejismo, al atardecer.
+## Los vuelos normales (`Vuelo.despegar`, con `viaje`) se ven igual pero de día y más cortos: el mapa de donde se sale,
+## un sitio representativo de cada región que se cruza (`REPRESENTANTES`) y el mapa de llegada.
 
 const ESCENA: String = "res://scenes/cinematicas/vuelo_a_casa.tscn"
 
@@ -28,6 +30,17 @@ const LAVA: Array[Vector2] = [Vector2(210, 40), Vector2(260, 70), Vector2(300, 1
 		Vector2(280, 130)]
 ## Dónde va el pterosaurio en la pantalla (sus pies, con el jugador colgado).
 const SITIO_AVE: Vector2 = Vector2(120, 128)
+## El sitio que se ve desde el aire al cruzar cada región.
+const REPRESENTANTES: Dictionary[String, String] = {"Tundra": "deshielo", "Bosque": "aldea_raiz",
+		"Ladera": "risco_sendero", "Ríos": "rio_grande", "Desierto": "dunas_blancas", "Volcanes": "campos_de_ceniza",
+		"Cumbre": "lago_cumbre"}
+const DIA: Color = Color(1.0, 0.98, 0.94)
+## Segundos por cada mapa que pasa en un vuelo normal, y los mínimos.
+const SEGUNDOS_POR_MAPA: float = 1.6
+const SEGUNDOS_MINIMOS: float = 3.2
+
+## Un vuelo normal: {"origen": lugar, "mapa_origen": nombre del mapa de salida, "destino": lugar}. Vacío, el vuelo a casa.
+static var viaje: Dictionary = {}
 
 signal termino
 
@@ -38,17 +51,25 @@ var _cielo: CanvasLayer
 var _sombra: Sprite2D
 var _reloj: float = 0.0
 var _humo_cada: float = 0.0
+var _destino: StringName = &""
+var segundos: float = SEGUNDOS
 
 
 func _ready() -> void:
 	var final: bool = PantallaFinal.pendiente != &""
-	if final:
+	if not viaje.is_empty():
+		_destino = viaje["destino"]
+		mapas = tramo(viaje.get("origen", &""), viaje.get("mapa_origen", ""), _destino)
+		viaje = {}
+		segundos = maxf(SEGUNDOS_MINIMOS, SEGUNDOS_POR_MAPA * (mapas.size() - 1))
+	elif final:
 		mapas = MAPAS + PackedStringArray(["pueblo_espejismo"])
-	Sonido.musica(&"final_feliz" if PantallaFinal.pendiente == PantallaFinal.GANAR else &"intro_invierno")
+	if _destino == &"":
+		Sonido.musica(&"final_feliz" if PantallaFinal.pendiente == PantallaFinal.GANAR else &"intro_invierno")
 	Sonido.ambiente(&"viento")
 	_poner_suelo()
 	var noche: CanvasModulate = CanvasModulate.new()
-	noche.color = ATARDECER if final else NOCHE
+	noche.color = DIA if _destino != &"" else (ATARDECER if final else NOCHE)
 	add_child(noche)
 	_cielo = CanvasLayer.new()
 	_cielo.layer = 1
@@ -66,6 +87,8 @@ func _process(delta: float) -> void:
 		ave.rotation = cos(_reloj * 1.7) * 0.05
 		_sombra.position = ave.position + Vector2(10, 18)
 	# Las señales de mamá: de tres en tres, desde la hoguera (o desde el borde de arriba mientras no se ve).
+	if _destino != &"":
+		return
 	_humo_cada -= delta
 	if _humo_cada <= 0.0:
 		_humo_cada = 2.2
@@ -84,13 +107,16 @@ func _poner_suelo() -> void:
 		mapa.texture = TexturaHD.cargar(RUTA_MAPA % mapas[i])
 		TexturaHD.filtrar(mapa)
 		mapa.centered = false
-		mapa.scale = Vector2(ESCALA, ESCALA)
+		# Cada mapa, entero en la pantalla: a la mitad los de 480×320, a un tercio los grandes de 720×480.
+		var escala: float = 240.0 / mapa.texture.get_width() if mapa.texture != null else ESCALA
+		mapa.scale = Vector2(escala, escala)
 		mapa.position.y = ALTO * i
 		suelo.add_child(mapa)
-	var ciudad: float = ALTO * mapas.find("ciudad_ceniza")
-	for grieta: Vector2 in LAVA:
-		_luz(Vector2(0, ciudad) + grieta * ESCALA, Color("#FF5A1E"), 0.5, 1.1)
-	_luz(HOGUERA, Color("#FF9840"), 1.0, 1.4)
+	if _destino == &"":
+		var ciudad: float = ALTO * mapas.find("ciudad_ceniza")
+		for grieta: Vector2 in LAVA:
+			_luz(Vector2(0, ciudad) + grieta * ESCALA, Color("#FF5A1E"), 0.5, 1.1)
+		_luz(HOGUERA, Color("#FF9840"), 1.0, 1.4)
 	# Bancos de nubes de noche sobre cada cambio de zona: tapan la costura entre un mapa y otro.
 	for i: int in range(1, mapas.size()):
 		for j: int in 11:
@@ -100,9 +126,9 @@ func _poner_suelo() -> void:
 			nube.position = Vector2(-20.0 + j * 28.0 + randf_range(-6, 6), ALTO * i + randf_range(-7, 7))
 			nube.scale = Vector2(randf_range(52, 70), randf_range(34, 46))
 			nube.rotation = randf_range(-0.3, 0.3)
-			nube.self_modulate = Color(0.78, 0.8, 0.92, 0.95)
+			nube.self_modulate = Color(0.78, 0.8, 0.92, 0.95) if _destino == &"" else Color(1, 1, 1, 0.95)
 			suelo.add_child(nube)
-			nube.create_tween().tween_property(nube, "position:x", nube.position.x - 30.0, SEGUNDOS)
+			nube.create_tween().tween_property(nube, "position:x", nube.position.x - 30.0, segundos)
 
 
 func _luz(sitio: Vector2, color: Color, energia: float, tamano: float) -> void:
@@ -146,9 +172,9 @@ func _poner_ave() -> void:
 	ave.region_rect = Rect2(Vuelo.LADO, 0, Vuelo.LADO, Vuelo.LADO)
 	ave.offset = Vector2(0, Vuelo.OFFSET.y + Vuelo.LADO / 2.0)
 	ave.position = SITIO_AVE
-	ave.modulate = Color(0.62, 0.66, 0.9)
+	ave.modulate = Color(0.62, 0.66, 0.9) if _destino == &"" else Color.WHITE
 	_cielo.add_child(ave)
-	Vuelo._aletear(ave, SEGUNDOS + 2.0)
+	Vuelo._aletear(ave, segundos + 2.0)
 
 
 ## Rayas de viento que pasan hacia abajo: la velocidad.
@@ -200,16 +226,63 @@ func _tanda_de_humo() -> void:
 func _volar() -> void:
 	Sonido.efecto(&"ataque_vuelo_veloz")
 	var viaje: Tween = create_tween()
-	viaje.tween_property(suelo, "position:y", 0.0, SEGUNDOS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	viaje.tween_property(suelo, "position:y", 0.0, segundos).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await viaje.finished
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8 if _destino == &"" else 0.4).timeout
 	await terminar()
 
 
-## Baja en Velecium, en el punto junto a la hoguera.
+## Baja en Velecium, en el punto junto a la hoguera (o, en un vuelo normal, en el punto de aterrizaje del destino).
 func terminar() -> void:
 	set_process(false)
-	EstadoJuego.punto_entrada = PUNTO_LLEGADA
+	EstadoJuego.punto_entrada = PUNTO_LLEGADA if _destino == &"" else MapaMundo.punto_aterrizaje(_destino)
 	EstadoJuego.llega_volando = true
 	termino.emit()
-	await Transicion.cambiar_escena(VELECIUM)
+	await Transicion.cambiar_escena(VELECIUM if _destino == &"" else MapaMundo.escena_de(_destino))
+
+
+## La tira de un vuelo normal, de norte a sur de la pantalla: arriba el mapa de llegada, abajo el de salida, y entre
+## ellos un sitio representativo de cada región que cruza la línea recta del vuelo (sin repetir las de los extremos).
+static func tramo(origen: StringName, mapa_origen: String, destino: StringName) -> PackedStringArray:
+	var tira: PackedStringArray = [_mapa_de(destino, "")]
+	if not MapaMundo.LUGARES.has(origen):
+		return tira
+	var region_origen: String = MapaMundo.LUGARES[origen]["region"]
+	var region_destino: String = MapaMundo.LUGARES[destino]["region"]
+	var desde: Vector2 = Vector2(MapaMundo.LUGARES[origen]["pos"])
+	var hasta: Vector2 = Vector2(MapaMundo.LUGARES[destino]["pos"])
+	var regiones: PackedStringArray = []
+	for i: int in range(1, 40):
+		var region: String = _region_cercana(desde.lerp(hasta, i / 40.0))
+		if region != region_origen and region != region_destino and not region in regiones:
+			regiones.append(region)
+	regiones.reverse()   # de la llegada hacia la salida
+	for region: String in regiones:
+		tira.append(REPRESENTANTES[region])
+	tira.append(_mapa_de(origen, mapa_origen))
+	return tira
+
+
+## La región del lugar más cercano a un punto del dibujo del Mapa.
+static func _region_cercana(punto: Vector2) -> String:
+	var mejor: float = INF
+	var region: String = ""
+	for id: StringName in MapaMundo.LUGARES:
+		var distancia: float = punto.distance_squared_to(Vector2(MapaMundo.LUGARES[id]["pos"]))
+		if distancia < mejor:
+			mejor = distancia
+			region = MapaMundo.LUGARES[id]["region"]
+	return region
+
+
+## El mapa exterior de un lugar visto desde el aire: el mapa de salida si es exterior, si no, el primero del lugar.
+static func _mapa_de(lugar: StringName, preferido: String) -> String:
+	if preferido != "" and preferido in MapaMundo.LUGARES[lugar]["escenas"] and _es_exterior(preferido):
+		return preferido
+	return MapaMundo.LUGARES[lugar]["escenas"][0]
+
+
+## Los mapas de afuera miden 480×320; los interiores, 240×160.
+static func _es_exterior(mapa: String) -> bool:
+	var textura: Texture2D = load(RUTA_MAPA % mapa) as Texture2D if ResourceLoader.exists(RUTA_MAPA % mapa) else null
+	return textura != null and textura.get_width() >= 480

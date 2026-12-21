@@ -69,6 +69,20 @@ const TEXTOS_TRAMOS: Array[String] = [
 	"Esto ya es trabajo de investigador. Pocos han visto tantos dinos juntos.",
 	"Increíble. Te faltan solo los más difíciles: busca en los santuarios y los lugares sagrados.",
 ]
+## Postgame (el autor): si en la Dinorecorder hay un legendario que el rival no ha visto, el profesor grita tan fuerte
+## que el rival llega corriendo y pide verlo (una vez por legendario).
+const TEXTOS_GRITO: Array[String] = [
+	"…",
+	"¡¿QUÉEE?! ¡¡¿UN LEGENDARIO?!! ¡¡¡%s!!!",
+	"¡Está en tu Dinorecorder, con todos sus datos! ¡Nunca pensé que vería uno con mis propios ojos!",
+]
+const TEXTOS_RIVAL_OYE_GRITO: Array[String] = [
+	"¡Ey, ey, ey! ¿Qué fue ese grito? ¡Se oyó hasta Pueblo Espejismo!",
+	"¿Un legendario? ¿TÚ tienes uno?",
+	"¡Tráelo a Velecium! Quiero verlo con mis propios ojos. ¡Te espero afuera!",
+]
+const RUTA_RIVAL_GRITO: Array[Vector2i] = [Vector2i.UP, Vector2i.UP]
+const RUTA_RIVAL_GRITO_SALIDA: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN]
 const TEXTO_COMPLETA: String = "…¿Todos? ¿De verdad? ¡Has completado la Dinorecorder! Gracias, de corazón."
 
 ## Tras perder en las dunas, el tipo raro vuelve a Velecium y se queda junto al profesor.
@@ -209,6 +223,8 @@ func _vaciar_red(id: StringName) -> void:
 func _hablar_farmsworth(_jugador: Node) -> void:
 	if EstadoJuego.bandera(EstadoJuego.BANDERA_TUTORIAL_HECHO):
 		await farmsworth.decir(textos_evaluacion())
+		if EstadoJuego.traje_espejismo():
+			await _grito_legendario()
 		return
 	if not EstadoJuego.bandera(EstadoJuego.BANDERA_BOLSA_ABIERTA):
 		await _dar_inicial()
@@ -224,6 +240,36 @@ static func textos_evaluacion() -> Array[String]:
 	if llevas >= total:
 		textos.append(TEXTO_COMPLETA)
 	return textos
+
+
+func _grito_legendario() -> void:
+	var nuevos: Array[StringName] = Legendario.sin_ver_por_el_rival(false).filter(
+			func(id: StringName) -> bool: return not EstadoJuego.bandera(StringName("farmsworth_grito_%s" % id)))
+	if nuevos.is_empty():
+		return
+	jugador.bloqueado = true
+	for id: StringName in nuevos:
+		EstadoJuego.poner_bandera(StringName("farmsworth_grito_%s" % id))
+	var grito: Array[String] = TEXTOS_GRITO.duplicate()
+	grito[1] = grito[1] % Catalogo.obtener_especie(nuevos[0]).nombre.to_upper()
+	await farmsworth.decir(grito[0])
+	await farmsworth.mostrar_emote(&"!", 0.6)
+	var tiembla: Tween = create_tween()
+	for i: int in 8:
+		tiembla.tween_property(self, "position", Vector2(2.0 if i % 2 == 0 else -2.0, 0), 0.04)
+	tiembla.tween_property(self, "position", Vector2.ZERO, 0.04)
+	await farmsworth.decir(grito.slice(1))
+	_vestir_rival()
+	rival.colocar(ENTRADA_RIVAL, Vector2i.UP)
+	rival.visible = true
+	rival.process_mode = Node.PROCESS_MODE_INHERIT
+	await rival.seguir_ruta(RUTA_RIVAL_GRITO, true)
+	await rival.mostrar_emote(&"!", 0.6)
+	await rival.decir(TEXTOS_RIVAL_OYE_GRITO)
+	await rival.seguir_ruta(RUTA_RIVAL_GRITO_SALIDA, true)
+	rival.visible = false
+	rival.process_mode = Node.PROCESS_MODE_DISABLED
+	jugador.bloqueado = false
 
 
 ## Está junto al profesor desde que el jugador le ganó en las dunas (en el postgame, después de su aviso en el

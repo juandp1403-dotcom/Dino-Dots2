@@ -20,6 +20,11 @@ const DESPUES_ATRAPADO: String = "Ya no hace tanto frío ahí arriba. …Cuídal
 
 const TEXTO_ALUD: String = "El sendero baja por la montaña… pero un alud lo tapó hace mucho. De aquí solo se sale volando."
 const TEXTO_CHOZA: String = "Una choza de pieles blancas cosidas con tendones. Dentro huele a humo y a pescado."
+## La choza de Nevisca (sus casillas de abajo, las que se tocan) y la fogata, en el mapa de 45×30.
+const CHOZA: Array[Vector2i] = [Vector2i(17, 14), Vector2i(18, 14), Vector2i(19, 14), Vector2i(20, 13)]
+const FOGATA: Vector2i = Vector2i(21, 15)
+## El alud que tapa el sendero del sur (la primera fila de nieve y rocas).
+const ALUD_FILA: int = 26
 const TEXTO_FOGATA: String = "La fogata de Nevisca. No se apaga nunca: él dice que es lo único caliente de la montaña."
 
 @onready var nevisca: Npc = $Entidades/Nevisca
@@ -27,12 +32,11 @@ const TEXTO_FOGATA: String = "La fogata de Nevisca. No se apaga nunca: él dice 
 
 func _ready() -> void:
 	super()
-	var alud: Salida = $Salidas/SalidaSur as Salida
-	alud.mensaje_bloqueada = TEXTO_ALUD
-	alud.activa = false
-	for casilla: Vector2i in [Vector2i(11, 9), Vector2i(12, 9), Vector2i(13, 9), Vector2i(13, 8)]:
+	for x: int in range(20, 26):
+		poner_examinable(Vector2i(x, ALUD_FILA), TEXTO_ALUD)
+	for casilla: Vector2i in CHOZA:
 		poner_examinable(casilla, TEXTO_CHOZA)
-	poner_examinable(Vector2i(14, 10), TEXTO_FOGATA)
+	poner_examinable(FOGATA, TEXTO_FOGATA)
 	nevisca.accion = func(_j: Node) -> void: await hablar_nevisca()
 
 

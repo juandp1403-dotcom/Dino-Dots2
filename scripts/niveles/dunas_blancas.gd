@@ -61,7 +61,12 @@ const TEXTOS_RETO_RIVAL: Array[String] = [
 ]
 const TEXTO_RIVAL_PIERDE: String = "¡Arena en los ojos! Eso no vale."
 const TEXTO_RIVAL_GANA: String = "¡Ja! Ni el viento me para."
+## La historia de Sekita, segunda parte: quién lo detuvo.
 const TEXTOS_RIVAL_ADIOS: Array[String] = [
+	"Sabes, seguí explorando y descubrí aún más.",
+	"Resulta que al loco que casi destruye el mundo lo detuvo un dino: ¡ARCTODUS!",
+	"En esa época era algo rarísimo… lo consideraban legendario.",
+	"¡Qué loco! ¿No? Yo he visto varios por ahí.",
 	"Bueeeeeno. Ten cuidado con los Buitres. Van en serio.",
 	"Yo me escondí tres horas detrás de un cactus. El cactus ganó.",
 ]

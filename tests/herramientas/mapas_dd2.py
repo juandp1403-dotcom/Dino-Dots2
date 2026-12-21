@@ -124,7 +124,9 @@ MAPAS = {
 TAMANOS: dict[str, tuple] = {"velecium_cueva": (240, 160), "velecium_tienda": (240, 160), "tienda_bosque": (240, 160),
                              "almacen_bosque": (240, 160), "tienda_risco": (240, 160), "cueva_risco": (240, 160),
                              "cueva_risco_2": (240, 160), "tienda_rio": (240, 160), "cabana_remo": (240, 160),
-                             "tienda_desierto": (240, 160), "almacen_desierto": (240, 160)}
+                             "tienda_desierto": (240, 160), "almacen_desierto": (240, 160),
+                             # A 480×320 la choza de Nevisca quedaba del alto del jugador.
+                             "lago_cumbre": (720, 480)}
 ## Dibujos con mucho detalle fino (líneas de 1-2 px de juego): votar por mayoría borra esas líneas y deja manchas;
 ## se reducen con Lanczos, un poco de nitidez y la paleta corta sin tramado (los anillos y tablones siguen nítidos).
 DETALLADOS = {"combate_olmo"}
@@ -193,6 +195,11 @@ def ajustar_borde(pix: np.ndarray, tamano: tuple) -> np.ndarray:
     return pix
 
 
+## Dibujos retocados después (archivo nuevo junto al del autor, que no se toca): el Lago de la Cumbre con el alud
+## que tapa el sendero del sur (Gemini, 2026-12-20).
+FUENTES: dict[str, str] = {"lago_cumbre": "lago_cumbre_alud"}
+
+
 def reducir(nombre: str, tamano: tuple = TAMANO) -> Image.Image:
     carpeta = ORIGEN / {**MAPAS, **COMBATES}[nombre]
     pixel = carpeta / ("%s_pixel.png" % nombre)
@@ -207,7 +214,7 @@ def reducir(nombre: str, tamano: tuple = TAMANO) -> Image.Image:
         else:
             imagen = Image.fromarray(nativa).resize(tamano, Image.NEAREST)
         return imagen.quantize(COLORES_PIXEL, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
-    ruta = carpeta / ("%s.png" % nombre)
+    ruta = carpeta / ("%s.png" % FUENTES.get(nombre, nombre))
     pix = np.asarray(Image.open(ruta).convert("RGB"))
     proporcion = pix.shape[1] / pix.shape[0]
     if abs(proporcion - 1.5) > 0.02:

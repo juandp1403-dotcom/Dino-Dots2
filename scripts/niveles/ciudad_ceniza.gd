@@ -60,7 +60,16 @@ const TEXTOS_RETO_RIVAL: Array[String] = [
 ]
 const TEXTO_RIVAL_PIERDE: String = "¡Me has chamuscado hasta las cejas!"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Será el baño. Cinco baños, cinco veces más fuerte."
+## La historia de Sekita, tercera parte: el héroe que cayó, el invierno y los legendarios.
 const TEXTOS_RIVAL_ADIOS: Array[String] = [
+	"Oye… ya tengo mucho de la historia. Y es algo triste.",
+	"Resulta que hubo un héroe, pero… cayó ante Sekita, y Sekita hundió al mundo en el caos.",
+	"…",
+	"Después de que Arctodus lo enfrentó empezó el invierno, y humanos y dinos evolucionamos para adaptarnos a los cambios del mundo.",
+	"…",
+	"Y entre esos cambios surgió algo impresionante: los LEGENDARIOS.",
+	"Viven escondidos en esta tierra: en templos, montes, bosques…",
+	"¡Qué loco! Quiero ver uno, jajajaja.",
 	"Bueeeeeno. Esa Lumbre es dura. ¡Suerte!",
 	"Yo me voy a bañar otra vez. Para pensar. Y porque huelo a dino quemado.",
 ]

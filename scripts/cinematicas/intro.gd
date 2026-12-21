@@ -31,6 +31,11 @@ const LETRAS_POR_SEGUNDO: float = 30.0
 const SEGUNDOS_LECTURA: float = 1.8
 const SEGUNDOS_FUNDIDO: float = 0.6
 const SEGUNDOS_MANTENER: float = 0.7
+## Un zoom lento en cada escena (menos en la del título), que alterna acercarse y alejarse: las imágenes nunca
+## quedan quietas. Solo entre 1 y ZOOM, alrededor de PIVOTE (el centro de lo que queda sobre la barra), así nunca
+## se ve el borde de un fondo.
+const ZOOM: float = 1.06
+const PIVOTE: Vector2 = Vector2(120, 64)
 ## La barra de los subtítulos: pergamino en un marco de madera con cuerdas y huesos (`ui/barra_cinematica.png`,
 ## recortada de la hoja de interfaz del autor con `recortar_hojas_intro.py`).
 const BARRA: Rect2 = Rect2(2, 122, 236, 38)
@@ -114,11 +119,24 @@ func _preparar(i: int) -> void:
 	Sonido.ambiente(ESCENAS[i]["ambiente"])
 	_escena = EscenaIntro.new(i)
 	add_child(_escena)
+	if i < ESCENAS.size() - 1:
+		_acercar(_escena, i % 2 == 0, ESCENAS[i]["segundos"])
 	for capa: Node in [_barra, _ayuda, _cortina]:
 		if capa.get_parent() == null:
 			add_child(capa)
 		move_child(capa, -1)
 	_texto.text = ""
+
+
+## El zoom lento de una escena: de 1 a ZOOM (o al revés), alrededor de PIVOTE, durante toda la escena.
+static func _acercar(escena: Node2D, acercar: bool, segundos: float) -> void:
+	var poner: Callable = func(zoom: float) -> void:
+		escena.scale = Vector2.ONE * zoom
+		escena.position = PIVOTE - PIVOTE * zoom
+	poner.call(1.0 if acercar else ZOOM)
+	var tween: Tween = escena.create_tween()
+	tween.tween_method(poner, 1.0 if acercar else ZOOM, ZOOM if acercar else 1.0, segundos + SEGUNDOS_FUNDIDO * 2.0) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 ## La última escena termina en la pantalla de título: se va la barra, cae el logo y aparece "PULSA ACEPTAR".

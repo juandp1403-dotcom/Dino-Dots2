@@ -18,8 +18,9 @@ const ALTO_FRANJA: float = 13.0
 const ESCALA: float = 0.65
 const ORIGEN: Vector2 = Vector2(2, 13)
 const X_LEYENDA: float = 160.0
-const LEYENDA: PackedStringArray = ["Pueblo", "Ruta", "Santuario", "Sin visitar", "Estás aquí", "Meta"]
-const LEYENDA_VOLAR: PackedStringArray = ["Pueblo", "Ruta", "Santuario", "No se puede", "Estás aquí", "Meta"]
+const LEYENDA: PackedStringArray = ["Pueblo", "Ruta", "Santuario", "Sin visitar", "Estás aquí", "Meta", "Legendario"]
+const LEYENDA_VOLAR: PackedStringArray = ["Pueblo", "Ruta", "Santuario", "No se puede", "Estás aquí", "Meta", "Legendario"]
+const COLOR_CORONA: Color = Color("#FFC832")
 const TEXTO_AYUDA: String = "X: cerrar"
 const TEXTO_AYUDA_VOLAR: String = "Z: volar   X: cancelar"
 const TEXTO_AQUI: String = "Estás aquí"
@@ -133,7 +134,7 @@ func _construir_leyenda() -> void:
 
 
 static func _fila_leyenda(i: int) -> float:
-	return 12.0 + i * 15.0
+	return 11.0 + i * 13.5
 
 
 func _dibujar_leyenda(lienzo: Control) -> void:
@@ -144,6 +145,13 @@ func _dibujar_leyenda(lienzo: Control) -> void:
 	_cuadro_en(lienzo, Vector2(x, _fila_leyenda(3)), 2.0, COLOR_APAGADO)
 	_flecha_en(lienzo, Vector2(x + 0.5, _fila_leyenda(4) + 3.0))
 	_estrella(lienzo, Vector2(x + 0.5, _fila_leyenda(5) + 0.5), 4.0, COLOR_META)
+	if _hay_corona():
+		_corona(lienzo, Vector2(x + 0.5, _fila_leyenda(6) + 0.5), COLOR_CORONA)
+
+
+## Si alguna corona se ve en el Mapa (entonces sale también en la leyenda).
+func _hay_corona() -> bool:
+	return lugares.any(func(id: StringName) -> bool: return MapaMundo.con_corona(id))
 
 
 ## Abre el Mapa para mirarlo; vuelve al cerrarlo.
@@ -167,7 +175,7 @@ func _abrir() -> StringName:
 	cursor = aqui if aqui in lugares else lugares[0]
 	var textos: PackedStringArray = LEYENDA_VOLAR if modo_volar else LEYENDA
 	for i: int in _leyenda.size():
-		_leyenda[i].text = textos[i]
+		_leyenda[i].text = textos[i] if i < 6 or _hay_corona() else ""
 	_cuadro_apertura = Engine.get_process_frames()
 	_abierta = true
 	visible = true
@@ -314,6 +322,11 @@ static func _flecha_en(lienzo: CanvasItem, punta: Vector2) -> void:
 
 
 func _dibujar_marcas() -> void:
+	# El camino a un legendario: una corona dorada que flota, arriba a la izquierda del lugar.
+	for id: StringName in lugares:
+		if MapaMundo.con_corona(id):
+			var bote: float = roundf(sin(_tiempo * 3.0) * 1.0)
+			_corona(_trazos, en_pantalla(id) + Vector2(-6, -5 + bote), COLOR_CORONA)
 	# La meta: una estrella que late.
 	if meta in lugares:
 		var p: Vector2 = en_pantalla(meta)
@@ -337,6 +350,19 @@ func _dibujar_marcas() -> void:
 			_trazos.draw_line(punto, punto - Vector2(0, esquina.y * 2), COLOR_BORDE, 3.0)
 			_trazos.draw_line(punto, punto - Vector2(esquina.x * 2, 0), color, 1.0)
 			_trazos.draw_line(punto, punto - Vector2(0, esquina.y * 2), color, 1.0)
+
+
+## Una corona de tres puntas con borde oscuro y una gema roja.
+static func _corona(lienzo: CanvasItem, centro: Vector2, color: Color) -> void:
+	var c: Vector2 = centro
+	var forma: PackedVector2Array = [c + Vector2(-3.5, 2.5), c + Vector2(-3.5, -2.5), c + Vector2(-1.5, -0.5), c + Vector2(0, -3.5),
+		c + Vector2(1.5, -0.5), c + Vector2(3.5, -2.5), c + Vector2(3.5, 2.5)]
+	var borde: PackedVector2Array = [c + Vector2(-4.7, 3.7), c + Vector2(-4.7, -4.6), c + Vector2(-1.6, -1.9), c + Vector2(0, -5.2),
+		c + Vector2(1.6, -1.9), c + Vector2(4.7, -4.6), c + Vector2(4.7, 3.7)]
+	lienzo.draw_colored_polygon(borde, COLOR_BORDE)
+	lienzo.draw_colored_polygon(forma, color)
+	lienzo.draw_rect(Rect2(c + Vector2(-3.5, 1.5), Vector2(7, 1)), color.darkened(0.3))
+	lienzo.draw_rect(Rect2(c + Vector2(-0.5, 0), Vector2(1, 1)), Color("#E0453A"))
 
 
 static func _estrella(lienzo: CanvasItem, centro: Vector2, radio: float, color: Color) -> void:

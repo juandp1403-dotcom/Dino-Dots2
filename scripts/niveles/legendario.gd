@@ -34,6 +34,28 @@ var _datos_pose: Dictionary = {}
 var _toques: Array[Interactuable] = []
 
 
+## Los cuatro de los santuarios.
+const IDS: Array[StringName] = [&"lavasuchus", &"silvatherium", &"gigantopitlan", &"yutyrano"]
+
+
+## Postgame (el autor): el rival quiere ver cada legendario una vez, en combate.
+static func bandera_rival_vio(id: StringName) -> StringName:
+	return StringName("rival_vio_%s" % id)
+
+
+## Los legendarios que el rival todavía no ha visto: en el equipo (`en_equipo`) o en la Dinorecorder.
+static func sin_ver_por_el_rival(en_equipo: bool) -> Array[StringName]:
+	var lista: Array[StringName] = []
+	for id: StringName in IDS:
+		if EstadoJuego.bandera(bandera_rival_vio(id)):
+			continue
+		var lo_tiene: bool = EstadoJuego.equipo.any(func(d: DinoInstancia) -> bool: return d.especie.id == id) \
+				if en_equipo else EstadoJuego.dino_capturado(id)
+		if lo_tiene:
+			lista.append(id)
+	return lista
+
+
 static func bandera_de(id: StringName) -> StringName:
 	return StringName("legendario_%s_atrapado" % id)
 

@@ -190,7 +190,9 @@ A la salida de la cueva, como había dicho ("Nos veremos después del primer lí
 > **Rival:** A ver quién ha crecido más.
 > *(Combate.)*
 > 🟡 **Rival** *(si pierde)*: Bueeeeeno. Mi dino tenía frío. Eso no cuenta, ¿eh? No cuenta.
-> **Rival** *(gane o pierda)*: El bosque es mío. ¡Nos vemos!
+> ✅ **Rival** *(gane o pierda, el autor)*: Bueeeeeno. ¿Sabes qué? Ya me cansé de la nieve. Me voy a explorar el mundo entero. ¡Seguro que hay cosas increíbles por ahí! El bosque es solo el principio. ¡Nos vemos!
+
+✅ **El arco del rival** (el autor): desde aquí el rival recorre el mundo y, en cada aparición, cuenta un trozo de la leyenda de Sekita que va descubriendo: en Puerto Junco, el caos y "un tipo… Sukita, Senita, algo así"; en las dunas, que lo detuvo Arctodus, un dino legendario; en Ciudad Ceniza, el héroe que cayó, el invierno, la evolución de humanos y dinos y los **legendarios** escondidos en templos, montes y bosques; en Pueblo Espejismo, que ahí termina la leyenda… y que la mochila del jugador se mueve: un presagio del caos que viene.
 
 Fin del capítulo 1. Empieza el **primer nudo**: el bosque y la ladera.
 
@@ -373,7 +375,8 @@ En el muelle espera el **rival** (3.ª batalla):
 
 > **Rival:** ¡Ey, ey, ey! ¿Has oído ese escándalo? ¡Seguro que es una fiesta!
 > *(Combate.)*
-> **Rival:** Bueeeeeno. Voy a ver qué es. ¡Adiós!
+> ✅ **Rival:** Oye, dando vueltas por el mundo descubrí algo. Hace muchísimos años el mundo cayó en el caos por culpa de un tipo… Sukita. Senita. Algo así. ¡Qué loco! ¿No?
+> **Rival:** Bueeeeeno. Voy a ver qué es ese escándalo. ¡Adiós!
 > 🟡 **Rival:** *(se va bailando, sin ritmo ninguno)* Perdí, pero con estilo.
 
 El **Abuelo Remo**, el barquero más viejo del puerto, regala una cría de uno de los otros dos iniciales:
@@ -506,6 +509,7 @@ A mitad de las dunas, el **rival** (4.ª batalla):
 
 > **Rival:** ¡Ey, ey, ey! Aquí te roban hasta la sombra. ¡A mí casi me quitan un dino!
 > *(Combate.)*
+> ✅ **Rival:** Sabes, seguí explorando y descubrí aún más. Resulta que al loco que casi destruye el mundo lo detuvo un dino: ¡ARCTODUS! En esa época era algo rarísimo… lo consideraban legendario. ¡Qué loco! ¿No? Yo he visto varios por ahí.
 > **Rival:** Bueeeeeno. Ten cuidado con los Buitres. Van en serio.
 > 🟡 **Rival:** Yo me escondí tres horas detrás de un cactus. El cactus ganó.
 
@@ -731,6 +735,7 @@ A la entrada del templo de Lumbre espera el **rival** (5.ª batalla):
 
 > **Rival:** ¡Ey, ey, ey! Qué calor, ¿no? Me he bañado cinco veces. ¿Me ves más fuerte?
 > *(Combate.)*
+> ✅ **Rival:** Oye… ya tengo mucho de la historia. Y es algo triste. Resulta que hubo un héroe, pero… cayó ante Sekita, y Sekita hundió al mundo en el caos. … Después de que Arctodus lo enfrentó empezó el invierno, y humanos y dinos evolucionamos para adaptarnos. … Y entre esos cambios surgió algo impresionante: los LEGENDARIOS. Viven escondidos en esta tierra: en templos, montes, bosques… ¡Qué loco! Quiero ver uno, jajajaja.
 > **Rival:** Bueeeeeno. Esa Lumbre es dura. ¡Suerte!
 > 🟡 **Rival:** Yo me voy a bañar otra vez. Para pensar. Y porque huelo a dino quemado.
 
@@ -808,6 +813,9 @@ En la entrada espera el **rival** (6.ª y última batalla):
 > *(Combate: 6 dinos, as de nivel 30.)*
 > **Rival:** Bueeeeeno. Sube tú. Yo me quedo aquí… cuidando la entrada. No porque me dé miedo, ¿eh?
 > 🟡 **Rival:** Y si ves al fantasma, dile que yo también podía subir. Que no quise, nada más.
+> ✅ **Rival** *(el autor)*: Sabes… aquí termina la leyenda. Oye, ¿qué le pasa a tu mochila? Está como… moviéndose. Debe ser un presagio del caos que viene… Suerte, [NOMBRE].
+
+✅ **Postgame** (el autor): si se vuelve a Velecium con un legendario en el equipo, el rival llega y reta a un combate para verlo; si Farmsworth ve uno en la Dinorecorder, grita tan fuerte que el rival entra a la tienda y pide que se lo traigan. Una sola vez por legendario.
 
 ### Escena 2 · Pueblo Espejismo ✅
 ✅ Un pueblo dentro de una cueva llena de rocas brillantes. Sus habitantes **se ven sabios y mayores**, y tienen **buen gusto para adornar con piedras preciosas**: las llevan en la ropa, en el pelo y en las paredes de sus casas.

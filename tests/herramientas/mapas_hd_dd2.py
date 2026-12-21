@@ -20,7 +20,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from scipy.spatial import ConvexHull
 
 RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = Path.home() / "Pictures" / "Imagenes Dino-dots" / "Imagenes evolucion"
@@ -49,47 +48,37 @@ EXTERIORES = {"velecium": "Mapas tundra", "deshielo": "Mapas tundra", "barranco"
               "ciudad_ceniza_sin_cueva": "Mapas volcanes", "subida_tova": "Mapas volcanes",
               "crater_tova": "Mapas volcanes", "pueblo_espejismo": "Mapas espejismo",
               "camino_alto": "Mapas espejismo", "cima_de_las_gemas": "Mapas espejismo"}
+## Dibujos retocados (archivo nuevo junto al del autor): el lago con el alud del sur (mapas_dd2.FUENTES).
+FUENTES: dict[str, str] = {"lago_cumbre": "lago_cumbre_alud"}
 TAMANO_HD = (960, 640)
 TAMANO_HD_EXTERIOR = (1920, 1280)
 ## Píxeles HD por casilla (16 píxeles del juego).
 CASILLA_HD = 64
-## La mesa de piedra del laboratorio (velecium_tienda), en píxeles HD: se le borran los rollos de red del
-## dibujo, porque las tres redes con los iniciales las pone el nivel encima (velecium_tienda.gd).
-MESA_TIENDA = (225, 340, 375, 590)  # y0, y1, x0, x1
+## La mesa de piedra del laboratorio (velecium_tienda): el dibujo trae tres rollos de red encima, pero las tres
+## redes con los iniciales las pone el nivel (velecium_tienda.gd). Gemini redibujó ese trozo con la mesa vacía
+## (velecium_tienda_mesa_vacia.png, del recorte RECORTE_MESA, con la mesa en el mismo sitio) y se pega solo sobre
+## la mesa y los rollos (ZONA_MESA), con el borde suave.
+RECORTE_MESA = (360, 200, 610, 340)  # x0, y0, x1, y1 en píxeles HD (960×640)
+MESA_VACIA = ORIGEN / "Mapas tundra" / "velecium_tienda_mesa_vacia.png"
+
+
+## Lo que se reemplaza dentro del recorte: la mesa y lo que asoma de los rollos por detrás (x0, y0, x1, y1 en HD).
+ZONA_MESA = (372, 226, 592, 326)
 
 
 def vaciar_mesa(imagen: Image.Image) -> Image.Image:
-    """Rellena lo que no es piedra sobre la mesa con la piedra de alrededor (difusión + grano)."""
-    completa = np.asarray(imagen).astype(float)
-    y0, y1, x0, x1 = MESA_TIENDA
-    zona = completa[y0:y1, x0:x1].copy()
-    luz = zona.mean(2) + 1
-    piedra = ((zona[..., 0] - zona[..., 2]) / luz < 0.36) & (luz > 110)
-    etiquetas, cuantas = ndimage.label(piedra)
-    tamanos = ndimage.sum(piedra, etiquetas, range(1, cuantas + 1))
-    tablero = etiquetas == (np.argmax(tamanos) + 1)
-    ys, xs = np.nonzero(tablero)
-    puntos = np.c_[xs, ys]
-    mascara = Image.new("L", (x1 - x0, y1 - y0), 0)
-    ImageDraw.Draw(mascara).polygon([tuple(q) for q in puntos[ConvexHull(puntos).vertices]], fill=255)
-    hueco = ndimage.binary_erosion(np.asarray(mascara) > 0, iterations=4) & ~ndimage.binary_erosion(tablero)
-    valor = zona.copy()
-    valor[hueco] = 0
-    peso = (~hueco).astype(float)
-    nucleo = np.ones((3, 3))
-    while True:
-        suma = np.stack([ndimage.convolve(valor[..., c] * peso, nucleo, mode="nearest") for c in range(3)], -1)
-        vecinos = ndimage.convolve(peso, nucleo, mode="nearest")
-        nuevos = hueco & (vecinos > 0) & (peso == 0)
-        if not nuevos.any():
-            break
-        valor[nuevos] = suma[nuevos] / vecinos[nuevos][:, None]
-        peso[nuevos] = 1
-    lisa = np.stack([ndimage.gaussian_filter(valor[..., c], 2.5) for c in range(3)], -1)
-    grano = ndimage.gaussian_filter(np.random.default_rng(7).normal(0, 1, hueco.shape), 1.0) * 9
-    zona[hueco] = (lisa + grano[..., None])[hueco]
-    completa[y0:y1, x0:x1] = zona
-    return Image.fromarray(np.clip(completa, 0, 255).astype(np.uint8))
+    x0, y0, x1, y1 = RECORTE_MESA
+    ancho, alto = x1 - x0, y1 - y0
+    original = np.asarray(imagen.crop(RECORTE_MESA).convert("RGB")).astype(float)
+    vacia = np.asarray(Image.open(MESA_VACIA).convert("RGB").resize((ancho, alto), Image.LANCZOS)).astype(float)
+    zona = np.zeros((alto, ancho))
+    zx0, zy0, zx1, zy1 = ZONA_MESA
+    zona[zy0 - y0:zy1 - y0, zx0 - x0:zx1 - x0] = 1.0
+    suave = ndimage.gaussian_filter(zona, 3.0)[..., None]
+    mezcla = original * (1 - suave) + vacia * suave
+    imagen = imagen.copy()
+    imagen.paste(Image.fromarray(np.clip(mezcla, 0, 255).astype(np.uint8)), (x0, y0))
+    return imagen
 
 
 def celdas_hierba(nombre: str) -> list[tuple[int, int]]:
@@ -129,8 +118,11 @@ def main() -> None:
     SALIDA.mkdir(parents=True, exist_ok=True)
     mapas = INTERIORES | EXTERIORES
     for nombre in sys.argv[1:] or list(mapas):
-        imagen = Image.open(ORIGEN / mapas[nombre] / f"{nombre}.png").convert("RGB")
+        imagen = Image.open(ORIGEN / mapas[nombre] / f"{FUENTES.get(nombre, nombre)}.png").convert("RGB")
         tamano = TAMANO_HD_EXTERIOR if nombre in EXTERIORES else TAMANO_HD
+        normal = RAIZ / "assets" / "sprites" / "mapas" / f"{nombre}.png"
+        if nombre in EXTERIORES and normal.exists():   # los exteriores grandes (TAMANOS de mapas_dd2.py): ×4
+            tamano = tuple(4 * lado for lado in Image.open(normal).size)
         if imagen.size != tamano:
             imagen = imagen.resize(tamano, Image.LANCZOS)
         if nombre in RETOQUES:

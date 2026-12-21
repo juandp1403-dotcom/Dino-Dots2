@@ -70,9 +70,14 @@ const TEXTOS_RETO_RIVAL: Array[String] = [
 ]
 const TEXTO_RIVAL_PIERDE: String = "Bueeeeeno. Sube tú."
 const TEXTO_RIVAL_GANA: String = "¡Ja! ¿Ves? Así se sube a una montaña: ganando abajo primero."
+## La historia de Sekita, última parte: aquí termina la leyenda (y los premios ya se mueven en la mochila).
 const TEXTOS_RIVAL_ADIOS: Array[String] = [
+	"Sabes… aquí termina la leyenda.",
+	"Oye, ¿qué le pasa a tu mochila? Está como… moviéndose.",
+	"Debe ser un presagio del caos que viene…",
 	"Yo me quedo aquí… cuidando la entrada. No porque me dé miedo, ¿eh?",
 	"Y si ves al fantasma, dile que yo también podía subir. Que no quise, nada más.",
+	"Suerte, %s.",
 ]
 const TEXTO_RIVAL_ESPERANDO: String = "Tú sube, sube. Yo vigilo que no entre… nada."
 ## Postgame: el rival se queda en el pueblo y se le puede retar cuando quieras.
@@ -183,7 +188,9 @@ func encuentro_rival() -> void:
 	jugador.colocar(jugador.casilla, _hacia(jugador.casilla, rival.casilla))
 	await rival.decir(TEXTOS_RETO_RIVAL)
 	await _combate_rival()
-	await rival.decir(TEXTOS_RIVAL_ADIOS)
+	var adios: Array[String] = TEXTOS_RIVAL_ADIOS.duplicate()
+	adios[-1] = adios[-1] % EstadoJuego.nombre_visible()
+	await rival.decir(adios)
 	EstadoJuego.poner_bandera(BANDERA_RIVAL)
 	rival.accion = func(_j: Node) -> void: await rival.decir(TEXTO_RIVAL_ESPERANDO)
 	jugador.bloqueado = false
@@ -212,7 +219,7 @@ static func _hacia(desde: Vector2i, hasta: Vector2i) -> Vector2i:
 
 ## Su equipo: los cinco de OTROS_RIVAL según el inicial del jugador (ya evolucionados si toca) y su inicial, del
 ## todo evolucionado, de as.
-func equipo_rival() -> Array:
+static func equipo_rival() -> Array:
 	var propio: StringName = EstadoJuego.inicial_del_jugador()
 	var equipo: Array = []
 	for par: Array in OTROS_RIVAL.get(propio, OTROS_RIVAL[&"t_rey"]):

@@ -48,7 +48,12 @@ func _datos() -> void:
 		comprobar(ResourceLoader.exists("res://assets/sprites/%s.png" % imagen), "Existe %s" % imagen)
 	var piramide: Array = Salvajes.tabla("piramide_lago", Vector2i(10, 10)).map(func(e: Dictionary) -> StringName: return e["especie"])
 	comprobar(&"wakaleo" in piramide and &"thylacoleo" in piramide, "En la pirámide salen Wakaleo y, raro, Thylacoleo")
-	comprobar(not M.abierto_por_aire(&"lago_cumbre"), "Antes del 6.º líder no se vuela a la cumbre")
+	comprobar(not M.abierto_por_aire(&"lago_cumbre") and not M.con_corona(&"lago_cumbre"), "Sin VOLAR no se vuela a la cumbre ni sale la corona")
+	estado.poner_bandera(&"habilidad_volar")
+	comprobar(M.abierto_por_aire(&"lago_cumbre") and M.con_corona(&"lago_cumbre"), "Con VOLAR, el Lago de la Cumbre se puede volar y lleva la corona del Yutyrano")
+	estado.poner_bandera(&"legendario_yutyrano_atrapado")
+	comprobar(not M.con_corona(&"lago_cumbre"), "Atrapado el Yutyrano, la corona se quita")
+	estado.poner_bandera(&"legendario_yutyrano_atrapado", false)
 
 
 ## Antes del 6.º líder: la cuerda de la Boca cierra el paso y la niebla cierra el río del Bosque Hondo.
@@ -82,7 +87,7 @@ func _salida(nombre: String, escena: String, punto: StringName) -> void:
 
 
 func _caminos() -> void:
-	comprobar(M.abierto_por_aire(&"lago_cumbre"), "Tras el 6.º líder ya se puede volar al Lago de la Cumbre")
+	comprobar(M.abierto_por_aire(&"lago_cumbre"), "Ya se puede volar al Lago de la Cumbre")
 	await _cargar_nivel(DIR % "rio_grande")
 	_salida("SalidaSur", "boca_gran_lago", &"Norte")
 	await _cargar_nivel(DIR % "boca_gran_lago")
@@ -102,7 +107,8 @@ func _caminos() -> void:
 	await _cargar_nivel(DIR % "bosque_encantado")
 	_salida("SalidaOeste", "bosque_hondo_2", &"Este")
 	await _cargar_nivel(DIR % "lago_cumbre")
-	comprobar(not nivel.get_node("Salidas/SalidaSur").activa, "Un alud tapa el sendero: de la cumbre solo se sale volando")
+	comprobar(nivel.get_node_or_null("Salidas/SalidaSur") == null and nivel.get_node_or_null("Entidades/Cosa_22_26") != null \
+			and not jugador.casilla_libre(Vector2i(22, 26)), "Un alud dibujado tapa el sendero del sur y se puede examinar: solo se sale volando")
 	_salida("SalidaNorte", "cima_helada", &"Sur")
 	await _cargar_nivel(DIR % "cima_helada")
 	_salida("SalidaSur", "lago_cumbre", &"Norte")
@@ -136,7 +142,7 @@ func _cumbre() -> void:
 	estado.punto_entrada = &"Aterrizaje"
 	await _cargar_nivel(DIR % "lago_cumbre")
 	nivel.prob_encuentro = 0
-	await _hablar_con(Vector2i(13, 10))
+	await _hablar_con(nivel.get_node("Entidades/Nevisca").casilla)
 	await _hasta_libre()
 	comprobar(estado.bandera(&"leyenda_nevisca_oida"), "Nevisca cuenta la leyenda de Yutyrano")
 	estado.punto_entrada = &"Sur"

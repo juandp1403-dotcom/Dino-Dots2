@@ -30,7 +30,12 @@ const TEXTOS_RETO: Array[String] = [
 ]
 const TEXTO_RIVAL_PIERDE: String = "¿Qué? ¡Pero si entrené todo el camino!"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Yo crecí más."
-const TEXTO_DESPEDIDA: String = "El bosque es mío. ¡Nos vemos!"
+## Tras perder aquí, el rival se va a recorrer el mundo; en cada aparición cuenta algo de la historia de Sekita.
+const TEXTO_DESPEDIDA: Array[String] = [
+	"Bueeeeeno. ¿Sabes qué? Ya me cansé de la nieve.",
+	"Me voy a explorar el mundo entero. ¡Seguro que hay cosas increíbles por ahí!",
+	"El bosque es solo el principio. ¡Nos vemos!",
+]
 
 @onready var rival: Npc = $Entidades/Rival
 

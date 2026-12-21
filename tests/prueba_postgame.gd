@@ -27,6 +27,7 @@ func ejecutar() -> void:
 	await _revancha_lider()
 	await _revancha_rival()
 	await _tipo_raro()
+	await _legendarios()
 	_limpiar(RUTA_PRUEBA)
 
 
@@ -172,6 +173,53 @@ func _tipo_raro() -> void:
 	await _fisica(8)
 	comprobar(_texto_dialogo().contains("Llevas %d de" % estado.dinos_capturados.size()), "Farmsworth evalúa la Dinorecorder")
 	await _hasta_libre()
+
+
+## Hito 37: con un legendario en la Dinorecorder, Farmsworth grita y el rival viene a pedir verlo; con él en el
+## equipo, al volver a Velecium el rival reta a un combate para verlo. Una sola vez por legendario.
+func _legendarios() -> void:
+	estado.anotar_capturado(&"lavasuchus")
+	var farmsworth: Node = nivel.get_node("Entidades/Farmsworth")
+	jugador.colocar(farmsworth.casilla + Vector2i.DOWN, Vector2i.UP)
+	await _fisica(2)
+	await _tocar(&"aceptar")
+	var texto: String = await _leer_hasta_libre()
+	comprobar(texto.contains("LEGENDARIO") and texto.contains("LAVASUCHUS"), "Farmsworth grita al ver un legendario en la Dinorecorder")
+	comprobar(estado.bandera(&"farmsworth_grito_lavasuchus"), "…una sola vez")
+	comprobar(not nivel.get_node("Entidades/Rival").visible, "El rival viene, pide verlo y se va")
+	await _tocar(&"aceptar")
+	texto = await _leer_hasta_libre()
+	comprobar(not texto.contains("LEGENDARIO"), "La segunda vez ya no grita")
+
+	estado.equipo.append(estado.crear_dino(&"lavasuchus", 30))
+	estado.punto_entrada = &"Cueva"
+	await _cargar_nivel(ESCENA_VELECIUM)
+	nivel.prob_encuentro = 0
+	await _esperar(func() -> bool: return dialogo.activo, 600)
+	comprobar(nivel.get_node_or_null("Entidades/Rival") != null, "En Velecium, el rival aparece a ver el legendario")
+	comprobar(_texto_dialogo() != "", "…y habla (%s)" % _texto_dialogo())
+	comprobar(await _jugar_combate(&"resultados_entrenadores") == [MotorCombate.Resultado.VICTORIA], "Reta a un combate y se le gana")
+	await _hasta_libre()
+	comprobar(estado.bandera(&"rival_vio_lavasuchus"), "El rival ya vio el Lavasuchus")
+	await _fisica(40)
+	comprobar(nivel.get_node_or_null("Entidades/Rival") == null, "Después se va")
+	await _cargar_nivel(ESCENA_VELECIUM)
+	await _fisica(120)
+	comprobar(nivel.get_node_or_null("Entidades/Rival") == null and not dialogo.activo, "Con el mismo legendario no vuelve a retar")
+
+
+func _leer_hasta_libre() -> String:
+	var texto: String = ""
+	for i: int in 9000:
+		if not jugador.bloqueado and not dialogo.activo and not transicion.ocupada:
+			break
+		if dialogo.activo:
+			texto += _texto_dialogo() + " "
+			await _tocar(&"aceptar")
+			await _fisica(6)
+		await process_frame
+	await _fisica(4)
+	return texto
 
 
 func _hasta_libre() -> void:

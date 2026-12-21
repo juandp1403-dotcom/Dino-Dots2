@@ -41,6 +41,20 @@ const TEXTOS_TIPO_RARO_POSTGAME: Array[String] = [
 const RUTA_TIPO_RARO_TIENDA: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN,
 		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT,
 		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.RIGHT]
+## Postgame (el autor): si el jugador vuelve con un legendario que el rival no ha visto, el rival llega y lo reta.
+const RUTA_NPC: String = "res://scenes/entidades/npc.tscn"
+const TEXTOS_RIVAL_LEGENDARIO: Array[String] = [
+	"¡Ey, ey, ey! ¡Espera!",
+	"¿Eso que llevas ahí es un… LEGENDARIO? ¿¡%s!?",
+	"¡Lo sabía! ¡Existen de verdad!",
+	"Tengo que verlo en acción. ¡Combate! Todos a nivel 30, como en el pueblo.",
+]
+const TEXTO_RIVAL_LEGENDARIO_PIERDE: String = "¡Qué loco! Es todavía más impresionante de lo que contaba la leyenda."
+const TEXTO_RIVAL_LEGENDARIO_GANA: String = "¡Ja! Ni con un legendario. …Pero qué bonito es, ¿eh?"
+const TEXTOS_RIVAL_LEGENDARIO_ADIOS: Array[String] = [
+	"Bueeeeeno. Me vuelvo a Pueblo Espejismo.",
+	"¡Si atrapas otro, tráemelo! Quiero verlos todos.",
+]
 const BANDERA_HUMO: StringName = &"senales_de_humo_vistas"
 const BANDERA_VUELTA: StringName = &"vuelta_a_casa"
 ## Donde baja la cinemática del vuelo a casa (VueloACasa.PUNTO_LLEGADA).
@@ -130,6 +144,9 @@ func _ready() -> void:
 		_aviso_tipo_raro_postgame()
 	else:
 		_quitar(tipo_raro)
+	if EstadoJuego.traje_espejismo() and EstadoJuego.bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME) and not final \
+			and not Legendario.sin_ver_por_el_rival(true).is_empty():
+		rival_quiere_ver()
 
 
 func _actualizar() -> void:
@@ -157,16 +174,101 @@ func _escena_tipo_raro() -> void:
 
 ## Al empezar el postgame el tipo raro sale a contar lo que le falta y se va a la tienda del profesor.
 func _aviso_tipo_raro_postgame() -> void:
-	jugador.bloqueado = true
 	while Transicion.ocupada:
 		await get_tree().process_frame
 	await get_tree().create_timer(0.4).timeout
+	# Si se llega volando, espera a que el dino deje al jugador en el suelo.
+	while jugador.bloqueado or Dialogo.activo:
+		await get_tree().process_frame
+	jugador.bloqueado = true
 	await tipo_raro.mostrar_emote(&"!", 0.7)
 	await tipo_raro.decir(TEXTOS_TIPO_RARO_POSTGAME)
 	EstadoJuego.poner_bandera(EstadoJuego.BANDERA_TIPO_RARO_POSTGAME)
 	jugador.bloqueado = false
 	await tipo_raro.seguir_ruta(RUTA_TIPO_RARO_TIENDA, true)
 	_quitar(tipo_raro)
+
+
+## El rival llega corriendo a ver el legendario del jugador y lo reta (una vez por legendario).
+func rival_quiere_ver() -> void:
+	while Transicion.ocupada:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.6).timeout
+	while jugador.bloqueado or Dialogo.activo:
+		await get_tree().process_frame
+	jugador.bloqueado = true
+	var ids: Array[StringName] = Legendario.sin_ver_por_el_rival(true)
+	var rival: Npc = _crear_rival()
+	rival.modulate.a = 0.0
+	rival.create_tween().tween_property(rival, "modulate:a", 1.0, 0.3)
+	await rival.mostrar_emote(&"!", 0.7)
+	jugador.colocar(jugador.casilla, _hacia(jugador.casilla, rival.casilla))
+	var textos: Array[String] = TEXTOS_RIVAL_LEGENDARIO.duplicate()
+	textos[1] = textos[1] % Catalogo.obtener_especie(ids[0]).nombre.to_upper()
+	await rival.decir(textos)
+	var resultado: int = await _combate_rival_legendario(rival)
+	for id: StringName in ids:
+		EstadoJuego.poner_bandera(Legendario.bandera_rival_vio(id))
+	if resultado != MotorCombate.Resultado.VICTORIA:
+		EstadoJuego.curar_equipo()
+	await rival.decir(TEXTOS_RIVAL_LEGENDARIO_ADIOS)
+	var se_va: Tween = rival.create_tween()
+	se_va.tween_property(rival, "modulate:a", 0.0, 0.5)
+	await se_va.finished
+	rival.queue_free()
+	jugador.bloqueado = false
+
+
+## El rival, puesto a dos casillas del jugador (o a una) donde haya sitio, mirándolo.
+func _crear_rival() -> Npc:
+	var rival: Npc = (load(RUTA_NPC) as PackedScene).instantiate()
+	rival.name = "Rival"
+	var hoja: String = "rival_chica" if EstadoJuego.personaje == EstadoJuego.PERSONAJE_HOMBRE else "rival_chico"
+	rival.textura = load("res://assets/sprites/personajes/%s.png" % hoja)
+	rival.nombre = EstadoJuego.nombre_contraparte()
+	$Entidades.add_child(rival)
+	rival.sprite.texture = rival.textura
+	var sitio: Vector2i = jugador.casilla + Vector2i.DOWN
+	for paso: Vector2i in [Vector2i(0, 2), Vector2i(0, -2), Vector2i(2, 0), Vector2i(-2, 0), Vector2i.DOWN, Vector2i.UP,
+			Vector2i.LEFT, Vector2i.RIGHT]:
+		if jugador.casilla_libre(jugador.casilla + paso):
+			sitio = jugador.casilla + paso
+			break
+	rival.colocar(sitio, _hacia(sitio, jugador.casilla))
+	return rival
+
+
+func _combate_rival_legendario(rival: Npc) -> int:
+	# El mismo equipo de la revancha de Pueblo Espejismo: todo evolucionado y a nivel 30.
+	var pueblo: GDScript = load("res://scripts/niveles/pueblo_espejismo.gd")
+	var equipo: Array = pueblo.equipo_rival()
+	var rivales: Array[DinoInstancia] = []
+	for par: Array in equipo:
+		rivales.append(EstadoJuego.crear_dino(pueblo.evolucion_a(par[0], Balance.NIVEL_MAXIMO), Balance.NIVEL_MAXIMO))
+	var opciones: Dictionary = {
+		"modo_ia": IaRival.MODO_ENTRENADOR,
+		"nombre_entrenador": rival.nombre,
+		"quien": rival.nombre,
+		"escenario": _escenario_combate(),
+		"monedas_derrota": 0,
+		"premios_victoria": [TEXTO_RIVAL_LEGENDARIO_PIERDE,
+			{"monedas": Balance.monedas_por_equipo(equipo.map(func(_par: Array) -> int: return Balance.NIVEL_MAXIMO))}],
+		"textos_derrota": [TEXTO_RIVAL_LEGENDARIO_GANA],
+	}
+	var retrato: Texture2D = retrato_de(rival)
+	if retrato != null:
+		opciones["retrato_entrenador"] = retrato
+	var resultado: int = await _combatir(rivales, opciones)
+	resultados_entrenadores.append(resultado)
+	return resultado
+
+
+## La dirección (de las cuatro) que más acerca `desde` a `hasta`.
+static func _hacia(desde: Vector2i, hasta: Vector2i) -> Vector2i:
+	var d: Vector2i = hasta - desde
+	if absi(d.x) >= absi(d.y):
+		return Vector2i(signi(d.x), 0)
+	return Vector2i(0, signi(d.y))
 
 
 func _textos_tipo_raro() -> Array[String]:

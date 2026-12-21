@@ -68,7 +68,13 @@ const TEXTOS_RETO_RIVAL: Array[String] = [
 ]
 const TEXTO_RIVAL_PIERDE: String = "¡Otra vez! ¿Qué le das de comer a tus dinos?"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Mi equipo está que arde."
-const TEXTO_RIVAL_ADIOS: String = "Bueeeeeno. Voy a ver qué es. ¡Adiós!"
+## La historia de Sekita, primera parte: lo que el rival ha oído dando vueltas por el mundo.
+const TEXTO_RIVAL_ADIOS: Array[String] = [
+	"Oye, dando vueltas por el mundo descubrí algo.",
+	"Hace muchísimos años el mundo cayó en el caos por culpa de un tipo… Sukita. Senita. Algo así.",
+	"¡Qué loco! ¿No?",
+	"Bueeeeeno. Voy a ver qué es ese escándalo. ¡Adiós!",
+]
 ## Por dónde se va: la pasarela, río abajo.
 const FILA_PASARELA: int = 12
 const SALIDA_RIVAL_X: int = 30

@@ -107,13 +107,13 @@ static func _aletear(ave: Sprite2D, segundos: float) -> Tween:
 	return tween
 
 
-## Baja a recoger al jugador y se lo lleva hacia arriba; luego, el cambio de mapa con el jugador en el punto
-## de llegada del lugar.
+## Baja a recoger al jugador y se lo lleva hacia arriba; luego, la cinemática del vuelo sobre las regiones que
+## cruza (VueloACasa con `viaje`), que deja al jugador en el punto de llegada del lugar.
 static func despegar(nivel: Node2D, lugar: StringName) -> void:
 	await recoger(nivel)
-	EstadoJuego.punto_entrada = MapaMundo.punto_aterrizaje(lugar)
-	EstadoJuego.llega_volando = true
-	await Transicion.cambiar_escena(MapaMundo.escena_de(lugar))
+	var mapa: String = nivel.scene_file_path.get_file().get_basename()
+	VueloACasa.viaje = {"origen": MapaMundo.lugar_de_escena(nivel.scene_file_path), "mapa_origen": mapa, "destino": lugar}
+	await Transicion.cambiar_escena(VueloACasa.ESCENA)
 
 
 ## El pterosaurio baja, agarra al jugador y sube con él hasta salir de la pantalla (también lo usa la vuelta a casa).

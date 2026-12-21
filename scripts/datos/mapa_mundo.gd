@@ -100,7 +100,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"texto": "Un pueblo dentro de una cueva de rocas brillantes. Hay que llevar ahí los premios de los líderes."},
 	# --- Santuarios de los legendarios
 	&"lago_cumbre": {"nombre": "Lago de la Cumbre", "tipo": Tipo.SANTUARIO, "region": "Cumbre", "pos": Vector2i(114, 29),
-		"escenas": ["lago_cumbre"], "aterrizaje": &"Aterrizaje", "solo_volando": true,
+		"escenas": ["lago_cumbre"], "aterrizaje": &"Aterrizaje", "solo_volando": true, "corona": &"yutyrano",
 		"texto": "Un lago helado en la montaña. Solo se llega volando."},
 	&"cima_helada": {"nombre": "Cima helada", "tipo": Tipo.SANTUARIO, "region": "Cumbre", "pos": Vector2i(117, 18),
 		"escenas": ["cima_helada"],
@@ -209,10 +209,16 @@ static func se_puede_aterrizar(id: StringName) -> bool:
 	return not LUGARES[id].get("sin_aterrizaje", false) and ResourceLoader.exists(escena_de(id))
 
 
-## Los que solo se alcanzan volando (el Lago de la Cumbre): se puede volar sin haber ido, una vez abiertos los
-## santuarios (tras el 6.º líder).
+## Los que solo se alcanzan volando (el Lago de la Cumbre): se puede volar sin haber ido desde que se tiene VOLAR.
 static func abierto_por_aire(id: StringName) -> bool:
-	return LUGARES[id].get("solo_volando", false) and EstadoJuego.bandera(&"santuarios_abiertos")
+	return LUGARES[id].get("solo_volando", false) and EstadoJuego.bandera(Vuelo.BANDERA)
+
+
+## El camino a un legendario (el Yutyrano, por el Lago de la Cumbre) lleva una corona en el Mapa: desde que se
+## tiene VOLAR hasta que se atrapa.
+static func con_corona(id: StringName) -> bool:
+	var legendario: StringName = LUGARES[id].get("corona", &"")
+	return legendario != &"" and EstadoJuego.bandera(Vuelo.BANDERA) and not EstadoJuego.bandera(Legendario.bandera_de(legendario))
 
 
 static func es_pueblo(id: StringName) -> bool:

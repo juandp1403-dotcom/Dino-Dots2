@@ -179,8 +179,8 @@ VOLCAN: dict[str, int] = {
 ## Santuarios de los legendarios (Hito 24). Diseños y hojas de Gemini (2026-12-20).
 CARPETA_SANTUARIOS = CARPETA_TUNDRA.parent.parent / "Pj santuarios" / "caminar"
 SANTUARIOS: dict[str, int] = {
-    # Nevisca es un anciano diminuto; los guardianes de la pirámide, fornidos.
-    "abuelo_nevisca": 25, "guardian_jaguar": 32, "guardian_aguila": 30, "madre_musgo": 33, "tonalli": 32,
+    # Nevisca es un anciano bajito (a 25 parecía un enano, dijo el autor); los guardianes de la pirámide, fornidos.
+    "abuelo_nevisca": 28, "guardian_jaguar": 32, "guardian_aguila": 30, "madre_musgo": 33, "tonalli": 32,
     # Los recolectores del Bosque encantado.
     "recolector": 30, "recolectora_de_savia": 30,
 }

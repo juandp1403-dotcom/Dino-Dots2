@@ -4,7 +4,8 @@ extends NivelEspejismo
 ## por la boca de la cueva del Camino alto. Al acercarse a la piedra, los ocho premios de los líderes salen de la
 ## mochila, flotan en fila y lanzan un hilo de luz a la piedra: se forma el espejismo de Sekita y reta al combate
 ## final. Si el jugador pierde, los premios vuelven a la mochila y Sekita espera; si gana, Sekita se desvanece y el
-## jugador deja los ocho premios al pie de la piedra («soltar»).
+## jugador deja los ocho premios al pie de la piedra («soltar»). Su salida de la piedra, su risa y su despedida se
+## ven en cinemática a pantalla completa (CinematicaSekita).
 
 const BANDERA_LLEGADA: StringName = &"cima_gemas_alcanzada"
 const BANDERA_VISTO: StringName = &"espejismo_de_sekita_visto"
@@ -58,6 +59,7 @@ const TEXTOS_ULTIMO: Array[String] = [
 const TEXTOS_PIERDES: Array[String] = [
 	"Este mundo ha avanzado, pero todos siguen siendo mochos.",
 	"Jajajajaja. Podría reinar si quisiera… si tan solo tuviera un cuerpo.",
+	"Aunque… tal vez pueda volver a este mundo. Con el caos.",
 	"Baja, cura a tus dinos y vuelve. Hasta vencerme.",
 ]
 const TEXTO_PREMIOS_VUELVEN: String = "(Los premios caen y vuelven solos a la mochila, todavía brillando.)"
@@ -158,7 +160,17 @@ func escena_espejismo() -> void:
 	if primera:
 		await Dialogo.decir(TEXTO_HILOS)
 	await _tender_hilos()
-	await _aparecer_sekita()
+	if sekita.visible:
+		await _aparecer_sekita()
+	else:
+		# La cinemática: Sekita sale de la piedra; al cerrarla ya está en el mapa, frente a ella.
+		var cine: CinematicaSekita = CinematicaSekita.abrir(self)
+		var iconos: Array[Texture2D] = []
+		for id: StringName in PREMIOS:
+			iconos.append(TexturaHD.cargar(RUTA_ICONO % id))
+		await cine.emerger(iconos, COLORES_PREMIOS)
+		await _aparecer_sekita(0.0)
+		await cine.cerrar()
 	if primera:
 		await sekita.decir(TEXTOS_LLEGADA)
 		await sekita.decir(TEXTOS_PASADO)
@@ -216,13 +228,13 @@ func _tender_hilos() -> void:
 
 
 ## Sekita aparece transparente delante de la piedra y tiembla, como el aire sobre la lava.
-func _aparecer_sekita() -> void:
+func _aparecer_sekita(segundos: float = 1.4) -> void:
 	if not sekita.visible:
 		sekita.modulate = Color(1.0, 0.85, 0.9, 0.0)
 	sekita.visible = true
 	sekita.mirar(Vector2i.DOWN)
 	var aparece: Tween = create_tween()
-	aparece.tween_property(sekita, "modulate:a", ALFA_ESPEJISMO, 1.4).set_trans(Tween.TRANS_SINE)
+	aparece.tween_property(sekita, "modulate:a", ALFA_ESPEJISMO, maxf(segundos, 0.01)).set_trans(Tween.TRANS_SINE)
 	if _temblor == null or not _temblor.is_valid():
 		var x: float = sekita.sprite.position.x
 		_temblor = sekita.sprite.create_tween().set_loops()
@@ -231,9 +243,9 @@ func _aparecer_sekita() -> void:
 	await aparece.finished
 
 
-func _desvanecer_sekita() -> void:
+func _desvanecer_sekita(segundos: float = 2.0) -> void:
 	var se_va: Tween = create_tween()
-	se_va.tween_property(sekita, "modulate:a", 0.0, 2.0).set_trans(Tween.TRANS_SINE)
+	se_va.tween_property(sekita, "modulate:a", 0.0, maxf(segundos, 0.01)).set_trans(Tween.TRANS_SINE)
 	await se_va.finished
 	sekita.visible = false
 	if _temblor != null:
@@ -290,7 +302,9 @@ func _combate_sekita() -> int:
 func _al_perder() -> void:
 	EstadoJuego.curar_equipo()
 	EstadoJuego.poner_bandera(BANDERA_PERDIO)
-	await sekita.decir(TEXTOS_PIERDES)
+	var cine: CinematicaSekita = CinematicaSekita.abrir(self)
+	await cine.reirse(sekita, TEXTOS_PIERDES)
+	await cine.cerrar()
 	for premio: Sprite2D in _premios:
 		var cae: Tween = create_tween().set_parallel()
 		cae.tween_property(premio, "position", jugador.position + Vector2(0, -12), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -306,8 +320,10 @@ func _al_perder() -> void:
 ## Escena 4b: Sekita se despide y se desvanece; los premios bajan a las manos del jugador, ya transparentes, y él
 ## los deja en fila al pie de la piedra.
 func _al_ganar() -> void:
-	await sekita.decir(TEXTOS_GANAS)
-	await _desvanecer_sekita()
+	var cine: CinematicaSekita = CinematicaSekita.abrir(self)
+	await cine.despedirse(sekita, TEXTOS_GANAS)
+	await _desvanecer_sekita(0.0)
+	await cine.cerrar()
 	for premio: Sprite2D in _premios:
 		var baja: Tween = create_tween().set_parallel()
 		baja.tween_property(premio, "position", jugador.position + Vector2(0, -16), 0.9).set_trans(Tween.TRANS_SINE)

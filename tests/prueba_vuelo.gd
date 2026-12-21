@@ -127,6 +127,17 @@ func _volar_a_aldea_raiz() -> void:
 			await _tocar(&"aceptar")
 	comprobar(ave[0], "Baja el pterosaurio a recoger al jugador")
 	await _esperar(func() -> bool: return not transicion.ocupada, 2000)
+	var cine: Node = current_scene
+	comprobar(cine != null and cine.scene_file_path.ends_with("vuelo_a_casa.tscn"), "El vuelo se ve desde el aire")
+	if cine != null and "mapas" in cine:
+		var tira: PackedStringArray = cine.mapas
+		comprobar(tira.size() >= 2 and tira[0] == "aldea_raiz" and tira[-1] == "aldea_tres_rios",
+			"…pasando del mapa de salida al de llegada (%s)" % ", ".join(tira))
+	var lejos: PackedStringArray = load("res://scripts/cinematicas/vuelo_a_casa.gd").tramo(&"velecium", "velecium", &"ciudad_ceniza")
+	comprobar(lejos[0] == "ciudad_ceniza" and lejos[-1] == "velecium" and lejos.size() >= 4,
+		"Un vuelo largo cruza varias regiones, un sitio de cada una (%s)" % ", ".join(lejos))
+	var id_cine: int = cine.get_instance_id() if cine != null else 0
+	await _esperar(func() -> bool: return current_scene != null and current_scene.get_instance_id() != id_cine and not transicion.ocupada, 3000)
 	nivel = current_scene
 	jugador = nivel.get_node("Entidades/Jugador")
 	comprobar(nivel.scene_file_path.ends_with("aldea_raiz.tscn"), "Llega a Aldea Raíz (%s)" % nivel.scene_file_path)

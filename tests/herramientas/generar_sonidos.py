@@ -532,7 +532,42 @@ EFECTOS = {
 			(0.3, tintineo(0.5, 5, 3600), 0.35)),
 	"etapa_baja": lambda: juntar(*[(i * 0.12, barrido(0.19, [1050 - i * 170, 380 - i * 60], [0, 1, 0.3, 0], triangulo), 0.8) for i in range(4)],
 			(0.05, soplo(0.6, 200, 900, [(0, 0), (0.3, 1), (1, 0)], 5000), 0.4)),
+	# Sekita (CinematicaSekita): nada de fanfarrias. Los hilos de los premios suenan desafinados, un retumbo que sube desde la
+	# piedra, el estallido con un coro torcido, su carcajada con eco y la despedida que se apaga.
+	"sekita_premios": lambda: juntar(*[(i * 0.16, chip.litofono(chip.hz(n), 1), 0.55) for i, n in enumerate(["D5", "G#5", "C#6", "D6", "G#4", "A5", "D#6", "C#5"])],
+			(0, eco(barrido(2.6, [73, 70], [0, 0.5, 0.8, 0.6], triangulo) + barrido(2.6, [77.8, 75], [0, 0.4, 0.7, 0.5], triangulo), 0.3, 0.4), 0.7)),
+	"sekita_retumbo": lambda: juntar((0, rugido_tierra(2.6, [0, 0.3, 0.8, 1, 0.2]), 1.1),
+			(0, barrido(2.6, [36.7, 34], [0, 0.4, 0.9, 1, 0], pulso), 0.35), (0, barrido(2.6, [38.9, 36], [0, 0.4, 0.9, 1, 0], pulso), 0.3),
+			(0.4, soplo(2.0, 300, 1800, [(0, 0), (0.8, 0.6), (1, 0)], 6000), 0.4)),
+	"sekita_aparece": lambda: juntar((0, tambor(110, 30, 1.6, 1.6), 1.4), (0, soplo(1.4, 80, 2500, [1, 0.5, 0.2, 0]), 1.1),
+			(0.05, chip.coro(chip.hz("D3"), 2.4, (500, 900)), 0.5), (0.05, chip.coro(chip.hz("G#3"), 2.4, (500, 900)), 0.45),
+			(0.05, chip.coro(chip.hz("A3"), 2.4, (500, 900)), 0.35), (0.05, rugido_tierra(2.6, [1, 0.6, 0.2, 0]), 0.9)),
+	"sekita_risa": lambda: juntar((0, tambor(90, 32, 1.0, 1.2), 1.0), (0.1, eco(risa(), 0.32, 0.45, 3), 1.0)),
+	"sekita_se_va": lambda: juntar((0, barrido(3.0, [880, 196], [0, 0.6, 0.4, 0], triangulo), 0.35), (0, barrido(3.0, [932, 207], [0, 0.5, 0.3, 0], triangulo), 0.25),
+			(0, soplo(3.0, 400, 5000, [(0, 0), (0.3, 0.7), (1, 0)], 9000), 0.45), (0.2, tintineo(2.4, 12, 2600), 0.3),
+			(0, rugido_tierra(3.0, [0.6, 0.3, 0]), 0.6)),
 }
+
+
+def rugido_tierra(seg, fuerza):
+	"""La tierra que ruge: ruido muy grave que ondula."""
+	n = int(seg * SRX)
+	t = np.arange(n) / SRX
+	return banda(ruido(n, 1500), 30, 160) * 2.2 * escalones(curva(fuerza, n)) * (0.75 + 0.25 * np.sin(2 * np.pi * 5.5 * t))
+
+
+def eco(x, retraso, caida, veces=4):
+	"""El sonido y sus rebotes en la cima."""
+	return juntar(*[(i * retraso, x, caida ** i) for i in range(veces + 1)])
+
+
+def risa():
+	"""Ja, ja, ja, ja, jaaa: una voz grave que baja, cortada en golpes."""
+	jas = []
+	for i, (tono, largo) in enumerate([(150, 0.13), (146, 0.13), (140, 0.13), (134, 0.14), (128, 0.14), (120, 0.36)]):
+		jas.append((i * 0.19, voz(largo, [tono * 1.05, tono, tono * 0.92], [(0, 0), (0.12, 1), (0.6, 0.8), (1, 0)],
+				[(720, 1.3), (1150, 0.9), (2500, 0.3)], 0.25, 30, 0.35, 0.35, 0.012, 0.5), 1))
+	return juntar(*jas)
 
 
 # Se oyen a cada rato: más bajos.
