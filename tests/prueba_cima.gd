@@ -70,6 +70,7 @@ func _pierde() -> void:
 	comprobar(nivel.sekita.visible, "Sekita se queda esperando junto a la piedra")
 	estado.punto_entrada = &"Sur"
 	await _cargar_nivel(ESCENA_CIMA)
+	comprobar(nivel.has_node("HumoTova/Humo") and nivel.has_node("HumoTova/Brasas"), "Tova respira al fondo")
 	await _fisica(4)
 	comprobar(nivel.sekita.visible, "Al volver a la cima, Sekita sigue allí, donde estaba")
 

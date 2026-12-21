@@ -102,6 +102,9 @@ var _temblor: Tween
 func _ready() -> void:
 	super()
 	EstadoJuego.poner_bandera(BANDERA_LLEGADA)
+	var humo_tova: HumoTova = HumoTova.new()
+	humo_tova.configurar($Fondo as Sprite2D)
+	_sobre_el_fondo(humo_tova)
 	_capa_gemas = Node2D.new()
 	_capa_gemas.name = "Gemas"
 	_sobre_el_fondo(_capa_gemas)
