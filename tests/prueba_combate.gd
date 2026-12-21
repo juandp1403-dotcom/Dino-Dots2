@@ -381,8 +381,8 @@ func _prueba_equipo() -> void:
 	comprobar(motor.turno == 1, "Cambiar de dino gasta el turno")
 	comprobar(motor.jugador.dino == b and motor.indice_activo == 1, "Entra el dino elegido")
 	comprobar(retirados == [a] and enviados == [b], "Señales de retirada y entrada")
-	comprobar(mensajes.find("¡Vuelve, T-REY!") >= 0 and mensajes.find("¡Vuelve, T-REY!") < mensajes.find("¡Adelante, MOZZA!"), "Mensajes '¡Vuelve, X!' y '¡Adelante, Y!'")
-	comprobar(mensajes.find("¡Adelante, MOZZA!") < mensajes.find("¡CARNIVEX rival usó GARRAZO!"), "El cambio va antes que el ataque del rival, aunque el jugador sea más rápido")
+	comprobar(mensajes.find("¡Ven acá, T-REY!") >= 0 and mensajes.find("¡Ven acá, T-REY!") < mensajes.find("¡Dale, MOZZA!"), "Mensajes '¡Ven acá, X!' y '¡Dale, Y!'")
+	comprobar(mensajes.find("¡Dale, MOZZA!") < mensajes.find("¡CARNIVEX rival usó GARRAZO!"), "El cambio va antes que el ataque del rival, aunque el jugador sea más rápido")
 	comprobar(golpes.size() == 1 and golpes[0][0] == MotorCombate.JUGADOR and b.ps_actual < b.ps_max() and a.ps_actual == a.ps_max(),
 		"El rival ataca al dino que acaba de entrar")
 	comprobar(_usos(MotorCombate.JUGADOR) == 0, "Al cambiar, el jugador no ataca ese turno")
@@ -443,14 +443,14 @@ func _prueba_equipo() -> void:
 	motor.elegir_cambio_obligado(1)
 	motor.elegir_accion({"tipo": "movimiento", "indice": 0})
 	comprobar(motor.estado == MotorCombate.Estado.DERROTA, "Se pierde cuando caen todos los dinos del equipo")
-	comprobar(_hay_mensaje("¡No te quedan dinos que puedan luchar!"), "Mensaje de equipo sin dinos")
+	comprobar(_hay_mensaje("¡Ya no te quedan dinos en pie!"), "Mensaje de equipo sin dinos")
 	comprobar(motor.estado_equipo_jugador() == ([false, false, false] as Array[bool]), "Puntos del equipo: los 3 debilitados")
 
 	# Empieza el primero que puede luchar.
 	var caido: DinoInstancia = _dino(_especie(&"trice", ["meneo"]), _stats(50, 50, 50, 50, 50, 50))
 	caido.ps_actual = 0
 	motor = _motor_equipo([caido, b], [r])
-	comprobar(motor.jugador.dino == b and _hay_mensaje("¡Adelante, MOZZA!"), "Si el primero está debilitado, sale el siguiente")
+	comprobar(motor.jugador.dino == b and _hay_mensaje("¡Dale, MOZZA!"), "Si el primero está debilitado, sale el siguiente")
 
 
 ## El entrenador habla antes de enviar a un dino concreto (Rosendo, Kelvin).
@@ -469,7 +469,7 @@ func _prueba_textos_entre_dinos() -> void:
 		motor.elegir_accion({"tipo": "movimiento", "indice": 0})
 	comprobar(dichos == [["¡No puede ser!"]], "El entrenador habla una sola vez (%s)" % [dichos])
 	var habla: int = mensajes.find("<habla>")
-	comprobar(habla > mensajes.find("¡Kelvin envía a PARASIPHON!") and habla < mensajes.find("¡Kelvin envía a BRONTOPRESS!"),
+	comprobar(habla > mensajes.find("¡Kelvin saca a PARASIPHON!") and habla < mensajes.find("¡Kelvin saca a BRONTOPRESS!"),
 		"Habla justo antes de enviar al tercer dino")
 	comprobar(motor.estado == MotorCombate.Estado.VICTORIA, "Victoria tras vencer a los 3")
 
@@ -540,14 +540,14 @@ func _prueba_cambio_de_rival() -> void:
 	var enviados: Array = []
 	var motor: MotorCombate = _motor(j, [r1, r2] as Array[DinoInstancia], {"nombre_entrenador": "Steller"})
 	motor.rival_enviado.connect(func(l: Luchador) -> void: enviados.append(l.dino.especie.id))
-	comprobar(_hay_mensaje("¡Steller envía a TRICE!"), "Mensaje de entrada del líder")
-	comprobar(mensajes[0].begins_with("¡Adelante, ") and mensajes[1] == "¡Steller envía a TRICE!", "Primero sale el dino del jugador: %s" % [mensajes.slice(0, 2)])
+	comprobar(_hay_mensaje("¡Steller saca a TRICE!"), "Mensaje de entrada del líder")
+	comprobar(mensajes[0].begins_with("¡Dale, ") and mensajes[1] == "¡Steller saca a TRICE!", "Primero sale el dino del jugador: %s" % [mensajes.slice(0, 2)])
 	var guardia: int = 0
 	while not motor.ha_terminado() and guardia < 10:
 		motor.elegir_accion({"tipo": "movimiento", "indice": 0})
 		guardia += 1
 	comprobar(enviados == [&"parasiphon"], "El líder envía a su segundo dino")
-	comprobar(_hay_mensaje("¡Steller envía a PARASIPHON!"), "Mensaje '¡Steller envía a PARASIPHON!'")
+	comprobar(_hay_mensaje("¡Steller saca a PARASIPHON!"), "Mensaje '¡Steller saca a PARASIPHON!'")
 	comprobar(motor.estado == MotorCombate.Estado.VICTORIA, "Victoria tras vencer a los 2 dinos")
 	comprobar(motor.rival.etapas["def"] == 0, "El dino nuevo empieza sin etapas")
 

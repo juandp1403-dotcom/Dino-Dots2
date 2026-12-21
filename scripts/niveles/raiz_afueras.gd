@@ -10,8 +10,8 @@ const RECOLECTORA: Array = [&"entrenador_raiz_recolectora", [[&"parasiphon", 9]]
 	"gana": "Vuelve cuando quieras. Sin prisa.",
 }]
 const CAZADOR: Array = [&"entrenador_raiz_cazador", [[&"veloraz", 9], [&"saberbeast", 10]], {
-	"reto": "Vengo siguiendo a un Veloraz desde la tundra. ¿No lo viste? Pues lucha.",
-	"ultimo": "¡SaberBeast, a por ellos!",
+	"reto": "Vengo siguiendo a un Veloraz desde la tundra. ¿No lo viste? Pues pelea.",
+	"ultimo": "¡SaberBeast, a ellos!",
 	"vencido": "Eres más rápido que un Veloraz.",
 	"despues": "En la aldea de arriba nadie corre. Ni para cazar.",
 	"gana": "La caza es paciencia. Y tú tienes poca.",

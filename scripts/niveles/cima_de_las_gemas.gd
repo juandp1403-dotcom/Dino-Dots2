@@ -36,7 +36,7 @@ const TEXTOS_REFLEJO: Array[String] = [
 const TEXTO_HILOS: String = "(La gema de cada premio lanza un hilo de luz a la piedra. Detrás de tu reflejo aparece otra figura.)"
 const TEXTOS_LLEGADA: Array[String] = [
 	"Vaya, vaya, vaya…",
-	"Miles de años esperando… y llega un crío con un dino. Qué poético.",
+	"Miles de años esperando… y llega {un pelaíto|una pelaíta} con un dino. Qué poético.",
 	"Y además me traes las llaves. Qué amable.",
 ]
 const TEXTOS_PASADO: Array[String] = [
@@ -69,7 +69,7 @@ const TEXTOS_GANAS: Array[String] = [
 	"Wow, parece que fue ayer cuando…",
 	"…cuando liberé el caos en esta tierra.",
 	"Parece que del caos nace el orden…",
-	"Curioso, cuanto menos…",
+	"Curioso, la verdad…",
 	"Aún eres joven. Aprovecha tu vida.",
 	"Y no persigas un sueño que te mata…",
 	"Adiós, y suerte en este nuevo mundo.",

@@ -12,7 +12,7 @@ const OPCIONES: PackedStringArray = ["DINOS", "MOCHILA", "DINORECORDER", "TIPOS"
 const AYUDAS: PackedStringArray = [
 	"Mira a tu equipo y cambia su orden.",
 	"Revisa tus objetos y úsalos.",
-	"Los dinos que has visto y capturado.",
+	"Los dinos que has visto y atrapado.",
 	"Qué tipo vence a cuál.",
 	"Guarda tu avance.",
 	"Vuelve a la pantalla de inicio.",
@@ -146,7 +146,7 @@ func _volar(indice: int) -> void:
 	var dino: DinoInstancia = EstadoJuego.equipo[indice]
 	var motivo: String = Vuelo.impedimento(get_parent())
 	if motivo == "" and dino.esta_debilitado():
-		motivo = "%s está debilitado. Así no puede volar." % dino.nombre_mayusculas()
+		motivo = "%s está sin fuerzas. Así no puede volar." % dino.nombre_mayusculas()
 	if motivo != "":
 		await pantalla_equipo.avisar(motivo)
 		return
@@ -234,9 +234,9 @@ func _usar_objeto(id: StringName) -> void:
 			break
 		var dino: DinoInstancia = EstadoJuego.equipo[indice]
 		if dino.esta_debilitado():
-			await pantalla_equipo.avisar("%s está debilitado. Llévalo con una curandera." % dino.nombre_mayusculas())
+			await pantalla_equipo.avisar("%s está sin fuerzas. Llévalo con una curandera." % dino.nombre_mayusculas())
 		elif not Objetos.sirve(id, dino):
-			await pantalla_equipo.avisar("No tendría ningún efecto.")
+			await pantalla_equipo.avisar("Eso no le haría nada.")
 		elif Objetos.hace_evolucionar(id):
 			# Ámbar (GDD 6.2): la evolución se ve entera y no se puede cancelar; se gasta al terminar.
 			pantalla_equipo.visible = false

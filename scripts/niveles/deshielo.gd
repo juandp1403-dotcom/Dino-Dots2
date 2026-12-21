@@ -8,7 +8,7 @@ const ESCENA_TIENDA: PackedScene = preload("res://scenes/ui/tienda.tscn")
 
 const TEXTOS_TIPO_RARO: Array[String] = ["¿Aún sin redes? Mira y aprende."]
 const TEXTOS_CAPTURA: Array[String] = [
-	"¡Un VOLTARDILLA salvaje sale de la hierba alta!",
+	"¡Un VOLTARDILLA salvaje sale del pasto alto!",
 	"El tipo raro le lanza una red…",
 ]
 const TEXTO_ATRAPADO: String = "¡Atrapado!"
@@ -17,10 +17,10 @@ const TEXTOS_LECCION: Array[String] = [
 	"Toma, 5 redes. No me las devuelvas.",
 ]
 const TEXTO_RECIBE_REDES: String = "¡Recibiste 5 REDES!"
-const TEXTO_TIPO_RARO_SE_VA: String = "Jajaja, nos vemos. ¡Espabila!"
+const TEXTO_TIPO_RARO_SE_VA: String = "Jajaja, nos vemos. ¡Ponte las pilas!"
 
-const PRESENTACION_RUFINA: String = "Siéntate junto al fuego, criatura. Tus dinos estarán como nuevos."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "Siéntate junto al fuego, {mijo|mija}. Tus dinos estarán como nuevos."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const OPCIONES_RUFINA: PackedStringArray = ["CURAR", "CORRAL", "SALIR"]
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Echo unas hierbas al fuego…",
@@ -42,16 +42,16 @@ const TEXTO_VIEJO_PESCADOR: String = "Los Pterocatcher me roban los peces. Al me
 
 ## Entrenadores (mundo.md 8): [bandera, equipo, textos].
 const CAZADOR: Array = [&"entrenador_deshielo_cazador", [[&"pachydomo", 5]], {
-	"reto": "¡Alto! Nadie cruza mi coto sin luchar.",
+	"reto": "¡Alto! Nadie cruza mi coto sin pelear.",
 	"vencido": "Buena caza. Te la ganaste.",
 	"despues": "Los Pachydomo embisten de cabeza. Apártate a tiempo.",
 	"gana": "Vuelve cuando sepas cazar.",
 }]
 const NINO_DE_LA_TRIBU: Array = [&"entrenador_deshielo_nino", [[&"voltardilla", 5], [&"voltardilla", 6]], {
-	"reto": "¡Mis Voltardilla dan calambre! ¿Te atreves?",
+	"reto": "¡Mis Voltardilla dan corrientazos! ¿Te atreves?",
 	"vencido": "¡Ay! Mis Voltardilla se quedaron sin chispa.",
 	"despues": "Cuando crezca tendré un Voltardilla enorme.",
-	"gana": "¡Calambrazo! Jejeje.",
+	"gana": "¡Corrientazo! Jejeje.",
 }]
 const PESCADORA_DEL_HIELO: Array = [&"entrenador_deshielo_pescadora", [[&"pterocatcher", 6]], {
 	"reto": "Mi Pterocatcher pesca en el agujero del lago. ¿Y tú qué pescas?",

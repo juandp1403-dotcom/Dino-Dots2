@@ -190,7 +190,7 @@ func describir() -> String:
 			EFECTO_MANADA:
 				frases.append("Un golpe por cada dino de tu equipo en pie.")
 			EFECTO_NUNCA_POCO_EFICAZ:
-				frases.append("Nunca es poco eficaz.")
+				frases.append("Nunca pega pasito.")
 			EFECTO_CRITICOS_SI_ATURDIDO:
 				frases.append("Contra un rival aturdido, los golpes son críticos.")
 	return " ".join(frases)

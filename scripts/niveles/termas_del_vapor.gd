@@ -13,13 +13,13 @@ const RUTA_ABIERTAS: String = "res://assets/sprites/mapas/termas_del_vapor_abier
 const RUTA_GREDA: String = "res://assets/sprites/personajes/greda_poza.png"
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
-const PRESENTACION_RUFINA: String = "Uf, criatura, aquí ni la hoguera hace falta. Ven, que te curo a la sombra."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "Uf, {mijo|mija}, aquí ni la hoguera hace falta. Ven, que te curo a la sombra."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Un trago de agua fresca y aire con la hoja de palma…",
 	"¡Listo! Frescos como el agua del cántaro.",
 ]
-const TEXTO_RUFINA_ADIOS: String = "Ponte a la sombra, criatura, que este sol no perdona."
+const TEXTO_RUFINA_ADIOS: String = "Ponte a la sombra, {pelaíto|pelaíta}, que este sol no perdona."
 const PRESENTACION_HARRY: String = "Pociones, redes… y crema para el sol. No, eso no lo vendo. Todavía."
 const TEXTO_HARRY_PREGUNTA: String = "¿Qué te llevas?"
 const TEXTO_HARRY_ADIOS: String = "Que los huesos te guíen… y que el vapor no te arrugue."
@@ -42,21 +42,21 @@ const ARTICULOS_HARRY: Array[Dictionary] = [
 ## Los Vapores (personajes.md): Toalla y Rodaja vigilan el camino; Bruma solo lucha tras ellos.
 const TOALLA: Array = [&"vapor_toalla", [[&"arctodus", 26]], {
 	"reto": "¡Eh! ¡Ni se te ocurra salpicar! Llevo cuatro horas en remojo.",
-	"vencido": "¡Me has mojado la toalla seca!",
+	"vencido": "¡Me mojaste la toalla seca!",
 	"despues": "Bruma dice que el agua se gasta. …¿Se gasta?",
 	"gana": "Y ahora, a remojo otra vez.",
 }]
 const RODAJA: Array = [&"vapor_rodaja", [[&"dracobeast", 26], [&"carnivex", 26]], {
-	"reto": "¿Tú sabes lo que cuesta estar así de guapo? ¡Pues esto!",
+	"reto": "¿Tú sabes lo que cuesta estar así de churro? ¡Pues esto!",
 	"vencido": "Se me cayó una rodaja. …Ahora te veo la mitad de bien.",
-	"despues": "Con una rodaja sola, todo el mundo parece medio guapo.",
-	"gana": "Guapo y ganador. Qué cansancio.",
+	"despues": "Con una rodaja sola, todo el mundo parece medio churro.",
+	"gana": "Churro y ganador. Qué cansancio.",
 }]
 const BRUMA: Array = [&"vapor_bruma_vencida", [[&"carnopress", 27], [&"angusurus", 28]], {
 	"reto": ["Esta agua es nuestra. Si la comparten… se gasta.", "Y nosotros envejecemos."],
 	"ultimo": ["¡Me estás haciendo sudar! ¡Y el sudor da arrugas!", "¡Angusurus, rápido, que se me corre la mascarilla!"],
 	"vencido": "…Llevamos años bañándonos aquí. Y seguimos cumpliendo años.",
-	"despues": "Se está mejor con gente. Quién lo iba a decir.",
+	"despues": "Se pasa mejor con gente. Quién lo iba a decir.",
 	"gana": "Y ahora, fuera de mi terma, que me arrugas el agua.",
 }]
 const TEXTO_BRUMA_ESPERA: String = "¿Subir a la Gran Terma? Primero tendrás que pasar por mis Vapores."
@@ -71,7 +71,7 @@ const VECINO_DESPUES: String = "¡Ahhh! …¿Ves? Ya me quité diez años."
 const SENORA_ANTES: String = "Esa arruga no estaba ayer. Es culpa de los Vapores."
 const SENORA_DESPUES: String = "¿Lo ves? Ni una arruga. …Bueno, una. Pero ahora brilla."
 const LUMBRE_ANTES: Array = [
-	"¿Luchar? ¿Sin mi baño de la mañana? Ni hablar. No estoy presentable.",
+	"¿Pelear? ¿Sin mi baño de la mañana? Ni de riesgos. No estoy presentable.",
 	"Si me devuelves mis termas… te espero en Ciudad Ceniza.",
 ]
 const LUMBRE_DESPUES: String = "Mi baño. Por fin. Ve a Ciudad Ceniza: allí te espero, radiante."

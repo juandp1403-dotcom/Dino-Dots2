@@ -8,7 +8,7 @@ extends NivelDD2
 ## Colmillo de hielo (trofeo de la tribu) → el guardián del glaciar deja pasar a la cueva del Paso del Glaciar.
 ## Aquí no hay salvajes ni Rufina ni Harry: la tribu tiene su propia hoguera.
 
-const TEXTO_NINA_FRIO: String = "Sin hoguera, Nevra no lucha. Primero la tribu."
+const TEXTO_NINA_FRIO: String = "Sin hoguera, Nevra no pelea. Primero la tribu."
 const TEXTO_NINA_FUEGO: String = "¡Ya no tirito! Mira cómo arde nuestra hoguera."
 const TEXTO_GUARDIAN_ESPERA: String = "El Paso del Glaciar lleva al bosque. Solo dejo pasar a quien venció a Nevra."
 const TEXTO_GUARDIAN_PASA: String = "El Paso del Glaciar lleva al bosque. Venciste a Nevra: pasa."
@@ -22,19 +22,19 @@ const TEXTOS_NEVRA_FUEGO: Array[String] = [
 	"Los Tizones… Solo tenían frío, como todos.",
 	"Gracias. Ahora sí: al círculo de hielo.",
 ]
-const TEXTO_NEVRA_ESPERA: String = "Primero, mis guerreros. Así se lucha en Colmillo Blanco."
+const TEXTO_NEVRA_ESPERA: String = "Primero, mis guerreros. Así se pelea en Colmillo Blanco."
 const TEXTO_NEVRA_LEYENDA: String = "Dicen que un oso enfrentó solo al hombre que rompió el mundo. Ni el hielo olvida eso."
 ## La piedrita roja del premio: una pista de los cristales de Sekita (historia.md, capítulo 5, escena 7).
 const TEXTO_NEVRA_PIEDRA: String = "¿Ves la piedrita roja de la base? La tribu la guarda desde siempre. Nadie recuerda por qué… solo que no se pierde."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el COLMILLO DE HIELO, el trofeo de la tribu!"
 
 ## Los guerreros, antes de que vuelva el fuego.
-const TEXTO_GUERRERO_FRIO: String = "La hoguera está fría. Nevra no luchará hasta que vuelva el fuego."
+const TEXTO_GUERRERO_FRIO: String = "La hoguera está fría. Nevra no peleará hasta que vuelva el fuego."
 const TEXTO_GUERRERA_FRIO: String = "Los Tizones se llevaron la leña. Hasta los dinos tiritan."
 
 ## Entrenadores (mundo.md 8): [bandera, equipo, textos].
 const GUERRERO: Array = [&"entrenador_colmillo_guerrero", [[&"criolophus", 7]], {
-	"reto": "¡El fuego ha vuelto! Para llegar a Nevra, primero yo.",
+	"reto": "¡Volvió el fuego! Para llegar a Nevra, primero yo.",
 	"vencido": "Tus dinos aguantan el frío. Bien.",
 	"despues": "Nevra te espera en el círculo de hielo.",
 	"gana": "El hielo no perdona. Vuelve cuando estés listo.",
@@ -48,11 +48,11 @@ const GUERRERA: Array = [&"entrenador_colmillo_guerrera", [[&"mamuthus", 7], [&"
 }]
 ## Nevra, líder 1 (Hielo): Mamuthus 7 y su as, Criolophus 9 (personajes.md).
 const NEVRA: Array = [&"lider_nevra_vencida", [[&"mamuthus", 7], [&"criolophus", 9]], {
-	"reto": "Aquí, sobre el hielo, no hay dónde esconderse. ¡Lucha!",
+	"reto": "Aquí, sobre el hielo, no hay dónde esconderse. ¡Pelea!",
 	"ultimo": "Criolophus… enséñale el frío de verdad.",
 	"vencido": "Fuerte como el hielo… y sin romperte. Pasa.",
 	"despues": "El glaciar te espera. Al otro lado está el bosque.",
-	"gana": "Sin romperte, he dicho. Vuelve cuando el hielo no te asuste.",
+	"gana": "Sin romperte, te dije. Vuelve cuando el hielo no te asuste.",
 }]
 const NOMBRE_NEVRA: String = "Nevra"
 

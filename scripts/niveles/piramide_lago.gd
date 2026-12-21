@@ -30,7 +30,7 @@ const GUARDIANES: Array = [
 	[&"guardian_piramide_4", [[&"stygiferro", 28], [&"entherror", 29]], {
 		"reto": ["Soy la última piedra del camino.", "Si me vences, verás al que protege esta casa."],
 		"ultimo": "¡Entherror! ¡Por la pirámide!",
-		"vencido": "…Pasa. Te lo has ganado.",
+		"vencido": "…Pasa. Te lo ganaste.",
 		"gana": "Bájalo todo y vuelve a subir. Así se aprende.",
 		"despues": "Arriba, delante del templo. No le des la espalda.",
 	}],
@@ -42,7 +42,7 @@ const ESCALINATA: Rect2i = Rect2i(14, 6, 2, 8)
 
 const BANDERA_LEYENDA: StringName = &"leyenda_tonalli_oida"
 const LEYENDA: Array = [
-	"…Has cruzado el lago. Siéntate un momento.",
+	"…Cruzaste el lago. Siéntate un momento.",
 	"Cuando los humanos huían, nadie los protegía.",
 	"Un gran simio se puso delante de la lava.",
 	"Le construimos esta casa de piedra para darle las gracias.",

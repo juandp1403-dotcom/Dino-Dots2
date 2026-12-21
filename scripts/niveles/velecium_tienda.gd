@@ -24,7 +24,7 @@ const TEXTOS_DINOS: Array[String] = [
 const TEXTO_RECIBE_DINORECORDER: String = "¡Recibiste la DINORECORDER!"
 const TEXTOS_DINORECORDER: Array[String] = [
 	"Cada dino que veas se dibuja solo en una hoja, a lápiz, como si lo hubieras dibujado tú.",
-	"Para tener todos sus datos tendrás que capturarlo.",
+	"Para tener todos sus datos te toca atraparlo.",
 	"En la mesa hay tres redes, cada una con un dino dentro. Escoge solo uno.",
 ]
 const TEXTO_SE_UNE: String = "¡%s se une a ti!"
@@ -37,7 +37,7 @@ const TEXTO_RIVAL_ELIGE: String = "%s se quedó con %s."
 const TEXTO_RIVAL_RETA: String = "Bien, %s. Ya tenemos un dino. ¿Lo probamos?"
 const TEXTOS_TUTORIAL: Array[String] = [
 	"Este es tu primer combate.",
-	"LUCHAR: tu dino usa uno de sus ataques. Cada ataque tiene PA: las veces que lo puedes usar.",
+	"PELEAR: tu dino usa uno de sus ataques. Cada ataque tiene PA: las veces que lo puedes usar.",
 	"DINOS: cambias de dino, pero gastas el turno.",
 	"MOCHILA: tus objetos. Una Poción cura 20 PS.",
 ]
@@ -49,8 +49,8 @@ const TEXTOS_DESPUES: Array[String] = [
 ]
 const TEXTO_RECIBE_POCIONES: String = "¡Recibiste 3 POCIONES!"
 const TEXTOS_DESPEDIDA: Array[String] = [
-	"Recuerden: no los dejen debilitar.",
-	"Suerte, chicos…",
+	"Recuerden: no los dejen sin fuerzas.",
+	"Suerte, chinos…",
 ]
 const TEXTOS_RIVAL_SE_VA: Array[String] = [
 	"Bueno, a comerme el mundo. Adiós, %s.",
@@ -63,7 +63,7 @@ const POCIONES_DEL_PROFESOR: int = 3
 ## se parte en 5 tramos; cada tramo tiene su comentario (el último, uno más si está completa).
 const TEXTO_EVALUA: String = "A ver esa Dinorecorder, %s… Llevas %d de %d dinos."
 const TEXTOS_TRAMOS: Array[String] = [
-	"Apenas empiezas. Sal a la hierba alta: cada dino que veas se dibuja solo.",
+	"Apenas empiezas. Sal al pasto alto: cada dino que veas se dibuja solo.",
 	"Vas bien. Fíjate en los mapas: cada zona esconde dinos que no salen en otras.",
 	"¡La mitad del camino! Prueba en el agua y de noche… y no olvides los corrales.",
 	"Esto ya es trabajo de investigador. Pocos han visto tantos dinos juntos.",
@@ -83,7 +83,7 @@ const TEXTOS_RIVAL_OYE_GRITO: Array[String] = [
 ]
 const RUTA_RIVAL_GRITO: Array[Vector2i] = [Vector2i.UP, Vector2i.UP]
 const RUTA_RIVAL_GRITO_SALIDA: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN]
-const TEXTO_COMPLETA: String = "…¿Todos? ¿De verdad? ¡Has completado la Dinorecorder! Gracias, de corazón."
+const TEXTO_COMPLETA: String = "…¿Todos? ¿De verdad? ¡Completaste la Dinorecorder! Gracias, de corazón."
 
 ## Tras perder en las dunas, el tipo raro vuelve a Velecium y se queda junto al profesor.
 ## Enseña los ataques que aprende el dino elegido o su línea evolutiva.
@@ -314,7 +314,7 @@ static func ensenar(npc: Npc, dino: DinoInstancia, mov: Movimiento) -> bool:
 	var olvidado: String = dino.ataques[olvidar].nombre.to_upper()
 	dino.reemplazar_ataque(olvidar, mov)
 	Sonido.efecto(&"subir_nivel")
-	await Dialogo.decir(["1, 2 y… ¡listo!", "%s olvidó %s." % [nombre, olvidado], "Y… ¡%s aprendió %s!" % [nombre, ataque]])
+	await Dialogo.decir(["A ver, a ver… ¡listo!", "%s olvidó %s." % [nombre, olvidado], "¡Y ahora %s sabe %s!" % [nombre, ataque]])
 	return true
 
 

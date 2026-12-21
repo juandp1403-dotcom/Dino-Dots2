@@ -23,6 +23,10 @@ func ejecutar() -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 8
 	_estado.nueva_partida(_estado.PERSONAJE_HOMBRE, "M".repeat(_estado.LARGO_MAX_NOMBRE), rng)
+	comprobar(_estado.con_genero("Hola, {pelaíto|pelaíta}. {un}") == "Hola, pelaíto. {un}", "Al chico se le habla como chico")
+	_estado.personaje = _estado.PERSONAJE_MUJER
+	comprobar(_estado.con_genero("¿Qué necesitas, {mijo|mija}?") == "¿Qué necesitas, mija?", "Y a la chica, como chica")
+	_estado.personaje = _estado.PERSONAJE_HOMBRE
 	_estado.poner_bandera(_estado.BANDERA_BOLSA_ABIERTA)
 	_estado.monedas = 99999
 	for id: StringName in Objetos.ORDEN:

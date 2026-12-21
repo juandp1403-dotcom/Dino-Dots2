@@ -458,7 +458,7 @@ func _prueba_ira_del_rey() -> void:
 	comprobar(motor.calcular_dano(motor.jugador, motor.rival, ira, 1.0) > motor.calcular_dano(motor.jugador, motor.rival, normal, 1.0),
 			"Hace más daño que un ataque de Dragón resistido")
 	_atacar(motor, 0)
-	comprobar(not _hay("No es muy eficaz"), "Sin el mensaje 'No es muy eficaz…'")
+	comprobar(not _hay("Casi ni lo sintió"), "Sin el mensaje 'Casi ni lo sintió…'")
 
 
 func _prueba_serenata() -> void:

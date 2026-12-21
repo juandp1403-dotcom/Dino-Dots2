@@ -17,17 +17,17 @@ const GUERRERA: Array = [&"entrenador_bosque_guerrera", [[&"saberbeast", 10], [&
 	"despues": "Olmo lleva tres días en la hamaca. Es su récord.",
 	"gana": "Las hojas caen despacio. Tú también.",
 }]
-const TEXTO_GUERREROS_SIESTA: String = "Olmo duerme la siesta. Hay pelea en los huertos… luego, tranqui."
+const TEXTO_GUERREROS_SIESTA: String = "Olmo duerme la siesta. Hay pelea en los huertos… luego, fresco."
 ## Olmo, líder 2 (mundo.md 4.1): Parasiphon 10, Estegostrius 11 y su as, Brontopress 12.
 const OLMO: Array = [&"lider_olmo_vencido", [[&"parasiphon", 10], [&"estegostrius", 11], [&"brontopress", 12]], {
-	"reto": "Venga. Pero sin prisas, ¿eh?",
+	"reto": "Dale. Pero sin prisa, ¿eh?",
 	"vencido": "Así se hace: sin prisa, pero sin parar.",
 	"despues": "Sin prisa, pero sin parar. Eso ya lo sabes.",
-	"gana": "Tranqui. La próxima vez, respira antes.",
+	"gana": "Fresco. La próxima vez, respira antes.",
 }]
 const NOMBRE_OLMO: String = "Olmo"
 const BANDERA_TROFEO: StringName = &"trofeo_hoja_roble"
-const TEXTO_OLMO_HUERTOS: String = "Mmm… hay pelea en los huertos. Luego luchamos, tranqui."
+const TEXTO_OLMO_HUERTOS: String = "Mmm… hay pelea en los huertos. Luego peleamos, fresco."
 const TEXTO_OLMO_GUERREROS: String = "Mmm… primero mis guerreros. No hay prisa."
 const TEXTO_OLMO_LLEGAS: String = "¿Calmaste a Bellota? Eso no lo consigue nadie."
 const TEXTO_OLMO_SEMILLA: String = "Los de arriba y los de abajo… siempre igual. La Semilla no es de nadie. Es del bosque."

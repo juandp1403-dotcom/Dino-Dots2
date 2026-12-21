@@ -49,16 +49,16 @@ const DISTANCIA_EMBESTIDA: float = 6.0
 const SEGUNDOS_EMBESTIDA: float = 0.08
 const SEGUNDOS_DEBILITADO: float = 0.35
 const SEGUNDOS_FUNDIDO: float = 0.3
-const ACCIONES: PackedStringArray = ["LUCHAR", "DINOS", "MOCHILA"]
-const ACCIONES_SALVAJE: PackedStringArray = ["LUCHAR", "DINOS", "MOCHILA", "HUIR"]
+const ACCIONES: PackedStringArray = ["PELEAR", "DINOS", "MOCHILA"]
+const ACCIONES_SALVAJE: PackedStringArray = ["PELEAR", "DINOS", "MOCHILA", "HUIR"]
 enum Accion { LUCHAR, DINOS, MOCHILA, HUIR }
 const OPCIONES_DINO_COMBATE: PackedStringArray = ["CAMBIAR", "DATOS", "VOLVER"]
 const TEXTO_ELEGIR_DINO: String = "Elige un dino."
-const TEXTO_CAMBIO_OBLIGADO: String = "¿Qué dino enviarás a luchar?"
+const TEXTO_CAMBIO_OBLIGADO: String = "¿Qué dino enviarás a pelear?"
 const TEXTO_ELEGIR_OBJETIVO: String = "¿En qué dino usarás %s?"
-const TEXTO_YA_LUCHA: String = "¡%s ya está luchando!"
-const TEXTO_SIN_FUERZAS: String = "¡%s no tiene fuerzas para luchar!"
-const TEXTO_SIN_EFECTO: String = "No tendrá ningún efecto."
+const TEXTO_YA_LUCHA: String = "¡%s ya está peleando!"
+const TEXTO_SIN_FUERZAS: String = "¡%s no tiene fuerzas para pelear!"
+const TEXTO_SIN_EFECTO: String = "Eso no le hace nada."
 const TEXTO_SIN_SITIO: String = "Tu equipo y los corrales de Rufina están llenos: no cabe ni un dino más."
 const TEXTO_ATRAPADO: String = "¡%s está atrapado y no puede volver!"
 ## Lo que dice la etiqueta de estado de cada recuadro (y su color).
@@ -103,7 +103,7 @@ const PIEZAS_GOLPE: Dictionary[String, Array] = {
 const SEGUNDOS_RETRATO: float = 0.3
 ## Un golpe que quita esta parte de los PS suena más fuerte.
 const PARTE_GOLPE_FUERTE: float = 0.35
-const TEXTO_MOTE: String = "¿Quieres ponerle un mote a %s?"
+const TEXTO_MOTE: String = "¿Le pones un nombre a %s?"
 const SI_NO: PackedStringArray = ["SÍ", "NO"]
 const TEXTO_AL_CORRAL: String = "Tu equipo está lleno: %s se fue al corral de Rufina."
 const TEXTO_SE_UNE: String = "¡%s se une a tu equipo!"
@@ -391,7 +391,7 @@ func _elegir_accion_jugador() -> Dictionary:
 	if not forzada.is_empty():
 		return forzada
 	while true:
-		caja_texto.fijar("¿Qué hará %s?" % motor.jugador.etiqueta, ANCHO_TEXTO_CON_MENU)
+		caja_texto.fijar("¿Y ahora qué, %s?" % motor.jugador.etiqueta, ANCHO_TEXTO_CON_MENU)
 		panel_acciones.visible = true
 		var eleccion: int = await menu_acciones.elegir()
 		panel_acciones.visible = false
@@ -866,7 +866,7 @@ func _guardar_capturado(dino: DinoInstancia) -> void:
 		fondo_teclado.size = Vector2(240, 160)
 		capa.add_child(fondo_teclado)
 		var teclado: TecladoNombre = TecladoNombre.new()
-		teclado.titulo = "Mote de %s:" % dino.especie.nombre
+		teclado.titulo = "Nombre de %s:" % dino.especie.nombre
 		teclado.position = Vector2(18, 7)
 		capa.add_child(teclado)
 		var mote: String = (await teclado.escribir("", null)).strip_edges()

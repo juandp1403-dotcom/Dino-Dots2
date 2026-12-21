@@ -86,7 +86,7 @@ func paginar(texto: String, ancho: float, quien: String = "") -> Array[String]:
 	var fuente: Font = _etiqueta.get_theme_font("font")
 	var tam: int = _etiqueta.get_theme_font_size("font_size")
 	var lineas: Array[String] = []
-	for parrafo: String in texto.split("\n"):
+	for parrafo: String in EstadoJuego.con_genero(texto).split("\n"):
 		var actual: String = _inicio_linea(lineas.size(), quien)
 		for palabra: String in parrafo.split(" ", false):
 			var prueba: String = palabra if actual.is_empty() else actual + " " + palabra

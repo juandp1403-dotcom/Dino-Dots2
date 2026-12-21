@@ -6,30 +6,30 @@ extends NivelHondo
 ## Komodo y Megalania).
 
 const RECOLECTORA: Array = [&"entrenador_encantado_recolectora", [[&"lambeaurorus", 27], [&"komodo", 26]], {
-	"reto": "¡Shh! Que lo despiertas. …Bueno, ya que estás aquí, luchemos bajito.",
+	"reto": "¡Shh! Que lo despiertas. …Bueno, ya que estás aquí, peleemos bajito.",
 	"ultimo": "¡Komodo, muerde sin hacer ruido!",
 	"vencido": "Ganaste. Pero sin gritar, ¿eh?",
-	"despues": "Las setas azules solo brillan donde él ha pisado.",
+	"despues": "Los hongos azules solo brillan donde él ha pisado.",
 	"gana": "Silencio. El bosque te está mirando.",
 }]
 const RECOLECTOR: Array = [&"entrenador_encantado_recolector", [[&"diploquake", 27], [&"mirambique", 27]], {
-	"reto": "Mi cesta está casi llena. ¡Una última pelea y me voy!",
+	"reto": "Mi canasta está casi llena. ¡Una última pelea y me voy!",
 	"ultimo": "¡Mirambique, échale chispas!",
-	"vencido": "Se me cayeron todas las setas. …Ya las recogeré.",
+	"vencido": "Se me cayeron todos los hongos. …Ya los recojo.",
 	"despues": "Dicen que la bestia del claro es el lomo de todo el bosque. Por eso aquí todo crece tan rápido.",
-	"gana": "Ja. Una seta más para la cesta.",
+	"gana": "Ja. Un hongo más para la canasta.",
 }]
 const RECOLECTORA_SAVIA: Array = [&"entrenador_encantado_savia", [[&"komodo", 27], [&"lambeaurorus", 28], [&"diploquake", 28]], {
 	"reto": ["Vengo por la savia morada del claro.", "Cura casi todo… y quema si la tocas mal. ¡Como yo!"],
 	"ultimo": "¡Diploquake, que tiemble el suelo!",
-	"vencido": "Vaya. Me has dejado sin savia y sin ganas.",
+	"vencido": "Uy. Me dejaste sin savia y sin ganas.",
 	"despues": "No toques la savia con las manos. Muerde.",
 	"gana": "¿Ves? Quema.",
 }]
 
 const BANDERA_LEYENDA: StringName = &"leyenda_musgo_oida"
 const LEYENDA: Array = [
-	"…Has subido por el río. El bosque te dejó pasar.",
+	"…Subiste por el río. El bosque te dejó pasar.",
 	"Después de la ceniza no quedó ni una hoja.",
 	"Una bestia enorme caminó sobre el polvo… y a cada paso brotaba algo.",
 	"El bosque es su lomo. Por eso está vivo.",
@@ -47,7 +47,7 @@ const PRESENTACION: Array = [
 	"Cuando respira, la hierba de alrededor se mueve con ella.",
 ]
 const TEXTO_VACIO: String = "El claro está vacío. Donde dormía, la hierba ha crecido el doble."
-const TEXTO_CHOZA: String = "La choza de Madre Musgo: ramas trenzadas y un tejado de musgo vivo. Huele a lluvia."
+const TEXTO_CHOZA: String = "La choza de Madre Musgo: ramas trenzadas y un techo de musgo vivo. Huele a lluvia."
 
 @onready var musgo: Npc = $Entidades/Musgo
 var silvatherium: Legendario

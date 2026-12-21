@@ -5,12 +5,12 @@ extends NivelDD2
 
 const TEXTO_ANTES: String = "Buenos días. El profesor Farmsworth te espera en su tienda grande, junto a la hoguera."
 const TEXTOS_MAPA_CHICO: Array[String] = [
-	"Vaya, sí que estás entusiasmado.",
+	"Uy, sí que estás entusiasmado.",
 	"Toma, mi campeón.",
 	"Con esto sabrás en qué parte del mundo estás. Cuídalo.",
 ]
 const TEXTOS_MAPA_CHICA: Array[String] = [
-	"Vaya, sí que estás entusiasmada.",
+	"Uy, sí que estás entusiasmada.",
 	"Toma, mi campeona.",
 	"Con esto sabrás en qué parte del mundo estás. Cuídalo.",
 ]
@@ -24,7 +24,7 @@ const CASILLA_FOGATA: Vector2 = Vector2(10, 5)
 ## Postgame: el mundo es libre; los líderes esperan revancha y Sekita, si ganó, sigue en la cima.
 const TEXTOS_POSTGAME: Array[String] = ["Me gusta cómo te queda la ropa de Espejismo. Pareces de allí.",
 		"Dicen que los líderes andan buscándote. Que quieren la revancha… con todo.",
-		"Ve, pero vuelve a cenar. Descansa un poco antes."]
+		"Ve, pero vuelve a comer. Descansa un poco antes."]
 
 @onready var madre: Npc = $Entidades/Madre
 

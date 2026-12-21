@@ -29,10 +29,10 @@ static func ofrecer(dino: DinoInstancia, mov: Movimiento) -> int:
 				var olvidado: String = dino.ataques[indice].nombre.to_upper()
 				dino.reemplazar_ataque(indice, mov)
 				Sonido.efecto(&"subir_nivel")
-				await Dialogo.decir(["1, 2 y… ¡listo!", "%s olvidó %s." % [nombre, olvidado],
-						"Y… ¡%s aprendió %s!" % [nombre, ataque]])
+				await Dialogo.decir(["A ver, a ver… ¡listo!", "%s olvidó %s." % [nombre, olvidado],
+						"¡Y ahora %s sabe %s!" % [nombre, ataque]])
 				return indice
-		if await Dialogo.preguntar("¿Dejar de aprender %s?" % ataque, OPCIONES_SI_NO, false) == 0:
+		if await Dialogo.preguntar("¿Entonces no aprende %s?" % ataque, OPCIONES_SI_NO, false) == 0:
 			await Dialogo.decir("%s no aprendió %s." % [nombre, ataque])
 			return -1
 		ver = true

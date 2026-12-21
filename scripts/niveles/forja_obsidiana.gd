@@ -7,13 +7,13 @@ extends NivelDesierto
 ## obsidiana, y la tribu entrega el último de los iniciales que el jugador no tiene. Más allá, los Campos de Ceniza.
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
-const PRESENTACION_RUFINA: String = "¡Criatura, qué calor! Aquí hasta las piedras sudan. Pasa, que te curo a los dinos."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "¡Ay, {mijo|mija}, qué calor! Aquí hasta las piedras sudan. Pasa, que te curo a los dinos."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Agua fresca del cántaro y un paño mojado en la frente…",
 	"¡Listo! Fríos como el hierro recién templado.",
 ]
-const TEXTO_RUFINA_ADIOS: String = "No toques nada que brille rojo, criatura. Aquí lo que brilla, quema."
+const TEXTO_RUFINA_ADIOS: String = "No toques nada que brille rojo, {pelaíto|pelaíta}. Aquí lo que brilla, quema."
 const PRESENTACION_HARRY: String = "¡Que los huesos te guíen! Aquí venden martillos; yo vendo todo lo demás."
 const TEXTO_HARRY_PREGUNTA: String = "¿Qué te llevas?"
 const TEXTO_HARRY_ADIOS: String = "Que los huesos te guíen… y que el hollín no te pinte la cara como a ellos."
@@ -71,7 +71,7 @@ const TEXTOS_HERRERO_FRIO: Array[String] = [
 	"Sin dinos de Fuego, los hornos no arden. Y sin hornos, esto es una cueva con martillos.",
 	"Los Buitres se los llevaron al cañón. Nadie aquí sabe pelear contra tantos.",
 ]
-const TEXTOS_HERRERO_FUEGO: Array[String] = ["El fuego ha vuelto. ¿Fuiste tú? …Hm. Gracias. Supongo."]
+const TEXTOS_HERRERO_FUEGO: Array[String] = ["Volvió el fuego. ¿Fuiste tú? …Hm. Gracias. Supongo."]
 const TEXTOS_HERRERO_LUEGO: Array[String] = ["El metal se trabaja caliente. Las personas, también. Hasta Óxido."]
 const BANDERA_HERRERO: StringName = &"forja_herrero_gracias"
 
@@ -94,19 +94,19 @@ const GUERRERA: Array = [&"entrenador_forja_guerrera", [[&"stygiferro", 25], [&"
 	"ultimo": "¡Carnivex! ¡Que se note que el fuego volvió!",
 	"vencido": "Golpeas como un martillo pilón.",
 	"despues": "Óxido te espera junto al yunque.",
-	"gana": "Templado y afilado. Así se lucha.",
+	"gana": "Templado y afilado. Así se pelea.",
 }]
 ## Óxido, líder 7 (Metal), mellizo de Ocre (personajes.md).
 const OXIDO: Array = [&"lider_oxido_vencido",
 		[[&"stygiferro", 25], [&"xiphaudax", 25], [&"tormentoboa", 26], [&"ankylomaza", 26], [&"argelenken", 27]], {
-	"reto": "Mis hornos arden otra vez. No me gusta deber nada. Vamos a dejarlo en paz: lucha conmigo.",
+	"reto": "Mis hornos arden otra vez. No me gusta deber nada. Vamos a dejarlo en paz: pelea conmigo.",
 	"ultimo": "¡Argelenken! ¡Como el hierro al rojo!",
 	"vencido": "Ni el hierro se dobla así. Bien.",
 	"despues": "Ni el hierro se dobla así. Bien.",
 	"gana": "Vuelve cuando seas más duro.",
 }]
 const NOMBRE_OXIDO: String = "Óxido"
-const TEXTO_OXIDO_FRIO: String = "Los Buitres se llevaron mis dinos de Fuego. Sin hornos no hay Forja. Y sin Forja, yo no lucho."
+const TEXTO_OXIDO_FRIO: String = "Los Buitres se llevaron mis dinos de Fuego. Sin hornos no hay Forja. Y sin Forja, yo no peleo."
 const TEXTO_OXIDO_GUERREROS: String = "Primero, mis guerreros. Si no puedes con ellos, no me hagas perder el tiempo."
 const TEXTO_OXIDO_LUEGO: String = "Un martillo sirve para construir o para romper. Tú decides."
 ## El trofeo y la Red metálica (escena 7).
@@ -153,7 +153,7 @@ const TEXTO_SALIDA_ESTE: String = "Más allá de la Forja, el cielo se vuelve gr
 const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(15, 6): "El yunque de Óxido, negro y gastado en el centro de tanto golpe.",
 	Vector2i(14, 6): "El yunque de Óxido, negro y gastado en el centro de tanto golpe.",
-	Vector2i(17, 11): "Un pozo de piedra. El agua está tan lejos que el cubo tarda en sonar.",
+	Vector2i(17, 11): "Un pozo de piedra. El agua está tan lejos que el balde tarda en sonar.",
 	Vector2i(17, 15): "Un carro cargado de piedras blancas. Mineral para los hornos.",
 	Vector2i(11, 9): "Martillos, tenazas y limas colgados en orden. Ninguno brilla: los usan todos los días.",
 	Vector2i(4, 6): "Una cortina de cuero tapa la entrada de una casa-cueva. Dentro se oye a alguien roncar.",

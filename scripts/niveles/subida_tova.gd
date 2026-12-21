@@ -12,7 +12,7 @@ const GUARDIAN_1: Array = [&"tova_guardian_1", [[&"dracobeast", 28], [&"pyrobeas
 	"ultimo": "¡Pyrobeast, que arda el camino!",
 	"vencido": "Pasa. Pero no digas que no te avisé.",
 	"despues": "Más arriba el suelo quema a través de las sandalias. Pisa donde pisan los demás.",
-	"gana": "Baja y piénsatelo. Tova no tiene prisa.",
+	"gana": "Baja y piénsalo bien. Tova no tiene prisa.",
 }]
 const GUARDIAN_2: Array = [&"tova_guardian_2", [[&"arctodus", 28], [&"angusurus", 29]], {
 	"reto": "¿Oyes eso? Es Tova respirando. Y ahora me vas a oír a mí.",

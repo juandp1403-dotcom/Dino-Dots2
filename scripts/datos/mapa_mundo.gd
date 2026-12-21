@@ -49,7 +49,7 @@ const LUGARES: Dictionary[StringName, Dictionary] = {
 		"texto": "Un pueblo colgado de la roca, con cuevas detrás. Una liana baja al bosque hondo."},
 	&"risco_cima": {"nombre": "Lo alto del Risco", "tipo": Tipo.RUTA, "region": "Ladera", "pos": Vector2i(196, 20),
 		"escenas": ["risco_cima"],
-		"texto": "La cima, donde vuelan las plumas. Allí lucha Aira."},
+		"texto": "La cima, donde vuelan las plumas. Allí pelea Aira."},
 	&"bosque_hondo": {"nombre": "Bosque Hondo", "tipo": Tipo.RUTA, "region": "Bosque", "pos": Vector2i(181, 78),
 		"escenas": ["bosque_hondo_1", "bosque_hondo_2"],
 		"texto": "Selva cerrada y niebla. Al fondo, el río baja hacia el puerto."},

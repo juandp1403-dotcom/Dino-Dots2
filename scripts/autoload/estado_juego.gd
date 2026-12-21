@@ -216,6 +216,22 @@ func personaje_visible() -> String:
 	return personaje
 
 
+## Los textos que cambian según con quién se habla: "{pelaíto|pelaíta}" → "pelaíta" si se juega con la chica.
+func con_genero(texto: String) -> String:
+	if not texto.contains("|"):
+		return texto
+	var partes: PackedStringArray = texto.split("{")
+	var salida: String = partes[0]
+	for i: int in range(1, partes.size()):
+		var fin: int = partes[i].find("}")
+		var formas: PackedStringArray = partes[i].left(fin).split("|")
+		if fin < 0 or formas.size() != 2:
+			salida += "{" + partes[i]
+			continue
+		salida += formas[1 if personaje_visible() == PERSONAJE_MUJER else 0] + partes[i].substr(fin + 1)
+	return salida
+
+
 func nombre_visible() -> String:
 	return nombre_jugador
 

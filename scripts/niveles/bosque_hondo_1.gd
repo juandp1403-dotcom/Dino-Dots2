@@ -5,7 +5,7 @@ extends NivelHondo
 ## camino que baja de la ladera y el Cazador junto al camino que baja hacia la niebla.
 
 const EXPLORADOR: Array = [&"entrenador_hondo_explorador", [[&"brontopress", 13], [&"voltardilla", 12]], {
-	"reto": "¡Alto! Llevo tres días mapeando este bosque. Tú no estabas en el mapa. ¡Lucha!",
+	"reto": "¡Alto! Llevo tres días mapeando este bosque. Tú no estabas en el mapa. ¡Pelea!",
 	"ultimo": "¡Voltardilla, ilumina esto, que no veo nada!",
 	"vencido": "Apuntado: \"forastero, muy fuerte\". Con dibujito.",
 	"despues": "Por aquí abajo hay un río que se mete en una niebla. Mi mapa ahí dice: \"ni idea\".",
@@ -13,7 +13,7 @@ const EXPLORADOR: Array = [&"entrenador_hondo_explorador", [[&"brontopress", 13]
 }]
 const CAZADOR: Array = [&"entrenador_hondo_cazador", [[&"saberbeast", 13]], {
 	"reto": "Shh… Aquí abajo se caza en silencio. Pero contigo voy a hacer una excepción.",
-	"vencido": "Has hecho más ruido que una manada de Parasiphon. Y aun así ganaste.",
+	"vencido": "Hiciste más ruido que una manada de Parasiphon. Y aun así ganaste.",
 	"despues": "Los Uthabite se esconden en los helechos más hondos. Hay que tener paciencia.",
 	"gana": "Silencio y paciencia. Te faltan las dos.",
 }]

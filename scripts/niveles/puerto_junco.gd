@@ -7,8 +7,8 @@ extends NivelRio
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
-const PRESENTACION_RUFINA: String = "¡Agua clara, criatura! Aquí me tienes, con falda de juncos. Siéntate, que tus dinos vienen empapados."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "¡Agua clara, {mi chino|mi china}! Aquí me tienes, con falda de juncos. Siéntate, que tus dinos vienen empapados."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Un poco de agua del río, unas hierbas…",
 	"¡Listo! Como recién pescados.",
@@ -35,18 +35,18 @@ const PESCADOR: Array = [&"entrenador_puerto_pescador", [[&"dunkletipus", 14], [
 	"reto": ["¡Agua clara, forastero! …Ah, se responde \"¡Y corriente!\". Ya aprenderás.",
 		"Hoy no pica nada. ¡A ver si picas tú!"],
 	"ultimo": "¡Los Dunkletipus no sueltan lo que muerden!",
-	"vencido": "¡Y corriente! …¿Ves? Ya lo has aprendido.",
+	"vencido": "¡Y corriente! …¿Ves? Ya lo aprendiste.",
 	"despues": "Esos tambores espantan a los peces. Tres días sin sacar nada. ¡Tres!",
 	"gana": "Hoy pesqué algo, por fin.",
 }]
 const NINA: Array = [&"entrenador_puerto_nina", [[&"manglespino", 15]], {
-	"reto": "¡Agua clara! ¿Sabes nadar? ¡Yo sí, desde que nací! ¡Y luchar también!",
+	"reto": "¡Agua clara! ¿Sabes nadar? ¡Yo sí, desde que nací! ¡Y pelear también!",
 	"vencido": "¡Uy! Casi me caigo de la balsa.",
 	"despues": "Salto de balsa en balsa hasta el final del muelle. ¡Y nunca me he caído! Bueno, una vez.",
 	"gana": "¡Te gané! ¡Ahora tienes que saltar a la balsa!",
 }]
 const TEXTO_VENDEDORA: String = "¡Agua clara! Hoy no hay pescado. Esos tambores llevan tres días sin parar."
-const TEXTO_VENDEDORA_DESPUES: String = "La cesta vacía pesa más que la llena, ¿sabes? Pesa de pena."
+const TEXTO_VENDEDORA_DESPUES: String = "La canasta vacía pesa más que la llena, ¿sabes? Pesa de pena."
 
 ## Llegada: el pueblo y, a lo lejos, los tambores (una sola vez).
 const BANDERA_LLEGADA: StringName = &"puerto_tambores_oidos"
@@ -63,8 +63,8 @@ const OTROS_RIVAL: Dictionary[StringName, Array] = {
 	&"trice": [[&"criolophus", 14], [&"pterocatcher", 15]],
 }
 const TEXTOS_RETO_RIVAL: Array[String] = [
-	"¡Ey, ey, ey! ¿Has oído ese escándalo? ¡Seguro que es una fiesta!",
-	"Pero primero… ¡a ver quién ha crecido más!",
+	"¡Ey, ey, ey! ¿Oíste ese escándalo? ¡Seguro que es una fiesta!",
+	"Pero primero… ¡a ver quién creció más!",
 ]
 const TEXTO_RIVAL_PIERDE: String = "¡Otra vez! ¿Qué le das de comer a tus dinos?"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Mi equipo está que arde."

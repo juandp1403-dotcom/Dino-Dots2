@@ -6,14 +6,14 @@ extends NivelLadera
 
 ## Entrenadores (mundo.md 9): [bandera, equipo, textos].
 const PASTOR: Array = [&"entrenador_risco_pastor", [[&"minmetal", 12], [&"brontopress", 12]], {
-	"reto": "Se me han escapado las cabras otra vez. ¿Las has espantado tú? ¡Pues lucha!",
+	"reto": "Se me volaron las cabras otra vez. ¿Las espantaste tú? ¡Pues pelea!",
 	"ultimo": "¡Brontopress, embiste como una cabra!",
 	"vencido": "Ni mis cabras saltan tan rápido.",
-	"despues": "Arriba, las Terrazas lo han llenado todo de coles. Hasta los nidos.",
+	"despues": "Arriba, las Terrazas lo llenaron todo de coles. Hasta los nidos.",
 	"gana": "Hay que tener pies de cabra para subir aquí.",
 }]
 const VIGIA: Array = [&"entrenador_risco_vigia", [[&"pterocatcher", 12]], {
-	"reto": "¡Alto! Desde aquí lo veo todo. Y a ti te he visto llegar.",
+	"reto": "¡Alto! Desde aquí lo veo todo. Y a ti te vi llegar.",
 	"vencido": "Vuelas bajo… pero vuelas.",
 	"despues": "Esa montaña… nadie ha subido a la cima. Bueno, nadie que haya bajado.",
 	"gana": "Desde aquí arriba todo se ve pequeño. Tú también.",

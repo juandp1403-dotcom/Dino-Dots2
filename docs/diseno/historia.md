@@ -55,7 +55,7 @@ El reparto de dinos, los pueblos y el mapa propuestos están en `mundo.md`.
 La historia empieza en el **Pueblo Velecium**, en la montaña. El jugador sale de su cueva y un **tipo raro** le habla:
 
 > **Tipo raro:** ¡Venga, tonto! *(o "tonta", según lo que haya elegido el jugador)* ¿A que hasta ahora sales?
-> **Tipo raro:** Jajajaja, yo ya tengo 3 dinos. Espabila.
+> **Tipo raro:** Jajajaja, yo ya tengo 3 dinos. Ponte las pilas.
 > **Tipo raro:** Ve a buscar al profesor Farmsworth, él te enseñará lo que necesitas.
 
 **El pueblo:**
@@ -98,8 +98,8 @@ Empieza la **batalla inicial**. Durante el combate se explica cómo funcionan la
 > **Profesor Farmsworth:** Estos dinos son poderosos, no un juego.
 > **Profesor Farmsworth:** Aprovéchenlos y disfruten del nuevo mundo.
 > *(El profesor les da **3 Pociones**.)*
-> **Profesor Farmsworth:** Recuerden: no los dejen debilitar.
-> **Profesor Farmsworth:** Suerte, chicos…
+> **Profesor Farmsworth:** Recuerden: no los dejen sin fuerzas.
+> **Profesor Farmsworth:** Suerte, chinos…
 
 Salen del laboratorio. El rival dice:
 
@@ -112,7 +112,7 @@ Al salir de la tienda, el pueblo está más frío de lo normal. Es el hilo que l
 > **Vecina tejedora:** Se llevaron la leña otra vez. Esta noche toca frío.
 **La primera vez que el jugador vuelve a casa con su dino** ✅, la madre lo deja descansar (cura al equipo) y le dice:
 
-> **Madre:** Vaya, sí que estás entusiasmado.
+> **Madre:** Uy, sí que estás entusiasmado.
 > **Madre:** Toma, mi campeón. *(O "mi campeona", si el jugador es chica.)*
 > *(Le da al jugador el **Mapa** ✅.)*
 > **Madre:** Con esto sabrás en qué parte del mundo estás. Cuídalo.
@@ -133,7 +133,7 @@ Es un alto en el camino, no un pueblo. Hay dos tiendas de campaña ✅:
 - **Roja y blanca:** dentro, junto a una hoguera, está **Rufina, la curandera** ✅.
 - **Verde y blanca:** **Harry, el hechicero**, que vende objetos ✅.
 
-> **Rufina:** Siéntate junto al fuego, criatura. Tus dinos estarán como nuevos.
+> **Rufina:** Siéntate junto al fuego, mijo. Tus dinos estarán como nuevos.
 > **Rufina:** Me encontrarás en cada pueblo. Bueno… o yo a ti.
 > **Harry:** Pociones, redes, remedios… lo que pide el camino.
 > **Cazadora de paso:** Los Tizones van hacia el barranco. Siempre huelen a humo.
@@ -148,16 +148,16 @@ Un barranco con una columna de humo negro. Es la guarida de **los Tizones**, que
 > **Brasa:** ¡Si tenemos todo el fuego, nadie nos dejará fuera!
 > *(Combate. ✅ Antes de sacar a su último dino, Brasa entra en la pantalla de combate y habla:)*
 > **Brasa:** ¡¿Qué?! ¡Mi hoguera no se apaga así como así!
-> **Brasa:** ¡Criolophus! …Ya sé que eres de hielo. ¡Pero lucha igual!
+> **Brasa:** ¡Criolophus! …Ya sé que eres de hielo. ¡Pero pelea igual!
 > *(Brasa sale y entra Criolophus. Sigue el combate.)*
 > **Brasa:** …¿Compartir? Nadie nos enseñó eso.
-> **Brasa:** Tomad. Llevadla al campamento. *(Le da al jugador la **Leña de la tribu**, un objeto clave.)*
+> **Brasa:** Tengan. Llévenla al campamento. *(Le da al jugador la **Leña de la tribu**, un objeto clave.)*
 
 ### Escena 8 · Campamento Colmillo Blanco (mapa 4) 🟡
 El campamento de la tribu del Hielo, alrededor de un lago congelado. La hoguera está apagada y la gente tirita.
 
 **Si el jugador llega sin la leña:**
-> **Niña de la tribu:** Sin hoguera, Nevra no lucha. Primero la tribu.
+> **Niña de la tribu:** Sin hoguera, Nevra no pelea. Primero la tribu.
 > **Nevra:** Sin fuego no hay combate.
 
 **Con la leña:**
@@ -187,7 +187,7 @@ Antes de Nevra luchan 2 **guerreros de la tribu**. Después, el combate contra e
 A la salida de la cueva, como había dicho ("Nos veremos después del primer líder" ✅):
 
 > **Rival:** ¡Ey, ey, ey! ¿Tú también pasaste a Nevra? Bueeeeeno.
-> **Rival:** A ver quién ha crecido más.
+> **Rival:** A ver quién creció más.
 > *(Combate.)*
 > 🟡 **Rival** *(si pierde)*: Bueeeeeno. Mi dino tenía frío. Eso no cuenta, ¿eh? No cuenta.
 > ✅ **Rival** *(gane o pierda, el autor)*: Bueeeeeno. ¿Sabes qué? Ya me cansé de la nieve. Me voy a explorar el mundo entero. ¡Seguro que hay cosas increíbles por ahí! El bosque es solo el principio. ¡Nos vemos!
@@ -203,7 +203,7 @@ Fin del capítulo 1. Empieza el **primer nudo**: el bosque y la ladera.
 > ✅ Lo pidió el autor:
 > - **3 mapas:** 2 pueblos y un bosque para salir a la siguiente zona.
 > - **Los habitantes** son tranquilos y algo despreocupados.
-> - **La banda no es malvada.** Tiene mala fama por sus peleas constantes entre ellos por cultivar (aquí el cultivo de comida es vital), y lucha contra cualquiera que amenace su tesoro.
+> - **La banda no es malvada.** Tiene mala fama por sus peleas constantes entre ellos por cultivar (aquí el cultivo de comida es vital), y pelea contra cualquiera que amenace su tesoro.
 >
 > 🟡 La historia es una propuesta. Los diálogos son cortos, de una a tres frases.
 
@@ -222,12 +222,12 @@ El jugador sale del Paso del Glaciar. La nieve se acaba de golpe y empieza un bo
 - Hamacas por todas partes.
 - Huertos en cada claro.
 
-> **Vecino en la hamaca:** Bienvenido, forastero… Tranqui, aquí nadie corre.
+> **Vecino en la hamaca:** Bienvenido, forastero… Fresco, aquí nadie corre.
 > **Vecino en la hamaca:** Bueno, nadie menos los Semilleros.
 
 Un NPC comenta que el rival ya pasó por allí:
 
-> **Niña con un Parasiphon:** Pasó un chico gritando "¡Ey, ey, ey!". Se comió tres tomates y se fue.
+> **Niña con un Parasiphon:** Pasó un chino gritando "¡Ey, ey, ey!". Se comió tres tomates y se fue.
 > *(Si el jugador es chico: "una chica gritando…".)*
 
 ### Escena 2 · Las Raíces
@@ -244,7 +244,7 @@ Su jefa, **Bellota**, sale de entre las tomateras:
 > **Bellota:** ¡Ni se te ocurra pisar mi huerto!
 > **Bellota:** ¡Brontopress! ¡Siéntate encima si hace falta!
 > *(Bellota sale y entra Brontopress. Sigue el combate.)*
-> **Bellota:** …Vale, no eres de las Terrazas. Eres un forastero que pega fuerte.
+> **Bellota:** …Bueno, no eres de las Terrazas. Eres un forastero que pega fuerte.
 > **Bellota:** La Semilla ya no está. Se la llevaron arriba, "para que le dé el sol".
 > **Bellota:** Si la ves… no. Mejor no la toques. Es nuestra. Bueno, de todos. Bueno… ya me entiendes.
 
@@ -252,11 +252,11 @@ Su jefa, **Bellota**, sale de entre las tomateras:
 En lo alto del **Gran Árbol**, en una hamaca, dormita **Olmo**, el jefe de la tribu del Bosque.
 
 **Si el jugador sube antes de vencer a las Raíces:**
-> **Olmo:** Mmm… hay pelea en los huertos. Luego luchamos, tranqui.
+> **Olmo:** Mmm… hay pelea en los huertos. Luego peleamos, fresco.
 
 **Después de las Raíces:**
 > **Olmo:** ¿Calmaste a Bellota? Eso no lo consigue nadie.
-> **Olmo:** Venga. Pero sin prisas, ¿eh?
+> **Olmo:** Dale. Pero sin prisa, ¿eh?
 
 Antes de Olmo luchan **2 guerreros de la tribu**. Después, el combate.
 
@@ -277,7 +277,7 @@ Desde allí se ve por primera vez **la montaña de la cima helada** (la del lege
 
 Las **Terrazas** han llenado de huertos en escalera hasta las repisas de los nidos. Los voladores de la tribu ya no tienen dónde posarse y la líder no acepta combates.
 
-> **Niño con plumas:** Los Pterocatcher no pueden aterrizar. ¡Han plantado coles en su nido!
+> **Niño con plumas:** Los Pterocatcher no pueden aterrizar. ¡Plantaron coles en su nido!
 
 ### Escena 5 · Las Terrazas
 En la terraza más alta, rodeada de bancales, brilla la **Semilla Madre**: grande como una roca, verde y con vetas doradas. La guarda **Terrón**, el jefe de las Terrazas.
@@ -300,7 +300,7 @@ En ese momento llega **Bellota**, que ha subido siguiendo al jugador:
 > **Terrón:** Con agua de abajo… y sol de arriba.
 > **Bellota:** Juntos.
 > **Terrón:** Juntos. *(Pausa.)* Pero yo cavo.
-> **Bellota:** Ni hablar, cavo yo.
+> **Bellota:** Ni de riesgos, cavo yo.
 
 Las Terrazas retiran los huertos de los nidos y los voladores vuelven a las repisas.
 
@@ -373,7 +373,7 @@ A lo lejos, río abajo, se oyen **tambores**.
 
 En el muelle espera el **rival** (3.ª batalla):
 
-> **Rival:** ¡Ey, ey, ey! ¿Has oído ese escándalo? ¡Seguro que es una fiesta!
+> **Rival:** ¡Ey, ey, ey! ¿Oíste ese escándalo? ¡Seguro que es una fiesta!
 > *(Combate.)*
 > ✅ **Rival:** Oye, dando vueltas por el mundo descubrí algo. Hace muchísimos años el mundo cayó en el caos por culpa de un tipo… Sukita. Senita. Algo así. ¡Qué loco! ¿No?
 > **Rival:** Bueeeeeno. Voy a ver qué es ese escándalo. ¡Adiós!
@@ -394,7 +394,7 @@ Donde se juntan tres ríos hay una aldea de casas sobre pilotes unidas por pasar
 La plataforma está tomada: **los Estruendo** han montado encima un escenario con tambores enormes, conchas colgando y banderas de colores. De orilla a orilla han tendido redes.
 
 > **Niño de la aldea:** ¡Agua clara! …Bueno, no tan clara. No pasa ni un pez.
-> **Caudal** *(el líder, desde la pasarela)*: ¡Agua clara! Me han quitado hasta la plataforma. Así no se puede luchar.
+> **Caudal** *(el líder, desde la pasarela)*: ¡Agua clara! Me quitaron hasta la plataforma. Así no se puede pelear.
 
 Para llegar al escenario hay que vencer a los miembros:
 
@@ -402,14 +402,14 @@ Para llegar al escenario hay que vencer a los miembros:
 > *(Combate.)*
 > **Cascabel:** ¡Tú no sales en el cartel!
 > *(Combate.)*
-> **Bombo:** ¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!! ¿Vienes a vernos? ¿No? ¡¡PUES A LUCHAR!!
+> **Bombo:** ¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!! ¿Vienes a vernos? ¿No? ¡¡PUES A PELEAR!!
 > *(Combate. ✅ Antes de sacar a su último dino, Bombo entra en la pantalla de combate y habla:)*
 > **Bombo:** ¡¡ESTO ES EL GRAN FINAL!!
 > **Bombo:** ¡¡REDOBLE DE TAMBOR!! *(Toca un redoble.)* ¡¡ICTIOREY!!
 > *(Bombo sale y entra Ictiorey. Sigue el combate.)*
 > **Bombo:** …Nadie nos escuchaba. Si no hacemos ruido, no existimos.
 > **Bombo:** Las redes eran para el banquete. Para que viniera mucha gente.
-> **Bombo:** …Vale, las quitamos. ¡Pero la próxima fiesta será MÁS GRANDE! ¡Al pantano, Estruendo!
+> **Bombo:** …Bueno, las quitamos. ¡Pero la próxima fiesta será MÁS GRANDE! ¡Al pantano, Estruendo!
 
 Los Estruendo se van remando río abajo, tocando. Los peces vuelven y Caudal recupera la plataforma.
 
@@ -452,18 +452,18 @@ El jugador sigue la luz del escenario. Los Estruendo tienen **miembros nuevos**:
 > **Bombo:** ¡¡QUE SE APAGUEN LAS LUCES!!
 > **Bombo:** …No, espera, que no se apaguen. ¡¡FERROBOA, AL ESCENARIO!!
 > *(Bombo sale y entra Ferroboa. Sigue el combate.)*
-> **Bombo:** …El escenario brilla. Pero no ha venido nadie.
+> **Bombo:** …El escenario brilla. Pero no vino nadie.
 > **Bombo:** Claro. Si nos llevamos la luz… nadie encuentra el camino hasta nosotros.
 > **Bombo:** ¡¡Estruendo!! ¡Los hongos, a los caminos! ¡Que venga TODO el pantano!
 
 Los Estruendo replantan los hongos por los caminos y el pantano se ilumina de verde y azul.
 
 ### Escena 6 · Centella, la líder 5 (Eléctrico)
-> **Centella:** ¡Agua clara! Ya se ve. Y aquí, cuando hay tormenta… se lucha.
+> **Centella:** ¡Agua clara! Ya se ve. Y aquí, cuando hay tormenta… se pelea.
 
 Antes de Centella luchan **2 guerreros de la tribu**. Después, el combate, con relámpagos de fondo.
 
-> **Centella** *(al perder)*: ¡Y corriente! Has caído como un rayo.
+> **Centella** *(al perder)*: ¡Y corriente! Caíste como un rayo.
 > **Centella:** Más allá del pantano, el agua se acaba. Empieza la arena.
 > *(Le da al jugador el **Rayo de ámbar**, el trofeo de la tribu 🟡.)*
 > 🟡 **Centella:** ¿Oyes eso? La piedrita zumba. Y con las otras, zumba más. Yo sé de ritmos… y ese no me gusta.
@@ -486,7 +486,7 @@ Fin del capítulo 3. Sigue el **tercer nudo**: los desiertos.
 > - **La gente es más ruda y desconfiada.**
 > - **La banda está acostumbrada a lo peor.** No solo roba el recurso que busca: también **roba los dinos de la gente**, para que nadie pueda defenderse de sus abusos.
 > - Hay **un NPC que regala una Red de hueso** y **otro que regala una Megapoción**.
-> - **Otro NPC habla del juego anterior:** cómo el protagonista de Dino-dots 1 luchó, pero cayó ante Sekita.
+> - **Otro NPC habla del juego anterior:** cómo el protagonista de Dino-dots 1 peleó, pero cayó ante Sekita.
 > - **El líder no es uno: son dos, unos mellizos.**
 >
 > 🟡 La historia es una propuesta. Los mellizos son los líderes 6 y 7, uno en cada pueblo. Los diálogos son cortos; aquí, además, secos.
@@ -525,19 +525,19 @@ Un pueblo de tiendas color arena alrededor de un oasis, bajo las costillas de un
 > **Tipo raro** *(al perder)*: Ey, ey, ey, ey…
 > **Tipo raro:** Pero si tú eras el tonto… *(o "la tonta")*
 > **Tipo raro:** ¿O el tonto seré yo?
-> **Tipo raro:** Espabila, pringao… *(o "pringada")*
+> **Tipo raro:** Avíspate, bobo… *(o "pringada")*
 
 ✅ Se va a atrapar dinos. 🟡 No vuelve a luchar, pero en los volcanes algún NPC lo ha visto pasar persiguiendo uno («Un chico con gorro de pieles se metió a una poza detrás de un dino. Vestido.»).
 
 > **Aguadora:** El agua ya no llega. Y quien se queja, se queda sin dino.
-> **Ocre** *(la líder, junto al agua que queda)*: No lucho con forasteros. Y menos ahora. Mi tribu no tiene ni agua ni dinos.
+> **Ocre** *(la líder, junto al agua que queda)*: No peleo con forasteros. Y menos ahora. Mi tribu no tiene ni agua ni dinos.
 
 Junto a las costillas del esqueleto está la **Abuela Arena**, que dibuja en el suelo mientras cuenta:
 
 > **Abuela Arena:** Siéntate. Te cuento lo que pasó antes de todo.
 > **Abuela Arena:** Hace miles de años, un muchacho de un prado lejano subió a la cima de un volcán con sus dinos.
 > **Abuela Arena:** Arriba lo esperaba Sekita, un sabio que quería ser dueño del mundo. Tenía dos bestias que no eran dinos.
-> **Abuela Arena:** El muchacho luchó con todo lo que tenía… y cayó.
+> **Abuela Arena:** El muchacho peleó con todo lo que tenía… y cayó.
 > **Abuela Arena:** Sekita le quitó su bestia. Y con ella, rompió el mundo.
 > **Abuela Arena:** *(Borra el dibujo con la mano.)* Por eso aquí no confiamos en nadie. El último que confió… perdió.
 
@@ -561,7 +561,7 @@ Con el agua de vuelta, la **Aguadora** se acerca:
 > **Aguadora:** Tú nos devolviste el agua. Aquí el agua vale más que el oro.
 > *(Le da al jugador una **Megapoción** ✅.)*
 
-> **Ocre:** …Has hecho lo que no hizo nadie. Te debo un combate.
+> **Ocre:** …Hiciste lo que no hizo nadie. Te debo un combate.
 
 Antes de Ocre luchan **2 guerreros de la tribu**. Después, el combate.
 
@@ -608,8 +608,8 @@ Las jaulas se abren y los dinos salen corriendo hacia sus dueños. La Cazadora d
 ### Escena 6 · La Forja de Obsidiana (mapa 4)
 A la salida del cañón empieza la roca negra. La **Forja** es un pueblo excavado en obsidiana, con hornos enormes. **Los hornos están fríos**: los Buitres se llevaron a los dinos de Fuego que los mantenían encendidos. Ahora, liberados, vuelven a sus sitios y los hornos se encienden uno a uno.
 
-> **Herrero:** El fuego ha vuelto. ¿Fuiste tú? …Hm. Gracias. Supongo.
-> **Óxido** *(el líder, junto al horno más grande)*: Mis hornos arden otra vez. No me gusta deber nada. Vamos a dejarlo en paz: lucha conmigo.
+> **Herrero:** Volvió el fuego. ¿Fuiste tú? …Hm. Gracias. Supongo.
+> **Óxido** *(el líder, junto al horno más grande)*: Mis hornos arden otra vez. No me gusta deber nada. Vamos a dejarlo en paz: pelea conmigo.
 
 Antes de Óxido luchan **2 guerreros de la tribu**. Después, el combate.
 
@@ -661,15 +661,15 @@ A la salida de la Forja, la tierra se vuelve gris. Llueve ceniza fina, hay fumar
 
 Los entrenadores van con poca ropa y la piel brillante de aceite.
 
-> **Bañista:** ¡Uf, qué calor! ¿Vienes a las termas? Yo voy tres veces al día. ¿A que no me echas más de veinte años?
-> **Excursionista:** Dicen que las termas te quitan diez años. Yo llevo dos semanas y ya parezco un niño. …¿No?
+> **Bañista:** ¡Uf, qué calor! ¿Vienes a las termas? Yo voy tres veces al día. ¿Cierto que no me pones más de veinte años?
+> **Excursionista:** Dicen que las termas te quitan diez años. Yo llevo dos semanas y ya parezco un pelaíto. …¿No?
 
 ### Escena 2 · Las Termas del Vapor (mapa 2)
 Un pueblo-balneario de pozas humeantes escalonadas en la ladera. Casi no hay tiendas cerradas: todo son **toldos** y **hamacas** entre las pozas.
 - **Rufina** cura bajo un toldo rojo y blanco.
 - **Harry** vende bajo uno verde y blanco, abanicándose.
 
-> **Rufina:** Uf, criatura, aquí ni la hoguera hace falta. Ven, que te curo a la sombra.
+> **Rufina:** Uf, mijo, aquí ni la hoguera hace falta. Ven, que te curo a la sombra.
 > **Harry:** Pociones, redes… y crema para el sol. No, eso no lo vendo. Todavía.
 
 **Las pozas están cerradas.** Los **Vapores** han tapado las fuentes con piedras y toallas, y solo la **Gran Terma**, la de arriba, echa vapor: es la suya.
@@ -679,7 +679,7 @@ Un pueblo-balneario de pozas humeantes escalonadas en la ladera. Casi no hay tie
 
 Tomando el sol en una hamaca está **Lumbre**, la líder del Fuego:
 
-> **Lumbre:** ¿Luchar? ¿Sin mi baño de la mañana? Ni hablar. No estoy presentable.
+> **Lumbre:** ¿Pelear? ¿Sin mi baño de la mañana? Ni de riesgos. No estoy presentable.
 > **Lumbre:** Si me devuelves mis termas… te espero en Ciudad Ceniza.
 
 En una poza de barro caliente, junto al camino, está **Greda**, la que cambia dinos por dinos de Tierra (ver `mundo.md`, 12.1):
@@ -692,7 +692,7 @@ Para subir a la Gran Terma hay que vencer a los Vapores, que se relajan en el ag
 
 > **Toalla:** ¡Eh! ¡Ni se te ocurra salpicar! Llevo cuatro horas en remojo.
 > *(Combate.)*
-> **Rodaja:** ¿Tú sabes lo que cuesta estar así de guapo? ¡Pues esto!
+> **Rodaja:** ¿Tú sabes lo que cuesta estar así de churro? ¡Pues esto!
 > *(Combate.)*
 > **Bruma:** Esta agua es nuestra. Si la comparten… se gasta. Y nosotros envejecemos.
 > *(Combate. ✅ Antes de sacar a su último dino, Bruma entra en la pantalla de combate y habla:)*
@@ -716,7 +716,7 @@ Un camino que sube entre columnas de vapor. Las fumarolas lanzan corrientes de a
 Arriba de todo, junto a la fumarola más grande, está **Céfira**, la domadora del viento:
 
 > **Céfira:** ¿Ves cómo suben? El aire caliente los lleva. Solo hay que dejarse llevar.
-> **Céfira:** Ya sabes volar, ¿eh? A ver si sabes luchar en el aire.
+> **Céfira:** Ya sabes volar, ¿eh? A ver si sabes pelear en el aire.
 > *(Combate opcional.)*
 > **Céfira:** No mires abajo. O sí, que es bonito. Toma, para el camino.
 > *(Le da al jugador una **Raíz vigorosa** ✅.)*
@@ -728,12 +728,12 @@ La ciudad más grande del viaje:
 - Hamacas en cada azotea y pozas termales en las plazas.
 - Al fondo, enorme y humeando, **Tova**.
 
-> **Joven presumido:** ¿Te gusta mi pintura? Es ceniza con aceite. Lo último.
+> **Joven presumido:** ¿Te gusta mi pintura? Es ceniza con aceite. La última moda.
 > **Abuelo en la hamaca:** Yo no me baño. Por eso tengo esta cara de sabio.
 
 A la entrada del templo de Lumbre espera el **rival** (5.ª batalla):
 
-> **Rival:** ¡Ey, ey, ey! Qué calor, ¿no? Me he bañado cinco veces. ¿Me ves más fuerte?
+> **Rival:** ¡Ey, ey, ey! Qué calor, ¿no? Me bañé cinco veces. ¿Me ves más fuerte?
 > *(Combate.)*
 > ✅ **Rival:** Oye… ya tengo mucho de la historia. Y es algo triste. Resulta que hubo un héroe, pero… cayó ante Sekita, y Sekita hundió al mundo en el caos. … Después de que Arctodus lo enfrentó empezó el invierno, y humanos y dinos evolucionamos para adaptarnos. … Y entre esos cambios surgió algo impresionante: los LEGENDARIOS. Viven escondidos en esta tierra: en templos, montes, bosques… ¡Qué loco! Quiero ver uno, jajajaja.
 > **Rival:** Bueeeeeno. Esa Lumbre es dura. ¡Suerte! *(Después se va de la ciudad: sigue explorando.)*
@@ -747,11 +747,11 @@ El templo de Lumbre es una terraza abierta sobre un río de lava.
 
 Antes de Lumbre luchan **2 guerreros de la tribu**. Después, el combate, el más difícil hasta ahora.
 
-> **Lumbre** *(al perder)*: Me has hecho sudar. Y eso, en mí, es mucho decir.
+> **Lumbre** *(al perder)*: Me hiciste sudar. Y eso, en mí, es mucho decir.
 > **Lumbre:** Te ganaste esto. Y te lo digo radiante.
 > *(Le da al jugador la **Brasa eterna**, el trofeo de la tribu 🟡, el último.)*
 > 🟡 *(Las ocho piedritas de la mochila se encienden a la vez, solo un instante.)*
-> 🟡 **Lumbre:** ¿Lo has visto? Ocho. Nadie había juntado las ocho, nunca. Ojalá sepas lo que llevas.
+> 🟡 **Lumbre:** ¿Viste? Ocho. Nadie había juntado las ocho, nunca. Ojalá sepas lo que llevas.
 > **Lumbre:** Tova se está despertando. Si vas a subir… sube con todo.
 > 🟡 *(Sale con el jugador a la terraza y señala al cielo.)*
 > 🟡 **Lumbre:** ¿Y eso? Humo en nubecitas… y viene del norte, de la tundra. Alguien te está llamando.
@@ -808,7 +808,7 @@ Fin del capítulo 5.
 
 En la entrada espera el **rival** (6.ª y última batalla):
 
-> **Rival:** ¡Ey, ey, ey! ¿Tú también lo has oído? ¡Dicen que arriba hay un fantasma!
+> **Rival:** ¡Ey, ey, ey! ¿Tú también lo oíste? ¡Dicen que arriba hay un fantasma!
 > **Rival:** Antes de subir… una más. La última. Con todo.
 > *(Combate: 6 dinos, as de nivel 30.)*
 > **Rival:** Bueeeeeno. Sube tú. Yo me quedo aquí… cuidando la entrada. No porque me dé miedo, ¿eh?
@@ -854,7 +854,7 @@ En la entrada espera el **rival** (6.ª y última batalla):
 
 > *(La luz de las gemas se junta en el centro. Aparece una silueta transparente que tiembla, como el aire sobre la lava.)*
 > **Sekita:** Vaya, vaya, vaya…
-> **Sekita:** Miles de años esperando… y llega un crío con un dino. Qué poético.
+> **Sekita:** Miles de años esperando… y llega un pelaíto con un dino. Qué poético.
 > 🟡 **Sekita:** *(mira los premios que flotan)* Y además me traes las llaves. Qué amable.
 
 ✅ El profesor Sekita, con ayuda de sus dinos, dejó **parte de su energía** guardada para presenciar este nuevo mundo. La aparición habla del pasado, de cómo lo logró todo, de la derrota del protagonista y del caos 🟡:
@@ -894,7 +894,7 @@ El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparen
 
 🟡 Diálogo con la madre:
 
-> **Madre:** Has vuelto. Y con más dinos de los que caben en la cueva.
+> **Madre:** Volviste. Y con más dinos de los que caben en la cueva.
 > **Madre:** Cuéntamelo todo. Despacio. Tenemos toda la noche.
 
 ✅ **Pantalla final al perder** (pixel art):
@@ -915,7 +915,7 @@ El equipo exacto está en `mundo.md`, sección 13. Los dinos aparecen transparen
 > **Sekita:** Wow, parece que fue ayer cuando…
 > **Sekita:** …cuando liberé el caos en esta tierra.
 > **Sekita:** Parece que del caos nace el orden…
-> **Sekita:** Curioso, cuanto menos…
+> **Sekita:** Curioso, la verdad…
 > *(Te mira.)*
 > **Sekita:** Aún eres joven. Aprovecha tu vida.
 > **Sekita:** Y no persigas un sueño que te mata…

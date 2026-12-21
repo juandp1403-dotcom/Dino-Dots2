@@ -15,12 +15,12 @@ const COSAS_CARPA_BOSQUE: Array = [
 	[Vector2i(4, 5), "Una cama de hojas y musgo. Huele a bosque."],
 	[Vector2i(11, 5), "Frascos de hierbas y semillas, cada uno con su dibujito para no confundirlos."],
 	[Vector2i(10, 6), "El caldero de Rufina. Huele a sopa de raíces."],
-	[Vector2i(9, 3), "Una cesta de bayas y setas recién cogidas."],
+	[Vector2i(9, 3), "Una canasta de bayas y hongos recién recogidos."],
 ]
 const COSAS_ALMACEN: Array = [
 	[Vector2i(4, 5), "Una hamaca de lianas. Harry dice que colgado duerme mejor."],
 	[Vector2i(10, 5), "Ámbar y frascos de Harry. Mejor no tocar la mercancía."],
-	[Vector2i(9, 3), "Una cesta de fruta del bosque."],
+	[Vector2i(9, 3), "Una canasta de fruta del bosque."],
 	[Vector2i(10, 4), "Una vasija llena de semillas para vender."],
 ]
 const COSAS_CARPA_RISCO: Array = [
@@ -36,14 +36,14 @@ const COSAS_CUEVA: Array = [
 ]
 const COSAS_CUEVA_PLUMERA: Array = [
 	[Vector2i(4, 4), "Una cama grande y dos chiquitas. Hay un pajarito de madera."],
-	[Vector2i(10, 5), "Plumas, flechas y un cesto lleno de plumas de colores."],
+	[Vector2i(10, 5), "Plumas, flechas y un canasto lleno de plumas de colores."],
 	[Vector2i(9, 3), "Un nido con huevos. Mejor no tocarlos."],
 ]
 const COSAS_CARPA_RIO: Array = [
 	[Vector2i(5, 5), "Esteras de juncos con mantas rojas. Se oye el río por debajo del piso."],
 	[Vector2i(10, 4), "Un mortero, hierbas secas y conchas llenas de ungüento."],
 	[Vector2i(7, 2), "Una ventana redonda. Por ella se ve pasar el río, despacito."],
-	[Vector2i(12, 6), "Cestas de raíces y hierbas de la orilla."],
+	[Vector2i(12, 6), "Canastas de raíces y hierbas de la orilla."],
 ]
 const COSAS_CABANA_REMO: Array = [
 	[Vector2i(10, 5), "Una canoa a medio tallar. Huele a madera fresca."],
@@ -59,7 +59,7 @@ const COSAS_TIENDA_DESIERTO: Array = [
 const COSAS_ALMACEN_DESIERTO: Array = [
 	[Vector2i(7, 4), "Frascos de colores, calabazas y redes. Harry lo tiene todo contado."],
 	[Vector2i(2, 3), "Cajas de madera con el sello de Harry. Pesan como si dentro hubiera piedras."],
-	[Vector2i(11, 6), "Una cesta de dátiles secos. Mejor no tocar la mercancía."],
+	[Vector2i(11, 6), "Una canasta de dátiles secos. Mejor no tocar la mercancía."],
 ]
 ## Por escena: [cosas, casilla del regalo, objeto, bandera, es paquete, luz del fuego (px, o ZERO)].
 const CASAS: Dictionary = {

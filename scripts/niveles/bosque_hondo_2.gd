@@ -13,11 +13,11 @@ const NINA: Array = [&"entrenador_hondo_nina", [[&"veloraz", 14]], {
 	"gana": "¡Gané! ¡Gané! Voy a contárselo a todo el bosque.",
 }]
 const RECOLECTORA: Array = [&"entrenador_hondo_recolectora", [[&"parasiphon", 12], [&"parasiphon", 12]], {
-	"reto": "Vengo por setas y me encuentro un forastero. Tendré que luchar por la cesta.",
+	"reto": "Vengo por hongos y me encuentro un forastero. Tendré que pelear por la canasta.",
 	"ultimo": "Toca la trompeta, Parasiphon. ¡Que nos oigan!",
-	"vencido": "Bueno, las setas no se van a ir a ningún lado.",
+	"vencido": "Bueno, los hongos no se van a ir a ningún lado.",
 	"despues": "Detrás de la niebla dicen que hay un bosque que camina. Nadie entra. Nadie sale.",
-	"gana": "Las setas buenas son para quien gana.",
+	"gana": "Los hongos buenos son para quien gana.",
 }]
 const TEXTO_NIEBLA: String = "Una niebla blanca y espesa tapa el río. No se ve nada al otro lado… y algo cruje, muy lejos."
 ## La niebla del dibujo (bosque_hondo_2.png), en píxeles del juego: encima, jirones que se mueven despacio.
@@ -27,7 +27,7 @@ const BANDERA_SANTUARIOS: StringName = &"santuarios_abiertos"
 const RUTA_ABIERTO: String = "res://assets/sprites/mapas/bosque_hondo_2_abierto.png"
 ## Con niebla, el agua desde esta columna es muro: no se entra en la niebla.
 const COLUMNA_NIEBLA: int = 24
-const TEXTO_ABIERTO: String = "La niebla se ha levantado. El río sigue entre raíces enormes, hacia un bosque que brilla."
+const TEXTO_ABIERTO: String = "La niebla se levantó. El río sigue entre raíces enormes, hacia un bosque que brilla."
 ## Un cartel junto al camino, donde se baja hacia la orilla del río.
 const CASILLA_CARTEL: Vector2i = Vector2i(15, 17)
 const TEXTO_CARTEL_NIEBLA: String = "Este: orilla del río. Más allá, la niebla del Bosque encantado: nadie pasa."

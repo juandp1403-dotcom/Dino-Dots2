@@ -80,7 +80,7 @@ func _prueba_cambio_por_teclado(juego_rng: RandomNumberGenerator) -> void:
 	_estado.agregar_objeto(Objetos.POCION, 1)
 	var rival: DinoInstancia = _dino_con(&"mamuthus", [_mov_preciso(&"embestida")], 10)
 	_abrir([rival], {"modo_ia": IaRival.MODO_LIDER}, juego_rng)
-	comprobar(_pantalla.menu_acciones.get("_opciones") == PackedStringArray(["LUCHAR", "DINOS", "MOCHILA"]),
+	comprobar(_pantalla.menu_acciones.get("_opciones") == PackedStringArray(["PELEAR", "DINOS", "MOCHILA"]),
 		"Las acciones son LUCHAR, DINOS y MOCHILA (sin HUIR)")
 	await _hasta(func() -> bool: return _pantalla.menu_acciones.activo)
 	comprobar(_pantalla.puntos_jugador.estados() == ([true, true] as Array[bool]) and _pantalla.puntos_rival.estados() == ([true] as Array[bool]),
@@ -95,7 +95,7 @@ func _prueba_cambio_por_teclado(juego_rng: RandomNumberGenerator) -> void:
 	await _tocar(&"aceptar")
 	await _hasta(func() -> bool: return _equipo().submenu != null and _equipo().submenu.activo)
 	await _tocar(&"aceptar")
-	await _hasta(func() -> bool: return _pantalla.caja_texto._etiqueta.text.begins_with("¡Adelante"))
+	await _hasta(func() -> bool: return _pantalla.caja_texto._etiqueta.text.begins_with("¡Dale"))
 	comprobar(_pantalla.nombre_jugador.text == "MOZZA" and _pantalla.ps_jugador.text == "%d/%d" % [mozza.ps_max(), mozza.ps_max()],
 		"Con \"¡Adelante!\" se ve el dino con los PS que tenía al salir (%s)" % _pantalla.ps_jugador.text)
 	await _hasta(func() -> bool: return _pantalla.menu_acciones.activo)

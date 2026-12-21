@@ -26,7 +26,7 @@ const SALIDA_RIVAL: Vector2i = Vector2i(14, 0)
 
 const TEXTOS_RETO: Array[String] = [
 	"¡Ey, ey, ey! ¿Tú también pasaste a Nevra? Bueeeeeno.",
-	"A ver quién ha crecido más.",
+	"A ver quién creció más.",
 ]
 const TEXTO_RIVAL_PIERDE: String = "¿Qué? ¡Pero si entrené todo el camino!"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Yo crecí más."

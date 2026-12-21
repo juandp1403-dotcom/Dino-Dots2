@@ -6,7 +6,7 @@ extends NivelCumbre
 
 const BANDERA_LEYENDA: StringName = &"leyenda_nevisca_oida"
 const LEYENDA: Array = [
-	"…Ah. Alguien ha subido.",
+	"…Ah. Alguien subió.",
 	"Cuando Tova escupió el fuego… el frío vino después.",
 	"Un rey de los tiranos se subió a la montaña.",
 	"Se tragó el último invierno… para que no volviera.",

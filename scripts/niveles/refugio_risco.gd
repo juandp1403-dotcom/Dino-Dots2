@@ -7,14 +7,14 @@ extends NivelLadera
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
-const PRESENTACION_RUFINA: String = "Aquí arriba el aire es fino, criatura. Siéntate, que tus dinos respiren."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "Aquí arriba el aire es finito, {mi chino|mi china}. Siéntate, que tus dinos respiren."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Lana caliente, un caldo de hierbas…",
 	"¡Listo! Con el viento de aquí, se recuperan volando.",
 ]
 const TEXTO_RUFINA_ADIOS: String = "Cuidado con el borde, que aquí sopla fuerte."
-const PRESENTACION_HARRY: String = "¡Hasta aquí he subido la mercancía! A lomos de Brontopress, eso sí."
+const PRESENTACION_HARRY: String = "¡Hasta aquí subí la mercancía! A lomos de Brontopress, eso sí."
 const TEXTO_HARRY_PREGUNTA: String = "¿Qué te llevas?"
 const TEXTO_HARRY_ADIOS: String = "¡Que el viento te empuje cuesta arriba!"
 ## objetos.md, la tienda de Harry antes del 3.er líder (lo que ya existe en el juego).
@@ -30,8 +30,8 @@ const ARTICULOS_HARRY: Array[Dictionary] = [
 
 ## Bandera de risco_cima.gd: las Terrazas y las Raíces ya plantan la Semilla juntas y los nidos están libres.
 const BANDERA_SEMILLA_JUNTOS: StringName = &"semilla_juntos"
-const TEXTO_NINO_NIDOS: String = "Los Pterocatcher no pueden aterrizar. ¡Han plantado coles en su nido!"
-const TEXTO_NINO_LIBRES: String = "¡Han quitado las coles! ¡Los Pterocatcher ya vuelven a sus nidos!"
+const TEXTO_NINO_NIDOS: String = "Los Pterocatcher no pueden aterrizar. ¡Plantaron coles en su nido!"
+const TEXTO_NINO_LIBRES: String = "¡Quitaron las coles! ¡Los Pterocatcher ya vuelven a sus nidos!"
 const TEXTOS_TEJEDORA: Array[String] = [
 	"Los puentes de cuerda los tejo yo. Aguantan hasta a un Mamuthus… creo.",
 	"Aira dice que para volar primero hay que saber caer. Yo prefiero mis cuerdas.",

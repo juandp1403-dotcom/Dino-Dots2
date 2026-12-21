@@ -367,7 +367,7 @@ func luchar_entrenador(npc: Npc, bandera: StringName, equipo: Array, textos: Dic
 	else:
 		await npc.mostrar_emote(&"!", 0.6)
 	jugador.ponerse_en_guardia()
-	await npc.decir(textos.get("reto", "¡Vamos a luchar!"))
+	await npc.decir(textos.get("reto", "¡Vamos a pelear!"))
 	var rivales: Array[DinoInstancia] = []
 	for par: Array in equipo:
 		rivales.append(EstadoJuego.crear_dino(par[0], par[1]))

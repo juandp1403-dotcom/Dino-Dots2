@@ -131,7 +131,7 @@ static func es_clave(id: StringName) -> bool:
 
 ## Lo que se dice si se intenta usar un objeto clave desde la mochila.
 static func texto_al_usar(id: StringName) -> String:
-	return DATOS[id].get("al_usar", "Ahora no es momento de usar eso.")
+	return DATOS[id].get("al_usar", "Ahora no. Guárdalo para después.")
 
 
 static func es_red(id: StringName) -> bool:

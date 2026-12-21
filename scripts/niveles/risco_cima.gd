@@ -14,8 +14,8 @@ const TERRAZA_HOMBRE: Array = [&"entrenador_terraza_hombre", [[&"brontopress", 1
 }]
 const TERRAZA_MUJER: Array = [&"entrenador_terraza_mujer", [[&"minmetal", 12]], {
 	"reto": "¿Vienes por la Semilla? ¡Aquí arriba le da el sol!",
-	"vencido": "…Vale. Quizá no te mandan las Raíces.",
-	"despues": "Hemos plantado hasta en los nidos. Los del Cielo están que trinan.",
+	"vencido": "…Bueno. De pronto no te mandan las Raíces.",
+	"despues": "Plantamos hasta en los nidos. Los del Cielo están que echan humo.",
 	"gana": "¡Las Terrazas no se mueven!",
 }]
 ## Terrón, jefe de las Terrazas (historia.md, escena 5): Minmetal 13 y su as, SaberBeast 14.
@@ -35,10 +35,10 @@ const DIALOGO_JUNTOS: Array[Array] = [
 	["T", "Con agua de abajo… y sol de arriba."],
 	["B", "Juntos."],
 	["T", "Juntos. Pero yo cavo."],
-	["B", "Ni hablar, cavo yo."],
+	["B", "Ni de riesgos, cavo yo."],
 ]
 const TEXTO_NIDOS_LIBRES: String = "Las Terrazas quitan los huertos de los nidos. ¡Los voladores vuelven a las repisas!"
-const TEXTO_BELLOTA_DESPUES: String = "Ni hablar, cavo yo. ¡Y no se hable más!"
+const TEXTO_BELLOTA_DESPUES: String = "Ni de riesgos, cavo yo. ¡Y no se hable más!"
 const BANDERA_SEMILLA_JUNTOS: StringName = &"semilla_juntos"
 ## Por dónde sube Bellota: de la escalera (abajo a la izquierda) entre los bancales hasta quedar al lado de Terrón.
 const INICIO_BELLOTA: Vector2i = Vector2i(6, 18)
@@ -51,13 +51,13 @@ const CASILLA_BELLOTA: Vector2i = Vector2i(9, 5)
 ## Guerreros de la tribu del Cielo: [bandera, equipo, textos].
 const GUERRERO: Array = [&"entrenador_cielo_guerrero", [[&"pterocatcher", 13]], {
 	"reto": "Para llegar a Aira hay que saber volar. O caer con estilo.",
-	"vencido": "Has aterrizado bien.",
+	"vencido": "Aterrizaste bien.",
 	"despues": "Aira está en la repisa. Ni se te ocurra asomarte sin agarrarte.",
 	"gana": "Desde aquí, la caída es larga.",
 }]
 const GUERRERA: Array = [&"entrenador_cielo_guerrera", [[&"hieratorei", 13], [&"pterocatcher", 13]], {
 	"reto": "Mi honda nunca falla. ¿Y tus dinos?",
-	"ultimo": "¡Pterocatcher, en picado!",
+	"ultimo": "¡Pterocatcher, en picada!",
 	"vencido": "Fallé. Por primera vez.",
 	"despues": "Los nidos vuelven a tener dueño. Gracias, forastero.",
 	"gana": "Te lo dije: nunca falla.",
@@ -68,12 +68,12 @@ const AIRA: Array = [&"lider_aira_vencida", [[&"pterocatcher", 13], [&"hieratore
 	"reto": "Pero aquí arriba no se regala nada. Demuéstrame que sabes caer.",
 	"vencido": "Caes bien. Y te levantas mejor.",
 	"despues": "Caes bien. Y te levantas mejor. No lo olvides ahí abajo.",
-	"gana": "Has caído. Ahora aprende a levantarte.",
+	"gana": "Te caíste. Ahora aprende a levantarte.",
 }]
 const NOMBRE_AIRA: String = "Aira"
 const BANDERA_TROFEO: StringName = &"trofeo_pluma_viento"
-const TEXTO_AIRA_NIDOS: String = "Mis dinos no tienen dónde posarse. Hoy no lucho con nadie."
-const TEXTO_AIRA_GUERREROS: String = "Primero, mis guerreros. Aquí arriba nadie se salta la cola."
+const TEXTO_AIRA_NIDOS: String = "Mis dinos no tienen dónde posarse. Hoy no peleo con nadie."
+const TEXTO_AIRA_GUERREROS: String = "Primero, mis guerreros. Aquí arriba nadie se cuela en la fila."
 const TEXTO_AIRA_LLEGAS: String = "Mis dinos vuelven a casa. Te lo debo."
 const TEXTO_AIRA_CAMINO: String = "Abajo, el bosque se vuelve hondo y oscuro. Detrás están los ríos."
 ## La piedrita roja del premio: una pista de los cristales de Sekita (historia.md, capítulo 5, escena 7).

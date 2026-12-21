@@ -8,8 +8,8 @@ extends NivelDesierto
 ## cuatro bestias antiguas y la tribu enseña a volar.
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
-const PRESENTACION_RUFINA: String = "¡Criatura! Hasta aquí he llegado, con la lengua como una suela. Pasa, que a tus dinos los curo a la sombra."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "¡{Mijo|Mija}! Hasta aquí llegué, con la lengua afuera. Pasa, que a tus dinos los curo a la sombra."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Un trago de agua del cántaro… la poca que queda.",
 	"¡Listo! Frescos como una noche en el desierto.",
@@ -49,8 +49,8 @@ const TIPO_RARO: Array = [&"entrenador_oasis_tipo_raro",
 	"gana": "¡Seis! ¡Tengo seis! Cuenta, cuenta.",
 }]
 const TEXTOS_TIPO_RARO_ADIOS: Dictionary[String, Array] = {
-	"hombre": ["Pero si tú eras el tonto…", "¿O el tonto seré yo?", "Espabila, pringao…"],
-	"mujer": ["Pero si tú eras la tonta…", "¿O el tonto seré yo?", "Espabila, pringada…"],
+	"hombre": ["Pero si tú eras el tonto…", "¿O el tonto seré yo?", "Avíspate, bobo…"],
+	"mujer": ["Pero si tú eras la tonta…", "¿O el tonto seré yo?", "Avíspate, boba…"],
 }
 const TEXTO_TIPO_RARO_SE_VA: String = "El tipo raro se va corriendo detrás de un dino, sudando a chorros bajo sus pieles."
 
@@ -62,7 +62,7 @@ const HISTORIA_ABUELA: Array = [
 	["", 0],
 	["Hace miles de años, {un} de un prado lejano subió a la cima de un volcán con sus dinos.", 1],
 	["Arriba {lo} esperaba Sekita, un sabio que quería ser dueño del mundo. Tenía dos bestias que no eran dinos.", 2],
-	["{El} luchó con todo lo que tenía… y cayó.", -1],
+	["{El} peleó con todo lo que tenía… y cayó.", -1],
 	["Sekita le quitó su bestia. Y con ella, rompió el mundo.", -1],
 ]
 ## Si el jugador es chica, la historia es de una muchacha (historia.md).
@@ -142,7 +142,7 @@ const TEXTOS_NINO_AGUA: PackedStringArray = ["¡Agua! Sí que traías problemas�
 
 ## Guerreros de la Arena (Tierra): [bandera, equipo, textos].
 const GUERRERO: Array = [&"entrenador_arena_guerrero", [[&"saberbeast", 22], [&"arctodus", 22]], {
-	"reto": "Ocre no lucha con cualquiera. Primero, la arena.",
+	"reto": "Ocre no pelea con cualquiera. Primero, la arena.",
 	"ultimo": "¡Arctodus! ¡Entiérralo!",
 	"vencido": "La arena se me metió en los ojos. Eso digo yo.",
 	"despues": "Ocre está junto al agua. Ahora sí, ve.",
@@ -158,14 +158,14 @@ const GUERRERA: Array = [&"entrenador_arena_guerrera", [[&"mamuthus", 22], [&"ca
 ## Ocre, líder 6 (personajes.md): Tundruthus 22, Meganflow 22, Diploquake 23, Deltaspino 23 y su as, Titanis 24.
 const OCRE: Array = [&"lider_ocre_vencida",
 		[[&"tundruthus", 22], [&"meganflow", 22], [&"diploquake", 23], [&"deltaspino", 23], [&"titanis", 24]], {
-	"reto": "…Has hecho lo que no hizo nadie. Te debo un combate.",
+	"reto": "…Hiciste lo que no hizo nadie. Te debo un combate.",
 	"ultimo": "¡Titanis! ¡Que se abra la tierra!",
 	"vencido": "Duro como la piedra. Está bien.",
 	"despues": "Mi hermano está en la Forja. No nos hablamos. Pero si los Buitres llegaron aquí… allí también.",
 	"gana": "La tierra no se mueve por cualquiera. Vuelve más pesado.",
 }]
 const NOMBRE_OCRE: String = "Ocre"
-const TEXTO_OCRE_SECO: String = "No lucho con forasteros. Y menos ahora. Mi tribu no tiene ni agua ni dinos."
+const TEXTO_OCRE_SECO: String = "No peleo con forasteros. Y menos ahora. Mi tribu no tiene ni agua ni dinos."
 const TEXTO_OCRE_GUERREROS: String = "Primero, mis guerreros. Aquí se gana el derecho a pisar la arena."
 const BANDERA_TROFEO: StringName = &"trofeo_sol_arena"
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el SOL DE ARENA, el trofeo de la tribu!"

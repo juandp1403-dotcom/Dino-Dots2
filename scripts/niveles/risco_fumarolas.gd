@@ -10,9 +10,9 @@ const BANDERA_LLEGADA: StringName = &"risco_alcanzado"
 
 ## Entrenadores del risco (mundo.md 12, mapa 3): [bandera, equipo, textos].
 const DOMADOR: Array = [&"risco_domador", [[&"argelenken", 27]], {
-	"reto": "¡Quieto! Estoy esperando la corriente buena. …Bah, ya se fue. Luchemos.",
+	"reto": "¡Quieto! Estoy esperando la corriente buena. …Bah, ya se fue. Peleemos.",
 	"vencido": "Me tumbaste sin viento a favor. Eso es nivel.",
-	"despues": "Si saltas justo cuando sopla la fumarola, subes un palmo. Lo tengo medido.",
+	"despues": "Si saltas justo cuando sopla la fumarola, subes una cuarta. Lo tengo medido.",
 	"gana": "El viento estaba conmigo. Siempre lo está.",
 }]
 const VIGIA: Array = [&"risco_vigia", [[&"hieratorei", 26], [&"titanis", 27]], {
@@ -23,7 +23,7 @@ const VIGIA: Array = [&"risco_vigia", [[&"hieratorei", 26], [&"titanis", 27]], {
 	"gana": "Lo vi venir. Desde la primera fumarola.",
 }]
 const BANISTA: Array = [&"risco_banista", [[&"arctodus", 27]], {
-	"reto": "Aquí arriba el vapor es gratis y no hay cola. ¡No me lo estropees!",
+	"reto": "Aquí arriba el vapor es gratis y no hay fila. ¡No me lo estropees!",
 	"vencido": "Ay, ya me sudó la pintura de la cara.",
 	"despues": "Abajo hay pozas, sí. Pero aquí tienes vistas y vapor. Lo mejor de los dos mundos.",
 	"gana": "¡Ja! Ahora, a secarme al aire caliente.",
@@ -36,14 +36,14 @@ const BANDERA_RAIZ: StringName = &"risco_cefira_raiz"
 const CEFIRA_EQUIPO: Array = [[&"hieratorei", 28], [&"argelenken", 29]]
 const CEFIRA_SALUDO: Array[String] = [
 	"¿Ves cómo suben? El aire caliente los lleva. Solo hay que dejarse llevar.",
-	"Ya sabes volar, ¿eh? A ver si sabes luchar en el aire.",
+	"Ya sabes volar, ¿eh? A ver si sabes pelear en el aire.",
 ]
-const CEFIRA_PREGUNTA: String = "¿Luchamos aquí arriba?"
+const CEFIRA_PREGUNTA: String = "¿Peleamos aquí arriba?"
 const CEFIRA_NO: String = "Cuando quieras. El viento no tiene prisa."
 const CEFIRA_TEXTOS: Dictionary = {
 	"reto": "¡Pues arriba! Que no te tiemblen las rodillas.",
 	"ultimo": "¡Argelenken, a la corriente! ¡Sube y cae!",
-	"vencido": "Vaya. Vuelas mejor de lo que pensaba.",
+	"vencido": "Uy. Vuelas mejor de lo que pensaba.",
 	"gana": "No mires abajo… bueno, ya da igual. Otra vez será.",
 }
 const CEFIRA_REGALO: String = "No mires abajo. O sí, que es bonito. Toma, para el camino."
@@ -57,8 +57,8 @@ const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(7, 3): "Banderas de tela teñida. Se agitan aunque no sople el viento: es el aire de las fumarolas.",
 	Vector2i(17, 8): "Un árbol seco. El vapor le quitó las hojas hace años, pero sigue en pie.",
 	Vector2i(19, 7): "Un árbol seco. El vapor le quitó las hojas hace años, pero sigue en pie.",
-	Vector2i(14, 17): "Un pedrusco de obsidiana. Brilla como un espejo negro.",
-	Vector2i(23, 18): "Un pedrusco de obsidiana. Refleja el vapor de la fumarola.",
+	Vector2i(14, 17): "Un piedrón de obsidiana. Brilla como un espejo negro.",
+	Vector2i(23, 18): "Un piedrón de obsidiana. Refleja el vapor de la fumarola.",
 	Vector2i(11, 18): "Una fumarola. Sale un aire tan caliente que se ven temblar las rocas detrás.",
 	Vector2i(17, 5): "Una fumarola. Si te acercas mucho, el aire te empuja hacia arriba.",
 	Vector2i(23, 16): "Una fumarola. Huele a huevo podrido… y a aventura.",

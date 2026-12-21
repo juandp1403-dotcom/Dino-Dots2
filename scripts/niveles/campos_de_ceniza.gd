@@ -10,23 +10,23 @@ const BANDERA_LLEGADA: StringName = &"campos_ceniza_alcanzado"
 const BANISTA: Array = [&"entrenador_campos_banista", [[&"dracobeast", 25]], {
 	"reto": [
 		"¡Uf, qué calor! ¿Vienes a las termas? Yo voy tres veces al día.",
-		"¿A que no me echas más de veinte años? …Luchemos, que se me pasa el aceite.",
+		"¿Cierto que no me pones más de veinte años? …Peleemos, que se me pasa el aceite.",
 	],
-	"vencido": "¡Me has despeinado! Esto me echa cinco años encima.",
+	"vencido": "¡Me despeinaste! Esto me echa cinco años encima.",
 	"despues": "Tres baños al día, te digo. Por eso tengo esta piel.",
 	"gana": "¿Ves? Juventud pura.",
 }]
 const EXCURSIONISTA: Array = [&"entrenador_campos_excursionista", [[&"carnivex", 25], [&"arctodus", 26]], {
 	"reto": [
-		"Dicen que las termas te quitan diez años. Yo llevo dos semanas y ya parezco un niño.",
+		"Dicen que las termas te quitan diez años. Yo llevo dos semanas y ya parezco un pelaíto.",
 		"…¿No? A ver si así me ves más joven.",
 	],
-	"vencido": "Vale, vale. Una arruguita más. Solo una.",
+	"vencido": "Bueno, bueno. Una arruguita más. Solo una.",
 	"despues": "Si ves a los Vapores, diles que dejen sitio en las pozas.",
 	"gana": "¡Ja! Con estas piernas, ni la ceniza me alcanza.",
 }]
 const GUARDIAN: Array = [&"entrenador_campos_guardian", [[&"carnopress", 26]], {
-	"reto": "Vigilo las grietas para que nadie se caiga en la lava. Y para que nadie pase sin luchar.",
+	"reto": "Vigilo las grietas para que nadie se caiga en la lava. Y para que nadie pase sin pelear.",
 	"vencido": "Bien. La lava no perdona; yo sí.",
 	"despues": "No pises lo que brilla rojo. Aquí abajo, la tierra respira fuego.",
 	"gana": "Vuelve cuando tus dinos aguanten el calor.",

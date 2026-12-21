@@ -105,7 +105,7 @@ func _aldea() -> void:
 	_hojas_y_retratos(["RaizHombre", "RaizMujer", "Bellota"])
 	for npc: String in ["Vecino", "Nina", "Abuelo", "Musico"]:
 		comprobar(not (nivel.get_node("Entidades/" + npc).textos as PackedStringArray).is_empty(), "%s tiene algo que decir" % npc)
-	comprobar(String(nivel.get_node("Entidades/Nina").textos[0]).contains("una chica"), "Si el jugador es chico, la rival es una chica")
+	comprobar(String(nivel.get_node("Entidades/Nina").textos[0]).contains("una china"), "Si el jugador es chico, la rival es una chica")
 	# Subiendo por el camino, la Raíz lo ve.
 	jugador.colocar(Vector2i(14, 13), Vector2i.UP)
 	await _fisica(2)

@@ -8,22 +8,22 @@ extends NivelDD2
 ## Sekita, marca Pueblo Espejismo en el Mapa y vuelve a la cueva (amanece).
 
 const TEXTOS_TIPO_RARO_CHICO: Array[String] = [
-	"¡Venga, tonto! ¿A que hasta ahora sales?",
-	"Jajajaja, yo ya tengo 3 dinos. Espabila.",
+	"¡Quiubo, tonto! ¿Hasta ahora sales?",
+	"Jajajaja, yo ya tengo 3 dinos. Ponte las pilas.",
 	"Ve a buscar al profesor Farmsworth, él te enseñará lo que necesitas.",
 ]
 const TEXTOS_TIPO_RARO_CHICA: Array[String] = [
-	"¡Venga, tonta! ¿A que hasta ahora sales?",
-	"Jajajaja, yo ya tengo 3 dinos. Espabila.",
+	"¡Quiubo, tonta! ¿Hasta ahora sales?",
+	"Jajajaja, yo ya tengo 3 dinos. Ponte las pilas.",
 	"Ve a buscar al profesor Farmsworth, él te enseñará lo que necesitas.",
 ]
 ## personajes.md, NPC de la tundra. La vecina cambia de frase cuando el jugador ya tiene su dino
 ## (historia.md, escena 5: "Velecium sin fuego").
-const TEXTO_VECINA_ANTES: String = "La hoguera apenas da calor. Ve a ver al profesor, criatura, que te espera."
+const TEXTO_VECINA_ANTES: String = "La hoguera apenas da calor. Ve a ver al profesor, {pelaíto|pelaíta}, que te espera."
 const TEXTO_VECINA: String = "Se llevaron la leña otra vez. Esta noche toca frío."
-const TEXTO_NINO: String = "¡Cuando sea mayor tendré cien dinos!"
+const TEXTO_NINO: String = "¡Cuando sea grande voy a tener cien dinos!"
 const TEXTO_VECINO_BLOQUEA: String = "¡No bajes sin un dino, la tundra es peligrosa!"
-const TEXTO_VECINO_DESPUES: String = "Ya tienes dino. Abajo está el Deshielo: cuidado con la hierba alta."
+const TEXTO_VECINO_DESPUES: String = "Ya tienes dino. Abajo está el Deshielo: cuidado con el pasto alto."
 const TEXTO_SALIDA_BLOQUEADA: String = "El vecino no te deja pasar: \"¡No bajes sin un dino, la tundra es peligrosa!\""
 ## La tienda del profesor tiene la puerta en (20-21,12); el tipo raro se va por el camino del sur.
 const RUTA_TIPO_RARO: Array[Vector2i] = [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN,
@@ -62,7 +62,7 @@ const PUNTO_HOGUERA: StringName = &"Hoguera"
 const NOCHE: Color = Color(0.42, 0.45, 0.7)
 const ATARDECER: Color = Color(1.0, 0.8, 0.7)
 ## Historia.md, capítulo 6, escenas 4a y 4b: al volver del final, mamá espera junto a la hoguera.
-const TEXTOS_MADRE_VUELTA: Array[String] = ["Has vuelto. Y con más dinos de los que caben en la cueva.",
+const TEXTOS_MADRE_VUELTA: Array[String] = ["Volviste. Y con más dinos de los que caben en la cueva.",
 		"Cuéntamelo todo. Despacio. Tenemos toda la noche."]
 const TEXTOS_MADRE_LLEVAME: Array[String] = ["…¿Ya no está? ¿Lo venciste de verdad?",
 		"Entonces llévame allí. Quiero ver con mis ojos dónde acabó todo."]

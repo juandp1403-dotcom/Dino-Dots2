@@ -10,7 +10,7 @@ const TEXTO_PASTOR_DE_MAMUTS: String = "Los mamuts sienten el frío antes que no
 ## Entrenadores (mundo.md 8): [bandera, equipo, textos].
 const PASTOR_DE_MAMUTS: Array = [&"entrenador_barranco_pastor", [[&"mamuthus", 6]], {
 	"reto": "¡Eh! Mi Mamuthus no deja pasar a nadie sin probarlo.",
-	"vencido": "Tranquilo, grandullón. Ya pasó.",
+	"vencido": "Tranquilo, grandote. Ya pasó.",
 	"despues": TEXTO_PASTOR_DE_MAMUTS,
 	"gana": "Un mamut no se mueve si no quiere.",
 }]
@@ -30,7 +30,7 @@ const BRASA: Array = [&"entrenador_barranco_brasa", [[&"pachydomo", 8], [&"criol
 	"reto": "¡Si tenemos todo el fuego, nadie nos dejará fuera!",
 	"ultimo": [
 		"¡¿Qué?! ¡Mi hoguera no se apaga así como así!",
-		"¡Criolophus! …Ya sé que eres de hielo. ¡Pero lucha igual!",
+		"¡Criolophus! …Ya sé que eres de hielo. ¡Pero pelea igual!",
 	],
 	"vencido": "Mi hoguera…",
 	"despues": "Si sobra fuego… que lo use la tribu. Ya lo sé.",
@@ -39,7 +39,7 @@ const BRASA: Array = [&"entrenador_barranco_brasa", [[&"pachydomo", 8], [&"criol
 const TEXTO_BRASA_ESPERA: String = "¿Quieres llegar a mi hoguera? Primero, mis Tizones. ¡Chispa! ¡Hollín!"
 const TEXTOS_BRASA_ENTREGA: Array[String] = [
 	"…¿Compartir? Nadie nos enseñó eso.",
-	"Tomad. Llevadla al campamento.",
+	"Tengan. Llévenla al campamento.",
 ]
 const TEXTO_RECIBE_LENA: String = "¡Recibiste la LEÑA DE LA TRIBU!"
 ## Ya se recibió la leña (aunque después se entregue en Colmillo Blanco y salga de la mochila).

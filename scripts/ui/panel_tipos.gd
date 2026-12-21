@@ -50,9 +50,9 @@ const COLOR_APAGADO: Color = Color(1, 1, 1, 0.3)
 const UMBRAL_FONDO_CLARO: float = 0.55
 ## [fondo, texto, número, lo que dice] de cada multiplicador en la tabla completa.
 const MARCAS: Dictionary = {
-	2.0: [Color("#3F8F35"), Color("#F4FFE6"), "2", "¡muy eficaz!"],
-	0.5: [Color("#B4402F"), Color("#FFEDE6"), "½", "poco eficaz"],
-	0.0: [Color("#1E1612"), Color("#E8D9B5"), "0", "no le afecta"],
+	2.0: [Color("#3F8F35"), Color("#F4FFE6"), "2", "¡pega durísimo!"],
+	0.5: [Color("#B4402F"), Color("#FFEDE6"), "½", "pega pasito"],
+	0.0: [Color("#1E1612"), Color("#E8D9B5"), "0", "no le hace nada"],
 	1.0: [Color.TRANSPARENT, Color(0.17, 0.11, 0.07, 0.35), "·", "normal"],
 }
 const AYUDA_FICHA: String = "Z: tabla   X: cerrar"

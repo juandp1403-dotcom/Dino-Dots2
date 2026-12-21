@@ -88,15 +88,15 @@ func _prueba_panel() -> void:
 		for recibe: String in reciben:
 			todos_con_marca = todos_con_marca and script.MARCAS.has(TablaTipos.efectividad(ataque, recibe))
 	comprobar(todos_con_marca, "Cada casilla tiene su marca (×2, ×½, ×0 o nada)")
-	comprobar(script.frase("Fuego", "Planta") == "FUEGO contra PLANTA: ¡muy eficaz! ×2", "La frase de una casilla ×2")
-	comprobar(script.frase("Eléctrico", "Tierra") == "ELÉCTRICO contra TIERRA: no le afecta ×0", "La frase de una casilla ×0")
+	comprobar(script.frase("Fuego", "Planta") == "FUEGO contra PLANTA: ¡pega durísimo! ×2", "La frase de una casilla ×2")
+	comprobar(script.frase("Eléctrico", "Tierra") == "ELÉCTRICO contra TIERRA: no le hace nada ×0", "La frase de una casilla ×0")
 	comprobar(script.frase("Agua", "Lucha") == "AGUA contra LUCHA: normal", "Una casilla ×1 no lleva número")
 	# La ficha agrupa lo de cada tipo (tipos.md 2.1).
 	var hierro: Dictionary = script.grupos("Hierro")
 	comprobar(hierro["recibe"][2.0] == ["Fuego", "Lucha", "Tierra"], "Ficha de Hierro: débil a Fuego, Lucha y Tierra")
 	comprobar(hierro["recibe"][0.5] == ["Normal", "Planta", "Hielo", "Volador", "Dragón", "Hierro"], "Ficha de Hierro: resiste lo de tipos.md 2.1")
 	comprobar(hierro["ataca"][2.0] == ["Hielo"] and hierro["ataca"][0.0].is_empty(), "Ficha de Hierro: sus ataques ×2 solo contra Hielo")
-	comprobar(script.grupos("Volador")["recibe"][0.0] == ["Tierra"], "Ficha de Volador: Tierra no le afecta")
+	comprobar(script.grupos("Volador")["recibe"][0.0] == ["Tierra"], "Ficha de Volador: Tierra no le hace nada")
 	comprobar(script.grupos("Eléctrico")["ataca"][0.0] == ["Tierra"], "Ficha de Eléctrico: no afecta a Tierra")
 	var normal: Dictionary = script.grupos("Normal")
 	comprobar(normal["recibe"][2.0].is_empty() and normal["recibe"][0.5].is_empty() and normal["ataca"][0.5] == ["Hierro"], "Normal solo ataca: su ficha no tiene defensa")
@@ -129,7 +129,7 @@ func _prueba_combate(catalogo: Node) -> void:
 	# Choque estático (Eléctrico) contra Tierra/Hielo: ×0.
 	motor.call(&"_ataque_con_dano", motor.jugador, motor.rival, catalogo.obtener_movimiento(&"choque_estatico"))
 	comprobar(tundruthus.ps_actual == ps_antes, "Eléctrico no le hace daño a Tierra/Hielo")
-	comprobar(Array(mensajes).any(func(m: String) -> bool: return m.begins_with("No afecta")), "Mensaje 'No afecta…' (%s)" % [mensajes])
+	comprobar(Array(mensajes).any(func(m: String) -> bool: return m.contains("ni cosquillas")), "Mensaje 'No afecta…' (%s)" % [mensajes])
 	# Contra los dos tipos: Lanzallamas (Fuego) contra Tierra/Hielo = ×2 × ×1 = ×2.
 	var lanzallamas: Movimiento = catalogo.obtener_movimiento(&"lanzallamas")
 	var contra_doble: int = motor.calcular_dano_bruto(40, "Fuego", motor.jugador, motor.rival, 1.0)

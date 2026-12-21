@@ -8,8 +8,8 @@ extends NivelRio
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
-const PRESENTACION_RUFINA: String = "¡Agua clara, criatura! Bajé con la corriente, como todo el mundo. Siéntate, que vienes empapado."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "¡Agua clara, {mi chino|mi china}! Bajé con la corriente, como todo el mundo. Siéntate, que vienes {empapado|empapada}."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Agua de los tres ríos, que cura el triple…",
 	"¡Listo! Frescos como el agua de la mañana.",
@@ -32,12 +32,12 @@ const ARTICULOS_HARRY: Array[Dictionary] = [
 ]
 
 const TEXTOS_NINO: PackedStringArray = ["¡Agua clara! …Bueno, no tan clara. No pasa ni un pez."]
-const TEXTOS_NINO_DESPUES: PackedStringArray = ["¡Han vuelto los peces! Me hacen cosquillas en los pies."]
+const TEXTOS_NINO_DESPUES: PackedStringArray = ["¡Volvieron los peces! Me hacen cosquillas en los pies."]
 ## El de paso (mundo.md 10, mapa 2): [bandera, equipo, textos].
 const TEJEDOR: Array = [&"entrenador_tres_rios_tejedor", [[&"ferroboa", 16]], {
 	"reto": ["¡Agua clara! Una red es para pescar, no para cerrar el río. Hay que explicarlo.",
 		"…A ti no, a ellos. Pero ya que estás aquí, ¡a ver esos nudos!"],
-	"vencido": "Buenas manos. Para luchar y, seguro, para desenredar.",
+	"vencido": "Buenas manos. Para pelear y, seguro, para desenredar.",
 	"despues": "Esas redes de los Estruendo están mal hechas. Ni un nudo como es debido.",
 	"gana": "Un nudo bien hecho no se suelta. Como tú, en el suelo.",
 }]
@@ -47,19 +47,19 @@ const TEJEDOR: Array = [&"entrenador_tres_rios_tejedor", [[&"ferroboa", 16]], {
 ## Los Estruendo (personajes.md): [bandera, equipo, textos].
 const PLATILLO: Array = [&"entrenador_estruendo_platillo", [[&"dunkletipus", 15]], {
 	"reto": "¡¡SILENCIO!! …No, espera, eso lo digo yo. ¡¡RUIDO!!",
-	"vencido": "¡¡CRASH!! …Ese era el platillo. Se me ha caído.",
+	"vencido": "¡¡CRASH!! …Ese era el platillo. Se me cayó.",
 	"despues": "¡Bombo está en el escenario! ¡El GRAN FINAL!",
 	"gana": "¡¡TCHÁÁÁN!! ¡Otra vez desde el principio!",
 }]
 const CASCABEL: Array = [&"entrenador_estruendo_cascabel", [[&"manglespino", 15], [&"voltardilla", 16]], {
-	"reto": ["¡Tú no sales en el cartel!", "¡Fuera del escenario! …O lucha. Lucha también vale."],
+	"reto": ["¡Tú no sales en el cartel!", "¡Fuera del escenario! …O pelea. Pelea también sirve."],
 	"ultimo": "¡Voltardilla! ¡Sube el volumen!",
 	"vencido": "Chin-chin… Así suena perder.",
 	"despues": "Bombo toca el último. Siempre toca el último.",
 	"gana": "¡Chin-chin-chin! ¡Bis! ¡Bis!",
 }]
 const BOMBO: Array = [&"entrenador_estruendo_bombo", [[&"manglespino", 16], [&"ictiorey", 17]], {
-	"reto": "¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!! ¿Vienes a vernos? ¿No? ¡¡PUES A LUCHAR!!",
+	"reto": "¡¡BIENVENIDO A LA GRAN FIESTA DEL ESTRUENDO!! ¿Vienes a vernos? ¿No? ¡¡PUES A PELEAR!!",
 	"ultimo": ["¡¡ESTO ES EL GRAN FINAL!!", "¡¡REDOBLE DE TAMBOR!! ¡¡ICTIOREY!!"],
 	"vencido": "…¿Se acabó el concierto?",
 	"despues": "¡La próxima fiesta será MÁS GRANDE!",
@@ -70,7 +70,7 @@ const TEXTO_BOMBO_TELONEROS: String = "¡Eh, eh! ¡Primero los teloneros! Platil
 const TEXTOS_BOMBO_SE_VA: Array[String] = [
 	"…Nadie nos escuchaba. Si no hacemos ruido, no existimos.",
 	"Las redes eran para el banquete. Para que viniera mucha gente.",
-	"…Vale, las quitamos. ¡Pero la próxima fiesta será MÁS GRANDE! ¡Al pantano, Estruendo!",
+	"…Bueno, las quitamos. ¡Pero la próxima fiesta será MÁS GRANDE! ¡Al pantano, Estruendo!",
 ]
 const TEXTO_SE_VAN: String = "Los Estruendo se van remando río abajo, tocando. Los peces vuelven…"
 const BANDERA_ESTRUENDO_IDO: StringName = &"estruendo_se_fue"
@@ -90,7 +90,7 @@ const TEXTO_RED: String = "Una red de orilla a orilla, llena de banderitas. No p
 
 ## Guerreros de la tribu del Río: [bandera, equipo, textos].
 const GUERRERO: Array = [&"entrenador_rio_guerrero", [[&"dunkletipus", 16], [&"ictiorey", 16]], {
-	"reto": "En la plataforma se lucha descalzo. Así se nota cuándo resbalas.",
+	"reto": "En la plataforma se pelea descalzo. Así se nota cuándo resbalas.",
 	"ultimo": "¡Ictiorey, que no se te escape!",
 	"vencido": "Resbalé. Y eso que voy descalzo.",
 	"despues": "Caudal te espera en el centro. No te acerques al borde.",
@@ -99,10 +99,10 @@ const GUERRERO: Array = [&"entrenador_rio_guerrero", [[&"dunkletipus", 16], [&"i
 const GUERRERA: Array = [&"entrenador_rio_guerrera", [[&"spirokraken", 17]], {
 	"reto": "Mi Spirokraken no suelta. Nunca. Ni a mí.",
 	"vencido": "Te soltó. Es la primera vez que suelta algo.",
-	"despues": "Los peces han vuelto. Esta noche cenamos de verdad.",
+	"despues": "Los peces volvieron. Esta noche sí comemos de verdad.",
 	"gana": "¿Ves? No suelta.",
 }]
-const TEXTO_GUERREROS_ESTRUENDO: String = "Con ese escándalo en la plataforma no se puede luchar. Ni pensar."
+const TEXTO_GUERREROS_ESTRUENDO: String = "Con ese escándalo en la plataforma no se puede pelear. Ni pensar."
 ## Caudal, líder 4 (mundo.md 4.1): Dunkletipus 16, Manglespino 17, Spirokraken 17 y su as, Shastatitan 18.
 const CAUDAL: Array = [&"lider_caudal_vencido",
 		[[&"dunkletipus", 16], [&"manglespino", 17], [&"spirokraken", 17], [&"shastatitan", 18]], {
@@ -119,7 +119,7 @@ const CASILLA_CAUDAL_PLATAFORMA: Vector2i = Vector2i(15, 11)
 ## Los guerreros, en las esquinas de abajo de la plataforma (vigilan los tablones de los lados).
 const CASILLA_GUERRERO: Vector2i = Vector2i(13, 12)
 const CASILLA_GUERRERA: Vector2i = Vector2i(17, 12)
-const TEXTO_CAUDAL_SIN_PLATAFORMA: String = "¡Agua clara! Me han quitado hasta la plataforma. Así no se puede luchar."
+const TEXTO_CAUDAL_SIN_PLATAFORMA: String = "¡Agua clara! Me quitaron hasta la plataforma. Así no se puede pelear."
 const TEXTO_CAUDAL_GUERREROS: String = "Primero, mis guerreros. En el río se rema en orden."
 const TEXTO_CAUDAL_GRACIAS: String = "Los peces vuelven y la plataforma es nuestra otra vez. Te lo debo, forastero."
 const TEXTO_CAUDAL_CAMINO: String = "El río sigue más allá. Monta a un dino de agua y llegarás al pantano."

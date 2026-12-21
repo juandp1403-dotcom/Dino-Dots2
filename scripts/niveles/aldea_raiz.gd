@@ -7,13 +7,13 @@ extends NivelBosque
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
-const PRESENTACION_RUFINA: String = "Túmbate un rato, criatura. Tus dinos estarán como nuevos."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "Recuéstate un rato, {mijo|mija}. Tus dinos estarán como nuevos."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Unas hojas frescas, un poco de agua…",
 	"¡Listo! Aquí todo cura más despacio, pero cura igual.",
 ]
-const TEXTO_RUFINA_ADIOS: String = "Tranqui, que aquí nadie corre."
+const TEXTO_RUFINA_ADIOS: String = "{Fresco|Fresca}, que aquí nadie corre."
 const PRESENTACION_HARRY: String = "Hojas, raíces, remedios… el bosque da de todo."
 const TEXTO_HARRY_PREGUNTA: String = "¿Qué te llevas?"
 const TEXTO_HARRY_ADIOS: String = "Que las raíces te guíen."
@@ -36,7 +36,7 @@ const RAIZ_HOMBRE: Array = [&"entrenador_raiz_hombre", [[&"veloraz", 9]], {
 }]
 const RAIZ_MUJER: Array = [&"entrenador_raiz_mujer", [[&"parasiphon", 9]], {
 	"reto": "¿Otro de las Terrazas? ¡Fuera de nuestro huerto!",
-	"vencido": "…Vale. Quizá no eres de arriba.",
+	"vencido": "…Bueno. De pronto no eres de arriba.",
 	"despues": "Arriba plantan coles hasta en los nidos. ¡Qué gente!",
 	"gana": "¡Ja! Las Raíces no se arrancan.",
 }]
@@ -44,7 +44,7 @@ const RAIZ_MUJER: Array = [&"entrenador_raiz_mujer", [[&"parasiphon", 9]], {
 const BELLOTA: Array = [&"banda_bellota_vencida", [[&"parasiphon", 10], [&"brontopress", 11]], {
 	"reto": "¿Otro que viene por la Semilla? ¡Pues tendrás que pasar por encima de mí!",
 	"ultimo": ["¡Ni se te ocurra pisar mi huerto!", "¡Brontopress! ¡Siéntate encima si hace falta!"],
-	"vencido": "…Vale, no eres de las Terrazas. Eres un forastero que pega fuerte.",
+	"vencido": "…Bueno, no eres de las Terrazas. Eres un forastero que pega fuerte.",
 	"despues": "Si ves a Terrón, dile que… no. No le digas nada.",
 	"gana": "¡Ja! ¡Las Raíces no se arrancan!",
 }]
@@ -54,11 +54,11 @@ const TEXTOS_BELLOTA_SEMILLA: Array[String] = [
 ]
 
 const TEXTOS_VECINO: Array[String] = [
-	"Bienvenido, forastero… Tranqui, aquí nadie corre.",
+	"Bienvenido, forastero… Fresco, aquí nadie corre.",
 	"Bueno, nadie menos los Semilleros.",
 ]
-const TEXTO_NINA_CHICO: String = "Pasó un chico gritando \"¡Ey, ey, ey!\". Se comió tres tomates y se fue."
-const TEXTO_NINA_CHICA: String = "Pasó una chica gritando \"¡Ey, ey, ey!\". Se comió tres tomates y se fue."
+const TEXTO_NINA_CHICO: String = "Pasó un chino gritando \"¡Ey, ey, ey!\". Se comió tres tomates y se fue."
+const TEXTO_NINA_CHICA: String = "Pasó una china gritando \"¡Ey, ey, ey!\". Se comió tres tomates y se fue."
 const TEXTOS_ABUELO: Array[String] = [
 	"Si les hablas, crecen. Si les gritas, también, pero tristes.",
 	"A Olmo y a sus plantas no les gusta nada el fuego. Ni los picotazos.",

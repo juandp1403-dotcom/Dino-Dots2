@@ -20,7 +20,7 @@ func ejecutar() -> void:
 	_partida("hombre", "sekita_te_vencio")
 	await _final(&"perder", "final_tundra_chico")
 	var todo: String = " ".join(_textos)
-	comprobar(todo.contains("Has vuelto") and todo.contains("Tenemos toda la noche"), "Mamá recibe al jugador")
+	comprobar(todo.contains("Volviste") and todo.contains("Tenemos toda la noche"), "Mamá recibe al jugador")
 	comprobar(todo.contains("Sekita sigue esperando"), "Al perder, Sekita sigue esperando")
 	comprobar(estado.bandera(&"final_visto") and not estado.bandera(&"final_ganar_visto"), "Queda visto el final de perder")
 	_partida("mujer", "sekita_vencido")

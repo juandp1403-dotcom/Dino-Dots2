@@ -188,7 +188,7 @@ func _prueba_sube_tras_ganar() -> void:
 	comprobar("El resto del equipo también ganó experiencia." in mensajes, "Mensaje del resto del equipo")
 	comprobar(not subidas.is_empty() and subidas[0][0] == 0 and subidas[0][1] == 6, "Señal nivel_subido del que luchó (6)")
 	comprobar(not barras.is_empty() and barras[0] == [0, 0, 75, 75], "La barra se llena hasta arriba antes de subir (%s)" % str(barras.slice(0, 1)))
-	var orden_ok: bool = mensajes.find("¡TRICE rival se debilitó!") < mensajes.find("¡T-REY ganó %d puntos de experiencia!" % esperado) \
+	var orden_ok: bool = mensajes.find("¡TRICE rival ya no puede más!") < mensajes.find("¡T-REY ganó %d puntos de experiencia!" % esperado) \
 			and mensajes.find("¡T-REY ganó %d puntos de experiencia!" % esperado) < mensajes.find("¡Ganaste!")
 	comprobar(orden_ok, "La experiencia llega después de debilitar al rival y antes de ganar")
 

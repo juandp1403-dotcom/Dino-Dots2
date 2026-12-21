@@ -59,7 +59,7 @@ const TEXTOS_RETO_RIVAL: Array[String] = [
 	"¡Ey, ey, ey! Aquí te roban hasta la sombra. ¡A mí casi me quitan un dino!",
 	"Pero a ti no te escapas: ¡combate!",
 ]
-const TEXTO_RIVAL_PIERDE: String = "¡Arena en los ojos! Eso no vale."
+const TEXTO_RIVAL_PIERDE: String = "¡Arena en los ojos! ¡Así no se vale!"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Ni el viento me para."
 ## La historia de Sekita, segunda parte: quién lo detuvo.
 const TEXTOS_RIVAL_ADIOS: Array[String] = [

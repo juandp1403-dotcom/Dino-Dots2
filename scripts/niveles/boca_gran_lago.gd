@@ -22,7 +22,7 @@ const TEXTO_ABRIR: Array = [
 	"¡Agua clara! …Seis líderes. Se nota en cómo te miran tus dinos.",
 	"Los guardianes de la pirámide ya saben que vienes. Pasa.",
 ]
-const TEXTO_JAGUAR: String = "En la pirámide te esperan cuatro guardianes, uno detrás de otro. Y no hay tiempo para curarse entre medias."
+const TEXTO_JAGUAR: String = "En la pirámide te esperan cuatro guardianes, uno detrás de otro. Y no hay tiempo para curarse entre uno y otro."
 const TEXTO_AGUILA: String = "El Gran Lago es hondo. Si se te cansa el dino, vuelve al pantano a descansar."
 
 const TEXTO_LETRERO: String = "Norte: Río Grande · Este: Pantano Relámpago · Oeste: Gran Lago (paso de los guardianes)"

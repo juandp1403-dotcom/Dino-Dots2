@@ -8,8 +8,8 @@ extends NivelEspejismo
 const BANDERA_LLEGADA: StringName = &"espejismo_alcanzado"
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
-const PRESENTACION_RUFINA: String = "Hasta aquí has llegado, criatura. Y yo detrás, con mis toallas."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "Hasta aquí llegaste, {pelaíto|pelaíta}. Y yo detrás, con mis toallas."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Un poco de agua de la gema y una canción bajita…",
 	"¡Listo! Brillan más que las piedras.",
@@ -65,7 +65,7 @@ const OTROS_RIVAL: Dictionary[StringName, Array] = {
 	&"trice": [[&"glacitaurus", 28], [&"quetzalodon", 28], [&"phorusrhacos", 29], [&"arctodus", 28], [&"dracobeast", 29]],
 }
 const TEXTOS_RETO_RIVAL: Array[String] = [
-	"¡Ey, ey, ey! ¿Tú también lo has oído? ¡Dicen que arriba hay un fantasma!",
+	"¡Ey, ey, ey! ¿Tú también lo oíste? ¡Dicen que arriba hay un fantasma!",
 	"Antes de subir… una más. La última. Con todo.",
 ]
 const TEXTO_RIVAL_PIERDE: String = "Bueeeeeno. Sube tú."
@@ -81,7 +81,7 @@ const TEXTOS_RIVAL_ADIOS: Array[String] = [
 ]
 const TEXTO_RIVAL_ESPERANDO: String = "Tú sube, sube. Yo vigilo que no entre… nada."
 ## Postgame: el rival se queda en el pueblo y se le puede retar cuando quieras.
-const TEXTO_RIVAL_POSTGAME: String = "¿Así que el fantasma era de verdad? …¿Y le ganaste? Vale. Vale, vale."
+const TEXTO_RIVAL_POSTGAME: String = "¿Así que el fantasma era de verdad? …¿Y le ganaste? Bueno. Bueno, bueno."
 const TEXTO_RIVAL_OTRA: String = "¿Otra? Ahora todos a nivel 30. Sin excusas."
 const OPCIONES_RIVAL: PackedStringArray = ["Sí", "No"]
 const TEXTO_RIVAL_NO: String = "Mejor. Así descanso… digo, así descansas tú."

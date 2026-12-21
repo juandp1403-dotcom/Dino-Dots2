@@ -46,7 +46,7 @@ const ALTO_LINEA: float = LetraChica.ALTO_LINEA
 ## que solo era nítida a ×4: en pantalla completa (×6) se deformaba.
 const LETRA_PEQUENA: float = 0.75
 const SALTO_RAPIDO: int = 10
-const TEXTO_SIN_NOTAS: String = "Sin anotar. Captúralo para saber más."
+const TEXTO_SIN_NOTAS: String = "Sin anotar. Atrápalo para saber más."
 const TEXTO_NO_VISTO: String = "Todavía no has visto este dino."
 const AYUDA: String = "Z: grito  X: volver  Flechas: página"
 
@@ -176,7 +176,7 @@ func _construir_libro() -> void:
 	_contador.size = Vector2(48, 13)
 	_contador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Abajo, en la madera: cuántos se han visto y capturado, y las teclas.
-	var cuenta: Label = _texto(self, "Vistos %d  Capturados %d" % [EstadoJuego.dinos_vistos.size(), EstadoJuego.dinos_capturados.size()],
+	var cuenta: Label = _texto(self, "Vistos %d  Atrapados %d" % [EstadoJuego.dinos_vistos.size(), EstadoJuego.dinos_capturados.size()],
 			Vector2(10, 149), &"TextoTabla", LETRA_PEQUENA)
 	cuenta.name = &"Cuenta"
 	var ayuda: Label = _texto(self, Movil.ayuda(AYUDA), Vector2(232, 149), &"TextoTabla", LETRA_PEQUENA)

@@ -7,12 +7,12 @@ extends NivelRio
 ## Los de las balsas y las islas (mundo.md 10, mapa 3): [bandera, equipo, textos].
 const REMERA: Array = [&"entrenador_rio_grande_remera", [[&"ictiorey", 17]], {
 	"reto": "¡Agua clara! ¿Ves la pirámide? Dicen que dentro duerme algo enorme.",
-	"vencido": "¡Y corriente! Remas bien. Digo… luchas bien.",
+	"vencido": "¡Y corriente! Remas bien. Digo… peleas bien.",
 	"despues": "Nadie entra en la pirámide. Ni los guardianes saben qué hay dentro.",
 	"gana": "¡Al agua, a remar!",
 }]
 const PESCADOR: Array = [&"entrenador_rio_grande_pescador", [[&"dunkletipus", 17], [&"manglespino", 18]], {
-	"reto": ["¡Agua clara! Por fin vuelven los peces río abajo.", "¡Y tú me los espantas! ¡A luchar!"],
+	"reto": ["¡Agua clara! Por fin vuelven los peces río abajo.", "¡Y tú me los espantas! ¡A pelear!"],
 	"ultimo": "¡Manglespino, que no se escape!",
 	"vencido": "Ni un pez y ahora ni un combate. Qué día.",
 	"despues": "Los Estruendo pasaron remando hace nada. Iban hacia el pantano, tocando.",
@@ -21,7 +21,7 @@ const PESCADOR: Array = [&"entrenador_rio_grande_pescador", [[&"dunkletipus", 17
 const CHAMAN: Array = [&"entrenador_rio_grande_chaman", [[&"voltardilla", 18], [&"ferroboa", 18]], {
 	"reto": ["El cuerno de concha suena antes de la tormenta.", "…Y la tormenta eres tú. ¡Veamos!"],
 	"ultimo": "¡Ferroboa, enróscate como el rayo!",
-	"vencido": "La tormenta ha pasado. Por ahora.",
+	"vencido": "Ya pasó la tormenta. Por ahora.",
 	"despues": "En el pantano siempre truena. Sin los hongos, ni se ve por dónde se camina.",
 	"gana": "Escucha el cuerno: anuncia tu derrota.",
 }]

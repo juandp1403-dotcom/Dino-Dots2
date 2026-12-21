@@ -9,8 +9,8 @@ extends NivelRio
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
 
-const PRESENTACION_RUFINA: String = "¡Agua clara, criatura! Aquí estoy, a oscuras como todos. Pasa, que a tus dinos los curo a tientas."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "¡Agua clara, {mi chino|mi china}! Aquí estoy, a oscuras como todos. Pasa, que a tus dinos los curo a tientas."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Agua de lluvia del pantano. Hace cosquillas…",
 	"¡Listo! Con más chispa que una tormenta.",
@@ -38,7 +38,7 @@ const TEXTOS_VECINA_LUZ: PackedStringArray = ["¡Ya veo el camino! Mi casa estab
 ## El de paso (mundo.md 10, mapa 4): [bandera, equipo, textos]. Lleva luciérnagas: es lo único que alumbra.
 const CAZADOR: Array = [&"entrenador_pantano_cazador", [[&"voltardilla", 19], [&"voltardilla", 19]], {
 	"reto": ["¡Agua clara! Cuando hay tormenta, los Voltardilla se suben a los árboles. Listos.",
-		"Los míos, no. ¡Los míos luchan!"],
+		"Los míos, no. ¡Los míos pelean!"],
 	"vencido": "Se me escaparon las luciérnagas. Y el combate.",
 	"despues": "Mis luciérnagas alumbran poco, pero alumbran. Por eso no las suelto.",
 	"gana": "¡Atrapado! Como una luciérnaga.",
@@ -52,9 +52,9 @@ const MATRACA: Array = [&"entrenador_estruendo_matraca", [[&"voltardilla", 19]],
 	"gana": "¡¡Más fama para mí!!",
 }]
 const PANDERO: Array = [&"entrenador_estruendo_pandero", [[&"ferroboa", 19], [&"spirokraken", 19]], {
-	"reto": ["¡Este concierto lo verá todo el pantano!", "…Cuando llegue alguien. ¡Mientras, lucha!"],
+	"reto": ["¡Este concierto lo verá todo el pantano!", "…Cuando llegue alguien. ¡Mientras, pelea!"],
 	"ultimo": "¡Spirokraken, al ritmo!",
-	"vencido": "Me he salido del compás.",
+	"vencido": "Me salí del compás.",
 	"despues": "Bombo toca el último. Siempre toca el último.",
 	"gana": "¡Pam-pam-PAM! ¡Bis!",
 }]
@@ -68,7 +68,7 @@ const BOMBO: Array = [&"entrenador_estruendo_bombo_pantano", [[&"ictiorey", 19],
 const TEXTO_BOMBO_TELONEROS: String = "¡Eh, eh! ¡Matraca y Pandero abren el concierto! Las estrellas tocan al final."
 ## Vencido Bombo (historia.md, escena 5).
 const TEXTOS_BOMBO_LUZ: Array[String] = [
-	"…El escenario brilla. Pero no ha venido nadie.",
+	"…El escenario brilla. Pero no vino nadie.",
 	"Claro. Si nos llevamos la luz… nadie encuentra el camino hasta nosotros.",
 	"¡¡Estruendo!! ¡Los hongos, a los caminos! ¡Que venga TODO el pantano!",
 ]
@@ -83,7 +83,7 @@ const TEXTOS_CASCABEL_LUZ: PackedStringArray = ["¡Chin-chin! Con los hongos, el
 
 ## Guerreros de la tribu de la Tormenta: [bandera, equipo, textos].
 const GUERRERO: Array = [&"entrenador_tormenta_guerrero", [[&"voltardilla", 20], [&"ferroboa", 20]], {
-	"reto": "Aquí se lucha con la tormenta encima. Si te cae un rayo, mala suerte.",
+	"reto": "Aquí se pelea con la tormenta encima. Si te cae un rayo, mala suerte.",
 	"ultimo": "¡Ferroboa, que corra la chispa!",
 	"vencido": "Me cayó el rayo a mí. Mala suerte.",
 	"despues": "Centella te espera en su cabaña. Sube por los tablones.",
@@ -92,22 +92,22 @@ const GUERRERO: Array = [&"entrenador_tormenta_guerrero", [[&"voltardilla", 20],
 const GUERRERA: Array = [&"entrenador_tormenta_guerrera", [[&"gigactopus", 20]], {
 	"reto": "Mi Gigactopus tiene ocho brazos y en cada uno, una chispa.",
 	"vencido": "Ocho brazos y ni uno sirvió.",
-	"despues": "Ahora sí se ve el pantano. Así da gusto luchar.",
+	"despues": "Ahora sí se ve el pantano. Así da gusto pelear.",
 	"gana": "¡Ocho chispas! ¿Las contaste?",
 }]
 ## Centella, líder 5 (mundo.md 4.1): Fulgopetauro 19, Gigactopus 20, Uthabite 20 y su as, Tormentoboa 21.
 const CENTELLA: Array = [&"lider_centella_vencida",
 		[[&"fulgopetauro", 19], [&"gigactopus", 20], [&"uthabite", 20], [&"tormentoboa", 21]], {
-	"reto": "¡Agua clara! Ya se ve. Y aquí, cuando hay tormenta… se lucha.",
+	"reto": "¡Agua clara! Ya se ve. Y aquí, cuando hay tormenta… se pelea.",
 	"ultimo": "¡Tormentoboa! ¡Que retumbe el pantano!",
-	"vencido": "¡Y corriente! Has caído como un rayo.",
+	"vencido": "¡Y corriente! Caíste como un rayo.",
 	"despues": "Más allá del pantano, el agua se acaba. Empieza la arena.",
 	"gana": "La tormenta siempre gana. Vuelve cuando seas un rayo.",
 }]
 const NOMBRE_CENTELLA: String = "Centella"
 const BANDERA_TROFEO: StringName = &"trofeo_rayo_ambar"
 const TEXTO_CENTELLA_OSCURO: String = "¡Agua clara! Con el pantano a oscuras nadie llega a mi cabaña. Ni tú."
-const TEXTO_CENTELLA_GUERREROS: String = "Primero, mis guerreros. Bajo la tormenta se lucha en orden."
+const TEXTO_CENTELLA_GUERREROS: String = "Primero, mis guerreros. Bajo la tormenta se pelea en orden."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste el RAYO DE ÁMBAR, el trofeo de la tribu!"
 ## La piedrita roja del premio: otra pista de los cristales de Sekita (historia.md, capítulo 3, escena 6).
 const TEXTO_CENTELLA_PIEDRA: Array[String] = [
@@ -140,7 +140,7 @@ const SEGUNDOS_COMPAS: float = 0.42
 ## Lo que se mira en el dibujo.
 const EXAMINABLES: Dictionary[Vector2i, String] = {
 	Vector2i(21, 5): "La cabaña de Centella. Junto a la puerta cuelga un bastón quemado por un rayo.",
-	Vector2i(15, 5): "Una cesta de juncos tejida bien apretada: no le entra ni una gota.",
+	Vector2i(15, 5): "Una canasta de juncos tejida bien apretada: no le entra ni una gota.",
 	Vector2i(16, 7): "Redes de pesca puestas a secar. Con esta humedad, no se secan nunca.",
 	Vector2i(17, 7): "Redes de pesca puestas a secar. Con esta humedad, no se secan nunca.",
 	Vector2i(10, 13): "Una canoa amarrada a las raíces. Tiene un charco dentro.",

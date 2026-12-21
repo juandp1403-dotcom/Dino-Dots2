@@ -14,8 +14,8 @@ const TEXTO_SALIDA_TOVA: String = "Un guardián de la lava cierra el puente: \"H
 const TEXTO_CUEVA_CERRADA: String = "Rocas recién caídas tapan una grieta. Por las rendijas se ven brillos de colores."
 
 const PUNTO_JUNTO_RUFINA: StringName = &"JuntoRufina"
-const PRESENTACION_RUFINA: String = "Aquí el agua cura sola, criatura, pero yo curo con cariño. Pasa."
-const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, criatura?"
+const PRESENTACION_RUFINA: String = "Aquí el agua cura sola, {pelaíto|pelaíta}, pero yo curo con cariño. Pasa."
+const TEXTO_RUFINA_PREGUNTA: String = "¿Qué necesitas, {mijo|mija}?"
 const TEXTOS_RUFINA_CURA: Array[String] = [
 	"Un paño mojado en la poza y un soplido de abanico…",
 	"¡Listo! Como recién bañados.",
@@ -39,9 +39,9 @@ const ARTICULOS_HARRY: Array[Dictionary] = [
 ]
 
 ## La gente de la plaza (personajes.md).
-const JOVEN: String = "¿Te gusta mi pintura? Es ceniza con aceite. Lo último."
+const JOVEN: String = "¿Te gusta mi pintura? Es ceniza con aceite. La última moda."
 const ABUELO: String = "Yo no me baño. Por eso tengo esta cara de sabio."
-const NINA: String = "¡Me he bañado tanto que ya tengo cuatro años! …Tenía cinco."
+const NINA: String = "¡Me bañé tanto que ya tengo cuatro años! …Tenía cinco."
 
 # ------------------------------------------------------------------ EL RIVAL
 
@@ -55,10 +55,10 @@ const OTROS_RIVAL: Dictionary[StringName, Array] = {
 	&"trice": [[&"glacitaurus", 26], [&"quetzalodon", 26], [&"phorusrhacos", 27], [&"arctodus", 26]],
 }
 const TEXTOS_RETO_RIVAL: Array[String] = [
-	"¡Ey, ey, ey! Qué calor, ¿no? Me he bañado cinco veces.",
+	"¡Ey, ey, ey! Qué calor, ¿no? Me bañé cinco veces.",
 	"¿Me ves más fuerte? ¡Pues compruébalo!",
 ]
-const TEXTO_RIVAL_PIERDE: String = "¡Me has chamuscado hasta las cejas!"
+const TEXTO_RIVAL_PIERDE: String = "¡Me chamuscaste hasta las cejas!"
 const TEXTO_RIVAL_GANA: String = "¡Ja! Será el baño. Cinco baños, cinco veces más fuerte."
 ## La historia de Sekita, tercera parte: el héroe que cayó, el invierno y los legendarios.
 const TEXTOS_RIVAL_ADIOS: Array[String] = [
@@ -88,7 +88,7 @@ const GUERRERO: Array = [&"lava_guerrero", [[&"carnivex", 28], [&"uthabite", 28]
 }]
 const GUERRERA: Array = [&"lava_guerrera", [[&"dracobeast", 28], [&"carnopress", 28]], {
 	"reto": "La lava no perdona. Yo tampoco.",
-	"vencido": "…Vale. Esta vez, perdono.",
+	"vencido": "…Bueno. Esta vez, perdono.",
 	"despues": "Pasa. Lumbre lleva toda la mañana arreglándose para ti.",
 	"gana": "Te lo dije: no perdono.",
 }]
@@ -98,7 +98,7 @@ const LUMBRE: Array = [&"lider_lumbre_vencida", [[&"uthabite", 27], [&"dracobeas
 		[&"carnopress", 29], [&"angusurus", 29], [&"pyrobeast", 30]], {
 	"reto": ["Recién bañada y lista. ¿Qué te parece? Cincuenta años, y ni una arruga.", "Bueno… alguna. Pero con gracia."],
 	"ultimo": "Pyrobeast, abanícame… ¡y abrasa!",
-	"vencido": "Me has hecho sudar. Y eso, en mí, es mucho decir.",
+	"vencido": "Me hiciste sudar. Y eso, en mí, es mucho decir.",
 	"despues": "Tova se está despertando. Si vas a subir… sube con todo.",
 	"gana": "Ni una gota de sudor. Vuelve cuando quieras… recién bañado.",
 }]
@@ -109,7 +109,7 @@ const TEXTO_LUMBRE_TROFEO: String = "Te ganaste esto. Y te lo digo radiante."
 const TEXTO_RECIBE_TROFEO: String = "¡Recibiste la BRASA ETERNA, el trofeo de la tribu!"
 const TEXTO_PIEDRITAS: String = "(Las ocho piedritas de la mochila se encienden a la vez, solo un instante.)"
 const TEXTOS_LUMBRE_OCHO: Array[String] = [
-	"¿Lo has visto? Ocho. Nadie había juntado las ocho, nunca. Ojalá sepas lo que llevas.",
+	"¿Viste? Ocho. Nadie había juntado las ocho, nunca. Ojalá sepas lo que llevas.",
 	"Mi gente cuenta que el que rompió el mundo no murió del todo. Que se partió en ocho pedazos y nos los dio a guardar, a cada tribu uno.",
 	"Para que nadie los juntara. Y aquí estás tú, con los ocho.",
 	"Tova se está despertando. Si vas a subir… sube con todo.",

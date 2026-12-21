@@ -85,7 +85,7 @@ func evolucionar(dino: DinoInstancia, permite_cancelar: bool = true) -> bool:
 	_mostrar(antes)
 	await _tween(_negro, "color:a", 0.0, SEGUNDOS_FUNDIDO)
 	_gritar(antes)
-	await Dialogo.decir("¿Eh? ¡%s está evolucionando!" % nombre)
+	await Dialogo.decir("¡Uy! ¡Algo le está pasando a %s!" % nombre)
 
 	fase = "cambio"
 	var sonido: AudioStreamPlayer = Sonido.efecto(&"evolucion")
@@ -98,7 +98,7 @@ func evolucionar(dino: DinoInstancia, permite_cancelar: bool = true) -> bool:
 		await _tween(_material, "shader_parameter/blanco", 0.0, 0.3)
 		_gritar(antes)
 		dino.evolucion_pendiente = false
-		await Dialogo.decir("¡Eh! ¡%s dejó de evolucionar!" % nombre)
+		await Dialogo.decir("¡Uf! %s se quedó como estaba." % nombre)
 	else:
 		fase = "final"
 		await _tween(_destello, "color:a", 1.0, 0.15)
@@ -109,7 +109,7 @@ func evolucionar(dino: DinoInstancia, permite_cancelar: bool = true) -> bool:
 		Sonido.efecto(&"evolucion_fin")
 		await _tween(_destello, "color:a", 0.0, 0.6)
 		_gritar(despues)
-		await Dialogo.decir("¡Enhorabuena! ¡%s evolucionó en %s!" % [nombre, despues.nombre.to_upper()])
+		await Dialogo.decir("¡Qué bacano! ¡%s ahora es %s!" % [nombre, despues.nombre.to_upper()])
 		# aprendizaje.md: aprende al momento el primer ataque de su forma nueva.
 		fase = "aprender"
 		var nuevo: Movimiento = dino.primer_ataque_de_la_forma()

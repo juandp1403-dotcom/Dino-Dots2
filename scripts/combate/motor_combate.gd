@@ -137,16 +137,16 @@ func _init(dinos_jugador: Array[DinoInstancia], p_dinos_rivales: Array[DinoInsta
 func iniciar() -> void:
 	estado = Estado.INTRO
 	if jugador.esta_debilitado():
-		push_error("MotorCombate: el jugador no tiene dinos que puedan luchar")
+		push_error("MotorCombate: el jugador no tiene dinos que puedan pelear")
 		_terminar(Resultado.DERROTA)
 		return
-	mensaje.emit("¡Adelante, %s!" % jugador.etiqueta)
+	mensaje.emit("¡Dale, %s!" % jugador.etiqueta)
 	if salvaje:
 		mensaje.emit("¡Un %s salvaje te sale al paso!" % rival.dino.nombre_mayusculas())
 	elif nombre_entrenador.is_empty():
-		mensaje.emit("¡%s te desafía!" % rival.dino.nombre_mayusculas())
+		mensaje.emit("¡%s quiere pelea!" % rival.dino.nombre_mayusculas())
 	else:
-		mensaje.emit("¡%s envía a %s!" % [nombre_entrenador, rival.dino.nombre_mayusculas()])
+		mensaje.emit("¡%s saca a %s!" % [nombre_entrenador, rival.dino.nombre_mayusculas()])
 	estado = Estado.ELEGIR_ACCION
 
 
@@ -447,7 +447,7 @@ func _usar_objeto(id: StringName, indice: int, ataque: int) -> void:
 ## Huir siempre funciona (GDD 6.3.2): termina al instante, sin ganar ni perder nada.
 func _huir() -> void:
 	estado = Estado.RESOLVER_TURNO
-	mensaje.emit("¡Escapaste sin problemas!")
+	mensaje.emit("¡Te escapaste sin un rasguño!")
 	_terminar(Resultado.HUIDA)
 
 
@@ -508,7 +508,7 @@ func _lanzar_red(id: StringName) -> void:
 ## Cambio voluntario: el dino activo vuelve y entra el elegido.
 func _cambiar_jugador(indice: int) -> void:
 	_soltar_carga(jugador)
-	mensaje.emit("¡Vuelve, %s!" % jugador.etiqueta)
+	mensaje.emit("¡Ven acá, %s!" % jugador.etiqueta)
 	jugador_retirado.emit(jugador)
 	_enviar_jugador(indice)
 
@@ -519,7 +519,7 @@ func _enviar_jugador(indice: int) -> void:
 	jugador = equipo[indice]
 	jugador.retrocedio = false
 	jugador.abrazado = false
-	mensaje.emit("¡Adelante, %s!" % jugador.etiqueta)
+	mensaje.emit("¡Dale, %s!" % jugador.etiqueta)
 	jugador_enviado.emit(jugador)
 
 
@@ -605,7 +605,7 @@ func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) ->
 	var efectividad: float = efectividad_de(mov, objetivo)
 	# ×0 (tipos.md): Eléctrico contra Tierra y Tierra contra Volador no hacen nada.
 	if TablaTipos.no_afecta(efectividad):
-		mensaje.emit("No afecta a %s…" % objetivo.etiqueta)
+		mensaje.emit("A %s no le hace ni cosquillas…" % objetivo.etiqueta)
 		return
 	var golpes: int = 1
 	var multigolpe: Dictionary = mov.obtener_efecto(Movimiento.EFECTO_MULTIGOLPE)
@@ -632,9 +632,9 @@ func _ataque_con_dano(usuario: Luchador, objetivo: Luchador, mov: Movimiento) ->
 	_registrar_golpe(objetivo, dano_total)
 
 	if TablaTipos.es_muy_eficaz(efectividad):
-		mensaje.emit("¡Es muy eficaz!")
+		mensaje.emit("¡Uy, eso le dolió!")
 	elif TablaTipos.es_poco_eficaz(efectividad):
-		mensaje.emit("No es muy eficaz…")
+		mensaje.emit("Casi ni lo sintió…")
 	if varios_golpes:
 		mensaje.emit("¡Golpeó %d veces!" % golpes_dados)
 	# Un ataque de Fuego descongela al instante (Diseñoataques.md).
@@ -908,7 +908,7 @@ func _fin_de_turno() -> void:
 
 	if _primer_disponible() < 0:
 		if equipo.size() > 1:
-			mensaje.emit("¡No te quedan dinos que puedan luchar!")
+			mensaje.emit("¡Ya no te quedan dinos en pie!")
 		mensaje.emit("¡Perdiste el combate!")
 		_terminar(Resultado.DERROTA)
 		return
@@ -922,7 +922,7 @@ func _fin_de_turno() -> void:
 		if not textos.is_empty():
 			entrenador_habla.emit(textos)
 		rival = _siguiente_rival()
-		mensaje.emit("¡%s envía a %s!" % [nombre_entrenador, rival.dino.nombre_mayusculas()])
+		mensaje.emit("¡%s saca a %s!" % [nombre_entrenador, rival.dino.nombre_mayusculas()])
 		rival_enviado.emit(rival)
 	if jugador.esta_debilitado():
 		estado = Estado.CAMBIO_OBLIGADO
@@ -978,7 +978,7 @@ func _anunciar_debilitados() -> void:
 			luchador.debilitado_anunciado = true
 			_soltar_carga(luchador)
 			dino_debilitado.emit(luchador.lado)
-			mensaje.emit("¡%s se debilitó!" % luchador.etiqueta)
+			mensaje.emit("¡%s ya no puede más!" % luchador.etiqueta)
 			if luchador.lado == RIVAL:
 				_repartir_experiencia(luchador.dino)
 
